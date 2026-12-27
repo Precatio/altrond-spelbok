@@ -51,7 +51,8 @@ const KaraktarManager = (() => {
   const MYSTISKA_FARDIGHETER = new Set([
     'stjarnlasning', 'skymningsbon', 'gruvsang', 'malmhorsel', 'kall_skarpa',
     'stromlasning', 'havssang',
-    'rotlyssning', 'vedrasilbon'
+    'rotlyssning', 'vedrasilbon',
+    'glodlyssning', 'brakons_eld'
   ]);
 
   function hamtaGudabundenhetSteg() {
@@ -69,7 +70,7 @@ const KaraktarManager = (() => {
   function hamtaGudabundenhetStridBonus(fiendeNamn = '') {
     const n = karaktar ? (karaktar.stats.gudabundenhet || 0) : 0;
     const low = (fiendeNamn || '').toLowerCase();
-    const arOvernaturlig = /timravar|väktare|spejare|fältkapten|dyvältare|klyftvävare|vitpanter|skugga|namnlös/.test(low);
+    const arOvernaturlig = /timravar|väktare|spejare|fältkapten|dyvältare|klyftvävare|vitpanter|skugga|namnlös|askfurste|runbrytare|askjägare|askväktare|sjöfältherre|skogshärförare/.test(low);
     return {
       niva: n,
       ksBonus: n >= 4 ? 1 : 0,
@@ -109,11 +110,19 @@ const KaraktarManager = (() => {
     },
     bok4: {
       id: 'bok4',
-      fardigheterUrl: 'data/fardigheter_bok4.json?v=24',
-      paragraferUrl: 'data/paragrafer_bok4.json?v=24',
+      fardigheterUrl: 'data/fardigheter_bok4.json?v=25',
+      paragraferUrl: 'data/paragrafer_bok4.json?v=25',
       storageKey: 'altrond_bok4_karaktar',
       stateKey: 'altrond_bok4_state',
       bookmarksKey: 'altrond_bok4_bokmarken'
+    },
+    bok5: {
+      id: 'bok5',
+      fardigheterUrl: 'data/fardigheter_bok5.json?v=25',
+      paragraferUrl: 'data/paragrafer_bok5.json?v=25',
+      storageKey: 'altrond_bok5_karaktar',
+      stateKey: 'altrond_bok5_state',
+      bookmarksKey: 'altrond_bok5_bokmarken'
     }
   };
 
@@ -136,7 +145,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Håller rösten stadig under hot (+1 på prov med Kall skärpa, Skuggor & handelslist och Skymningsbön).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['kall_skarpa', 'skuggor_handel', 'skymningsbon', 'gruvsang', 'havssang', 'hamnlist', 'vedrasilbon', 'skuggsmyg'],
+      fardigheter: ['kall_skarpa', 'skuggor_handel', 'skymningsbon', 'gruvsang', 'havssang', 'hamnlist', 'vedrasilbon', 'skuggsmyg', 'brakons_eld', 'skaldlist'],
       slagDelta: 1
     },
     {
@@ -147,7 +156,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Säkra, smidiga händer på rep, lås och verktyg (+1 på Hantverk, Smide & låsverk och Schaktklättring).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring', 'rotverk', 'kronklattring'],
+      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring', 'rotverk', 'kronklattring', 'basaltsmide', 'klyftklattring'],
       slagDelta: 1
     },
     {
@@ -158,7 +167,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Läser spår i mörker och stjärnlinjer med ovanlig skärpa (+1 på Stjärnläsning, Bakgator och skuggor och Malmhörsel).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['stjarnlasning', 'skuggor', 'malmhorsel', 'stromlasning', 'hamnlist', 'rotlyssning', 'skuggsmyg'],
+      fardigheter: ['stjarnlasning', 'skuggor', 'malmhorsel', 'stromlasning', 'hamnlist', 'rotlyssning', 'skuggsmyg', 'glodlyssning', 'skaldlist'],
       slagDelta: 1
     },
     {
@@ -192,7 +201,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Tålamodet tryter lätt när spänningen stiger (−1 på prov med Bakgator och skuggor, Kall skärpa och Skuggor & handelslist).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['skuggor', 'kall_skarpa', 'skuggor_handel', 'hamnlist', 'skuggsmyg'],
+      fardigheter: ['skuggor', 'kall_skarpa', 'skuggor_handel', 'hamnlist', 'skuggsmyg', 'skaldlist'],
       slagDelta: -1
     },
     {
@@ -203,7 +212,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Kalla, stela fingrar gör finmotorik och branta grepp svårare (−1 på Hantverk, Smide & låsverk och Schaktklättring).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring', 'rotverk', 'kronklattring'],
+      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring', 'rotverk', 'kronklattring', 'basaltsmide', 'klyftklattring'],
       slagDelta: -1
     },
     {
@@ -214,7 +223,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Ögonen har tagit stryk av glöd eller dunkel (−1 på Stjärnläsning, Malmhörsel och Gruvsång).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['stjarnlasning', 'malmhorsel', 'gruvsang', 'stromlasning', 'havssang', 'rotlyssning', 'vedrasilbon'],
+      fardigheter: ['stjarnlasning', 'malmhorsel', 'gruvsang', 'stromlasning', 'havssang', 'rotlyssning', 'vedrasilbon', 'glodlyssning', 'brakons_eld'],
       slagDelta: -1
     },
     {
@@ -371,7 +380,23 @@ const KaraktarManager = (() => {
     'DALVIRENS_PORT':       'Du säkrade passagen över Dalvirens stenbro mot vulkanriket Askravel.',
     'RULLEN_MOT_ASKRAVEL':  'Altronds kartrulle nådde hel och oskadd till den bärnstensfärgade gränslyktan vid Askravels fot.',
     'STIGARNAS_VAKT':       'Du stannade kvar på Dalvirens stenbro för att hålla tillbaka förföljarna medan kartrullen bars vidare mot Askravel.',
-    'SKOGSHÄRFÖRAREN_FÄLLD':'Du fällde Timravars mossklädde Skogshärförare mitt på Dalvirens stenbro under den tjugofemte sättningen.'
+    'SKOGSHÄRFÖRAREN_FÄLLD':'Du fällde Timravars mossklädde Skogshärförare mitt på Dalvirens stenbro under den tjugofemte sättningen.',
+    'ASKRAVELS_BÄRING':     'Vid Brakons Urstäde i Glodvar ristade du in vulkanen Brakkos och Askravels sanna bäring på Altronds kartrulle.',
+    'RAVALKIMAS_SIGILL':    'Smidsfurst Ravalkima Brandgyrkím stämplade ditt fribrev med Glodvars tunga obsidiansigill.',
+    'GLODKIMS_PAKT':        'Du avslöjade kusindottern Glódkíms hemliga samröre med Timravars askklädda sändebud inför Smidesrådet.',
+    'SLUSSARNAS_VAKT':      'Du tätade och räddade Glodvars basalt-slussar när den tjugosjätte sättningen fick lavan att stiga.',
+    'ASKRONS_VILA':         'Den blinde mästersmeden Askron vid basalt-slussarna grundade ditt sinne och gav dig ugnshusets välsignelse.',
+    'GLÖDKLYFTANS_BRO':     'Du korsade den smala basaltbron över Glödklyftan och fann den dolda leden upp mot Altarg.',
+    'ALTARGS_BÄRING':       'Genom Gorms Bergkristallslins vid Urrunan ristade du in Altargs höglandsbäring på Altronds kartrulle.',
+    'GORMS_MEJSEL':         'Stenvisman Gorm Tromkyn lät dig röra vid Urmejseln i obsidian och gav dig Altarg-rådets fria lejd.',
+    'RUNORNAS_SKYDDSORD':   'Du räddade trettiotvå urrunor undan Timravars Runbrytare under den tjugosjunde sättningen i Stenkrigens klyfta.',
+    'RUNBRYTAREN_FÄLLD':    'Du besegrade Timravars Runbrytare bland Altargs fallna valvbågar och säkrade bergkristallen.',
+    'BRAGENORS_BÄRING':     'Ur Urkvädenas Pergament i Bragi-häll ristade du in mellanlandets sanna bäring på Altronds kartrulle.',
+    'BRAGIS_SÅNG':          'Skaldemästare Bragi Skaldar V lät Urlutans toner lugna ditt sinne och samlade barderna till ditt stöd.',
+    'FALSK_SKALD_AVSLOJAD': 'Du avslöjade Mästarens förklädde spejare bland gästgivargårdens barder i Bragi-häll.',
+    'ASKFURSTEN_FÄLLD':     'Du fällde Timravars brände Askfurste på Norra Gränsbron under den tjugoåttonde sättningen.',
+    'RULLEN_MOT_ISVALDRIM': 'Altronds kartrulle och silverstiftet nådde hel och oskadd den isblå gränslyktan på väg mot Isvaldrim.',
+    'RUNORNAS_VAKT':        'Du höll Norra Gränsbron mot Askfursten medan kartrullen bars säkert in i Frostskogen mot Isvaldrim.'
   };
 
   // Katalog som anger kategori, regelbeskrivning och eventuell aktiv effekt
@@ -422,6 +447,22 @@ const KaraktarManager = (() => {
     { match: 'grenmórs järnmärke',      kategori: 'sarskilt', info: 'Östra Grenättens hamrade järntecken från Grenmel av Grenmór. Öppnar fästningsportar i Dalviren.' },
     { match: 'skuggmask av ek',         kategori: 'ransel',   info: 'Fint snidad skuggmask från Morvyren. Döljer ditt ansikte bland främlingar och vakter.' },
     { match: 'timravars klätterkrokar', kategori: 'ransel',   info: 'Ärgade bronskrokar bärgade i kronorna. Ger säkert fäste i bark, rötter och sten.' },
+    { match: 'gjutform i svart basalt', kategori: 'ransel',   info: 'Smältbärarens märkta basaltform från Brandgyrs ugnshus. Ger tillträde i Glodvars smedjor.' },
+    { match: 'slipat bergkristallglas', kategori: 'ransel',   info: 'Altargs läskristall som avslöjar dolda runor, sprickor och falska skuggor.' },
+    { match: 'tjugo alnar järnlänksrep',kategori: 'ransel',   info: 'Flätat värmetåligt kättingrep för branta lavaklyftor och raserade stenbroar.' },
+    { match: 'glodvars basaltsigill',   kategori: 'sarskilt', info: 'Smidsfurst Ravalkimas tunga obsidiansigill. Öppnar malmportar och ger fri lejd norrut.' },
+    { match: 'den glödande tången',     kategori: 'sarskilt', info: 'Meteoritstålstång från Askravels skattkammare som tål både vulkaneld och frost.' },
+    { match: 'glódkíms skuldbrev',      kategori: 'sarskilt', info: 'Förseglat bevis på kusindottern Glódkíms pakt med främmande sändebud från norr.' },
+    { match: 'urmejseln i obsidian',    kategori: 'sarskilt', info: 'Skärva och avgjutning av Altarg I:s urgamla mejsel från Altarg-rådet. Binder urrunorna.' },
+    { match: 'gorms bergkristallslins', kategori: 'sarskilt', info: 'Slipad höglandskristall som skär genom rök, dimma och sättningarnas bländverk.' },
+    { match: 'trom-pergamentets avskrift', kategori: 'sarskilt', info: 'Utdrag ur Altargs 344 urrunor som avslöjar spricklinjerna under mellanlandet.' },
+    { match: 'urlutans silversträng',   kategori: 'sarskilt', info: 'En stämd sträng ur Bragi-hälls urluta. Klingar klart och skingrar Timravars tystnad.' },
+    { match: 'bragis gästgivarbrev',    kategori: 'sarskilt', info: 'Skaldemästare Bragi Skaldar V:s vägmärke — öppnar varje gästgivargård i Bragenor.' },
+    { match: 'slussnyckel i meteoritjärn', kategori: 'ransel', info: 'Värmetålig gjutjärnsnyckel till Glodvars tredje lavasluss och räddningsgång.' },
+    { match: 'askfältsmask i läder',    kategori: 'ransel',   info: 'Oljad skyddsmask med ullfilter som skyddar lungorna i Brakkos svavelrök.' },
+    { match: 'runstenens kalkkrita',    kategori: 'ransel',   info: 'Vit höglandskrita för att ta avtryck av slitna urrunor i dimma och mörker.' },
+    { match: 'ljungtinktur',            kategori: 'ransel',   info: 'Värmande höglandsdryck som driver ut kyla och skärper sinnet i storm.' },
+    { match: 'spejarens frostlykta',    kategori: 'ransel',   info: 'Kallblå signal- och spårlykta tagen från Mästarens utsände i Bragi-häll.' },
     { match: 'orins glasbricka',        kategori: 'sarskilt', info: 'Blåskimrande glastavla från Orin av Cavrennis. Öppnar Mäster Olens glashytta ovanför hamnen.' },
     { match: 'svartvattnets slussnyckel', kategori: 'ransel', info: 'Tung järnnyckel till västra gallerporten ut från Svartvattnets växelstation.' },
     { match: 'klätterhakar',            kategori: 'ransel',   info: 'Smidda järnhakar från Klan Malhall som greppar våt basalt och branta gruvstegar.' },
