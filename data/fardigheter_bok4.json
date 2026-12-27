@@ -1,0 +1,136 @@
+{
+  "bok": {
+    "id": "bok4",
+    "nummer": "Bok IV",
+    "titel": "De borttagna stigarna",
+    "undertitel": "Veyrdhal → Dalviren",
+    "rike": "Veyrdhal → Dalviren",
+    "sattningar": "Sättningarna 23–25",
+    "tagline": "Från Sundvars dimmiga vatten har Altronds kartrulle burits i land vid en grön gränslykta under Veyrdhals jätteekar — men i år har träden slutat fälla sina löv, och sekellånga skogsstigar försvinner över en natt.\nKlättra upp i kronbyarna kring Rieldhavr, vandra genom mörka rottunnlar med vandraren Lif och bär kartan österut genom Dalviren mot Askravels glöd.",
+    "nasta_bok": "Bok V: Klyftan och runorna (Askravel → Altarg & Bragenor)",
+    "slut_guda_id": 349,
+    "slut_glomska_id": 350
+  },
+  "prolog": {
+    "eyebrow": "ALTROND • BOK IV • PROLOG",
+    "titel": "Om rötterna som minns",
+    "undertitel": "Ur Vedrasils Runkväden vid Rieldhavr — och om hösten då stigarna började försvinna",
+    "stycken": [
+      "I väster, där havsdimman från Sundvar stannar mot en mur av tusenåriga ekar och svarta granar, breder urskogsriket **Veyrdhal** ut sig. Här finns inga kungar, inga stenpalats och inga slagna landsvägar. Skogsfolket — ett jordnära, vaksamt människofolk som räknar sin släkt längs moderns linje — bor högt uppe i **kronbyar** byggda i trädens mäktiga grenverk, förbundna med gungande repbroar och belysta av hängande lyktor. Deras parlament **Grensting** samlas kring det heliga linjeträdet **Rieldhavr**, där Talaren **Lervennia Rieldasas** bär den förstenade **Eknöten** och lyssnar till skogens minne under **Vedrasil**, som minns.",
+      "Men skogen är kluven i två viljor. Medan Västra Roträtten vill dölja och skydda, kräver Östra Grenättens ledare **Grenmel av Grenmór** att man fäller urgammal skog för att resa stenfästningar mot öster. Än längre österut, i de djupa skuggdalarna kring **Dalviren** och den mörka skogen **Myrkveden**, säger man att marken tillhör de döda och att livet hör hemma i träden — eller i de hemliga **rottunnlar** som löper under stammarna mellan kronbyarna, karterade endast av den stiglöse vandraren **Lif**.",
+      "Under den senaste månaden har **tjugotvå sättningar** redan gått genom Altronds berggrund. I Umbryt slocknade Orunvel; under Trimfjäll darrade Malgurd; och i Taravoss och Sundvar stannade tidvattnet innan tullgalejan *Skärbrytaren* bröt ut i gryningsljuset och förde **Altronds kartrulle** och **silverstiftet** i land vid en enslig, grön **gränslykta** på Veyrdhals klippiga kust.",
+      "Nu är det sent i andra höstmånaden, och något djupt oroande har drabbat urskogen. Träden i Veyrdhals hjärta har slutat fälla sina löv; dimman kryper om nätterna upp från marken rakt in i kronbyarnas fönster; och stigar som burit fotsteg i trehundra år har över en natt slutits av mossklädda rötter som om de aldrig funnits. På strandbryggan vid skogens bryn väntar en saltstänkt främling med en vaxad lädertub — och långt i öster kallar den tjugotredje sättningen."
+    ]
+  },
+  "namnforslag": ["Veyra", "Lorin", "Rielda", "Kormen", "Silvia", "Dervin"],
+  "kall": [
+    {
+      "id": "kronvavare",
+      "namn": "Kronvävare (Rieldhavrs rotlinje)",
+      "start_paragraf": 1,
+      "ks": 7,
+      "sk": 8,
+      "kp": 21,
+      "start_vyrk": 0,
+      "start_silver": 3,
+      "start_proviant": 2,
+      "beskrivning": "Du bygger träplattformar och spänner hängbroar högt över skogsbottnen där få vågar sätta sin fot, och känner varje knarr i ek och alm.",
+      "skuld": "I våras vägrade du hugga ned tre friska gren-ekar till Grenmels nya gränsfästning; Östra Grenätten kallar dig vek och bevakar varje bro du beträder.",
+      "start_foremal": [
+        "Grenskära (+1 skada)",
+        "Tjugo alnar klätterranka",
+        "Snidad lövkompass"
+      ]
+    },
+    {
+      "id": "rotlyssnare",
+      "namn": "Rotlyssnare & örtkännare (Ulmryds lund)",
+      "start_paragraf": 2,
+      "ks": 6,
+      "sk": 9,
+      "kp": 19,
+      "start_vyrk": 1,
+      "start_silver": 4,
+      "start_proviant": 2,
+      "beskrivning": "Du lyssnar med ryggen mot gamla stammar tills rötterna viskar vad som vandrat genom mossan, och kokar läkande salvor av skogskåda.",
+      "skuld": "Du bröt tystnadsbudet i Ulmryds lund när du varnade en förirrad kustbo om att skogsstigarna börjat flytta sig — prästinnan Tamdryl kräver botgöring.",
+      "start_foremal": [
+        "Barkkniv (+1 skada)",
+        "Verau-kåda (+5 KP)",
+        "Flaska med nattkåda"
+      ]
+    },
+    {
+      "id": "sparvandrare",
+      "namn": "Gränsjägare (Östra Grenätten Grenmór)",
+      "start_paragraf": 3,
+      "ks": 8,
+      "sk": 7,
+      "kp": 22,
+      "start_vyrk": 0,
+      "start_silver": 2,
+      "start_proviant": 2,
+      "beskrivning": "Du vakar längs de dunkla klyftorna och markstigarna med båge, kniv och fällor — van vid både vargflockar och främmande krigare i skuggan.",
+      "skuld": "En av dina egna förfäder stod nära förrädaren Drelven som sålde skogskartor för fyra sekel sedan; varje steg du tar mäts mot det gamla arvet.",
+      "start_foremal": [
+        "Jägarsvärdskniv (+2 skada)",
+        "Barktätad jägarkappa (+1 skydd)",
+        "Eldstål och näverrulle"
+      ]
+    }
+  ],
+  "fardigheter": [
+    {
+      "id": "rotlyssning",
+      "namn": "Rotlyssning",
+      "beskrivning": "Du sätter örat mot bark och mossa och känner fotsteg, skälvningar, dolda rottunnlar och försvunna stigar på långt håll (+2 vid spår-, mät- och orienteringsprov)."
+    },
+    {
+      "id": "vedrasilbon",
+      "namn": "Vedrasils stillnad",
+      "beskrivning": "Skogens urgamla, tysta förankringskonst. Stillar rovdjur, väcker vördnad hos Grensting och håller sättningarnas glömska borta ur minnet (+2 vid mötes- och viljeprov)."
+    },
+    {
+      "id": "kronklattring",
+      "namn": "Kronklättring",
+      "beskrivning": "Säker fot i svajande repbroar, branta stamstegar och höga grenklykor långt över skogsbottnens dimma (+2 vid klätter-, hopp- och balansprov)."
+    },
+    {
+      "id": "rotverk",
+      "namn": "Trädhantverk & fällor",
+      "beskrivning": "Säkert handlag med skogsfällor, rottunnlarnas träreglar, hemliga luckor och spända repvinschar (+2 vid hantverks- och mekanikprov)."
+    },
+    {
+      "id": "skuggsmyg",
+      "namn": "Skuggsmyg & vildmarksjakt",
+      "beskrivning": "Konsten att smälta in i mossgrönt dunkel, gillra snaror, fiska i skogsbäckar och lura vaksamma gränsvakter (+2 vid smyg-, bluff- och jaktprov)."
+    }
+  ],
+  "minnesankare_forslag": {
+    "namn": [
+      "Min mor Elda, som ristade mitt namn i lindens bark när jag föddes",
+      "Gamle kronvävaren Boren, som lärde mig knyta hängbroar i mörker",
+      "Min syster Nira, som försvann längs den borttagna östra stigen i fjol"
+    ],
+    "hantverk": [
+      "Att känna skillnad på frisk ek och ihålig rot genom ett enda knogslag",
+      "Att koka ren Verau-kåda över glöd utan att låta röken stiga",
+      "Att läsa norr och söder i mossans tjocklek med förbundna ögon"
+    ],
+    "hemlighet": [
+      "Den övervuxna rotluckan under tredje eken nedanför Rieldhavr",
+      "Var min mormor gömde familjens bärnstensfärgade gränslykta",
+      "Det bortglömda vilstället ovanför Dalvirens gamla stenbro"
+    ]
+  },
+  "bok3_import_marken": [
+    { "id": "RULLEN_TILL_VEYRDHAL", "namn": "Rullen till Veyrdhal", "effekt": "Kartan anlände torr och hel över sundet (+1 på ditt första mätprov vid Rieldhavr)." },
+    { "id": "TIRANS_SIGILL", "namn": "Tirans sigill (Taravoss)", "effekt": "Överkonsulns namn ger vikt inför Grensting och öppnar handelsvägar i gränsbyarna." },
+    { "id": "HAVNIMIRS_VÄLSIGNELSE", "namn": "Havnimirs välsignelse", "effekt": "Saltbönens skydd avvärjer glömskan under den tjugotredje sättningen i Veyrdhal." },
+    { "id": "SUNDVARS_TULLSIGILL", "namn": "Sundvars tullsigill", "effekt": "Bronsmärket från Fyrbåksön imponerar på Grenmels vakter och köpmän vid Dalviren." },
+    { "id": "FYRBÅKENS_LJUS", "namn": "Fyrbåkens ljus", "effekt": "Ryktet om de åter tända fyrarna ger fritt skydd hos skogens kustspanare." },
+    { "id": "KLOCKSKÄRS_TACK", "namn": "Klockskärs tack", "effekt": "Gränslyktornas nätverk känner igen ditt tecken och lämnar dold proviant längs leden." },
+    { "id": "MIRVELS_BÄRING", "namn": "Mirvels bäring", "effekt": "Din mätning av de varma havsströmmarna hjälper Lervennia förstå varför löven inte faller." },
+    { "id": "SJÖFÄLTHERREN_FÄLLD", "namn": "Sjöfältherren fälld", "effekt": "Östra Grenättens krigare möter din ryktbarhet med omedelbar respekt." }
+  ]
+}

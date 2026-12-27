@@ -50,7 +50,8 @@ const KaraktarManager = (() => {
 
   const MYSTISKA_FARDIGHETER = new Set([
     'stjarnlasning', 'skymningsbon', 'gruvsang', 'malmhorsel', 'kall_skarpa',
-    'stromlasning', 'havssang'
+    'stromlasning', 'havssang',
+    'rotlyssning', 'vedrasilbon'
   ]);
 
   function hamtaGudabundenhetSteg() {
@@ -100,11 +101,19 @@ const KaraktarManager = (() => {
     },
     bok3: {
       id: 'bok3',
-      fardigheterUrl: 'data/fardigheter_bok3.json?v=21',
-      paragraferUrl: 'data/paragrafer_bok3.json?v=21',
+      fardigheterUrl: 'data/fardigheter_bok3.json?v=24',
+      paragraferUrl: 'data/paragrafer_bok3.json?v=24',
       storageKey: 'altrond_bok3_karaktar',
       stateKey: 'altrond_bok3_state',
       bookmarksKey: 'altrond_bok3_bokmarken'
+    },
+    bok4: {
+      id: 'bok4',
+      fardigheterUrl: 'data/fardigheter_bok4.json?v=24',
+      paragraferUrl: 'data/paragrafer_bok4.json?v=24',
+      storageKey: 'altrond_bok4_karaktar',
+      stateKey: 'altrond_bok4_state',
+      bookmarksKey: 'altrond_bok4_bokmarken'
     }
   };
 
@@ -127,7 +136,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Håller rösten stadig under hot (+1 på prov med Kall skärpa, Skuggor & handelslist och Skymningsbön).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['kall_skarpa', 'skuggor_handel', 'skymningsbon', 'gruvsang', 'havssang', 'hamnlist'],
+      fardigheter: ['kall_skarpa', 'skuggor_handel', 'skymningsbon', 'gruvsang', 'havssang', 'hamnlist', 'vedrasilbon', 'skuggsmyg'],
       slagDelta: 1
     },
     {
@@ -138,7 +147,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Säkra, smidiga händer på rep, lås och verktyg (+1 på Hantverk, Smide & låsverk och Schaktklättring).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring'],
+      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring', 'rotverk', 'kronklattring'],
       slagDelta: 1
     },
     {
@@ -149,7 +158,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Läser spår i mörker och stjärnlinjer med ovanlig skärpa (+1 på Stjärnläsning, Bakgator och skuggor och Malmhörsel).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['stjarnlasning', 'skuggor', 'malmhorsel', 'stromlasning', 'hamnlist'],
+      fardigheter: ['stjarnlasning', 'skuggor', 'malmhorsel', 'stromlasning', 'hamnlist', 'rotlyssning', 'skuggsmyg'],
       slagDelta: 1
     },
     {
@@ -183,7 +192,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Tålamodet tryter lätt när spänningen stiger (−1 på prov med Bakgator och skuggor, Kall skärpa och Skuggor & handelslist).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['skuggor', 'kall_skarpa', 'skuggor_handel', 'hamnlist'],
+      fardigheter: ['skuggor', 'kall_skarpa', 'skuggor_handel', 'hamnlist', 'skuggsmyg'],
       slagDelta: -1
     },
     {
@@ -194,7 +203,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Kalla, stela fingrar gör finmotorik och branta grepp svårare (−1 på Hantverk, Smide & låsverk och Schaktklättring).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring'],
+      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring', 'rotverk', 'kronklattring'],
       slagDelta: -1
     },
     {
@@ -205,7 +214,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Ögonen har tagit stryk av glöd eller dunkel (−1 på Stjärnläsning, Malmhörsel och Gruvsång).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['stjarnlasning', 'malmhorsel', 'gruvsang', 'stromlasning', 'havssang'],
+      fardigheter: ['stjarnlasning', 'malmhorsel', 'gruvsang', 'stromlasning', 'havssang', 'rotlyssning', 'vedrasilbon'],
       slagDelta: -1
     },
     {
@@ -348,7 +357,21 @@ const KaraktarManager = (() => {
     'VATMARS_TACK':         'Vatmar-ättens äldste dimlots på Fyrbåksön står i tacksamhetsskuld till dig och håller sundets hemliga leder öppna.',
     'SKÄRBRYTARENS_PASSAGE':'Kapten Bram Vatmar lovade dig och kartrullen säker färd ombord på den snabba tullgalejan Skärbrytaren.',
     'SKÄRBRYTAREN_RÄDDAD':  'Du avvärjde sabotaget på Fyrbåksöns kölvarv och räddade tullgalejan Skärbrytaren inför utseglingen.',
-    'SJÖFÄLTHERREN_FÄLLD':  'Du fällde Timravars bronsklädde Sjöfältherre vid Fyrbåksöns vattenport under den tjugoandra sättningen.'
+    'SJÖFÄLTHERREN_FÄLLD':  'Du fällde Timravars bronsklädde Sjöfältherre vid Fyrbåksöns vattenport under den tjugoandra sättningen.',
+    'RIELDHAVRS_BÄRING':    'Vid det heliga linjeträdet Rieldhavr ristade du in Veyrdhals sanna rotbäring på Altronds kartrulle.',
+    'LERVENNIAS_EKNOT':     'Grenstings Talare Lervennia Rieldasas anförtrodde dig sitt väktartecken och fredsbåd genom skogen.',
+    'GRENMORS_STAL':        'Du vann Östra Grenättens respekt hos Grenmel av Grenmór och fick fri lejd genom gränsfästningarna.',
+    'ULMRYDS_SKUGGA':       'Prästinnan Tamdryl i Ulmryds heliga lund skymde dina spår mot Timravars skogsjägare.',
+    'STIGARNAS_NYCKEL':     'Du löste de borttagna stigarnas gåta och fann vägen in i Myrkvedens dolda rotgångar.',
+    'ROTGÅNGENS_VÄKTARE':   'Du försvarade de underjordiska rottunnlarna och vann Rotgravyr-linjens tacksamhet.',
+    'LIFS_KARTA':           'Den stiglöse vandraren Lif delade sina hemliga skogskartor över Dalviren och östra gränsen.',
+    'MORVYRENS_LYKTA':      'Kronornas Råd i Morvyren gav dig ett svalt gnistglas ur Urlyktan för att driva bort skuggor.',
+    'SKOGENS_MINNE':        'Vedrasils äldsta stam ankrade dina minnen mot glömskan i Dalvirens djupa dalar.',
+    'DRELVELNS_SKULD':      'Du avslöjade vem i skogen som sålt stigar och kartor till Mästaren i norr.',
+    'DALVIRENS_PORT':       'Du säkrade passagen över Dalvirens stenbro mot vulkanriket Askravel.',
+    'RULLEN_MOT_ASKRAVEL':  'Altronds kartrulle nådde hel och oskadd till den bärnstensfärgade gränslyktan vid Askravels fot.',
+    'STIGARNAS_VAKT':       'Du stannade kvar på Dalvirens stenbro för att hålla tillbaka förföljarna medan kartrullen bars vidare mot Askravel.',
+    'SKOGSHÄRFÖRAREN_FÄLLD':'Du fällde Timravars mossklädde Skogshärförare mitt på Dalvirens stenbro under den tjugofemte sättningen.'
   };
 
   // Katalog som anger kategori, regelbeskrivning och eventuell aktiv effekt
@@ -387,6 +410,18 @@ const KaraktarManager = (() => {
     { match: 'fiskenät',                kategori: 'ransel',   info: 'Tätknutet hampanät för fiske och sjöfågeljakt längs skären.' },
     { match: 'tullkättingens fälgkrok', kategori: 'ransel',   info: 'Smidd järnkrok för att gripa och låsa Sundvars tunga tullkättingar.' },
     { match: 'tätad signalbloss',       kategori: 'ransel',   info: 'Vattentätt magnesium- och tjärbloss som skär rakt genom tjockaste sjödimma.' },
+    { match: 'tjugo alnar klätterranka',kategori: 'ransel',   info: 'Flätad, seg lindbastlina för klättring i trädkronor och raviner.' },
+    { match: 'snidad lövkompass',       kategori: 'ransel',   info: 'Hålkarvad ekkompass som pekar mot Rieldhavrs gamla rotlinjer.' },
+    { match: 'flaska med nattkåda',     kategori: 'ransel',   info: 'Bitter, glödande skogskåda som lyser svagt i rottunnlar och driver undan skogsodjur.' },
+    { match: 'eldstål och näverrulle',  kategori: 'ransel',   info: 'Torrt björknäver och eldstål som tänder röksvaga lägereldar även i våt urskog.' },
+    { match: 'lervennias eknötssigill', kategori: 'sarskilt', info: 'Avtryck av Den Förstenade Eknöten från Grenstings Talare. Ger fri lejd i kronbyarna.' },
+    { match: 'lifs rottunnelkarta',     kategori: 'sarskilt', info: 'Oljat kalvskinn med Myrkvedens dolda underjordiska gångar inristade av vandraren Lif.' },
+    { match: 'urlyktans gnistglas',     kategori: 'sarskilt', info: 'Kallt grönskimrande glasfragment från Morvyrens Urlykta. Håller mörkrets väsen på avstånd.' },
+    { match: 'vedrasils stilla pil',    kategori: 'sarskilt', info: 'Uråldrig rotpil snidad i Ulmryds lund som biter även på Timravars äldsta krigare.' },
+    { match: 'förrädarens skogskarta',  kategori: 'sarskilt', info: 'Stulen kopia av Veyrdhals hemliga stigar ämnad för Mästaren i norr — bevis på förräderi.' },
+    { match: 'grenmórs järnmärke',      kategori: 'sarskilt', info: 'Östra Grenättens hamrade järntecken från Grenmel av Grenmór. Öppnar fästningsportar i Dalviren.' },
+    { match: 'skuggmask av ek',         kategori: 'ransel',   info: 'Fint snidad skuggmask från Morvyren. Döljer ditt ansikte bland främlingar och vakter.' },
+    { match: 'timravars klätterkrokar', kategori: 'ransel',   info: 'Ärgade bronskrokar bärgade i kronorna. Ger säkert fäste i bark, rötter och sten.' },
     { match: 'orins glasbricka',        kategori: 'sarskilt', info: 'Blåskimrande glastavla från Orin av Cavrennis. Öppnar Mäster Olens glashytta ovanför hamnen.' },
     { match: 'svartvattnets slussnyckel', kategori: 'ransel', info: 'Tung järnnyckel till västra gallerporten ut från Svartvattnets växelstation.' },
     { match: 'klätterhakar',            kategori: 'ransel',   info: 'Smidda järnhakar från Klan Malhall som greppar våt basalt och branta gruvstegar.' },
