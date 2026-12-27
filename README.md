@@ -1,5 +1,5 @@
-# ALTROND — Bok I: Stjärnan som slocknade
+# ALTROND — En krönika i sex böcker
 
-Interaktiv solospelbok i sex böcker (Umbryt → Nedrynn).
+Interaktiva solospelböcker — Bok I: *En slocknad stjärna* (350 §) & Bok II: *Under Malgurds sten*.
 
 Spela direkt via GitHub Pages: https://precatio.github.io/altrond-spelbok/

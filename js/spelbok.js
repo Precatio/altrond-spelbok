@@ -23,7 +23,7 @@ const Spelbok = (() => {
     {
       id: 'bok1',
       nummer: 'Bok I',
-      titel: 'Stjärnan som slocknade',
+      titel: 'En slocknad stjärna',
       rike: 'Umbryt → Nedrynn',
       meta: '350 paragrafer · Sättning 14–15',
       omslag: 'assets/bilder/precatio5592_fantasy_landscape_portray_the_sacred_temple_of_D_206dc1a8-9a09-4582-b1ed-b9fe6f48afb1_0.jpg',
@@ -262,9 +262,9 @@ const Spelbok = (() => {
       }
       if (fotEl) fotEl.innerHTML = `ALTROND &bull; SKARNTAL &rarr; CAVRALLON &bull; BOK II AV VI`;
     } else {
-      document.title = 'ALTROND · Bok I: Stjärnan som slocknade';
+      document.title = 'ALTROND · Bok I: En slocknad stjärna';
       if (tagEl) {
-        tagEl.innerHTML = 'I natt slocknade Solögat i norrhimlen och den fjortonde sättningen gick genom Umbryts berggrund.<br>En interaktiv roman i sex böcker — där du styr handlingen, kliver in i en ny människa i varje bok<br>och bär världens karta vidare innan glömskan tar vid.';
+        tagEl.innerHTML = 'I natt slocknade Orunvel i norrhimlen och den fjortonde sättningen gick genom Umbryts berggrund.<br>En interaktiv roman i sex böcker — där du styr handlingen, kliver in i en ny människa i varje bok<br>och bär världens karta vidare innan glömskan tar vid.';
       }
       if (fotEl) fotEl.innerHTML = `ALTROND &bull; UMBRYT &rarr; NEDRYNN &bull; BOK I AV VI`;
     }
@@ -285,7 +285,7 @@ const Spelbok = (() => {
     } else {
       if (pEye) pEye.innerHTML = 'ALTROND &bull; BOK I &bull; PROLOG';
       if (pTit) pTit.textContent = 'Om det som andades fram världen';
-      if (pSub) pSub.innerHTML = 'Ur Umbriatornets gamla förord &mdash; och om natten då Solögat slocknade';
+      if (pSub) pSub.innerHTML = 'Ur Umbriatornets gamla förord &mdash; och om natten då Orunvel slocknade';
       if (pBody && bok1PrologHtmlCache) pBody.innerHTML = bok1PrologHtmlCache;
       if (pVidare) pVidare.textContent = '✦ Välj vem du är i Umbryt';
     }
