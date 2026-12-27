@@ -1,5 +1,5 @@
 # ALTROND — En krönika i sex böcker
 
-Interaktiva solospelböcker — Bok I–V (350 paragrafer per bok).
+Komplett serie interaktiva solospelböcker — Bok I–VI (2 100 paragrafer, 6 kompletta böcker).
 
 Spela direkt via GitHub Pages: https://precatio.github.io/altrond-spelbok/

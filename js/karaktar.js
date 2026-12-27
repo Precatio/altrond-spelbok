@@ -52,7 +52,8 @@ const KaraktarManager = (() => {
     'stjarnlasning', 'skymningsbon', 'gruvsang', 'malmhorsel', 'kall_skarpa',
     'stromlasning', 'havssang',
     'rotlyssning', 'vedrasilbon',
-    'glodlyssning', 'brakons_eld'
+    'glodlyssning', 'brakons_eld',
+    'stjarnis', 'klockresonans'
   ]);
 
   function hamtaGudabundenhetSteg() {
@@ -70,7 +71,7 @@ const KaraktarManager = (() => {
   function hamtaGudabundenhetStridBonus(fiendeNamn = '') {
     const n = karaktar ? (karaktar.stats.gudabundenhet || 0) : 0;
     const low = (fiendeNamn || '').toLowerCase();
-    const arOvernaturlig = /timravar|väktare|spejare|fältkapten|dyvältare|klyftvävare|vitpanter|skugga|namnlös|askfurste|runbrytare|askjägare|askväktare|sjöfältherre|skogshärförare/.test(low);
+    const arOvernaturlig = /timravar|väktare|spejare|fältkapten|dyvältare|klyftvävare|vitpanter|skugga|namnlös|askfurste|runbrytare|askjägare|askväktare|sjöfältherre|skogshärförare|isjägare|klockkrossare|mästare|voran|grå garde/.test(low);
     return {
       niva: n,
       ksBonus: n >= 4 ? 1 : 0,
@@ -118,11 +119,19 @@ const KaraktarManager = (() => {
     },
     bok5: {
       id: 'bok5',
-      fardigheterUrl: 'data/fardigheter_bok5.json?v=25',
-      paragraferUrl: 'data/paragrafer_bok5.json?v=25',
+      fardigheterUrl: 'data/fardigheter_bok5.json?v=26',
+      paragraferUrl: 'data/paragrafer_bok5.json?v=26',
       storageKey: 'altrond_bok5_karaktar',
       stateKey: 'altrond_bok5_state',
       bookmarksKey: 'altrond_bok5_bokmarken'
+    },
+    bok6: {
+      id: 'bok6',
+      fardigheterUrl: 'data/fardigheter_bok6.json?v=26',
+      paragraferUrl: 'data/paragrafer_bok6.json?v=26',
+      storageKey: 'altrond_bok6_karaktar',
+      stateKey: 'altrond_bok6_state',
+      bookmarksKey: 'altrond_bok6_bokmarken'
     }
   };
 
@@ -145,7 +154,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Håller rösten stadig under hot (+1 på prov med Kall skärpa, Skuggor & handelslist och Skymningsbön).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['kall_skarpa', 'skuggor_handel', 'skymningsbon', 'gruvsang', 'havssang', 'hamnlist', 'vedrasilbon', 'skuggsmyg', 'brakons_eld', 'skaldlist'],
+      fardigheter: ['kall_skarpa', 'skuggor_handel', 'skymningsbon', 'gruvsang', 'havssang', 'hamnlist', 'vedrasilbon', 'skuggsmyg', 'brakons_eld', 'skaldlist', 'klockresonans', 'snosmyg'],
       slagDelta: 1
     },
     {
@@ -156,7 +165,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Säkra, smidiga händer på rep, lås och verktyg (+1 på Hantverk, Smide & låsverk och Schaktklättring).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring', 'rotverk', 'kronklattring', 'basaltsmide', 'klyftklattring'],
+      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring', 'rotverk', 'kronklattring', 'basaltsmide', 'klyftklattring', 'arkivarbete', 'glaciarklattring'],
       slagDelta: 1
     },
     {
@@ -167,7 +176,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Läser spår i mörker och stjärnlinjer med ovanlig skärpa (+1 på Stjärnläsning, Bakgator och skuggor och Malmhörsel).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['stjarnlasning', 'skuggor', 'malmhorsel', 'stromlasning', 'hamnlist', 'rotlyssning', 'skuggsmyg', 'glodlyssning', 'skaldlist'],
+      fardigheter: ['stjarnlasning', 'skuggor', 'malmhorsel', 'stromlasning', 'hamnlist', 'rotlyssning', 'skuggsmyg', 'glodlyssning', 'skaldlist', 'stjarnis', 'snosmyg'],
       slagDelta: 1
     },
     {
@@ -201,7 +210,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Tålamodet tryter lätt när spänningen stiger (−1 på prov med Bakgator och skuggor, Kall skärpa och Skuggor & handelslist).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['skuggor', 'kall_skarpa', 'skuggor_handel', 'hamnlist', 'skuggsmyg', 'skaldlist'],
+      fardigheter: ['skuggor', 'kall_skarpa', 'skuggor_handel', 'hamnlist', 'skuggsmyg', 'skaldlist', 'snosmyg'],
       slagDelta: -1
     },
     {
@@ -212,7 +221,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Kalla, stela fingrar gör finmotorik och branta grepp svårare (−1 på Hantverk, Smide & låsverk och Schaktklättring).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring', 'rotverk', 'kronklattring', 'basaltsmide', 'klyftklattring'],
+      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring', 'rotverk', 'kronklattring', 'basaltsmide', 'klyftklattring', 'arkivarbete', 'glaciarklattring'],
       slagDelta: -1
     },
     {
@@ -223,7 +232,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Ögonen har tagit stryk av glöd eller dunkel (−1 på Stjärnläsning, Malmhörsel och Gruvsång).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['stjarnlasning', 'malmhorsel', 'gruvsang', 'stromlasning', 'havssang', 'rotlyssning', 'vedrasilbon', 'glodlyssning', 'brakons_eld'],
+      fardigheter: ['stjarnlasning', 'malmhorsel', 'gruvsang', 'stromlasning', 'havssang', 'rotlyssning', 'vedrasilbon', 'glodlyssning', 'brakons_eld', 'stjarnis', 'klockresonans'],
       slagDelta: -1
     },
     {
@@ -396,7 +405,20 @@ const KaraktarManager = (() => {
     'FALSK_SKALD_AVSLOJAD': 'Du avslöjade Mästarens förklädde spejare bland gästgivargårdens barder i Bragi-häll.',
     'ASKFURSTEN_FÄLLD':     'Du fällde Timravars brände Askfurste på Norra Gränsbron under den tjugoåttonde sättningen.',
     'RULLEN_MOT_ISVALDRIM': 'Altronds kartrulle och silverstiftet nådde hel och oskadd den isblå gränslyktan på väg mot Isvaldrim.',
-    'RUNORNAS_VAKT':        'Du höll Norra Gränsbron mot Askfursten medan kartrullen bars säkert in i Frostskogen mot Isvaldrim.'
+    'RUNORNAS_VAKT':        'Du höll Norra Gränsbron mot Askfursten medan kartrullen bars säkert in i Frostskogen mot Isvaldrim.',
+    'ISVALDRIMS_BÄRING':    'Mot Urnarvalstandens Stjärnkarta i Frim-hall ristade du in Isvaldrims polara bäring på Altronds kartrulle.',
+    'RIMRÅDETS_MÄRKE':      'Talaren Frimvel Isuldrimras gav dig Rimrådets välsignelse och fri lejd över inlandsisen.',
+    'NEVRULS_SKULD':        'Du blottade Nev-skepparens hemliga handel med Mästarens utsände i Frim-hall.',
+    'ISULVARS_VILA':        'Eremiten Rul-eim IV grundade ditt sinne vid den varma källan under inlandsisen och visade leden till Snöpasset.',
+    'ERYNDRALS_BÄRING':     'Under Storklockan Klár-häll på Vosstind ristade du in Eryndrals sanna fjällbäring på Altronds kartrulle.',
+    'KLARHALLS_VAKT':       'Du avvärjde Timravars Klockkrossare under den trettionde sättningen och räddade Storklockan Klár-häll.',
+    'SKYRDRELS_VÄLSIGNELSE':'Högpräst Skyrdrel II Eryndaril anförtrodde dig Klockordens silverklang inför marschen mot Altrum.',
+    'VALVETS_FRID':         'Överväktare Altros Tedroskaras grundade ditt sinne i Tröskelstenens kammare och öppnade Djuparkivet.',
+    'ALTRUMS_SANNING':      'I Altrums Djuparkiv fann du sanningen om Valvkrigen, Timravars fall och Mästare Vorans sorg.',
+    'MÄSTAREN_BESEGRAD':    'Du besegrade Mästare Voran av Timravar vid Tröskelstenen innan den trettioandra sättningen slöt Valvet.',
+    'TIMRAVARS_NAMN_ÅTERFÖTT':'Du ristade in det förlorade Timravars gamla namn i Altronds kartrulle och gav dess skuggor frid i Nollpunkten.',
+    'ALTROND_BEVARAT':      'Du lade Altronds kartrulle på Tröskelstenen och drog den sista linjen i Nollpunkten — hela kontinenten består in i den nya tidsåldern.',
+    'NOLLPUNKTENS_VÄKTARE': 'Du fullbordade kartan i Valvet Altrim och tog själv platsen som Nollpunktens tyste väktare för att hålla balansen.'
   };
 
   // Katalog som anger kategori, regelbeskrivning och eventuell aktiv effekt
@@ -463,6 +485,19 @@ const KaraktarManager = (() => {
     { match: 'runstenens kalkkrita',    kategori: 'ransel',   info: 'Vit höglandskrita för att ta avtryck av slitna urrunor i dimma och mörker.' },
     { match: 'ljungtinktur',            kategori: 'ransel',   info: 'Värmande höglandsdryck som driver ut kyla och skärper sinnet i storm.' },
     { match: 'spejarens frostlykta',    kategori: 'ransel',   info: 'Kallblå signal- och spårlykta tagen från Mästarens utsände i Bragi-häll.' },
+    { match: 'isul-kompass i ben',      kategori: 'ransel',   info: 'Stjärnskådarens snidade benkompass från Frim-hall. Visar bäring i tät snöyra.' },
+    { match: 'bronskläpp med sidensnöre', kategori: 'ransel', info: 'Liten vigd klockkläpp från Eryndral vars klara ton skingrar tystnad och bländverk.' },
+    { match: 'isdubbar och sälskinnslina', kategori: 'ransel', info: 'Glaciärvandrarens räddningslina och härdade isdubbar för sprickande packis.' },
+    { match: 'narvalstandens ritskärva',kategori: 'sarskilt', info: 'Gammalt stjärnmärke skuret ur polarnattens karta i Frim-hall. Öppnar Rimrådets vägar.' },
+    { match: 'rimkrona i valben',       kategori: 'sarskilt', info: 'Rimrådets vita väktartecken i valben och bergkristall. Bryter mörker och frost.' },
+    { match: 'isulvars källflaska',     kategori: 'ransel',   info: 'Varmt, mineralrikt vatten ur källan under inlandsisen. Återger värme och kraft i storm.' },
+    { match: 'resonansstaven i silver', kategori: 'sarskilt', info: 'Högpräst Skyrdrels stämgaffelstav av rent silver. Klingar rent mot Timravars tystnad.' },
+    { match: 'skyrdrels klocksigill',   kategori: 'sarskilt', info: 'Klockordens tunga bronsmärke som öppnar Altrums vaktdörrar och lugnar sändebuden.' },
+    { match: 'tröskelnyckeln i obsidian', kategori: 'sarskilt', info: 'Altrums heliga stav av obsidian och silver från Altros Tedroskaras. Öppnar Valvets tröskel.' },
+    { match: 'altrímils förseglade rulle', kategori: 'sarskilt', info: 'En omsluten avskrift ur Altrums Djuparkiv som avslöjar Mästare Vorans sanna namn.' },
+    { match: 'sältran och tinderdosa',  kategori: 'ransel',   info: 'Röksvagt arktiskt bränsle och eldstål som tänder värmande eld även i polarkyla.' },
+    { match: 'fjällrep och isyxor',     kategori: 'ransel',   info: 'Klätterutrustning från Eryndrals kloster för snötäckta fjällbranter.' },
+    { match: 'vargfäll i mörkt skinn',  kategori: 'ransel',   info: 'Tjock, vindtät vargfäll som skyddar mot förfrysning under polarnatten.' },
     { match: 'orins glasbricka',        kategori: 'sarskilt', info: 'Blåskimrande glastavla från Orin av Cavrennis. Öppnar Mäster Olens glashytta ovanför hamnen.' },
     { match: 'svartvattnets slussnyckel', kategori: 'ransel', info: 'Tung järnnyckel till västra gallerporten ut från Svartvattnets växelstation.' },
     { match: 'klätterhakar',            kategori: 'ransel',   info: 'Smidda järnhakar från Klan Malhall som greppar våt basalt och branta gruvstegar.' },
