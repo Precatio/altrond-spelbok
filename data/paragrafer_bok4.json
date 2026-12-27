@@ -574,7 +574,7 @@
           "goto": 22
         },
         {
-          "text": "Fråga först om de borttagna stigarna och varför träden håller kvar sina löv så sent på hösten",
+          "text": "Fråga först om de bortglömda stigarna och varför träden håller kvar sina löv så sent på hösten",
           "goto": 20
         }
       ]
@@ -742,7 +742,7 @@
           "id": "rieldhavrs_rotbaring",
           "rubrik": "Rieldhavrs rotbäring inristad",
           "plats": "Rieldhavrs heliga lind",
-          "text": "Du har mätt in Veyrdhals sanna rotbäring på Altronds kartrulle; linjen pekar österut förbi de borttagna markstigarna mot hemliga rottunnlar och Dalviren."
+          "text": "Du har mätt in Veyrdhals sanna rotbäring på Altronds kartrulle; linjen pekar österut förbi de bortglömda markstigarna mot hemliga rottunnlar och Dalviren."
         }
       },
       "val": [
@@ -1428,7 +1428,7 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Middag",
       "kartpunkt": "veyrdhal",
       "musik": "assets/musik/Vedmarken.mp3",
-      "text": "Med båda handflatorna pressade djupt ned i den blöta, kyliga ljungen under **Ulmryds** granar känner du två helt skilda rörelser djupt nere i mullen. Långt under berggrunden rullar en tung, främmande och varm våg sakta österut mot **Dalvirens** dal och det fjärran **Askravel** — det dovt mullrande förtecknet till den tjugotredje sättningen. Men närmare markytan, likt svala, urgamla ådror under de största ekarnas stammar, löper djupa, ihåliga **rottunnlar** som ännu ligger helt orörda och öppna bortom de borttagna markstigarna.\n\n**Tamdryl Rotvelyn** ser på dig med sällsynt, tyst gillande när du reser dig upp ur ljungen och borstar fuktig jord från händerna. ”Ditt öra hör sant, även när själva marken skälver under oss”, säger hon lågt. ”Nu vet du att vägen österut ännu andas djupt under stammarna. Men innan jag ger dig **Ulmryds** gåva måste du välja hur du möter monolitens kalla ljus.”",
+      "text": "Med båda handflatorna pressade djupt ned i den blöta, kyliga ljungen under **Ulmryds** granar känner du två helt skilda rörelser djupt nere i mullen. Långt under berggrunden rullar en tung, främmande och varm våg sakta österut mot **Dalvirens** dal och det fjärran **Askravel** — det dovt mullrande förtecknet till den tjugotredje sättningen. Men närmare markytan, likt svala, urgamla ådror under de största ekarnas stammar, löper djupa, ihåliga **rottunnlar** som ännu ligger helt orörda och öppna bortom de bortglömda markstigarna.\n\n**Tamdryl Rotvelyn** ser på dig med sällsynt, tyst gillande när du reser dig upp ur ljungen och borstar fuktig jord från händerna. ”Ditt öra hör sant, även när själva marken skälver under oss”, säger hon lågt. ”Nu vet du att vägen österut ännu andas djupt under stammarna. Men innan jag ger dig **Ulmryds** gåva måste du välja hur du möter monolitens kalla ljus.”",
       "effekter": {
         "ge_ledtrad": {
           "id": "rottunnlarnas_strackning",
@@ -2060,7 +2060,7 @@
     },
     {
       "id": 72,
-      "titel": "Den tjugotredje sättningen — de borttagna stigarna",
+      "titel": "Den tjugotredje sättningen — de bortglömda stigarna",
       "plats": "Veyrdhal · Klippvalvet över Östra Lyktstigen",
       "tid": "Den tjugoandra kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "veyrdhal",
@@ -3438,7 +3438,7 @@
       "plats": "Veyrdhal · Stigförsäljarens glänta",
       "tid": "Den tjugotredje morgonen i andra höstmånaden · Gryning",
       "kartpunkt": "veyrdhal",
-      "text": "Bakom det kullfallna tallrotvältan öppnar sig en dold, mossig glänta under tre höga, lutande tallar. Vid en låg, rykande eld knäböjer en mager man i sliten grönockra gränsvaktsmantel med Veyrdhals ekbladsmärke på axeln — **Kalen Drelvson**, ättling till den beryktade förrädaren som en gång skänkte skogen dess tyngsta skamord: *att drelvela*, att svika det som växer. Mitt emot honom, på andra sidan en slät skifferhäll, står en lång, stum **Timravar-kurir** i askgrå mantel, ärgade bronsaxelskydd och en förseglad sändebudstub vid bältet.\n\nMellan dem på den kalla stenen ligger flera utrullade barkkartor täckta av färskt sotbläck: hemliga rotkartor över **Veyrdhals** borttagna stigar, redo att bytas mot en tung pung kallt norrsilver! Kurirens behandskade fingrar når redan över hällen mot den bredaste kartrullen. Nu har du blott några få andetag på dig att välja hur du skall ingripa i gryningsgläntan.",
+      "text": "Bakom det kullfallna tallrotvältan öppnar sig en dold, mossig glänta under tre höga, lutande tallar. Vid en låg, rykande eld knäböjer en mager man i sliten grönockra gränsvaktsmantel med Veyrdhals ekbladsmärke på axeln — **Kalen Drelvson**, ättling till den beryktade förrädaren som en gång skänkte skogen dess tyngsta skamord: *att drelvela*, att svika det som växer. Mitt emot honom, på andra sidan en slät skifferhäll, står en lång, stum **Timravar-kurir** i askgrå mantel, ärgade bronsaxelskydd och en förseglad sändebudstub vid bältet.\n\nMellan dem på den kalla stenen ligger flera utrullade barkkartor täckta av färskt sotbläck: hemliga rotkartor över **Veyrdhals** bortglömda stigar, redo att bytas mot en tung pung kallt norrsilver! Kurirens behandskade fingrar når redan över hällen mot den bredaste kartrullen. Nu har du blott några få andetag på dig att välja hur du skall ingripa i gryningsgläntan.",
       "val": [
         {
           "text": "Smyg tätt inpå rotvältan och lägg örat mot barken för att avlyssna hela uppgörelsen innan du slår till",
@@ -3492,7 +3492,7 @@
       "plats": "Veyrdhal · Bakom tallrotvältan",
       "tid": "Den tjugotredje morgonen i andra höstmånaden · Gryning",
       "kartpunkt": "veyrdhal",
-      "text": "Med kinden tryckt mot den frostiga tallbarken uppfattar du varje hest, nervöst ord över skifferhällen. **Kalen Drelvson** säljer inte bara gamla vaktstigar — med darrande röst förklarar han hur **Mästarens i norr** spejare lärt honom tyda hur den tjugotredje sättningen vikt skogens gamla leder rakt nedåt mot de underjordiska vattenådrorna. Den stora barkrullen i mitten av stenen rymmer den enda levande färdvägen genom de borttagna stigarna ända ned mot **Myrkvedens** mörka kronby **Morvyren**!\n\n”Silver först”, väser Kalen med skälvande haka medan **Timravar-kuriren** tyst och kyligt lossar en klirrande skinnpung från sitt läderbälte. ”Mina barn i östra gränsbyn svälter medan Grenmel bara fäller ekar och bygger stenmurar!” Nu känner du både mannens förtvivlan, hans tunga skuld och barkkartans oersättliga värde för din egen färd — och hela den rökiga gryningsgläntan ligger öppen för ditt avgörande drag.",
+      "text": "Med kinden tryckt mot den frostiga tallbarken uppfattar du varje hest, nervöst ord över skifferhällen. **Kalen Drelvson** säljer inte bara gamla vaktstigar — med darrande röst förklarar han hur **Mästarens i norr** spejare lärt honom tyda hur den tjugotredje sättningen vikt skogens gamla leder rakt nedåt mot de underjordiska vattenådrorna. Den stora barkrullen i mitten av stenen rymmer den enda levande färdvägen genom de bortglömda stigarna ända ned mot **Myrkvedens** mörka kronby **Morvyren**!\n\n”Silver först”, väser Kalen med skälvande haka medan **Timravar-kuriren** tyst och kyligt lossar en klirrande skinnpung från sitt läderbälte. ”Mina barn i östra gränsbyn svälter medan Grenmel bara fäller ekar och bygger stenmurar!” Nu känner du både mannens förtvivlan, hans tunga skuld och barkkartans oersättliga värde för din egen färd — och hela den rökiga gryningsgläntan ligger öppen för ditt avgörande drag.",
       "val": [
         {
           "text": "Rusa fram med draget vapen just när silverpungen nuddar hällen och hindra bytet med stål",
@@ -3516,7 +3516,7 @@
           "id": "kalens_bekannelse",
           "rubrik": "Kalen Drelvsons bekännelse",
           "plats": "Stigförsäljarens läger",
-          "text": "Kalen Drelvsons barkkarta visar hur de borttagna stigarna viker ned längs vattenådrorna och rymmer den hemliga leden mot Myrkveden och Morvyren."
+          "text": "Kalen Drelvsons barkkarta visar hur de bortglömda stigarna viker ned längs vattenådrorna och rymmer den hemliga leden mot Myrkveden och Morvyren."
         }
       }
     },
@@ -3796,7 +3796,7 @@
           "goto": 134
         },
         {
-          "text": "Granska Kalens sotstreck och kläm fram den sista sanningen om hur de borttagna stigarna rör sig",
+          "text": "Granska Kalens sotstreck och kläm fram den sista sanningen om hur de bortglömda stigarna rör sig",
           "goto": 133
         }
       ],
@@ -3844,7 +3844,7 @@
       "text": "Sida vid sida i den bitande morgonröken fäller ni slutligen den bländade **Timravar-kuriren**; hans bronskortsvärd slår klingande mot skifferhällen och blir liggande stilla i rimfrosten. En lång stund råder bara tystnad under tallarna, tills **Kalen Drelvson** sjunker ned på båda knän, sträcker fram **Förrädarens skogskarta** med båda öppna handflator och låter skammen rinna ut i en klar, darrande suck.\n\n”Jag går tillbaka västerut till **Rieldhavr**”, säger han tyst och möter din blick utan undanflykt eller svek. ”Jag lägger min gränsvaktskniv framför **Lervennia** och tar den dom **Grenstinget** fäller över mitt namn. Men innan våra vägar skiljs — låt mig visa dig vad inte ens norrmännen förmådde läsa ur mina tecken.” Han räcker dig två silvermynt ur sin egen börs för din färd och drar långsamt sin sotiga tumme längs barkkartans nedersta båglinje.",
       "val": [
         {
-          "text": "Lyssna noga medan Kalen avslöjar de borttagna stigarnas sista hemlighet",
+          "text": "Lyssna noga medan Kalen avslöjar de bortglömda stigarnas sista hemlighet",
           "goto": 133
         }
       ],
@@ -3862,7 +3862,7 @@
     },
     {
       "id": 133,
-      "titel": "Hemligheten om de borttagna stigarna",
+      "titel": "Hemligheten om de bortglömda stigarna",
       "plats": "Veyrdhal · Talldungen bortom gläntan",
       "tid": "Den tjugotredje morgonen i andra höstmånaden · Morgon",
       "kartpunkt": "veyrdhal",
@@ -3882,17 +3882,17 @@
           "id": "kalens_rotnyckel",
           "rubrik": "De nedvikta stigarnas tecken",
           "plats": "Stigförsäljarens glänta",
-          "text": "Där två tvillingekar lutar i båge och blek blågrön mossa växer på deras östra stam, viker skogens borttagna stig ned genom en dold rotport mot Myrkveden."
+          "text": "Där två tvillingekar lutar i båge och blek blågrön mossa växer på deras östra stam, viker skogens bortglömda stig ned genom en dold rotport mot Myrkveden."
         }
       }
     },
     {
       "id": 134,
-      "titel": "De borttagna stigarnas gåta",
+      "titel": "De bortglömda stigarnas gåta",
       "plats": "Veyrdhal · Tvillingekarnas klyka",
       "tid": "Den tjugotredje förmiddagen i andra höstmånaden · Morgon",
       "kartpunkt": "veyrdhal",
-      "text": "En halv timmes marsch öster om gläntan når du ett sällsamt, nästan ljudlöst skogspass där tre väldiga, mossiga åsar solfjädrar ut mot **Myrkvedens** mörknande horisont. Över den mellersta sänkan lutar två kolossala tvillingekar mot varandra i en hög, valvlik båge — men vartenda tydligt spår du ser framför dig slutar tvärt i en tät, orubblig vägg av sammanslutna rötter och täta ormbunkar.\n\nDu brer ut **Förrädarens skogskarta** jämte **Altronds kartrulle** på en bred, frostig skifferhäll och drar fram ditt **silverstift**, vars spets känns underligt kall och vaken mot dina fingrar. Tre smala, skuggiga rotvalv gapar dunkelt under de väldiga ekarna, lika varandra som tre syskon i skugga, men bara ett enda bär dig levande ut ur det stigfria hjärtat och ned mot den mörka kronbyn **Morvyren**. Nu måste du lösa de borttagna stigarnas gåta.",
+      "text": "En halv timmes marsch öster om gläntan når du ett sällsamt, nästan ljudlöst skogspass där tre väldiga, mossiga åsar solfjädrar ut mot **Myrkvedens** mörknande horisont. Över den mellersta sänkan lutar två kolossala tvillingekar mot varandra i en hög, valvlik båge — men vartenda tydligt spår du ser framför dig slutar tvärt i en tät, orubblig vägg av sammanslutna rötter och täta ormbunkar.\n\nDu brer ut **Förrädarens skogskarta** jämte **Altronds kartrulle** på en bred, frostig skifferhäll och drar fram ditt **silverstift**, vars spets känns underligt kall och vaken mot dina fingrar. Tre smala, skuggiga rotvalv gapar dunkelt under de väldiga ekarna, lika varandra som tre syskon i skugga, men bara ett enda bär dig levande ut ur det stigfria hjärtat och ned mot den mörka kronbyn **Morvyren**. Nu måste du lösa de bortglömda stigarnas gåta.",
       "val": [
         {
           "text": "Lägg örat mot tvillingekarnas östra rötter och följ vattenådrans svaga, klara darrning under mossan",
@@ -3924,7 +3924,7 @@
           "text": "Slut ögonen vid ekarnas fot och sjunk in i Vedrasils stillnad tills skogen själv blottar sin gamla stig",
           "notis": "Viljeprov (SK) · Bonus från Vedrasils stillnad",
           "strid_slag": {
-            "rubrik": "Be skogen visa den borttagna stigen",
+            "rubrik": "Be skogen visa den bortglömda stigen",
             "beskrivning": "Den som slutar tvinga skogen får ibland se det som ögat i brådska går rakt förbi.",
             "typ": "skicklighet",
             "fardighet_bonus": "vedrasilbon",
@@ -3950,7 +3950,7 @@
       "plats": "Veyrdhal · Den öppna rotporten",
       "tid": "Den tjugotredje förmiddagen i andra höstmånaden · Morgon",
       "kartpunkt": "veyrdhal",
-      "text": "Plötsligt faller alla bitar på plats med knivskarp tydlighet. Just på den östra tvillingekens skuggsida, där mossan skiftar i blekt blågrönt, ligger inte rötterna slutna som en mur utan böjda nedåt i ett lågt, svalt valv under en gardin av hängande ormbunkar. När du för undan det fuktiga bladverket slår en svag, frisk dragning av kall skogsluft emot ditt ansikte — en levande, fri passage rakt under den stängda leden!\n\nMed stadig, säker hand drar du **silverstiftet** över **Altronds kartrulle** och ristar in den nyfunna linjen så klart att ingen ny sättning skall kunna dölja vägen bakom dig. Du känner en stilla, stolt värme sprida sig i bröstet över att ha knäckt de borttagna stigarnas gåta av egen kraft och skärpa, rullar omsorgsfullt ihop kartorna igen och böjer huvudet för att stiga rakt in i den svala rotporten.",
+      "text": "Plötsligt faller alla bitar på plats med knivskarp tydlighet. Just på den östra tvillingekens skuggsida, där mossan skiftar i blekt blågrönt, ligger inte rötterna slutna som en mur utan böjda nedåt i ett lågt, svalt valv under en gardin av hängande ormbunkar. När du för undan det fuktiga bladverket slår en svag, frisk dragning av kall skogsluft emot ditt ansikte — en levande, fri passage rakt under den stängda leden!\n\nMed stadig, säker hand drar du **silverstiftet** över **Altronds kartrulle** och ristar in den nyfunna linjen så klart att ingen ny sättning skall kunna dölja vägen bakom dig. Du känner en stilla, stolt värme sprida sig i bröstet över att ha knäckt de bortglömda stigarnas gåta av egen kraft och skärpa, rullar omsorgsfullt ihop kartorna igen och böjer huvudet för att stiga rakt in i den svala rotporten.",
       "val": [
         {
           "text": "Kliv in under den mossklädda rotporten mot öster",
@@ -3962,9 +3962,9 @@
         "kronikemarke": "STIGARNAS_NYCKEL",
         "ge_ledtrad": {
           "id": "stigarnas_nyckel_losa",
-          "rubrik": "De borttagna stigarnas nyckel",
+          "rubrik": "De bortglömda stigarnas nyckel",
           "plats": "Tvillingekarnas klyka",
-          "text": "Du har knäckt de borttagna stigarnas mönster och ritat in den hemliga rotleden från Veyrdhal ned mot Myrkveden på Altronds kartrulle."
+          "text": "Du har knäckt de bortglömda stigarnas mönster och ritat in den hemliga rotleden från Veyrdhal ned mot Myrkveden på Altronds kartrulle."
         }
       }
     },
@@ -6452,7 +6452,7 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Sen kväll",
       "kartpunkt": "dalviren",
       "musik": "assets/musik/Myrkvidr.mp3",
-      "text": "Din lugna, fasta stämma biter skarpare än alla skramlande hot. Huskarlarna utbyter en kort, granskande blick och släpper in dig i den rökiga tornsalen där nattdraget genom smala skottgluggar får vaxljusen att fladdra nervöst över högar av skogskartor. Överbefälhavare **Varnok** möter dig halva vägen med kylig, prövande uppsyn, medan **Grenmel av Grenmór** sitter kvar vid bordsändan och långsamt mäter dig från de leriga stövlarna upp till den vaxade lädertuben på din rygg.\n\n*»Ryktet har redan nått oss om din färd genom kronbyarna,«* säger Grenmel dovt och lutar sig fram på armbågarna. *»Men här i Dalviren duger varken sagor eller skogsviskningar. Våra spejare försvinner längs borttagna stigar, och i kväll luktar det ruttet svek innanför mina egna murar.«* I hörnet bredvid vinschdörren rättar skrivaren **Koldir** tyst till sina bläckfläckade manschetter.",
+      "text": "Din lugna, fasta stämma biter skarpare än alla skramlande hot. Huskarlarna utbyter en kort, granskande blick och släpper in dig i den rökiga tornsalen där nattdraget genom smala skottgluggar får vaxljusen att fladdra nervöst över högar av skogskartor. Överbefälhavare **Varnok** möter dig halva vägen med kylig, prövande uppsyn, medan **Grenmel av Grenmór** sitter kvar vid bordsändan och långsamt mäter dig från de leriga stövlarna upp till den vaxade lädertuben på din rygg.\n\n*»Ryktet har redan nått oss om din färd genom kronbyarna,«* säger Grenmel dovt och lutar sig fram på armbågarna. *»Men här i Dalviren duger varken sagor eller skogsviskningar. Våra spejare försvinner längs bortglömda stigar, och i kväll luktar det ruttet svek innanför mina egna murar.«* I hörnet bredvid vinschdörren rättar skrivaren **Koldir** tyst till sina bläckfläckade manschetter.",
       "val": [
         {
           "text": "Steg fram till rådsbordet och vänd dig direkt till Grenmel och Varnok",
@@ -6913,7 +6913,7 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Sen kväll",
       "kartpunkt": "dalviren",
       "musik": "assets/musik/Myrkvidr.mp3",
-      "text": "Den fräna, bittra doften av färskt sågspån, järnyxor och kluven kärnved slår tillbaka mot dina sinnen som en kall, stum vägg. När du sluter ögonen och försöker nå ned under mullen hör du inte rötternas viskning utan bara en rå, ihålig tomhet som skaver mot ditt bröst och väcker ett dunkelt eko av alla borttagna stigar du redan lämnat bakom dig i Myrkveden. En skarp, oförklarlig svaghet drar tungt genom dina axlar och får dig att skälva till i den fuktiga nattdimman.\n\nEn av de kappklädda rotlyssnarna reser sig ljudlöst från mossan, lägger en kall men stillsamt vänlig hand mot din skuldra och skakar sakta på huvudet. Utan ett enda talat ord pekar hon bort mot den väldiga, lavklädda valvporten av levande grangrenar som reser sig mörk mot norra skogsbrynet.",
+      "text": "Den fräna, bittra doften av färskt sågspån, järnyxor och kluven kärnved slår tillbaka mot dina sinnen som en kall, stum vägg. När du sluter ögonen och försöker nå ned under mullen hör du inte rötternas viskning utan bara en rå, ihålig tomhet som skaver mot ditt bröst och väcker ett dunkelt eko av alla bortglömda stigar du redan lämnat bakom dig i Myrkveden. En skarp, oförklarlig svaghet drar tungt genom dina axlar och får dig att skälva till i den fuktiga nattdimman.\n\nEn av de kappklädda rotlyssnarna reser sig ljudlöst från mossan, lägger en kall men stillsamt vänlig hand mot din skuldra och skakar sakta på huvudet. Utan ett enda talat ord pekar hon bort mot den väldiga, lavklädda valvporten av levande grangrenar som reser sig mörk mot norra skogsbrynet.",
       "effekter": {
         "modifiera": {
           "KP": -1
@@ -7222,7 +7222,7 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Efter midnatt",
       "kartpunkt": "dalviren",
       "musik": "assets/musik/Myrkvidr.mp3",
-      "text": "Du står rakryggad under det levande granvalvet och känner hur en tung, kylig börda du knappt visste att du bar sakta glider av dina axlar. **Skogens bäring** slår djup rot i ditt sinne likt en lugn, obeveklig kompass — varken glömskan eller de borttagna stigarnas bedrägliga nattdimma ska förmå sudda ut din väg genom Dalviren. Nya, klara krafter strömmar genom dina stela leder, och i ditt minne ligger bilden av både fiendens bakhåll och den dolda rotavsatsen vid stenbron ristad med rakbladsskarp tydlighet.\n\nNär du blinkar till mot skuggorna har **Mossgestalten** redan helt smält samman med den uråldriga, vridna granstammen intill skuggkällan, som om den aldrig rört sig från sin plats. Bara en sval, ren doft av färsk kåda, fuktiga ormbunkar och kall bergsmossa dröjer sig kvar i luften medan nattdimman sakta lättar över gläntan.",
+      "text": "Du står rakryggad under det levande granvalvet och känner hur en tung, kylig börda du knappt visste att du bar sakta glider av dina axlar. **Skogens bäring** slår djup rot i ditt sinne likt en lugn, obeveklig kompass — varken glömskan eller de bortglömda stigarnas bedrägliga nattdimma ska förmå sudda ut din väg genom Dalviren. Nya, klara krafter strömmar genom dina stela leder, och i ditt minne ligger bilden av både fiendens bakhåll och den dolda rotavsatsen vid stenbron ristad med rakbladsskarp tydlighet.\n\nNär du blinkar till mot skuggorna har **Mossgestalten** redan helt smält samman med den uråldriga, vridna granstammen intill skuggkällan, som om den aldrig rört sig från sin plats. Bara en sval, ren doft av färsk kåda, fuktiga ormbunkar och kall bergsmossa dröjer sig kvar i luften medan nattdimman sakta lättar över gläntan.",
       "effekter": {
         "kronikemarke": "SKOGENS_MINNE",
         "modifiera": {
@@ -9091,7 +9091,7 @@
       "tid": "Den tjugonde natten i andra höstmånaden · Gryning",
       "kartpunkt": "dalviren",
       "musik": "assets/musik/Myrkvidr.mp3",
-      "text": "När den askgrå glömskevågen väller upp ur den rämnande klyftan svarar något varmt, levande grönt och outrotligt djupt inne i ditt bröst. **Skogens minne** — alla de urgamla årsringar, borttagna stigar, viskande grenvalv och stilla röster du burit med dig från **Rieldhavr** och **Veyrdhals** hjärta — sluter sig stadigt omkring dina tankar likt tjock, frisk ekbark mot vinterns hårdaste frost. Glömskan glider maktlös förbi dig utan att förmå riva loss ett enda kärt ansikte eller ett enda ord ur ditt inre.\n\nTill och med din utmattade, såriga kropp fylls av en ny, oväntad skärpa när bergets vilda skälvning klingar av. Knäna bär åter stadigt över det darrande gruset, **Altronds kartrulle** ligger varm och hel mot dina revben, och över hela klyftan tycks den svala morgonluften äntligen börja klarna.",
+      "text": "När den askgrå glömskevågen väller upp ur den rämnande klyftan svarar något varmt, levande grönt och outrotligt djupt inne i ditt bröst. **Skogens minne** — alla de urgamla årsringar, bortglömda stigar, viskande grenvalv och stilla röster du burit med dig från **Rieldhavr** och **Veyrdhals** hjärta — sluter sig stadigt omkring dina tankar likt tjock, frisk ekbark mot vinterns hårdaste frost. Glömskan glider maktlös förbi dig utan att förmå riva loss ett enda kärt ansikte eller ett enda ord ur ditt inre.\n\nTill och med din utmattade, såriga kropp fylls av en ny, oväntad skärpa när bergets vilda skälvning klingar av. Knäna bär åter stadigt över det darrande gruset, **Altronds kartrulle** ligger varm och hel mot dina revben, och över hela klyftan tycks den svala morgonluften äntligen börja klarna.",
       "val": [
         {
           "text": "Res dig och se ut över Dalvirens ravin när dammet lägger sig",

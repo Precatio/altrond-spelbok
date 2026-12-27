@@ -371,7 +371,7 @@ const KaraktarManager = (() => {
     'LERVENNIAS_EKNOT':     'Grenstings Talare Lervennia Rieldasas anförtrodde dig sitt väktartecken och fredsbåd genom skogen.',
     'GRENMORS_STAL':        'Du vann Östra Grenättens respekt hos Grenmel av Grenmór och fick fri lejd genom gränsfästningarna.',
     'ULMRYDS_SKUGGA':       'Prästinnan Tamdryl i Ulmryds heliga lund skymde dina spår mot Timravars skogsjägare.',
-    'STIGARNAS_NYCKEL':     'Du löste de borttagna stigarnas gåta och fann vägen in i Myrkvedens dolda rotgångar.',
+    'STIGARNAS_NYCKEL':     'Du löste de bortglömda stigarnas gåta och fann vägen in i Myrkvedens dolda rotgångar.',
     'ROTGÅNGENS_VÄKTARE':   'Du försvarade de underjordiska rottunnlarna och vann Rotgravyr-linjens tacksamhet.',
     'LIFS_KARTA':           'Den stiglöse vandraren Lif delade sina hemliga skogskartor över Dalviren och östra gränsen.',
     'MORVYRENS_LYKTA':      'Kronornas Råd i Morvyren gav dig ett svalt gnistglas ur Urlyktan för att driva bort skuggor.',

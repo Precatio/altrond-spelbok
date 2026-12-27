@@ -9508,7 +9508,7 @@
       "tid": "Den sextonde morgonen i andra höstmånaden · Morgon",
       "kartpunkt": "sundvar",
       "musik": "assets/musik/Sunnarith.mp3",
-      "text": "Plankorna på den smala, slitna träbryggan är mörka av kall morgondagg och kantade av tjock, sammetslen mossa som klättrar ända ut från de mäktiga jätterötterna bakom strandbrynet. Rakt under den sakta svängande **gröna gränslyktan** står en smärt, tyst **skogsvandrare** klädd i mörkt barkfärgat läder och regnvåt vadmal, med en slät askstav i ena handen och klara, vaksamma ögon som rymmer hela urskogens djupa, uråldriga stillhet.\n\nDu känner igen bördans tyngd redan i vandrarens hållning: detta är nästa bärare — den som ska föra **Altronds kartrulle** och **silverstiftet** vidare in genom skogsdunklet mot **Dalviren** i *De borttagna stigarna*. Morgonluften mellan er doftar på samma gång av öppet havssalt och färsk grankåda, som om två vitt skilda världar möttes i fred under ett enda stilla grönt ljus.",
+      "text": "Plankorna på den smala, slitna träbryggan är mörka av kall morgondagg och kantade av tjock, sammetslen mossa som klättrar ända ut från de mäktiga jätterötterna bakom strandbrynet. Rakt under den sakta svängande **gröna gränslyktan** står en smärt, tyst **skogsvandrare** klädd i mörkt barkfärgat läder och regnvåt vadmal, med en slät askstav i ena handen och klara, vaksamma ögon som rymmer hela urskogens djupa, uråldriga stillhet.\n\nDu känner igen bördans tyngd redan i vandrarens hållning: detta är nästa bärare — den som ska föra **Altronds kartrulle** och **silverstiftet** vidare in genom skogsdunklet mot **Dalviren** i *De bortglömda stigarna*. Morgonluften mellan er doftar på samma gång av öppet havssalt och färsk grankåda, som om två vitt skilda världar möttes i fred under ett enda stilla grönt ljus.",
       "val": [
         {
           "text": "Berätta om Taravoss stannade tidvatten, Sundvars fyrbåkar och striden vid Vattenporten innan du överlämnar rullen",
@@ -9556,7 +9556,7 @@
     },
     {
       "id": 344,
-      "titel": "Viskningen från de borttagna stigarna",
+      "titel": "Viskningen från de bortglömda stigarna",
       "plats": "Sundvar · Veyrdhals gränsbrygga",
       "tid": "Den sextonde morgonen i andra höstmånaden · Morgon",
       "kartpunkt": "sundvar",
@@ -9605,11 +9605,11 @@
     {
       "id": 347,
       "titel": "KRÖNIKAN GÅR VIDARE · Där tidvattnet återvände",
-      "plats": "Bok III avslutad — Vidare till Bok IV: De borttagna stigarna",
+      "plats": "Bok III avslutad — Vidare till Bok IV: De bortglömda stigarna",
       "tid": "Epilog vid Veyrdhals gröna strand",
       "kartpunkt": "sundvar",
       "musik": "assets/musik/Sunnarith.mp3",
-      "text": "Långt ute på det klarnande morgonhavet fylls **Skärbrytarens** råsegel av en varm, levande kustbris medan **Veyrdhals** mäktiga, mörkgröna urskog drar sig samman till en djup smaragdlinje vid horisonten. Du har burit **Altronds kartrulle** och **silverstiftet** genom en hel sjörepubliks prövning — från morgonen då tidvattnet frös stilla i **Tarahavn**, genom **De Sju Fjordhusens** intriger, över Varghaulfjordens blottade botten och **Skärs-grynnornas** blinda dimma, ända genom **Sundvars** brinnande basaltfyrar och den tjugoandra sättningens dånande svallvåg fram till den gröna gränslyktan mellan jätterötterna.\n\nUnder din köl stiger och sjunker vattnet åter i sin urgamla, lugna andning. **Taravoss** hamnar och **Fyrbåksöns** vakteldar står ännu kvar i världens minne därför att du mätte dem och vägrade vika när **Timravars** skepp sökte spärra sundet. Ännu återstår **tio sättningar** innan den trettioandra sluter cirkeln i **Altrum** och avgör vad som ska bestå. I **Bok IV · *De borttagna stigarna*** träder en ny vandrare fram i **Veyrdhals** mörka skogar mot **Dalviren** — bärande varje spår och alla de **Krönikemärken** du smitt genom de tre första böckerna.",
+      "text": "Långt ute på det klarnande morgonhavet fylls **Skärbrytarens** råsegel av en varm, levande kustbris medan **Veyrdhals** mäktiga, mörkgröna urskog drar sig samman till en djup smaragdlinje vid horisonten. Du har burit **Altronds kartrulle** och **silverstiftet** genom en hel sjörepubliks prövning — från morgonen då tidvattnet frös stilla i **Tarahavn**, genom **De Sju Fjordhusens** intriger, över Varghaulfjordens blottade botten och **Skärs-grynnornas** blinda dimma, ända genom **Sundvars** brinnande basaltfyrar och den tjugoandra sättningens dånande svallvåg fram till den gröna gränslyktan mellan jätterötterna.\n\nUnder din köl stiger och sjunker vattnet åter i sin urgamla, lugna andning. **Taravoss** hamnar och **Fyrbåksöns** vakteldar står ännu kvar i världens minne därför att du mätte dem och vägrade vika när **Timravars** skepp sökte spärra sundet. Ännu återstår **tio sättningar** innan den trettioandra sluter cirkeln i **Altrum** och avgör vad som ska bestå. I **Bok IV · *De bortglömda stigarna*** träder en ny vandrare fram i **Veyrdhals** mörka skogar mot **Dalviren** — bärande varje spår och alla de **Krönikemärken** du smitt genom de tre första böckerna.",
       "val": [],
       "slut": true,
       "slut_typ": "seger"
@@ -9621,7 +9621,7 @@
       "tid": "Epilog vid Fyrbåksöns vattenport",
       "kartpunkt": "sundvar",
       "musik": "assets/musik/Sunnarith.mp3",
-      "text": "Du vek inte ett enda fotsteg på det skakande kedjetornet när **den tjugoandra sättningen** fick hela **Fyrbåksön** att skälva, eldkorgarna att regna gnistor och det förlamade havet att kasta sig tillbaka genom **Sundvars** trånga basaltport i en skyhög mur av skum. Med ett enda stadigt kast lade du **Altronds kartrulle** och **silverstiftet** säkert i **Rorik av Vatmars** väntande händer nere på **Skärbrytarens** däck — och stod sedan ensam kvar med draget stål i portens översta trappa så att **Timravars Sjöfältherre** aldrig nådde galejans reling.\n\nIngen lots i **Tarahavn**, ingen fyrväktare på Fyrbåksön och ingen sjöman som seglar förbi **Skärs-grynnorna** kommer någonsin att glömma den ensamma skuggan som stod obruten i eldskenet över Vattenporten den natt tidvattnet återvände. Ditt namn lever vidare i sjöfolkets visor längs hela västkusten — och bortom morgondimman når Skärbrytaren tryggt fram till **Veyrdhals** gröna gränslykta, där krönikan vandrar vidare in i **Bok IV · *De borttagna stigarna***.",
+      "text": "Du vek inte ett enda fotsteg på det skakande kedjetornet när **den tjugoandra sättningen** fick hela **Fyrbåksön** att skälva, eldkorgarna att regna gnistor och det förlamade havet att kasta sig tillbaka genom **Sundvars** trånga basaltport i en skyhög mur av skum. Med ett enda stadigt kast lade du **Altronds kartrulle** och **silverstiftet** säkert i **Rorik av Vatmars** väntande händer nere på **Skärbrytarens** däck — och stod sedan ensam kvar med draget stål i portens översta trappa så att **Timravars Sjöfältherre** aldrig nådde galejans reling.\n\nIngen lots i **Tarahavn**, ingen fyrväktare på Fyrbåksön och ingen sjöman som seglar förbi **Skärs-grynnorna** kommer någonsin att glömma den ensamma skuggan som stod obruten i eldskenet över Vattenporten den natt tidvattnet återvände. Ditt namn lever vidare i sjöfolkets visor längs hela västkusten — och bortom morgondimman når Skärbrytaren tryggt fram till **Veyrdhals** gröna gränslykta, där krönikan vandrar vidare in i **Bok IV · *De bortglömda stigarna***.",
       "val": [],
       "slut": true,
       "slut_typ": "seger"

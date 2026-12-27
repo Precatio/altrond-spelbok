@@ -65,7 +65,7 @@ const Spelbok = (() => {
     {
       id: 'bok4',
       nummer: 'Bok IV',
-      titel: 'De borttagna stigarna',
+      titel: 'De bortglömda stigarna',
       rike: 'Veyrdhal → Dalviren',
       meta: '350 paragrafer · Sättning 23–25',
       omslag: 'assets/bilder/precatio5592_A_fantasy_landscape_dark_woods_big_tree_houses_-_764ff26a-d4cc-4778-a6d5-c652d8573a3a_1.jpg',
@@ -840,7 +840,7 @@ const Spelbok = (() => {
       } else if (nyUpplasning && aktivBokId === 'bok2') {
         visaToast('Bok III · Där tidvattnet stannar har nu låsts upp på startsidan!', 'gold');
       } else if (nyUpplasning && aktivBokId === 'bok3') {
-        visaToast('Bok IV · De borttagna stigarna har nu låsts upp på startsidan!', 'gold');
+        visaToast('Bok IV · De bortglömda stigarna har nu låsts upp på startsidan!', 'gold');
       } else if (nyUpplasning && aktivBokId === 'bok4') {
         visaToast('Bok V · Klyftan och runorna har nu låsts upp på startsidan!', 'gold');
       }
@@ -924,7 +924,7 @@ const Spelbok = (() => {
       text: 'De tre kolossala basaltfyrarna över Skärs-grynnorna, där Överkonsul Sundvar Sartovvarin vakar över sundets tullar.'
     },
     {
-      id: 'veyrdhal', namn: 'Veyrdhal · Rieldhavr', rike: 'Bok IV · De borttagna stigarna', x: 25, y: 61, bok1: false, bok4: true,
+      id: 'veyrdhal', namn: 'Veyrdhal · Rieldhavr', rike: 'Bok IV · De bortglömda stigarna', x: 25, y: 61, bok1: false, bok4: true,
       text: 'Vedrasils väldiga urskog där folket bor i kronbyar högt i grenverket och där Grensting samlas kring linjeträdet Rieldhavr.'
     },
     {
@@ -2567,7 +2567,7 @@ const Spelbok = (() => {
         localStorage.setItem('altrond_bok3_inklistrat_kort', txt);
         document.getElementById('dialog-las-upp')?.close();
         renderaBokhylla();
-        visaToast('Bok IV · De borttagna stigarna är nu upplåst!', 'gold');
+        visaToast('Bok IV · De bortglömda stigarna är nu upplåst!', 'gold');
         return;
       }
       if (up.includes('ALTROND BOK II')) {
