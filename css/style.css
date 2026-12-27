@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cinzel:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IM+Fell+English+SC&display=swap');
 
 /* ============================================================
    ALTROND — Spelbok CSS
@@ -49,7 +49,7 @@
   --accent-moss:  var(--ink-green);
   --accent-stone: var(--ink-faint);
 
-  --font-title:   'Cinzel', 'EB Garamond', Georgia, serif;
+  --font-title:   'IM Fell English SC', 'EB Garamond', Georgia, serif;
   --font-body:    'EB Garamond', 'Crimson Pro', Georgia, serif;
   --font-flavour: 'EB Garamond', Georgia, serif;
 
@@ -67,6 +67,7 @@ html {
   font-size: 18px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  font-synthesis-weight: none;
 }
 
 body {
