@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALTROND · Bok I: Stjärnan som slocknade</title>
+  <meta name="description" content="En interaktiv spelbok i krönikan ALTROND (sex böcker). Skapa din egen rollperson i stjärnskådarnas stad Umbryt och bär kartrullen vidare innan världen glömmer.">
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+<audio id="bg-music" loop preload="none">
+  <source src="assets/musik/Enter_Atrium_2.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-toggle" id="btn-musik" title="Slå på eller av stämningsmusik">♪ Musik: Av</button>
+
+<div class="app-shell">
+
+  <!-- ============================================================
+       TITELSIDA
+       ============================================================ -->
+  <div class="page active" id="page-titel">
+    <div class="title-frame">
+      <div class="title-subtitle">En krönika i sex böcker &bull; Interaktiv spelbok</div>
+
+      <h1 class="title-main">ALTROND</h1>
+      <div class="title-book">Bok I &middot; Stjärnan som slocknade</div>
+
+      <div class="rule-ornament"><span>✦</span></div>
+
+      <p class="title-tagline">
+        I natt slocknade Solögat i norrhimlen och den fjortonde sättningen gick genom Umbryts berggrund.<br>
+        En interaktiv roman i sex böcker — där du styr handlingen, kliver in i en ny människa i varje bok<br>
+        och bär världens karta vidare innan glömskan tar vid.
+      </p>
+
+      <div style="display:flex;flex-direction:column;gap:0.85rem;align-items:center">
+        <button class="btn btn-primary" id="btn-ny-resa">✦ Öppna boken</button>
+        <button class="btn" id="btn-fortsatt" style="display:none">› Fortsätt påbörjad läsning</button>
+        <button class="btn btn-sm" id="btn-titel-bokmarken">Bokmärken &amp; sparfil</button>
+      </div>
+
+      <p class="save-notice-inline">
+        Framsteg sparas lokalt i din webbläsare (<code>localStorage</code>) och <strong>försvinner om du rensar kakor och webbplatsdata</strong>. Använd <em>Bokmärken &amp; sparfil</em> för att ladda ned en säkerhetskopia.
+      </p>
+
+      <div class="ornament" style="margin-top:1.4rem">· · ·</div>
+
+      <p style="font-size:0.72rem;color:var(--perg-edge);font-family:var(--font-title);letter-spacing:0.15em;text-align:center;margin-top:0.5rem">
+        ALTROND &bull; UMBRYT &rarr; NEDRYNN &bull; BOK I AV VI
+      </p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PROLOG / BAKGRUND
+       ============================================================ -->
+  <div class="page" id="page-prolog">
+    <article class="prolog-sheet">
+      <div class="prolog-eyebrow">ALTROND &bull; BOK I &bull; PROLOG</div>
+      <h1 class="prolog-title">Om det som andades fram världen</h1>
+      <div class="prolog-subtitle">Ur Umbriatornets gamla förord &mdash; och om natten då Solögat slocknade</div>
+      <div class="rule-ornament"><span>✦</span></div>
+
+      <div class="para-text prolog-body">
+        <p>Det sägs i Umbryt att världen inte byggdes av händer utan andades fram. Sex urväsen, som arkivets äldsta skrifter kallar <em>Trimare</em>, stod vända mot samma punkt i mörkret före tiden och drog sin första utandning: <strong>Vedrasil</strong>, som minns; <strong>Rauma</strong>, som aldrig stillnar; <strong>Skarn</strong>, som håller emot trycket; <strong>Brakon</strong>, som skapar genom att förtära; <strong>Isuldral</strong>, som fryser tiden i väntan; och <strong>Tarvelon</strong>, som ensam väljer sin riktning. Där deras andetag bröts mot varandra reste sig bergen och öppnade sig haven. Men i själva mittpunkten, där sex krafter tog ut varandra till jämnvikt, blev varken jord eller vatten — bara en tystnad, infattad i en båge av sömlös svart sten. <strong>Altrim</strong>, Valvet i Altrum.</p>
+
+        <p>Varje folk i Altrond minns begynnelsen efter färgen på sitt eget ljus, som sex vävare vilka slår in samma mönster med sex olika garn. Skogsfolket i Veyrdhal menar att Vedrasil var först och allt annat blott ett eko av rötterna. Smederna under vulkanen Brakko svär på att elden föregick stenen. Och uppe vid polarisen bär Rimrådet en berättelse som ingen får höra förrän döden redan sitter vid sänggaveln.</p>
+
+        <p>En sak vet man här i stjärnskådarnas stad utan gissningar, ty Kartritargillet i Umbryt har fört protokoll över himlen i trettio sekel: vart tredje årtusende andas världen om. Då glider stjärnorna ur sina gamla fästen, floderna tvekar i sina lopp och hela kontinenten skakas av <strong>trettiotvå tunga sättningar</strong> — djupa, utdragna skälvningar i marken som stiger rakt genom sulor, golvtiljor och murar, alltid följda av en isande, andlös tystnad. Varje sättning löser något som inte bundits tillräckligt fast — en liten hamnstad, ett hantverk som ärvts i fyrtio släktled, en gammal kvinnas namn på sin enda dotter. När den trettioandra sättningen faller sluter sig världens andetag, och det som då saknar fäste sjunker i glömska. Så skedde med <strong>Timravar</strong> för fyrahundrafemtiofem år sedan; ännu i dag driver deras grå, ansiktslösa skuggor över norra högslätten utan att veta vad de en gång hette.</p>
+
+        <p>Det som gillet i Umbryt helst ville glömma — eller låsa in bakom järnkättingar i tornets källare — var varför deras höga syenittorn på klippan en gång byggdes. Alla klockslagen, tystnadsbuden, de mörkblå kåporna och de ändlösa tidvattenstabellerna växte fram långt senare, som mossa över en gammal grundsten. Från början fanns bara ett uppdrag: när sättningarna börjar gå genom berggrunden skall någon gå ut över Altrond med silverstift och nyberett kalvskinn, mäta världen på nytt och bära kartan ända in i nollpunkten där andetagen möts. Ty det som mäts och bärs in i Valvet före den trettioandra sättningen, det minns världen.</p>
+
+        <p>Under det gångna året har tretton sättningar redan gått genom de norra rikena. Ännu har rådet i Umbryt kallat dem bergskred i fjällen och fukt i klyftorna. Staden har fortsatt som den gjort i tusen år: vävstolarna dunkar i kalkstensstugorna längs Vatflodens brink, nedrynniska flodpråmar lägger ut med spannmål och tjära från sjätte piren, och nere på den svarta tidvattensstranden lyser bärnstensskålarna mellan de två kluvna obsidianpelarna vid <em>Veloruns Klyvtempel</em>.</p>
+
+        <p>Men i natt — den fjärde natten i andra höstmånaden — ligger dimman tätare över flodmynningen än någon gammal sjöman kan minnas. Uppe under Stjärntornets kopparkupol rör sig de fyrögda klippuvarna oroligt på sparrarna. Och innan gryningen bryter skall en ensam människa i Umbryt tvingas ta upp en börda som ingen bett om.</p>
+      </div>
+
+      <div class="prolog-actions">
+        <button class="btn btn-primary" id="btn-prolog-vidare">✦ Välj vem du är i Umbryt</button>
+        <button class="btn" id="btn-prolog-tillbaka" style="display:none">‹ Tillbaka till berättelsen</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- ============================================================
+       KARAKTÄRSSKAPANDE
+       ============================================================ -->
+  <div class="page" id="page-karaktar">
+    <div style="padding:2rem 1.5rem;max-width:860px;margin:0 auto;width:100%">
+
+      <div class="page-header">
+        <h1>Skapa din rollperson i Umbryt</h1>
+        <p>I varje bok i krönikan kliver du i en ny människas stövlar — med hennes eget hantverk, hennes egna skulder och tre minnen att vakta.</p>
+      </div>
+
+      <!-- 1. Namn -->
+      <div class="creation-section">
+        <h2>1. Ditt namn</h2>
+        <div class="name-input-row">
+          <input type="text" id="input-namn" class="text-input" maxlength="28" value="Sorin" placeholder="Skriv ett eget namn...">
+          <div class="name-chips" id="namn-chips"></div>
+        </div>
+      </div>
+
+      <!-- 2. Kall -->
+      <div class="creation-section">
+        <h2>2. Välj ditt kall i Umbryt</h2>
+        <div class="folk-grid" id="folk-grid">
+          <div style="color:var(--ink-mist);font-style:italic;padding:1rem">Laddar kall...</div>
+        </div>
+        <div class="skuld-box" id="prev-skuld"></div>
+      </div>
+
+      <!-- Förhandsvisning av värden -->
+      <div class="creation-section">
+        <h2>Grundvärden</h2>
+        <div class="stat-block">
+          <div class="stat-item">
+            <span class="stat-label">Kampstyrka</span>
+            <span class="stat-value ks" id="prev-ks">—</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Skicklighet</span>
+            <span class="stat-value sk" id="prev-sk">—</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Uthållighet</span>
+            <span class="stat-value kp" id="prev-kp">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Två färdigheter -->
+      <div class="creation-section">
+        <h2>3. Välj två färdigheter <span class="count-badge" id="fard-count">0 / 2</span></h2>
+        <div class="skill-grid" id="skill-grid"></div>
+      </div>
+
+      <!-- 4. Tre Minnesankare -->
+      <div class="creation-section">
+        <h2>4. Dina tre Minnesankare</h2>
+        <p class="section-hint">När sättningarna går genom Altronds berggrund kan du tvingas stryka ett av dina egna minnen från handlingstavlan. Välj förslag eller skriv dina egna.</p>
+        <div class="memory-setup">
+          <div class="memory-field">
+            <label for="mem-namn">Ett namn du vägrar glömma</label>
+            <input type="text" id="mem-namn" class="text-input" maxlength="60">
+            <div class="mini-chips" id="chips-mem-namn"></div>
+          </div>
+          <div class="memory-field">
+            <label for="mem-hantverk">Ett hantverk dina händer kan i sömnen</label>
+            <input type="text" id="mem-hantverk" class="text-input" maxlength="60">
+            <div class="mini-chips" id="chips-mem-hantverk"></div>
+          </div>
+          <div class="memory-field">
+            <label for="mem-hemlighet">En väg eller hemlighet i staden</label>
+            <input type="text" id="mem-hemlighet" class="text-input" maxlength="60">
+            <div class="mini-chips" id="chips-mem-hemlighet"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regelsammanfattning -->
+      <div class="creation-section">
+        <h2>Regler i korthet — så fungerar boken</h2>
+        <div class="rules-summary">
+          <p><strong>Färdighetsprov (klättra, smyga, hoppa, läsa tecken):</strong> Slå 1T6 + Skicklighet (+2 om du har rätt färdighet) mot svårighetsgraden.</p>
+          <p><strong>Vapen &amp; Närstrid:</strong> Du kan bära högst <strong>2 vapen</strong> och väljer vilket som är aktivt (ger +1 eller +2 extra skada). Slåss du obeväpnad får du <strong>−1 på Kampstyrka</strong>. Rustning minskar inkommande skada med sitt skyddsvärde (dock minst 1 KP).</p>
+          <p><strong>Börs, Ränsel &amp; Särskilda föremål:</strong> Din börs rymmer högst <strong>50 silvermynt</strong> (till värdshus, pråmar, smedja och mutor). Din ränsel rymmer <strong>8 vanliga föremål</strong> — förbrukningsvaror som <em>Proviant (+3 KP)</em>, <em>Verau-kåda (+5 KP)</em> och <em>Vyrk (+2 på nästa slag, −1 KP)</em> kan användas direkt från handlingstavlan. <em>Särskilda föremål</em> (som kartrullen och silverstiftet) tar ingen plats.</p>
+          <p><strong>Resa, lägerslagning, jakt &amp; hunger:</strong> Längs vildmarkslederna slår du läger och reser tältplats när skymningen och natten faller. Vid obligatoriska måltider äter du <strong>1 proviant</strong> — har du ingen proviant (eller vill spara den) kan du <strong>jaga och söka föda</strong> i den skiftande naturen. Har du varken ranson eller lyckad jakt drar hungern och kylan <strong>−3 KP</strong>.</p>
+          <p><strong>Minnesankare (3 st):</strong> Ett namn, ett hantverk och en hemlighet som håller kvar vem du är. När en sättning går genom berggrunden eller en Namnlös nuddar dig kan du tvingas stryka ett minne — och därmed förlora de val och vägar som just det minnet öppnade. Stryks alla tre sjunker du i Glömskan.</p>
+          <p><strong>Krönikemärken:</strong> Spåren efter dina stora vägval (t.ex. vilka du räddade eller avslöjade). De påverkar både sena kapitel i Bok I och förs via <em>Krönikekortet</em> vidare in i <strong>Bok II</strong>.</p>
+          <p><strong>Gudabundenhet (0–5):</strong> Guda-åkallan räddar dig ur omöjliga lägen men märker din själ. Vid 5 löses du upp ur människornas värld.</p>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:2rem;padding-bottom:2rem">
+        <button class="btn btn-primary" id="btn-starta-spel">✦ Kliv in i natten</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SPELSIDAN
+       ============================================================ -->
+  <div class="page" id="page-spel">
+    <div class="spel-layout">
+
+      <!-- Vänster: Paragraftext -->
+      <main class="spel-main" id="spel-main">
+        <div id="paragraf-container">
+          <div class="para-nummer">§ —</div>
+          <h1 class="para-titel" style="color:var(--ink-gold-dim)">Laddar...</h1>
+        </div>
+      </main>
+
+      <!-- Höger: Handlingstavla -->
+      <aside class="spel-sidebar" id="spel-sidebar">
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Handlingstavla</h3></div>
+          <div class="sidebar-stats">
+            <div class="stat-row">
+              <span class="stat-row-label">Namn</span>
+              <span class="stat-row-value" style="font-size:0.9rem" id="sid-namn">—</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-row-label">Kall</span>
+              <span class="stat-row-value" style="font-size:0.75rem;color:var(--ink-mist);text-align:right" id="sid-folk">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Uthållighet</h3></div>
+          <div class="kp-bar-container">
+            <div class="kp-label-row">
+              <span class="kp-label">KP</span>
+              <span class="kp-number" id="kp-number">—</span>
+            </div>
+            <div class="kp-bar">
+              <div class="kp-fill" id="kp-fill" style="width:100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Värden &amp; Börs</h3></div>
+          <div class="sidebar-stats">
+            <div class="stat-row">
+              <span class="stat-row-label">Kampstyrka</span>
+              <span class="stat-row-value" style="color:var(--accent-fire)" id="sid-ks">—</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-row-label">Skicklighet</span>
+              <span class="stat-row-value" style="color:var(--ink-silver)" id="sid-sk">—</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-row-label">Börs (max 50)</span>
+              <span class="stat-row-value" style="color:var(--ink-gold)" id="sid-silver">0 silver</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-row-label">Proviant</span>
+              <span class="stat-row-value" style="color:var(--ink-mist)" id="sid-proviant">0</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-row-label">Vyrkdoser</span>
+              <span class="stat-row-value" style="color:var(--ink-gold-dim)" id="sid-vyrk">0</span>
+            </div>
+          </div>
+          <div class="sidebar-quick-actions">
+            <button type="button" class="btn btn-sm" id="btn-at-proviant">Ät proviant (+3 KP)</button>
+            <button type="button" class="btn btn-sm" id="btn-drick-vyrk">Drick vyrk (+2 nästa slag)</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Vapen (max 2) &amp; Skydd</h3></div>
+          <div class="equip-list" id="vapen-lista"></div>
+          <div class="equip-list equip-rustning" id="rustning-lista"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Gudabundenhet</h3></div>
+          <div class="bundenhet-track" id="sid-bundenhet"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Minnesankare</h3></div>
+          <div class="memory-list" id="sid-minnen"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Färdigheter</h3></div>
+          <div class="ability-list" id="farm-lista"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Ränsel <span id="ransel-count" class="header-count">0 / 8</span></h3></div>
+          <div class="inventory-list" id="inv-lista"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Särskilda föremål</h3></div>
+          <div class="inventory-list" id="sarskilt-lista"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-section-header"><h3>Krönikemärken</h3></div>
+          <div class="mark-list" id="sid-marken">
+            <div class="inventory-item" style="font-style:italic;opacity:0.6">Inga märken ännu</div>
+          </div>
+        </div>
+
+        <div class="sidebar-section" style="margin-top:auto">
+          <div class="sidebar-section-header"><h3>Bokverktyg</h3></div>
+          <div class="para-nav-rad">
+            <span class="para-nav" id="sid-para">§ —</span>
+            <span class="save-status-pill" id="sid-spara-status" title="Sparas automatiskt i webbläsaren (rensas om kakor/webbplatsdata tas bort)">Sparat lokalt</span>
+          </div>
+          <div class="bokverktyg-grid">
+            <button type="button" class="btn btn-sm" id="btn-visa-karta">Karta</button>
+            <button type="button" class="btn btn-sm" id="btn-visa-anteckningar">Anteckningar <span id="badge-ledtradar" class="tool-badge">0</span></button>
+            <button type="button" class="btn btn-sm" id="btn-visa-slump">Slumptabell</button>
+            <button type="button" class="btn btn-sm" id="btn-visa-bokmarken">Bokmärken</button>
+            <button type="button" class="btn btn-sm" id="btn-visa-regler">Regler</button>
+            <button type="button" class="btn btn-sm" id="btn-visa-prolog">Prolog</button>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-ny-karaktar-sid" style="width:100%;margin-top:0.45rem;font-size:0.68rem;opacity:0.85">Ny rollperson</button>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================
+     DIALOG: INTERAKTIV KARTA ÖVER ALTROND
+     ============================================================ -->
+<dialog id="dialog-karta" class="book-dialog book-dialog-wide" closedby="any" aria-labelledby="dialog-karta-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">Kartritargillets fältkarta &bull; Bok I</div>
+      <h1 id="dialog-karta-titel">Karta över Altrond</h1>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="dialog-close-btn" aria-label="Stäng karta">✕</button>
+    </form>
+  </div>
+  <div class="dialog-body">
+    <div class="map-stage" id="map-stage">
+      <img src="assets/kartor/atrium2.jpg" alt="Handritad karta över kontinenten Altrond" class="map-image">
+      <svg class="map-route-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 68 81 Q 66.5 76 65 72 Q 64 69 63 66 Q 62 63.5 61 61" class="map-route-bok1" />
+        <path d="M 61 61 Q 44 50 24 34 Q 38 30 52 31" class="map-route-vidare" />
+      </svg>
+      <div class="map-pins" id="map-pins"></div>
+    </div>
+    <div class="map-info-card" id="map-info-card">
+      <div class="map-info-eyebrow">Välj en plats på kartan</div>
+      <h2 id="map-info-namn">Umbryt</h2>
+      <p id="map-info-text">Stjärnskådarnas klippa vid Isfjorden och Vatflodens mynning, där resan börjar.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     DIALOG: RESEANTECKNINGAR & LEDTRÅDAR
+     ============================================================ -->
+<dialog id="dialog-anteckningar" class="book-dialog" closedby="any" aria-labelledby="dialog-ant-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">Fältbok &amp; Marginalanteckningar</div>
+      <h1 id="dialog-ant-titel">Reseanteckningar</h1>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="dialog-close-btn" aria-label="Stäng anteckningsbok">✕</button>
+    </form>
+  </div>
+  <div class="dialog-body notebook-layout">
+    <section class="notebook-panel">
+      <h2>Upptäckta ledtrådar &amp; möten</h2>
+      <div id="ledtrad-lista" class="ledtrad-lista"></div>
+      <h2 style="margin-top:1.5rem">Krönikemärken vidare till Bok II</h2>
+      <div id="kronike-detalj-lista" class="ledtrad-lista"></div>
+    </section>
+    <section class="notebook-panel">
+      <h2>Egna marginalanteckningar</h2>
+      <p class="notebook-hint">Skriv ned namn, lösenord, misstankar eller vägar du vill minnas. Allt sparas automatiskt i din webbläsare.</p>
+      <textarea id="egna-anteckningar-input" class="notebook-textarea" rows="12" placeholder="Anteckna spår, namn eller vägar i Umbryt och Nedrynn..."></textarea>
+    </section>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     DIALOG: KLASSISK SLUMPTABELL (6×6)
+     ============================================================ -->
+<dialog id="dialog-slump" class="book-dialog" closedby="any" aria-labelledby="dialog-slump-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">Altronds Slumptabell &bull; 1–6</div>
+      <h1 id="dialog-slump-titel">Slumptabell</h1>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="dialog-close-btn" id="btn-stang-slump" aria-label="Stäng slumptabell">✕</button>
+    </form>
+  </div>
+  <div class="dialog-body">
+    <p id="slump-beskrivning" class="slump-intro">Blunda och peka på en ruta i tabellen — eller låt ödet välja en siffra mellan 1 och 6.</p>
+    <div id="slump-utfall-lista" class="slump-utfall-lista"></div>
+    <div id="slump-grid" class="slump-grid" role="group" aria-label="Slumptabell med trettiosex rutor"></div>
+    <div id="slump-resultat" class="slump-resultat"></div>
+    <div class="slump-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="btn-slump-blint">Välj en ruta blint</button>
+      <button type="button" class="btn btn-sm" id="btn-slump-blanda">Blanda tabellen</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     DIALOG: BOKMÄRKEN & SPARFIL (localStorage + JSON-BACKUP)
+     ============================================================ -->
+<dialog id="dialog-bokmarken" class="book-dialog" closedby="any" aria-labelledby="dialog-bokmarken-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">Framsteg &amp; Säkerhetskopia</div>
+      <h1 id="dialog-bokmarken-titel">Bokmärken &amp; Sparfil</h1>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="dialog-close-btn" aria-label="Stäng bokmärken">✕</button>
+    </form>
+  </div>
+  <div class="dialog-body">
+    <div class="cookie-warning-box" role="note">
+      <strong>Viktigt om sparade framsteg:</strong> Din läsning, din handlingstavla, dina marginalanteckningar och dina bokmärken sparas automatiskt i webbläsarens lokala lagring (<code>localStorage</code>). <strong>Om du rensar kakor och webbplatsdata — eller byter webbläsare eller dator — försvinner dina sparade framsteg.</strong> Ladda gärna ned en säkerhetskopia nedan om du vill spara din resa permanent.
+    </div>
+
+    <div class="bookmark-section-title">Manuella bokmärken (3 platser)</div>
+    <div id="bokmarken-lista" class="bokmarken-lista"></div>
+
+    <div class="bookmark-backup-box">
+      <div>
+        <div class="bookmark-section-title" style="margin:0 0 0.25rem;border:none;padding:0">Säkerhetskopia som fil</div>
+        <p class="notebook-hint" style="margin:0">Exporterar din pågående resa, alla anteckningar och dina tre bokmärken till en liten <code>.json</code>-fil.</p>
+      </div>
+      <div class="bookmark-backup-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-exportera-sparfil">Ladda ned sparfil</button>
+        <button type="button" class="btn btn-sm" id="btn-importera-sparfil">Läs in sparfil</button>
+        <input type="file" id="input-importera-sparfil" accept=".json,application/json" style="display:none">
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     DIALOG: REGELHANDBOK (MYNT, VAPEN, UTRUSTNING, MINNEN, KRÖNIKEMÄRKEN)
+     ============================================================ -->
+<dialog id="dialog-regler" class="book-dialog" closedby="any" aria-labelledby="dialog-regler-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">ALTROND &bull; Spelbokens regler</div>
+      <h1 id="dialog-regler-titel">Regler, Utrustning &amp; Handlingstavla</h1>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="dialog-close-btn" aria-label="Stäng regelhandbok">✕</button>
+    </form>
+  </div>
+  <div class="dialog-body regler-body">
+    <section class="regel-block">
+      <h2>Börs &amp; Silvermynt (max 50)</h2>
+      <p>Silvermynt används för mat och husrum på värdshus, pråmresor uppför Vatfloden, vapen och rustning hos smeder, nycklar och mutor till vakter. Din börs rymmer högst <strong>50 silvermynt</strong>.</p>
+    </section>
+    <section class="regel-block">
+      <h2>Vapen (max 2) &amp; Skydd</h2>
+      <p>Du kan bära högst <strong>2 närstridsvapen</strong> samtidigt och klicka på ett vapen i Handlingstavlan för att göra det <em>aktivt</em>. Ett vapen ger extra skada (+1 eller +2) vid varje träff i strid. Slåss du helt <strong>obeväpnad</strong> får du <strong>−1 på Kampstyrka</strong>. Rustning (t.ex. <em>Tjärad läderrock +1 skydd</em> eller <em>Nitad läderväst +2 skydd</em>) drar av motsvarande skada när du träffas, dock lägst 1 KP.</p>
+    </section>
+    <section class="regel-block">
+      <h2>Ränsel (max 8) &amp; Särskilda föremål</h2>
+      <p>Vanliga verktyg, lyktor, nycklar, brev och salvor ligger i din <strong>Ränsel</strong> (högst 8 föremål; du kan släppa saker du inte längre behöver). Förbrukningsföremål kan användas direkt från Handlingstavlan: <strong>Proviant</strong> återställer +3 KP, <strong>Verau-kåda</strong> läker +5 KP, och <strong>Vyrk</strong> kostar 1 KP men skärper ditt sinne (+2 på nästa slag eller stridsrunda) samt skyddar dina minnen vid en sättning.</p>
+      <p><strong>Särskilda föremål</strong> (som <em>Altronds kartrulle</em>, <em>Silverstiftet</em>, <em>Eloras silketråd</em> och <em>Siras märke</em>) bärs på kroppen och tar ingen plats i ränseln.</p>
+    </section>
+    <section class="regel-block">
+      <h2>Minnesankare — tre ting som håller dig kvar</h2>
+      <p>Varje rollperson bär tre <strong>Minnesankare</strong>: ett <em>Namn</em>, ett <em>Hantverk</em> och en <em>Hemlighet</em>. De är både din identitet och faktiska nycklar i berättelsen — t.ex. öppnar ditt <em>Hantverk</em> vägen genom forsen vid Vattubågen och din <em>Hemlighet</em> vägen genom Umbryts vattenrännor. När en sättning går genom berggrunden eller en Namnlös rör vid dig kan du tvingas stryka ett minne för gott. Förlorar du alla tre sjunker du i Glömskan (§ 35).</p>
+    </section>
+    <section class="regel-block">
+      <h2>Krönikemärken — världens minne mellan böckerna</h2>
+      <p><strong>Krönikemärken</strong> är berättelsens permanenta spår efter dina stora val — om du varnade Kalarin, befriade Soren, avslöjade Oros, hjälpte gamle Gerd eller vann Veraus vänskap. De öppnar nya val senare i Bok I och förs via <em>Krönikekortet</em> vidare till nästa rollperson i <strong>Bok II · Under Malgurds sten</strong>.</p>
+    </section>
+    <section class="regel-block">
+      <h2>Resa, lägerslagning, jakt &amp; hunger</h2>
+      <p>Färden från Umbryt till Nedrynn är en riktig vildmarksresa genom skiftande väder, myrar och höstliga storskogar. När du slår upp tältplats eller rastar i läger ställs du inför <strong>måltidsmoment</strong>: du äter <strong>1 proviant</strong> ur ränseln för att återhämta krafter. Saknar du ransoner — eller vill spara dem — kan du ge dig ut i skogen eller vassen för att <strong>jaga och söka föda</strong> (med skicklighetsprov eller Slumptabellen). Lyckas jakten blir du mätt och får ofta en extra ranson med dig; har du varken ranson eller fångst förlorar du <strong>−3 KP</strong> av hunger och kyla.</p>
+    </section>
+    <section class="regel-block">
+      <h2>Färdighetsprov, Strid &amp; Slumptabell</h2>
+      <p>Vid prov slår du <strong>1T6 + Skicklighet</strong> (+2 om du har relevant färdighet). I närstrid slår båda sidor <strong>1T6 + Kampstyrka</strong>. När ödet avgör drar du en siffra 1–6 på <strong>Slumptabellen</strong>.</p>
+    </section>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     DÖDSFALL-SKÄRM
+     ============================================================ -->
+<div class="death-screen" id="death-screen">
+  <h2>† Din vandring slutar här</h2>
+  <p>
+    Kylan över Vatfloden sluter sig om dig.<br>
+    Men en annan främling väntar på att ta upp rullen i dimman.
+  </p>
+  <button class="btn btn-primary" id="btn-borja-om">Skapa ny rollperson</button>
+</div>
+
+<div class="toast" id="toast-global"></div>
+
+<script src="js/karaktar.js?v=11"></script>
+<script src="js/strid.js?v=11"></script>
+<script src="js/spelbok.js?v=11"></script>
+
+</body>
+</html>

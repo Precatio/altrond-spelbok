@@ -1,0 +1,97 @@
+{
+  "bok": {
+    "nummer": "Bok I",
+    "titel": "Stjärnan som slocknade",
+    "rike": "Umbryt → Nedrynn",
+    "sattningar": "Den fjortonde och femtonde sättningen"
+  },
+  "namnforslag": ["Sorin", "Maren", "Tavel", "Idra", "Veren", "Nira"],
+  "kall": [
+    {
+      "id": "kartritare",
+      "namn": "Kartritarnovis i Umbriatornet",
+      "beskrivning": "Uppvuxen bland stjärntabeller, kalvskinn och kopparkupolens valfett. Dina händer darrar i morgonkylan, men få i staden läser en vinkel eller en raderad sida som du.",
+      "skuld": "Du anmälde en gång en bänkkamrat för förfalskade tidvattenmätningar och bär ännu tystnaden från hans släkt.",
+      "ks": 5,
+      "sk": 9,
+      "kp": 20,
+      "start_foremal": ["Silverstift", "Mässingsastrolabium", "Vyrkflaska (2 doser)"],
+      "start_vyrk": 2,
+      "start_silver": 4,
+      "start_proviant": 2,
+      "start_paragraf": 1
+    },
+    {
+      "id": "nattvaktare",
+      "namn": "Nattväktare i Södra kvarteret",
+      "beskrivning": "Du vandrar Umbryts gränder från skymning till gryning med blå oljelykta och kort ekklubba. Du känner varenda prång mellan hamnkajen och tornklippan.",
+      "skuld": "I vintras blundade du när tullmännen beslagtog en änkas fiskebåt. Vid sjätte piren glömmer ingen ett sådant svek.",
+      "ks": 7,
+      "sk": 7,
+      "kp": 24,
+      "start_foremal": ["Blå oljelykta", "Kort ekklubba (+1 skada)", "Tjärad läderrock (+1 skydd)"],
+      "start_vyrk": 0,
+      "start_silver": 6,
+      "start_proviant": 2,
+      "start_paragraf": 2
+    },
+    {
+      "id": "kajvavare",
+      "namn": "Kajvävare vid Vatfloden",
+      "beskrivning": "Du har vävt segelduk och vadmal vid flodbrinken sedan du var barn. Dina fingrar känner när en tråd drar snett i mörker, och du känner pråmkarlarnas nattliga vägar.",
+      "skuld": "Du står i skuld till en nedrynnisk pråmskeppare på fyra silvermynt och undviker helst stadens huvudtull.",
+      "ks": 6,
+      "sk": 8,
+      "kp": 22,
+      "start_foremal": ["Skarp benkniv (+1 skada)", "Nystan av blått lin", "Skifferkarta över bakgatorna"],
+      "start_vyrk": 0,
+      "start_silver": 2,
+      "start_proviant": 3,
+      "start_paragraf": 3
+    }
+  ],
+  "fardigheter": [
+    {
+      "id": "stjarnlasning",
+      "namn": "Stjärnläsning",
+      "beskrivning": "Du läser himlavalvet, dolda linjer på kartor och tecken i natten (+2 på mät- och teckenprov)."
+    },
+    {
+      "id": "skuggor",
+      "namn": "Bakgator och skuggor",
+      "beskrivning": "Du rör dig tyst genom dimma och gränder och finner vägar andra missar (+2 på smyg- och flyktprov)."
+    },
+    {
+      "id": "kall_skarpa",
+      "namn": "Kall skärpa",
+      "beskrivning": "Du håller huvudet klart i fasa och märker när en människa ljuger (+2 på vilje- och genomskådningsprov)."
+    },
+    {
+      "id": "hantverk",
+      "namn": "Hantverkets minne",
+      "beskrivning": "Du dyrkar lås, knyter sjöknopar och förstår hur ting är byggda (+2 på praktiska prov)."
+    },
+    {
+      "id": "skymningsbon",
+      "namn": "Skymningsbön",
+      "beskrivning": "Du känner Veloruns gamla viskningar. Din första Guda-åkallan kostar ingen KP, men höjer ändå din Gudabundenhet."
+    }
+  ],
+  "minnesankare_forslag": {
+    "namn": [
+      "Namnet på min yngre syster",
+      "Gamle arkivarien Brodes ansikte",
+      "Mästare Rulvins röst i trappan"
+    ],
+    "hantverk": [
+      "Konsten att rita stjärnhöjder",
+      "Konsten att läsa tidvatten och strömmar",
+      "Konsten att väva och knyta i blindo"
+    ],
+    "hemlighet": [
+      "Vägen genom de gamla vattenrännorna under muren",
+      "Lösenordet till Södra kajens nattpråmar",
+      "Märket inbränt i faderns läderväska"
+    ]
+  }
+}

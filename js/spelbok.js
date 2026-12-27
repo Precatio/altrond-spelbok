@@ -1,0 +1,1530 @@
+/**
+ * spelbok.js
+ * Huvudmotor för ALTROND Spelbok — En krönika i sex böcker
+ * Hanterar karaktärsskapande, Minnesankare, Gudabundenhet, strid, prov och Krönikemärken.
+ */
+
+const Spelbok = (() => {
+
+  let allaParagrafer = [];
+  let bokData = null;
+  let aktuellParagraf = null;
+  let spelState = { paragrafId: 1, besokta: [] };
+
+  let valtKallId = 'kartritare';
+  let valdaFardigheter = ['stjarnlasning', 'kall_skarpa'];
+
+  // ============================================================
+  // INIT
+  // ============================================================
+  async function init() {
+    bokData = await KaraktarManager.laddaBokData();
+    await laddaParagrafer();
+
+    const sparadKaraktar = KaraktarManager.laddaKaraktar();
+    const sparadState = laddaSpelState();
+
+    bindaGlobalaKnappar();
+
+    if (sparadKaraktar && sparadState) {
+      const fortBtn = document.getElementById('btn-fortsatt');
+      if (fortBtn) {
+        fortBtn.style.display = 'inline-block';
+        fortBtn.textContent = `› Fortsätt som ${sparadKaraktar.namn} (§ ${sparadState.paragrafId})`;
+      }
+    }
+    visaSida('titel');
+  }
+
+  async function laddaParagrafer() {
+    try {
+      const resp = await fetch('data/paragrafer.json?v=11');
+      const data = await resp.json();
+      allaParagrafer = data.paragrafer || [];
+    } catch (e) {
+      console.error('Kunde inte ladda paragrafer:', e);
+    }
+  }
+
+  function hamtaParagraf(id) {
+    return allaParagrafer.find(p => p.id === id) || null;
+  }
+
+  // ============================================================
+  // NAVIGERING
+  // ============================================================
+  function visaSida(sidId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const sida = document.getElementById(`page-${sidId}`);
+    if (sida) sida.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // ============================================================
+  // KARAKTÄRSSKAPANDE
+  // ============================================================
+  function visaKaraktarsSkapande() {
+    if (!bokData) return;
+    visaSida('karaktar');
+
+    // Namnförslag
+    const namnChips = document.getElementById('namn-chips');
+    const namnInput = document.getElementById('input-namn');
+    if (namnChips && namnInput) {
+      namnChips.innerHTML = bokData.namnforslag.map(n =>
+        `<button type="button" class="chip-btn" data-namn="${n}">${n}</button>`
+      ).join('');
+      namnChips.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => { namnInput.value = btn.dataset.namn; });
+      });
+    }
+
+    // Kall-kort
+    const grid = document.getElementById('folk-grid');
+    if (grid) {
+      grid.innerHTML = '';
+      bokData.kall.forEach((kall, idx) => {
+        if (idx === 0) valtKallId = kall.id;
+        const kort = document.createElement('div');
+        kort.className = `folk-card${idx === 0 ? ' selected' : ''}`;
+        kort.dataset.kallId = kall.id;
+        kort.innerHTML = `
+          <h3>${kall.namn}</h3>
+          <p>${kall.beskrivning}</p>
+          <div class="folk-bonuses">
+            <span class="bonus-tag">KS ${kall.ks}</span>
+            <span class="bonus-tag">SK ${kall.sk}</span>
+            <span class="bonus-tag">KP ${kall.kp}</span>
+          </div>
+        `;
+        kort.addEventListener('click', () => {
+          document.querySelectorAll('.folk-card').forEach(k => k.classList.remove('selected'));
+          kort.classList.add('selected');
+          valtKallId = kall.id;
+          uppdateraKallPreview(kall);
+        });
+        grid.appendChild(kort);
+      });
+      uppdateraKallPreview(bokData.kall[0]);
+    }
+
+    // Färdigheter (välj 2)
+    valdaFardigheter = [bokData.fardigheter[0].id, bokData.fardigheter[2].id];
+    renderaFardigheterVal();
+
+    // Minnesankare-förslag
+    const f = bokData.minnesankare_forslag;
+    setupMinnesFalt('mem-namn', 'chips-mem-namn', f.namn);
+    setupMinnesFalt('mem-hantverk', 'chips-mem-hantverk', f.hantverk);
+    setupMinnesFalt('mem-hemlighet', 'chips-mem-hemlighet', f.hemlighet);
+  }
+
+  function setupMinnesFalt(inputId, chipsId, forslag) {
+    const inp = document.getElementById(inputId);
+    const box = document.getElementById(chipsId);
+    if (!inp || !box) return;
+    inp.value = forslag[0];
+    box.innerHTML = forslag.map(txt =>
+      `<button type="button" class="mini-chip">${txt}</button>`
+    ).join('');
+    box.querySelectorAll('.mini-chip').forEach(b => {
+      b.addEventListener('click', () => { inp.value = b.textContent; });
+    });
+  }
+
+  function uppdateraKallPreview(kall) {
+    document.getElementById('prev-ks').textContent = kall.ks;
+    document.getElementById('prev-sk').textContent = kall.sk;
+    document.getElementById('prev-kp').textContent = kall.kp;
+    const skuldEl = document.getElementById('prev-skuld');
+    if (skuldEl) {
+      skuldEl.innerHTML = `<strong>Kulturell skuld:</strong> ${kall.skuld}<br><strong>Utrustning:</strong> ${kall.start_foremal.join(' · ')}`;
+    }
+  }
+
+  function renderaFardigheterVal() {
+    const grid = document.getElementById('skill-grid');
+    const count = document.getElementById('fard-count');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    bokData.fardigheter.forEach(fard => {
+      const vald = valdaFardigheter.includes(fard.id);
+      const card = document.createElement('div');
+      card.className = `skill-card${vald ? ' selected' : ''}`;
+      card.innerHTML = `<h4>${fard.namn}</h4><p>${fard.beskrivning}</p>`;
+      card.addEventListener('click', () => {
+        if (valdaFardigheter.includes(fard.id)) {
+          valdaFardigheter = valdaFardigheter.filter(x => x !== fard.id);
+        } else {
+          if (valdaFardigheter.length >= 2) {
+            valdaFardigheter.shift();
+          }
+          valdaFardigheter.push(fard.id);
+        }
+        renderaFardigheterVal();
+      });
+      grid.appendChild(card);
+    });
+
+    if (count) count.textContent = `${valdaFardigheter.length} / 2`;
+  }
+
+  // ============================================================
+  // PARAGRAF-RENDERING
+  // ============================================================
+  function gaTillParagraf(id) {
+    const k = KaraktarManager.hamtaKaraktar();
+
+    // Kontrollera mytiskt slut (Gudabundenhet 5) eller total glömska
+    if (k && id !== 34 && id !== 35 && id !== 32 && id !== 33) {
+      if (k.stats.gudabundenhet >= 5) {
+        id = 34;
+      } else if (KaraktarManager.aktivaMinnen().length === 0) {
+        id = 35;
+      }
+    }
+
+    const para = hamtaParagraf(id);
+    if (!para) {
+      console.error('Paragraf saknas:', id);
+      return;
+    }
+
+    aktuellParagraf = para;
+    const redanBesokt = spelState.besokta.includes(id);
+    spelState.paragrafId = id;
+    if (!redanBesokt) {
+      spelState.besokta.push(id);
+      if (para.effekter) {
+        // Rullen fläckad? Ge ej RULLEN_OFLÄCKAD om skadad
+        const eff = { ...para.effekter };
+        if (eff.kronikemarke === 'RULLEN_OFLÄCKAD' && k && k.modifieringar.rulle_skadad) {
+          delete eff.kronikemarke;
+        }
+        KaraktarManager.applicera(eff);
+      }
+    }
+    sparaSpelState(spelState);
+    uppdateraSidebar();
+
+    if (!KaraktarManager.arVidLiv() && !para.slut) {
+      visaDodSkarm();
+      return;
+    }
+
+    renderaParagraf(para);
+    uppdateraRegionMusik(para);
+    scrollaTillTopp();
+  }
+
+  function uppdateraRegionMusik(para) {
+    if (!para || !para.musik) return;
+    const audioEl = document.getElementById('bg-music');
+    if (!audioEl) return;
+    const nySrc = para.musik;
+    if (audioEl.dataset.currentTrack === nySrc) return;
+    const varSpelande = !audioEl.paused;
+    audioEl.src = nySrc;
+    audioEl.dataset.currentTrack = nySrc;
+    if (varSpelande) {
+      audioEl.play().catch(() => {});
+    }
+  }
+
+  // Kartpunkter för Bok I och världskontext på kartor/atrium2.png
+  const KARTPUNKTER = [
+    {
+      id: 'umbryt', namn: 'Umbryt', rike: 'Umbryt · Startpunkt', x: 68, y: 81, bok1: true,
+      text: 'Stjärnskådarnas kuststad vid Vatflodens mynning. På klippan reser sig Umbriatornet med sin kopparkupol; i gränderna nedanför vakar nattväktare med blå lyktor.'
+    },
+    {
+      id: 'klyvtemplet', namn: 'Veloruns Klyvtempel', rike: 'Umbryt · Svarta stranden', x: 64.5, y: 84.5, bok1: true,
+      text: 'Två kolossala, kluvna obsidianpelare vid havsbrynet, resta före stadens murar. Mellan dem lyssnar skymningens väverska.'
+    },
+    {
+      id: 'vatfloden', namn: 'Vatlandet & Vatfloden', rike: 'Umbryt → Nedrynn', x: 65, y: 72, bok1: true,
+      text: 'De låga saltängarna och den breda flodleden norrut. Under den fjortonde sättningen stannade tidvattnet — och floden vände sitt lopp upp mot inlandet.'
+    },
+    {
+      id: 'vattubagen', namn: 'Vattubågen', rike: 'Nedrynns gräns', x: 63, y: 66, bok1: true,
+      text: 'Grundälderns spruckna stenakvedukt över forsar och mörka höljor. Sista smala passagen före Slussvars kvarnar.'
+    },
+    {
+      id: 'slussvar', namn: 'Slussvar', rike: 'Nedrynn · Bok I:s mål', x: 61, y: 61, bok1: true,
+      text: 'Trettiotvå tjärade vattenkvarnar, korgbroar och flodpråmar i dimma. Vid den yttersta gryningsbryggan väntar kuriren från Skarntal.'
+    },
+    {
+      id: 'skarntal', namn: 'Skarntal (Malgurd)', rike: 'Bok II · Under Malgurds sten', x: 24, y: 34, bok1: false,
+      text: 'De djupa gruvstäderna under Trimfjälls västra bergsarm, dit Gundir av Kalskar bär kartrullen vidare.'
+    },
+    {
+      id: 'altrum', namn: 'Altrum · Valvet (Altrim)', rike: 'Kontinentens mittpunkt', x: 52, y: 31, bok1: false,
+      text: 'Den sömlösa svarta stenbågen i världens hjärta, där De Sex Trimares andetag möts och varifrån de trettiotvå sättningarna utgår.'
+    },
+    {
+      id: 'askravel', namn: 'Askravel', rike: 'Vulkanriket i öster', x: 78, y: 61, bok1: false,
+      text: 'Smidsfurstinnornas rike under vulkanen Brakko, där ditt silverstift en gång smiddes i mörkt himmelsjärn.'
+    },
+    {
+      id: 'taravoss', namn: 'Taravoss', rike: 'Mittlandets rike', x: 49, y: 56, bok1: false,
+      text: 'Stadsrepubliken på högplatån, där tjugotvå rikens sändebud korsar varandras vägar.'
+    },
+    {
+      id: 'veyrdhal', namn: 'Veyrdhal', rike: 'Urskogen i väster', x: 21, y: 62, bok1: false,
+      text: 'Vedrasils väldiga skogsrike där trädkronorna sägs bevara minnen längre än människors krönikor.'
+    },
+    {
+      id: 'isvaldrim', namn: 'Isvaldrim', rike: 'Glaciärriket i norr', x: 26, y: 16, bok1: false,
+      text: 'Den sprickande isens kust, där den allra första sättningen gick genom berggrunden i fjol.'
+    }
+  ];
+
+  const BOOKMARKS_KEY = 'altrond_bok1_bokmarken';
+  let slumpAktivKonfig = null;
+
+  function kontrolleraKrav(krav) {
+    if (!krav) return { ok: true, text: null };
+    const k = KaraktarManager.hamtaKaraktar();
+    if (!k) return { ok: false, text: 'Kräver rollperson' };
+
+    if (krav.kall) {
+      const ok = k.kall.id === krav.kall;
+      const kallObj = bokData.kall.find(x => x.id === krav.kall);
+      return { ok, text: `Kall: ${kallObj ? kallObj.namn : krav.kall}` };
+    }
+    if (krav.fardighet) {
+      const ok = KaraktarManager.harFardighet(krav.fardighet);
+      const fObj = bokData.fardigheter.find(x => x.id === krav.fardighet);
+      return { ok, text: `Färdighet: ${fObj ? fObj.namn : krav.fardighet}` };
+    }
+    if (krav.vyrk) {
+      const ok = k.stats.vyrk >= krav.vyrk;
+      return { ok, text: `Kräver ${krav.vyrk} dos vyrk (du har ${k.stats.vyrk})` };
+    }
+    if (krav.silver) {
+      const ok = (k.stats.silver || 0) >= krav.silver;
+      return { ok, text: `Kräver ${krav.silver} silvermynt (du har ${k.stats.silver || 0})` };
+    }
+    if (krav.proviant) {
+      const ok = (k.stats.proviant || 0) >= krav.proviant;
+      return { ok, text: `Kräver ${krav.proviant} proviant (du har ${k.stats.proviant || 0})` };
+    }
+    if (krav.foremal) {
+      const ok = KaraktarManager.harForemal(krav.foremal);
+      return { ok, text: `Kräver: ${krav.foremal}` };
+    }
+    if (krav.ej_foremal) {
+      const ok = !KaraktarManager.harForemal(krav.ej_foremal);
+      return { ok, text: ok ? null : `Du har redan ${krav.ej_foremal}` };
+    }
+    if (krav.kronikemarke) {
+      const ok = KaraktarManager.harKronikemarke(krav.kronikemarke);
+      return { ok, text: ok ? 'Öppnat genom dina tidigare val' : 'Kräver ett tidigare krönikemärke' };
+    }
+    if (krav.ej_kronikemarke) {
+      const ok = !KaraktarManager.harKronikemarke(krav.ej_kronikemarke);
+      return { ok, text: ok ? null : 'Redan genomfört' };
+    }
+    if (krav.ej_besokt) {
+      const ok = !spelState.besokta.includes(krav.ej_besokt);
+      return { ok, text: ok ? null : 'Du har redan besökt denna plats' };
+    }
+    if (krav.max_gudabundenhet !== undefined) {
+      const ok = k.stats.gudabundenhet <= krav.max_gudabundenhet;
+      return { ok, text: ok ? null : `Kräver högst ${krav.max_gudabundenhet} Gudabundenhet` };
+    }
+    if (krav.min_gudabundenhet !== undefined) {
+      const ok = k.stats.gudabundenhet >= krav.min_gudabundenhet;
+      return { ok, text: ok ? 'Öppnat av din Gudabundenhet' : `Kräver minst ${krav.min_gudabundenhet} Gudabundenhet` };
+    }
+    if (krav.minne_typ) {
+      const ok = KaraktarManager.harMinne(krav.minne_typ);
+      return { ok, text: ok ? 'Ditt minne håller' : 'Minnet är förlorat till Glömskan' };
+    }
+    if (krav.minne_eller_fardighet) {
+      const { minne_typ, fardighet } = krav.minne_eller_fardighet;
+      const ok = KaraktarManager.harMinne(minne_typ) || KaraktarManager.harFardighet(fardighet);
+      return { ok, text: ok ? 'Öppnat genom minne eller färdighet' : 'Kräver kvarvarande minne eller färdighet' };
+    }
+    if (krav.kronikemarke_eller_minne) {
+      const { marke, minne_typ } = krav.kronikemarke_eller_minne;
+      const ok = KaraktarManager.harKronikemarke(marke) || KaraktarManager.harMinne(minne_typ);
+      return { ok, text: ok ? 'Kalarin eller ditt minne öppnar vägen' : 'Kräver varning vid piren eller Hemlighet-minnet' };
+    }
+    return { ok: true, text: null };
+  }
+
+  function formatInline(text) {
+    return text
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  }
+
+  function renderaTextBlock(text) {
+    return text.split('\n\n')
+      .map(s => s.trim())
+      .filter(Boolean)
+      .map(block => {
+        if (block === '---') return '<hr class="para-avdelare">';
+        if (block.startsWith('>')) {
+          const rader = block.split('\n')
+            .map(r => r.replace(/^>\s?/, '').trim())
+            .filter(Boolean)
+            .map(r => `<p>${formatInline(r)}</p>`)
+            .join('');
+          return `<blockquote class="para-citat">${rader}</blockquote>`;
+        }
+        return `<p>${formatInline(block)}</p>`;
+      })
+      .join('');
+  }
+
+  function renderaParagraf(para) {
+    const container = document.getElementById('paragraf-container');
+    if (!container) return;
+
+    const stycken = renderaTextBlock(para.text);
+
+    const bildHtml = para.bild ? `
+      <figure class="para-bild">
+        <img src="${para.bild}" alt="${para.bildtext || para.titel}" loading="lazy">
+        ${para.bildtext ? `<figcaption>${para.bildtext}</figcaption>` : ''}
+      </figure>
+    ` : '';
+
+    const tidHtml = para.tid ? `<div class="para-tid">${para.tid}</div>` : '';
+
+    const valMedStatus = (para.val || []).map(v => {
+      const res = kontrolleraKrav(v.krav);
+      return { ...v, tillganglig: res.ok, kravText: res.text };
+    });
+
+    let slutHtml = '';
+    if (para.slut) {
+      const k = KaraktarManager.hamtaKaraktar();
+      const marken = k.kronikemarken.length > 0
+        ? k.kronikemarken.map(m => `<span class="relay-mark-pill">${m}</span>`).join('')
+        : '<span style="color:var(--ink-mist);font-style:italic">Inga särskilda märken</span>';
+      const kvarMinnen = KaraktarManager.aktivaMinnen().length;
+      slutHtml = `
+        <div class="relay-card">
+          <div class="relay-card-eyebrow">Krönikekort &bull; För vidare till Bok II: Under Malgurds sten</div>
+          <h3>${k.namn} &middot; ${k.kall.namn}</h3>
+          <p class="relay-meta">Kvarvarande Minnesankare: ${kvarMinnen} av 3 &nbsp;&bull;&nbsp; Gudabundenhet: ${k.stats.gudabundenhet} / 5</p>
+          <div class="relay-marks-wrap">${marken}</div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.25rem">
+            <button class="btn btn-primary" id="btn-kopiera-stafett">Kopiera krönikekort</button>
+            <button class="btn" id="btn-spela-igen">Spela med ny rollperson</button>
+          </div>
+        </div>
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="para-meta-rad">
+        <span class="para-nummer">§ ${para.id}</span>
+        ${para.plats ? `<span class="para-plats">${para.plats}</span>` : ''}
+      </div>
+      <h1 class="para-titel">${para.titel}</h1>
+      ${tidHtml}
+      ${bildHtml}
+      <div class="para-text">${stycken}</div>
+      ${para.effekter ? renderaEffektBox(para.effekter) : ''}
+      ${slutHtml}
+      ${valMedStatus.length > 0 ? renderaVal(valMedStatus) : ''}
+    `;
+
+    bindaValKnappar(valMedStatus);
+
+    if (para.slut) {
+      const kopBtn = document.getElementById('btn-kopiera-stafett');
+      const igenBtn = document.getElementById('btn-spela-igen');
+      if (kopBtn) {
+        kopBtn.addEventListener('click', () => {
+          const k = KaraktarManager.hamtaKaraktar();
+          const kod = `ALTROND BOK I · ${k.namn} (${k.kall.namn}) · Krönikemärken: ${k.kronikemarken.join(', ') || 'INGA'} · Gudabundenhet: ${k.stats.gudabundenhet}/5`;
+          navigator.clipboard?.writeText(kod);
+          visaToast('Krönikekortet har kopierats till urklipp.', 'gold');
+        });
+      }
+      if (igenBtn) {
+        igenBtn.addEventListener('click', () => {
+          KaraktarManager.rensaKaraktar();
+          spelState = { paragrafId: 1, besokta: [] };
+          visaKaraktarsSkapande();
+        });
+      }
+    }
+  }
+
+  function renderaEffektBox(effekter) {
+    const rader = [];
+    if (effekter.ge_foremal) {
+      const lista = Array.isArray(effekter.ge_foremal) ? effekter.ge_foremal : [effekter.ge_foremal];
+      rader.push(`Utrustning: +${lista.join(', ')}`);
+    }
+    if (effekter.ta_bort_foremal) {
+      const lista = Array.isArray(effekter.ta_bort_foremal) ? effekter.ta_bort_foremal : [effekter.ta_bort_foremal];
+      rader.push(`Lämnat ifrån dig: ${lista.join(', ')}`);
+    }
+    if (effekter.ge_ledtrad) {
+      const lista = Array.isArray(effekter.ge_ledtrad) ? effekter.ge_ledtrad : [effekter.ge_ledtrad];
+      rader.push(`Ny anteckning i fältboken: ${lista.map(l => l.rubrik).join(', ')}`);
+    }
+    if (effekter.kronikemarke) {
+      rader.push(`Krönikemärke: ${effekter.kronikemarke.replace(/_/g, ' ')}`);
+    }
+    if (effekter.modifiera) {
+      const m = effekter.modifiera;
+      if (m.KP) rader.push(m.KP > 0 ? `Du återfår ${m.KP} KP` : `Du förlorar ${Math.abs(m.KP)} KP`);
+      if (m.silver) rader.push(m.silver > 0 ? `+${m.silver} silvermynt` : `${m.silver} silvermynt`);
+      if (m.proviant) rader.push(m.proviant > 0 ? `+${m.proviant} proviant` : `${m.proviant} proviant`);
+      if (m.vyrk) rader.push(m.vyrk > 0 ? `+${m.vyrk} vyrk` : `${m.vyrk} vyrk`);
+    }
+    if (rader.length === 0) return '';
+    return `<div class="para-effekt"><p>${rader.join(' · ')}</p></div>`;
+  }
+
+  function renderaVal(val) {
+    const listan = val.map((v, idx) => {
+      const disabled = !v.tillganglig ? 'disabled' : '';
+      const notisHtml = v.notis
+        ? `<span class="val-notis">${v.notis}</span>`
+        : '';
+      const kravHtml = v.kravText
+        ? `<span class="val-krav ${!v.tillganglig ? 'misslyckad' : ''}">${v.kravText}</span>`
+        : '';
+      const badgeHtml = (v.notis || v.kravText)
+        ? `<span class="val-meta">${notisHtml}${kravHtml}</span>`
+        : '';
+      const ikon = v.strid ? '†' : v.strid_slag ? '◈' : v.guda_akallan ? '✦' : '›';
+      const extraKlass = v.guda_akallan ? ' val-akallan' : v.glomske_val ? ' val-glomska' : '';
+      return `
+        <button class="val-knapp${extraKlass}" data-val-idx="${idx}" ${disabled}>
+          <span class="val-arrow">${ikon}</span>
+          <span class="val-innehall">
+            <span class="val-text">${formatInline(v.text)}</span>
+            ${badgeHtml}
+          </span>
+        </button>
+      `;
+    }).join('');
+
+    return `
+      <div class="val-sektion">
+        <h3>Dina val</h3>
+        <div class="val-list">${listan}</div>
+      </div>
+    `;
+  }
+
+  function bindaValKnappar(val) {
+    document.querySelectorAll('.val-knapp').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.valIdx, 10);
+        const valt = val[idx];
+        if (!valt || !valt.tillganglig) return;
+
+        if (valt.effekter_val) {
+          KaraktarManager.applicera(valt.effekter_val);
+          uppdateraSidebar();
+        }
+
+        if (valt.glomske_val) {
+          visaGlomskeModal(valt.goto);
+        } else if (valt.guda_akallan) {
+          const res = KaraktarManager.utforGudaAkallan();
+          uppdateraSidebar();
+          visaToast(`Guda-åkallan besvarad — Gudabundenhet ${res.gudabundenhet}/5.`, 'gold');
+          gaTillParagraf(valt.goto);
+        } else if (valt.strid && valt.strid.aktiv) {
+          visaStridModal(valt.strid);
+        } else if (valt.strid_slag) {
+          visaSlagModal(valt.strid_slag);
+        } else if (valt.slump) {
+          visaSlumptabellDialog(valt.slump);
+        } else {
+          gaTillParagraf(valt.goto);
+        }
+      });
+    });
+  }
+
+  // ============================================================
+  // MINNESFÖRLUST-MODAL
+  // ============================================================
+  function visaGlomskeModal(nastaGoto) {
+    const aktiva = KaraktarManager.aktivaMinnen();
+    if (aktiva.length === 0) {
+      gaTillParagraf(35);
+      return;
+    }
+
+    const knappar = aktiva.map(m => `
+      <button class="val-knapp val-glomska" data-minne-typ="${m.typ}" style="margin-bottom:0.6rem">
+        <span class="val-arrow">×</span>
+        <span class="val-text"><strong>${m.etikett}:</strong> ${m.text}</span>
+      </button>
+    `).join('');
+
+    const modal = skapaModal('strid-modal-bg', `
+      <div class="slag-modal">
+        <div class="slag-header">
+          <h2>Glömskan drar förbi</h2>
+          <p>Välj vilket av dina Minnesankare du offrar till sättningen. Det stryks för gott från din handlingstavla.</p>
+        </div>
+        <div style="margin-top:1.25rem">${knappar}</div>
+      </div>
+    `);
+    document.body.appendChild(modal);
+
+    modal.querySelectorAll('[data-minne-typ]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const typ = btn.dataset.minneTyp;
+        KaraktarManager.strykMinne(typ);
+        uppdateraSidebar();
+        document.body.removeChild(modal);
+        visaToast('Ett Minnesankare har strukits från din handlingstavla.', 'danger');
+        if (KaraktarManager.aktivaMinnen().length === 0) {
+          gaTillParagraf(35);
+        } else {
+          gaTillParagraf(nastaGoto);
+        }
+      });
+    });
+  }
+
+  // ============================================================
+  // STRIDSSKÄRM
+  // ============================================================
+  function visaStridModal(stridData) {
+    const k = KaraktarManager.hamtaKaraktar();
+    if (!k) return;
+
+    let fiendeKP = stridData.motstandare_kp;
+    let spelarKP = k.stats.KP;
+    const aktivtVapen = KaraktarManager.hamtaAktivtVapen();
+    const vapenBonus = KaraktarManager.hamtaVapenBonus();
+    const obevapnadAvdrag = KaraktarManager.arObevapnad() ? -1 : 0;
+    const effektivKS = Math.max(1, k.stats.KS + obevapnadAvdrag);
+    const skyddBonus = KaraktarManager.hamtaSkyddBonus();
+    const utrustningInfo = [
+      aktivtVapen ? aktivtVapen.namn : 'Obeväpnad (−1 KS)',
+      skyddBonus > 0 ? `Skydd −${skyddBonus} skada` : null
+    ].filter(Boolean).join(' · ');
+    let runda = 1;
+
+    const modal = skapaModal('strid-modal-bg', `
+      <div class="strid-modal">
+        <div class="strid-header">
+          <h2>${stridData.motstandare_namn}</h2>
+          <p>${stridData.beskrivning || ''}</p>
+        </div>
+        <div class="strid-bars">
+          <div class="strid-combatant">
+            <div class="strid-combatant-name" style="color:var(--accent-moss)">${k.namn}</div>
+            <div class="strid-kp-text" id="spelare-kp">${spelarKP}</div>
+            <div class="strid-kp-bar"><div class="strid-kp-fill spelare" id="spelare-kp-bar" style="width:100%"></div></div>
+            <div style="font-size:0.75rem;color:var(--ink-mist);margin-top:0.3rem">KS ${effektivKS} &bull; ${utrustningInfo}</div>
+          </div>
+          <div class="strid-vs">mot</div>
+          <div class="strid-combatant">
+            <div class="strid-combatant-name" style="color:var(--ink-rust)">${stridData.motstandare_namn}</div>
+            <div class="strid-kp-text" id="fiende-kp">${fiendeKP}</div>
+            <div class="strid-kp-bar"><div class="strid-kp-fill fiende" id="fiende-kp-bar" style="width:100%"></div></div>
+            <div style="font-size:0.75rem;color:var(--ink-mist);margin-top:0.3rem">KS ${stridData.motstandare_kampstyrka}</div>
+          </div>
+        </div>
+        <div class="tarning-container">
+          <div class="tarning" id="tarning-spelare">—</div>
+          <div class="tarning" id="tarning-fiende">—</div>
+        </div>
+        <div class="strid-log" id="strid-log">
+          <div class="strid-log-rad">Striden börjar.</div>
+        </div>
+        <div class="strid-actions">
+          <button class="btn btn-primary" id="btn-sla-strid">Slå stridsrunda</button>
+          ${stridData.flykt_goto ? `<button class="btn btn-danger btn-sm" id="btn-fly">Fly (−${stridData.flykt_KP_kostnad || 2} KP)</button>` : ''}
+        </div>
+      </div>
+    `);
+    document.body.appendChild(modal);
+
+    const loggDiv = modal.querySelector('#strid-log');
+    const slaBtn = modal.querySelector('#btn-sla-strid');
+    const flyBtn = modal.querySelector('#btn-fly');
+
+    function uppdateraBars() {
+      modal.querySelector('#spelare-kp').textContent = Math.max(0, spelarKP);
+      modal.querySelector('#fiende-kp').textContent = Math.max(0, fiendeKP);
+      modal.querySelector('#spelare-kp-bar').style.width = Math.max(0, (spelarKP / k.stats.KP_MAX) * 100) + '%';
+      modal.querySelector('#fiende-kp-bar').style.width = Math.max(0, (fiendeKP / stridData.motstandare_kp) * 100) + '%';
+    }
+
+    function logga(rader) {
+      rader.forEach(r => {
+        const div = document.createElement('div');
+        div.className = `strid-log-rad ${r.typ || ''}`;
+        div.textContent = r.text;
+        loggDiv.appendChild(div);
+        loggDiv.scrollTop = loggDiv.scrollHeight;
+      });
+    }
+
+    slaBtn.addEventListener('click', () => {
+      slaBtn.disabled = true;
+      const tS = modal.querySelector('#tarning-spelare');
+      const tF = modal.querySelector('#tarning-fiende');
+      tS.classList.add('spinning');
+      tF.classList.add('spinning');
+
+      setTimeout(() => {
+        tS.classList.remove('spinning');
+        tF.classList.remove('spinning');
+
+        const bonus = KaraktarManager.hamtaSlagBonus('kampstyrka', null);
+        const res = StridSystem.stridRunda(
+          effektivKS + bonus,
+          { kampstyrka: stridData.motstandare_kampstyrka, skada: stridData.motstandare_skada },
+          vapenBonus,
+          skyddBonus
+        );
+
+        tS.textContent = res.spelarTarning;
+        tF.textContent = res.fiendeTarning;
+        logga([{ typ: 'special', text: `— Runda ${runda++} —` }, ...res.log]);
+
+        spelarKP -= res.spelarSkada;
+        fiendeKP -= res.fiendeSkada;
+        if (res.spelarSkada > 0) {
+          KaraktarManager.uppdateraStat('KP', -res.spelarSkada);
+          uppdateraSidebar();
+        }
+        uppdateraBars();
+
+        if (fiendeKP <= 0) {
+          logga([{ typ: 'fiende-skada', text: `${stridData.motstandare_namn} sjunker undan.` }]);
+          setTimeout(() => {
+            document.body.removeChild(modal);
+            gaTillParagraf(stridData.seger_goto);
+          }, 1200);
+          return;
+        }
+        if (spelarKP <= 0 || !KaraktarManager.arVidLiv()) {
+          logga([{ typ: 'spelare-skada', text: 'Dina ben ger vika.' }]);
+          setTimeout(() => {
+            document.body.removeChild(modal);
+            visaDodSkarm();
+          }, 1200);
+          return;
+        }
+        setTimeout(() => { slaBtn.disabled = false; }, 450);
+      }, 450);
+    });
+
+    if (flyBtn) {
+      flyBtn.addEventListener('click', () => {
+        const kostnad = stridData.flykt_KP_kostnad || 2;
+        KaraktarManager.uppdateraStat('KP', -kostnad);
+        uppdateraSidebar();
+        document.body.removeChild(modal);
+        gaTillParagraf(stridData.flykt_goto);
+      });
+    }
+  }
+
+  // ============================================================
+  // FÄRDIGHETSPROV
+  // ============================================================
+  function visaSlagModal(slagData) {
+    const k = KaraktarManager.hamtaKaraktar();
+    if (!k) return;
+
+    const typStat = slagData.typ === 'kampstyrka' ? k.stats.KS : k.stats.SK;
+    const statNamn = slagData.typ === 'kampstyrka' ? 'KS' : 'SK';
+    const bonus = KaraktarManager.hamtaSlagBonus(slagData.typ, slagData.fardighet_bonus);
+
+    const modal = skapaModal('strid-modal-bg', `
+      <div class="slag-modal">
+        <div class="slag-header">
+          <h2>${slagData.rubrik || 'Färdighetsprov'}</h2>
+          <p>${slagData.beskrivning || ''}</p>
+        </div>
+        <div class="slag-info">
+          <div class="slag-stat"><span class="slag-stat-label">${statNamn}</span><span class="slag-stat-value">${typStat}</span></div>
+          <div class="slag-stat"><span class="slag-stat-label">Färdighet</span><span class="slag-stat-value">${bonus >= 0 ? '+' : ''}${bonus}</span></div>
+          <div class="slag-stat"><span class="slag-stat-label">Krav</span><span class="slag-stat-value">${slagData.svarighet}</span></div>
+        </div>
+        <div class="slag-resultat" id="slag-resultat">
+          <div class="tarning" id="tarning-enda" style="width:76px;height:76px;font-size:2.2rem">?</div>
+        </div>
+        <div class="slag-actions">
+          <button class="btn btn-primary" id="btn-sla-fardighet">Slå 1T6</button>
+        </div>
+      </div>
+    `);
+    document.body.appendChild(modal);
+
+    const slaBtn = modal.querySelector('#btn-sla-fardighet');
+    const tarning = modal.querySelector('#tarning-enda');
+    const resDiv = modal.querySelector('#slag-resultat');
+
+    slaBtn.addEventListener('click', () => {
+      slaBtn.disabled = true;
+      tarning.classList.add('spinning');
+
+      setTimeout(() => {
+        tarning.classList.remove('spinning');
+        const res = StridSystem.slagMot(slagData.typ, slagData.svarighet, typStat, bonus);
+        resDiv.innerHTML = `
+          <div class="tarning" style="width:76px;height:76px;font-size:2.2rem">${res.tarning}</div>
+          <div class="resultat-text ${res.lyckad ? 'lyckad' : 'misslyckad'}">${res.lyckad ? 'Lyckat prov' : 'Misslyckat'}</div>
+          <div class="resultat-detalj">${res.tarning} + ${statNamn} ${res.statVarde}${bonus ? ` + ${bonus}` : ''} = ${res.total} mot ${res.svarighet}</div>
+        `;
+        setTimeout(() => {
+          document.body.removeChild(modal);
+          gaTillParagraf(res.lyckad ? slagData.lyckad_goto : slagData.misslyckad_goto);
+        }, 1400);
+      }, 500);
+    });
+  }
+
+  // ============================================================
+  // HANDLINGSTAVLA (SIDEBAR)
+  // ============================================================
+  function uppdateraSidebar() {
+    const k = KaraktarManager.hamtaKaraktar();
+    if (!k) return;
+
+    document.getElementById('sid-namn').textContent = k.namn;
+    document.getElementById('sid-folk').textContent = k.kall.namn;
+    const obev = KaraktarManager.arObevapnad();
+    const nastaBonus = (k.modifieringar && k.modifieringar.nasta_slag_bonus) ? k.modifieringar.nasta_slag_bonus : 0;
+    document.getElementById('sid-ks').textContent = obev ? `${k.stats.KS} (−1 obev.)` : k.stats.KS;
+    document.getElementById('sid-sk').textContent = nastaBonus ? `${k.stats.SK} (+${nastaBonus} nästa)` : k.stats.SK;
+    document.getElementById('sid-vyrk').textContent = k.stats.vyrk;
+    const silEl = document.getElementById('sid-silver');
+    if (silEl) silEl.textContent = `${k.stats.silver !== undefined ? k.stats.silver : 0} silver`;
+    const provEl = document.getElementById('sid-proviant');
+    if (provEl) provEl.textContent = k.stats.proviant !== undefined ? k.stats.proviant : 0;
+    const atBtn = document.getElementById('btn-at-proviant');
+    if (atBtn) {
+      const kanAta = (k.stats.proviant || 0) > 0 && k.stats.KP < k.stats.KP_MAX;
+      atBtn.disabled = !kanAta;
+      atBtn.textContent = (k.stats.proviant || 0) > 0 ? `Ät proviant (+3 KP)` : 'Ingen proviant';
+    }
+    const vyrkBtn = document.getElementById('btn-drick-vyrk');
+    if (vyrkBtn) {
+      const kanVyrk = (k.stats.vyrk || 0) > 0 && k.stats.KP > 1;
+      vyrkBtn.disabled = !kanVyrk;
+      vyrkBtn.textContent = (k.stats.vyrk || 0) > 0 ? 'Drick vyrk (+2 nästa)' : 'Ingen vyrk';
+    }
+    const badgeEl = document.getElementById('badge-ledtradar');
+    if (badgeEl) badgeEl.textContent = (k.ledtradar || []).length;
+
+    const kpProc = KaraktarManager.kpProcent();
+    const kpFill = document.getElementById('kp-fill');
+    if (kpFill) {
+      kpFill.style.width = kpProc + '%';
+      kpFill.className = 'kp-fill' + (kpProc < 35 ? ' low' : '') + (kpProc < 18 ? ' critical' : '');
+    }
+    document.getElementById('kp-number').textContent = `${k.stats.KP} / ${k.stats.KP_MAX}`;
+
+    // Gudabundenhet (5 pips)
+    const bundEl = document.getElementById('sid-bundenhet');
+    if (bundEl) {
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        html += `<span class="bund-pip${i <= k.stats.gudabundenhet ? ' active' : ''}" title="Gudabundenhet ${k.stats.gudabundenhet}/5"></span>`;
+      }
+      html += `<span class="bund-label">${k.stats.gudabundenhet} / 5</span>`;
+      bundEl.innerHTML = html;
+    }
+
+    // Minnesankare
+    const minEl = document.getElementById('sid-minnen');
+    if (minEl) {
+      minEl.innerHTML = k.minnen.map(m => `
+        <div class="memory-item${m.glomt ? ' glomt' : ''}">
+          <span class="memory-tag">${m.etikett}</span>
+          <span>${m.text}</span>
+        </div>
+      `).join('');
+    }
+
+    // Färdigheter
+    const fEl = document.getElementById('farm-lista');
+    if (fEl) {
+      fEl.innerHTML = k.fardigheter.map(f => `<div class="ability-item">${f.namn}</div>`).join('');
+    }
+
+    // Uppdelad utrustning: Vapen (max 2), Rustning, Ränsel (max 8) och Särskilda föremål
+    const grp = KaraktarManager.hamtaUtrustningUppdelad();
+
+    const vapenEl = document.getElementById('vapen-lista');
+    if (vapenEl) {
+      if (grp.vapen.length === 0) {
+        vapenEl.innerHTML = '<div class="equip-empty">Obeväpnad (−1 KS i strid)</div>';
+      } else {
+        vapenEl.innerHTML = grp.vapen.map(v => {
+          const aktiv = k.aktivt_vapen === v.namn;
+          return `
+            <button type="button" class="equip-item-btn${aktiv ? ' aktiv' : ''}" data-valj-vapen="${v.namn}" title="${v.info}">
+              <span class="equip-dot">${aktiv ? '✦' : '○'}</span>
+              <span class="equip-name">${v.namn}</span>
+            </button>
+          `;
+        }).join('');
+        vapenEl.querySelectorAll('[data-valj-vapen]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            KaraktarManager.valjAktivtVapen(btn.dataset.valjVapen);
+            uppdateraSidebar();
+            visaToast(`Aktivt vapen: ${btn.dataset.valjVapen}`, 'gold');
+          });
+        });
+      }
+    }
+
+    const rustEl = document.getElementById('rustning-lista');
+    if (rustEl) {
+      if (grp.rustning.length === 0) {
+        rustEl.innerHTML = '<div class="equip-empty">Inget skydd (vanlig reskappa)</div>';
+      } else {
+        rustEl.innerHTML = grp.rustning.map(r =>
+          `<div class="equip-armor-row" title="${r.info}"><span>🛡</span><span>${r.namn}</span></div>`
+        ).join('');
+      }
+    }
+
+    const ranselCount = document.getElementById('ransel-count');
+    if (ranselCount) ranselCount.textContent = `${grp.ransel.length} / ${KaraktarManager.MAX_RANSEL}`;
+
+    const invEl = document.getElementById('inv-lista');
+    if (invEl) {
+      if (grp.ransel.length === 0) {
+        invEl.innerHTML = '<div class="equip-empty">Tom ränsel</div>';
+      } else {
+        invEl.innerHTML = grp.ransel.map(f => `
+          <div class="inventory-row" title="${f.info}">
+            <div class="inventory-item">${f.namn}</div>
+            ${f.anvand ? `<button type="button" class="mini-use-btn" data-anvand-foremal="${f.namn}">Använd</button>` : ''}
+          </div>
+        `).join('');
+        invEl.querySelectorAll('[data-anvand-foremal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const res = KaraktarManager.anvandForemal(btn.dataset.anvandForemal);
+            uppdateraSidebar();
+            visaToast(res.meddelande, res.ok ? 'gold' : 'danger');
+          });
+        });
+      }
+    }
+
+    const sarskEl = document.getElementById('sarskilt-lista');
+    if (sarskEl) {
+      if (grp.sarskilt.length === 0) {
+        sarskEl.innerHTML = '<div class="equip-empty">Inga särskilda föremål ännu</div>';
+      } else {
+        sarskEl.innerHTML = grp.sarskilt.map(f =>
+          `<div class="inventory-item special-item" title="${f.info}">${f.namn}</div>`
+        ).join('');
+      }
+    }
+
+    // Krönikemärken
+    const mEl = document.getElementById('sid-marken');
+    if (mEl) {
+      mEl.innerHTML = k.kronikemarken.length > 0
+        ? k.kronikemarken.map(m => `<div class="mark-item">${m}</div>`).join('')
+        : '<div class="inventory-item" style="font-style:italic;opacity:0.6">Inga märken ännu</div>';
+    }
+
+    const paraNr = document.getElementById('sid-para');
+    if (paraNr && aktuellParagraf) paraNr.textContent = `§ ${aktuellParagraf.id}`;
+  }
+
+  // ============================================================
+  // INTERAKTIV KARTA, ANTECKNINGSBOK & SLUMPTABELL (<dialog>)
+  // ============================================================
+  function harledAktuellKartpunkt() {
+    if (!aktuellParagraf) return 'umbryt';
+    if (aktuellParagraf.kartpunkt) return aktuellParagraf.kartpunkt;
+    const p = (aktuellParagraf.plats || '').toLowerCase();
+    if (p.includes('slussvar') || p.includes('gränsbrygga') || p.includes('brygga')) return 'slussvar';
+    if (p.includes('vattubågen') || p.includes('fallen') || p.includes('forsen')) return 'vattubagen';
+    if (p.includes('vatflod') || p.includes('flodstigen') || p.includes('nedrynn')) return 'vatfloden';
+    if (p.includes('klyvtempel') || p.includes('pelarna') || p.includes('strand')) return 'klyvtemplet';
+    return 'umbryt';
+  }
+
+  function visaKartaDialog() {
+    const dialog = document.getElementById('dialog-karta');
+    const pinsContainer = document.getElementById('map-pins');
+    if (!dialog || !pinsContainer) return;
+
+    const aktivId = harledAktuellKartpunkt();
+    pinsContainer.innerHTML = '';
+
+    function visaPlatsInfo(punkt) {
+      const namnEl = document.getElementById('map-info-namn');
+      const textEl = document.getElementById('map-info-text');
+      const eyeEl = document.querySelector('#map-info-card .map-info-eyebrow');
+      if (eyeEl) eyeEl.textContent = punkt.rike + (punkt.id === aktivId ? ' · Du är här' : '');
+      if (namnEl) namnEl.textContent = punkt.namn;
+      if (textEl) textEl.textContent = punkt.text;
+      pinsContainer.querySelectorAll('.map-pin').forEach(b => {
+        b.classList.toggle('selected', b.dataset.punktId === punkt.id);
+      });
+    }
+
+    KARTPUNKTER.forEach(punkt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `map-pin${punkt.bok1 ? ' pin-bok1' : ' pin-varld'}${punkt.id === aktivId ? ' pin-aktiv' : ''}`;
+      btn.style.left = `${punkt.x}%`;
+      btn.style.top = `${punkt.y}%`;
+      btn.dataset.punktId = punkt.id;
+      btn.innerHTML = `<span class="pin-dot"></span><span class="pin-label">${punkt.namn}</span>`;
+      btn.addEventListener('click', () => visaPlatsInfo(punkt));
+      pinsContainer.appendChild(btn);
+    });
+
+    const aktivPunkt = KARTPUNKTER.find(x => x.id === aktivId) || KARTPUNKTER[0];
+    visaPlatsInfo(aktivPunkt);
+    dialog.showModal();
+  }
+
+  function visaAnteckningarDialog() {
+    const dialog = document.getElementById('dialog-anteckningar');
+    const k = KaraktarManager.hamtaKaraktar();
+    if (!dialog || !k) return;
+
+    const ledtradEl = document.getElementById('ledtrad-lista');
+    if (ledtradEl) {
+      if (k.ledtradar && k.ledtradar.length > 0) {
+        ledtradEl.innerHTML = k.ledtradar.map(l => `
+          <div class="ledtrad-kort">
+            <div class="ledtrad-meta">${l.plats || 'Anteckning'}</div>
+            <h3>${l.rubrik}</h3>
+            <p>${l.text}</p>
+          </div>
+        `).join('');
+      } else {
+        ledtradEl.innerHTML = '<p class="notebook-empty">Inga särskilda ledtrådar antecknade ännu. När du finner spår och personer på din väg förs de automatiskt in här.</p>';
+      }
+    }
+
+    const kronEl = document.getElementById('kronike-detalj-lista');
+    if (kronEl) {
+      if (k.kronikemarken && k.kronikemarken.length > 0) {
+        kronEl.innerHTML = k.kronikemarken.map(m => `
+          <div class="ledtrad-kort ledtrad-kronika">
+            <div class="ledtrad-meta">Krönikemärke</div>
+            <h3>${m.replace(/_/g, ' ')}</h3>
+            <p>${KaraktarManager.beskrivKronikemarke(m)}</p>
+          </div>
+        `).join('');
+      } else {
+        kronEl.innerHTML = '<p class="notebook-empty">Inga krönikemärken ännu. Stora vägval sätter spår som följer med in i Bok II.</p>';
+      }
+    }
+
+    const textarea = document.getElementById('egna-anteckningar-input');
+    if (textarea) {
+      textarea.value = k.egna_anteckningar || '';
+    }
+
+    dialog.showModal();
+  }
+
+  function visaSlumptabellDialog(konfig = null) {
+    const dialog = document.getElementById('dialog-slump');
+    const gridEl = document.getElementById('slump-grid');
+    const beskEl = document.getElementById('slump-beskrivning');
+    const utfallEl = document.getElementById('slump-utfall-lista');
+    const resEl = document.getElementById('slump-resultat');
+    const titelEl = document.getElementById('dialog-slump-titel');
+    const stangBtn = document.getElementById('btn-stang-slump');
+    if (!dialog || !gridEl) return;
+
+    slumpAktivKonfig = konfig;
+    let arVald = false;
+    const siffror = StridSystem.hamtaSlumptabell(true);
+
+    if (titelEl) titelEl.textContent = konfig && konfig.rubrik ? konfig.rubrik : 'Slumptabell';
+    if (beskEl) {
+      beskEl.textContent = konfig && konfig.beskrivning
+        ? konfig.beskrivning
+        : 'Blunda och välj en av de trettiosex rutorna för att dra en ödessiffra mellan 1 och 6 — precis som i en klassisk spelbok.';
+    }
+    if (stangBtn) stangBtn.style.visibility = konfig ? 'hidden' : 'visible';
+    dialog.setAttribute('closedby', konfig ? 'none' : 'any');
+
+    if (utfallEl) {
+      if (konfig && Array.isArray(konfig.utfall)) {
+        utfallEl.innerHTML = konfig.utfall.map((u, i) => `
+          <div class="slump-utfall-rad" data-utfall-idx="${i}">
+            <span class="slump-intervall">${u.min === u.max ? u.min : `${u.min}–${u.max}`}</span>
+            <span>${u.text}</span>
+          </div>
+        `).join('');
+      } else {
+        utfallEl.innerHTML = '';
+      }
+    }
+
+    if (resEl) resEl.innerHTML = '';
+
+    function valjRuta(btn, siffra) {
+      if (konfig && arVald) return;
+      arVald = true;
+      gridEl.querySelectorAll('.slump-ruta').forEach(b => b.classList.remove('slump-vald'));
+      btn.classList.add('slump-vald', 'slump-avslojad');
+      btn.textContent = siffra;
+
+      if (konfig && Array.isArray(konfig.utfall)) {
+        const matchIdx = konfig.utfall.findIndex(u => siffra >= u.min && siffra <= u.max);
+        const match = konfig.utfall[matchIdx] || konfig.utfall[0];
+        if (utfallEl && matchIdx >= 0) {
+          utfallEl.querySelectorAll('.slump-utfall-rad').forEach((r, i) => {
+            r.classList.toggle('aktiv', i === matchIdx);
+          });
+        }
+        if (resEl) {
+          resEl.innerHTML = `<div class="slump-svar">Ödessiffra: <strong>${siffra}</strong> — ${match.text}</div>`;
+        }
+        setTimeout(() => {
+          dialog.close();
+          slumpAktivKonfig = null;
+          gaTillParagraf(match.goto);
+        }, 1450);
+      } else if (resEl) {
+        resEl.innerHTML = `<div class="slump-svar">Du drog siffran <strong>${siffra}</strong>.</div>`;
+      }
+    }
+
+    function renderaGrid(lista) {
+      gridEl.innerHTML = '';
+      lista.forEach((siffra, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'slump-ruta';
+        b.dataset.siffra = siffra;
+        b.setAttribute('aria-label', `Ruta ${idx + 1}`);
+        b.textContent = '✦';
+        b.addEventListener('click', () => valjRuta(b, siffra));
+        gridEl.appendChild(b);
+      });
+    }
+
+    renderaGrid(siffror);
+
+    const blintBtn = document.getElementById('btn-slump-blint');
+    const blandaBtn = document.getElementById('btn-slump-blanda');
+    if (blintBtn) {
+      blintBtn.onclick = () => {
+        const knappar = gridEl.querySelectorAll('.slump-ruta');
+        const slumpBtn = knappar[Math.floor(Math.random() * knappar.length)];
+        if (slumpBtn) valjRuta(slumpBtn, parseInt(slumpBtn.dataset.siffra, 10));
+      };
+    }
+    if (blandaBtn) {
+      blandaBtn.style.display = konfig ? 'none' : 'inline-block';
+      blandaBtn.onclick = () => {
+        arVald = false;
+        if (resEl) resEl.innerHTML = '';
+        renderaGrid(StridSystem.hamtaSlumptabell(true));
+      };
+    }
+
+    dialog.showModal();
+  }
+
+  function initDialogLightDismissFallback() {
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      document.querySelectorAll('dialog.book-dialog').forEach(dialog => {
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => {
+          if (dialog.getAttribute('closedby') !== 'any') return;
+          pressedOutside = outside(e, dialog);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+          if (dialog.getAttribute('closedby') !== 'any') return;
+          if (pressedOutside && outside(e, dialog)) dialog.close();
+        });
+      });
+    }
+    // Skydda slumptabell under aktivt ödesval mot Esc
+    const slumpDlg = document.getElementById('dialog-slump');
+    if (slumpDlg) {
+      slumpDlg.addEventListener('cancel', (e) => {
+        if (slumpAktivKonfig) e.preventDefault();
+      });
+    }
+  }
+
+  // ============================================================
+  // BOKMÄRKEN & SPARFIL (localStorage + JSON-export/import)
+  // ============================================================
+  function laddaBokmarken() {
+    try {
+      const raw = localStorage.getItem(BOOKMARKS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length === 3) return parsed;
+      }
+    } catch (e) {}
+    return [null, null, null];
+  }
+
+  function sparaBokmarkenLista(lista) {
+    localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(lista));
+  }
+
+  function formateraTid(isoStr) {
+    try {
+      const d = new Date(isoStr);
+      return d.toLocaleString('sv-SE', {
+        month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function uppdateraSparaStatus() {
+    const el = document.getElementById('sid-spara-status');
+    if (!el) return;
+    const nu = new Date();
+    const tid = nu.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+    el.textContent = `Sparat · ${tid}`;
+  }
+
+  function visaBokmarkenDialog() {
+    const dialog = document.getElementById('dialog-bokmarken');
+    const listaEl = document.getElementById('bokmarken-lista');
+    if (!dialog || !listaEl) return;
+
+    const bokmarken = laddaBokmarken();
+    const aktivK = KaraktarManager.hamtaKaraktar();
+    const iSpel = document.getElementById('page-spel')?.classList.contains('active') && !!aktivK && !!aktuellParagraf;
+    const romerska = ['I', 'II', 'III'];
+
+    listaEl.innerHTML = bokmarken.map((slot, idx) => {
+      if (!slot) {
+        return `
+          <div class="bookmark-slot bookmark-empty">
+            <div class="bookmark-info">
+              <div class="bookmark-label">Bokmärke ${romerska[idx]}</div>
+              <div class="bookmark-meta">Tom plats — inget bokmärke lagt ännu.</div>
+            </div>
+            <div class="bookmark-actions">
+              ${iSpel ? `<button type="button" class="btn btn-sm" data-bm-save="${idx}">Lägg bokmärke här</button>` : ''}
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="bookmark-slot">
+          <div class="bookmark-info">
+            <div class="bookmark-label">Bokmärke ${romerska[idx]} &middot; ${slot.karaktar.namn}</div>
+            <div class="bookmark-title">§ ${slot.state.paragrafId} — ${slot.titel || 'Pågående färd'}</div>
+            <div class="bookmark-meta">${slot.karaktar.kall.namn} &bull; KP ${slot.karaktar.stats.KP}/${slot.karaktar.stats.KP_MAX} &bull; Sparat ${formateraTid(slot.sparadTid)}</div>
+          </div>
+          <div class="bookmark-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-bm-load="${idx}">Öppna</button>
+            ${iSpel ? `<button type="button" class="btn btn-sm" data-bm-save="${idx}">Skriv över</button>` : ''}
+            <button type="button" class="btn btn-danger btn-sm" data-bm-del="${idx}">Ta bort</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    listaEl.querySelectorAll('[data-bm-save]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.bmSave, 10);
+        const k = KaraktarManager.hamtaKaraktar();
+        if (!k || !aktuellParagraf) return;
+        const arr = laddaBokmarken();
+        arr[idx] = {
+          sparadTid: new Date().toISOString(),
+          titel: aktuellParagraf.titel,
+          plats: aktuellParagraf.plats || '',
+          karaktar: JSON.parse(JSON.stringify(k)),
+          state: JSON.parse(JSON.stringify(spelState))
+        };
+        sparaBokmarkenLista(arr);
+        visaToast(`Bokmärke ${romerska[idx]} lagt vid § ${aktuellParagraf.id}.`, 'gold');
+        visaBokmarkenDialog();
+      });
+    });
+
+    listaEl.querySelectorAll('[data-bm-load]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.bmLoad, 10);
+        const slot = laddaBokmarken()[idx];
+        if (!slot) return;
+        KaraktarManager.sattKaraktar(slot.karaktar);
+        spelState = JSON.parse(JSON.stringify(slot.state));
+        sparaSpelState(spelState);
+        dialog.close();
+        document.getElementById('death-screen')?.classList.remove('active');
+        visaSida('spel');
+        gaTillParagraf(spelState.paragrafId);
+        visaToast(`Öppnade Bokmärke ${romerska[idx]} (§ ${spelState.paragrafId}).`, 'gold');
+      });
+    });
+
+    listaEl.querySelectorAll('[data-bm-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.bmDel, 10);
+        const arr = laddaBokmarken();
+        arr[idx] = null;
+        sparaBokmarkenLista(arr);
+        visaToast(`Bokmärke ${romerska[idx]} borttaget.`);
+        visaBokmarkenDialog();
+      });
+    });
+
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function exporteraSparfil() {
+    const payload = {
+      format: 'altrond_bok1_sparfil_v1',
+      exporterad: new Date().toISOString(),
+      karaktar: KaraktarManager.hamtaKaraktar() || KaraktarManager.laddaKaraktar(),
+      state: laddaSpelState(),
+      bokmarken: laddaBokmarken()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'altrond_bok1_sparfil.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    visaToast('Säkerhetskopia nedladdad (altrond_bok1_sparfil.json).', 'gold');
+  }
+
+  function importeraSparfil(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed || parsed.format !== 'altrond_bok1_sparfil_v1') {
+          visaToast('Filen verkar inte vara en giltig ALTROND-sparfil.', 'danger');
+          return;
+        }
+        if (Array.isArray(parsed.bokmarken) && parsed.bokmarken.length === 3) {
+          sparaBokmarkenLista(parsed.bokmarken);
+        }
+        if (parsed.karaktar && parsed.state) {
+          KaraktarManager.sattKaraktar(parsed.karaktar);
+          spelState = parsed.state;
+          sparaSpelState(spelState);
+          const dlg = document.getElementById('dialog-bokmarken');
+          if (dlg && dlg.open) dlg.close();
+          visaSida('spel');
+          gaTillParagraf(spelState.paragrafId);
+          visaToast(`Sparfil inläst — fortsätter som ${parsed.karaktar.namn} (§ ${spelState.paragrafId}).`, 'gold');
+        } else {
+          visaBokmarkenDialog();
+          visaToast('Bokmärken inlästa från sparfil.', 'gold');
+        }
+      } catch (e) {
+        visaToast('Kunde inte läsa sparfilen — ogiltig JSON.', 'danger');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // ============================================================
+  // GLOBALA KNAPPAR & HJÄLPFUNKTIONER
+  // ============================================================
+  function visaProlog(franSpel = false) {
+    const vidareBtn = document.getElementById('btn-prolog-vidare');
+    const tillbakaBtn = document.getElementById('btn-prolog-tillbaka');
+    if (vidareBtn) vidareBtn.style.display = franSpel ? 'none' : 'inline-block';
+    if (tillbakaBtn) tillbakaBtn.style.display = franSpel ? 'inline-block' : 'none';
+    visaSida('prolog');
+  }
+
+  function bindaGlobalaKnappar() {
+    initDialogLightDismissFallback();
+
+    document.getElementById('btn-visa-karta')?.addEventListener('click', visaKartaDialog);
+    document.getElementById('btn-visa-anteckningar')?.addEventListener('click', visaAnteckningarDialog);
+    document.getElementById('btn-visa-slump')?.addEventListener('click', () => visaSlumptabellDialog(null));
+    document.getElementById('btn-visa-bokmarken')?.addEventListener('click', visaBokmarkenDialog);
+    document.getElementById('btn-titel-bokmarken')?.addEventListener('click', visaBokmarkenDialog);
+    document.getElementById('btn-visa-regler')?.addEventListener('click', () => {
+      document.getElementById('dialog-regler')?.showModal();
+    });
+
+    document.getElementById('btn-drick-vyrk')?.addEventListener('click', () => {
+      const res = KaraktarManager.drickVyrkForSkarpa();
+      uppdateraSidebar();
+      visaToast(res.meddelande, res.ok ? 'gold' : 'danger');
+    });
+
+    document.getElementById('btn-exportera-sparfil')?.addEventListener('click', exporteraSparfil);
+    const impBtn = document.getElementById('btn-importera-sparfil');
+    const impInput = document.getElementById('input-importera-sparfil');
+    if (impBtn && impInput) {
+      impBtn.addEventListener('click', () => impInput.click());
+      impInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          importeraSparfil(e.target.files[0]);
+          impInput.value = '';
+        }
+      });
+    }
+
+    document.getElementById('btn-at-proviant')?.addEventListener('click', () => {
+      const res = KaraktarManager.atProviant();
+      if (res.ok) {
+        uppdateraSidebar();
+        visaToast(`Du äter av din proviant och återfår +${res.vinst} KP.`, 'gold');
+      } else {
+        visaToast(res.meddelande, 'danger');
+      }
+    });
+
+    const antInput = document.getElementById('egna-anteckningar-input');
+    if (antInput) {
+      antInput.addEventListener('input', () => {
+        KaraktarManager.sparaEgnaAnteckningar(antInput.value);
+      });
+    }
+    document.getElementById('btn-ny-resa')?.addEventListener('click', () => {
+      visaProlog(false);
+    });
+
+    document.getElementById('btn-prolog-vidare')?.addEventListener('click', () => {
+      visaKaraktarsSkapande();
+    });
+
+    document.getElementById('btn-prolog-tillbaka')?.addEventListener('click', () => {
+      visaSida('spel');
+    });
+
+    document.getElementById('btn-visa-prolog')?.addEventListener('click', () => {
+      visaProlog(true);
+    });
+
+    document.getElementById('btn-fortsatt')?.addEventListener('click', () => {
+      const k = KaraktarManager.laddaKaraktar();
+      const s = laddaSpelState();
+      if (k && s) {
+        spelState = s;
+        visaSida('spel');
+        gaTillParagraf(s.paragrafId);
+      }
+    });
+
+    document.getElementById('btn-starta-spel')?.addEventListener('click', () => {
+      if (valdaFardigheter.length !== 2) {
+        visaToast('Välj exakt två färdigheter innan du börjar.', 'danger');
+        return;
+      }
+      const k = KaraktarManager.skapaKaraktar({
+        namn: document.getElementById('input-namn')?.value,
+        kallId: valtKallId,
+        fardighetIds: valdaFardigheter,
+        minnen: {
+          namn: document.getElementById('mem-namn')?.value,
+          hantverk: document.getElementById('mem-hantverk')?.value,
+          hemlighet: document.getElementById('mem-hemlighet')?.value
+        }
+      });
+      spelState = { paragrafId: k.kall.start_paragraf, besokta: [] };
+      sparaSpelState(spelState);
+      visaSida('spel');
+      gaTillParagraf(k.kall.start_paragraf);
+      visaToast(`Din färd börjar, ${k.namn}.`, 'gold');
+    });
+
+    document.getElementById('btn-ny-karaktar-sid')?.addEventListener('click', () => {
+      KaraktarManager.rensaKaraktar();
+      spelState = { paragrafId: 1, besokta: [] };
+      visaKaraktarsSkapande();
+    });
+
+    document.getElementById('btn-borja-om')?.addEventListener('click', () => {
+      KaraktarManager.rensaKaraktar();
+      spelState = { paragrafId: 1, besokta: [] };
+      document.getElementById('death-screen')?.classList.remove('active');
+      visaKaraktarsSkapande();
+    });
+
+    // Stämningsmusik
+    const musikBtn = document.getElementById('btn-musik');
+    const audioEl = document.getElementById('bg-music');
+    if (musikBtn && audioEl) {
+      audioEl.volume = 0.35;
+      musikBtn.addEventListener('click', () => {
+        if (audioEl.paused) {
+          audioEl.play().then(() => {
+            musikBtn.textContent = '♪ Musik: På';
+            musikBtn.classList.add('playing');
+          }).catch(() => {});
+        } else {
+          audioEl.pause();
+          musikBtn.textContent = '♪ Musik: Av';
+          musikBtn.classList.remove('playing');
+        }
+      });
+    }
+  }
+
+  function visaDodSkarm() {
+    document.getElementById('death-screen')?.classList.add('active');
+  }
+
+  function skapaModal(className, htmlInnehall) {
+    const bg = document.createElement('div');
+    bg.className = className;
+    bg.innerHTML = htmlInnehall;
+    return bg;
+  }
+
+  function scrollaTillTopp() {
+    document.getElementById('spel-main')?.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function visaToast(meddelande, typ = '') {
+    const toast = document.getElementById('toast-global');
+    if (!toast) return;
+    toast.textContent = meddelande;
+    toast.className = `toast ${typ} visible`;
+    setTimeout(() => toast.classList.remove('visible'), 3200);
+  }
+
+  function sparaSpelState(state) {
+    localStorage.setItem(KaraktarManager.STATE_KEY, JSON.stringify(state));
+    uppdateraSparaStatus();
+  }
+
+  function laddaSpelState() {
+    try {
+      const s = localStorage.getItem(KaraktarManager.STATE_KEY);
+      if (s) return JSON.parse(s);
+    } catch (e) {}
+    return null;
+  }
+
+  return { init, gaTillParagraf };
+
+})();
+
+document.addEventListener('DOMContentLoaded', () => Spelbok.init());

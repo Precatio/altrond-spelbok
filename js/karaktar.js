@@ -1,0 +1,509 @@
+/**
+ * karaktar.js
+ * Handlingstavla, Vapen, Rustning, Ränsel (max 8), Särskilda föremål, Börs (max 50 silver),
+ * Minnesankare, Gudabundenhet, Ledtrådar och Krönikemärken för ALTROND Spelbok.
+ */
+
+const KaraktarManager = (() => {
+
+  const STORAGE_KEY = 'altrond_bok1_karaktar';
+  const STATE_KEY   = 'altrond_bok1_state';
+  const MAX_SILVER  = 50;
+  const MAX_VAPEN   = 2;
+  const MAX_RANSEL  = 8;
+
+  const KRONIKEMARKE_BESKRIVNINGAR = {
+    'ARKIVETS_SKÄRVA':      'Du bär den isande svarta obsidianskärvan som låg vid gamle Brodes fötter i Umbriatornets källare.',
+    'TIDVATTNETS_VARNING':  'Du varnade Södra hamnen när tidvattnet stannade och räddade skepparen Kalarins flodpråm.',
+    'OROS_SKULD':           'Du blottade sprickan i Gillesålderman Oros lögner inför Nattväktare Eydis och gillets råd.',
+    'ELORAS_TRÅD':          'Väverskan Elora knöt tre varv av ljusblått silke runt kartrullen för att hålla minnet fast.',
+    'VELORUNS_MÄRKE':       'Skymningens väverska lade sin svala slöja över dina spår — och lämnade sitt märke i dig.',
+    'RULLEN_OFLÄCKAD':      'Altronds kartrulle nådde Gundir av Kalskar torr, hel och ofläckad vid Nedrynns gräns.',
+    'SIELVARS_VITTNE':      'Glasvägaren Orven från Sundvar såg din obsidianskärva och anförtrodde dig en lysande saltkristall.',
+    'TULLVAKTENS_LÖSENORD': 'Du tjuvlyssnade på stadens tullknektar i Skymningsankaret och lärde dig lösenordet till norra sidoporten.',
+    'LINAS_BREV':           'Du bär örtkokaren Linas vaxförseglade brev till hennes bror, slussvakten Tarek i Slussvar.',
+    'OROS_OCH_DE_NAMNLÖSA': 'Du såg med egna ögon hur Oros vakter öppnade norra sidoporten för Timravars grå krigare.',
+    'GENOM_NORRA_PORTEN':   'Du slapp obemärkt förbi stadsmurens norra blockad ut på landsvägen mot Vatlandet.',
+    'SMUGGLARVIKEN':        'Du fann smugglarnas dolda båtvik bakom strandgrottorna och rundade udden osedd.',
+    'NATTPRÅMENS_PASSAGE':  'Nattpråmens skepperska förde dig ljudlöst förbi tullkedjan uppför Vatfloden i gryningsdimman.',
+    'SKRIVARENS_SANNING':   'Du överhörde Bläckskrivarens ord om Mästaren i norr och det löfte som driver de Namnlösa.',
+    'SOREN_RÄDDAD':         'Du befriade den unge novisen Soren ur sjöboden vid kolkajen så att han kunde vittna inför Eydis.',
+    'VERAUS_VÄNSKAP':       'Skogsvandraren Tolvir av Verau delade sin visdom om den bakvända floden och Vattubågens östra sidovalv.',
+    'VALDRIMYRS_BÄRING':    'Krönikören Malen av Valdrimyr ristade in norra högslättens sanna missvisning i kartrullens marginal.',
+    'VATMARKS_TACK':        'Du hjälpte gamle Gerd i Vatmark att hugga bybarnens namn i ek och fick hennes graverade ekbricka.',
+    'FÖRGÅNGARENS_BREV':    'Du fann en fallen gilleskurirs varning om att Oros frivilligt lämnade ut nyckeln till Grundskriften.',
+    'SIRAS_MÄRKE':          'Gränsspejaren Sira i båktornet gav dig sitt vägvisarmärke och visade getstigen förbi Vattubågen.',
+    'KLINTENS_MÄTNING':     'Från det fallna båktornet på Kalkstensklinten mätte du in hela Vatdalen med ditt silverstift.',
+    'GRUDVARS_ORD':         'Stenlyssnaren Bolk av Grudvar anförtrodde dig ordet "Skarn-kald" att bära till Gundir av Kalskar.',
+    'SKRIVARENS_DAGBOK':    'Du fann Bläckskrivarens fältdagbok och lärde dig hans sanna namn — Varen — och sorgen som driver honom.',
+    'VARENS_TVIVEL':        'När du nämnde Varens förflutna i forsdånet vacklade hans grepp om de Namnlösa.',
+    'TAREKS_VÄG':           'Slussvakten Tarek i Slussvar anförtrodde dig nyckeln till mjölnarnas dolda loftbro.',
+    'SKARNTALS_PASS':       'Du kom över ett skarntalskt gränspass i Slussvars tullhus inför färden in i Malgurd.',
+    'VAREN_SPARD':          'På stora korgbron lade Varen ned sitt bläck för sin dotters skull och lät kartrullen passera.',
+    'GRUNDSKRIFTENS_FRAGMENT': 'Du bär ett avrivet hörn ur själva Grundskriften, som bekräftar lagen om sex skilda bärare.',
+    'EYDIS_AVLEDNING':      'Nattväktare Eydis lovade att blåsa hamnlarmet vid västra piren för att dra bort Oros vakter.',
+    'FISKARPOJKENS_TACK':   'Du räddade fiskarpojken vid Fiskartorgets brunn och fick hans fars båtskjulsnyckel.',
+    'OROS_PAKT':            'Du fann det halvbrända brevet i Oros eldstad som avslöjar hans pakt med Mästaren i norr.',
+    'BRODES_ARV':           'Du fann gamle Brodes dolda anteckningar om Isuldrals Öga och rännan förbi järnkedjan.',
+    'EVORS_TECKEN':         'En tyst skymningsvandrare av Evor lämnade en snidad cederbarkstalisman vid din lägerplats vid Dimmossen.',
+    'GRÅHOLMS_BÄRING':      'Ur Gråholms spruckna bronsglob ristade du in ännu en sann stjärnbäring mot Valvet i Altrum.',
+    'GRÅHOLMS_VÄG':         'Broder Alrik i Gråholms klosterruin visade dig den gamla pilgrimsstigen ut ur Dimmossen.',
+    'POSTRYTTARENS_TACK':   'Du befriade den nedrynniske postryttaren Jorik vid Kolmilan och vann hans tack och varning.'
+  };
+
+  // Katalog som anger kategori, regelbeskrivning och eventuell aktiv effekt
+  const FOREMAL_KATALOG = [
+    { match: 'altronds kartrulle',      kategori: 'sarskilt', info: 'Världskartan på nyberett kalvskinn. Måste nå Gundir i Slussvar.' },
+    { match: 'silverstift',             kategori: 'sarskilt', info: 'Smitt i himmelsjärn. Ristar linjer som inte raderas av sättningarna.' },
+    { match: 'eloras blå silketråd',    kategori: 'sarskilt', info: 'Ankrar ditt sinne mot den femtonde sättningen i Slussvar.' },
+    { match: 'obsidianskärva',          kategori: 'sarskilt', info: 'Kallkluvet urglas från arkivet. Öppnar samtal med smeder och lärda.' },
+    { match: 'graverad ekbricka',       kategori: 'sarskilt', info: 'Gerds minnesbricka i ek. Skyddar ditt sinne mot glömskan.' },
+    { match: 'linas förseglade brev',   kategori: 'sarskilt', info: 'Adresserat till slussvakten Tarek vid västra kvarnhjulet i Slussvar.' },
+    { match: 'siras vägvisarmärke',     kategori: 'sarskilt', info: 'Känt av Nedrynns vakter; öppnar getstigen förbi Vattubågen.' },
+    { match: 'varens dagbok',           kategori: 'sarskilt', info: 'Bläckskrivarens nötta dagbok — rymmer sanningen om Varen och hans dotter Lira.' },
+    { match: 'skarntalskt vägpass',     kategori: 'sarskilt', info: 'Stämplat gränspass mot Malgurd, värdefullt för nästa bärare i Bok II.' },
+    { match: 'grundskriftens fragment', kategori: 'sarskilt', info: 'Avrivet hörn av Grundskriften som slår fast lagen om sex skilda bärare.' },
+    { match: 'cederbarkstalisman',      kategori: 'sarskilt', info: 'Skymningsvandrarens tecken av rödbrun cederbark. Skymmer dina spår för de Namnlösa i dimman.' },
+    { match: 'tareks loftnyckel',       kategori: 'ransel',   info: 'Blanksliten järnnyckel till fjärde magasinets dolda loftbro i Slussvar.' },
+    { match: 'änterhake och hamparep',  kategori: 'ransel',   info: 'Starkt hamparep med järnhake. Underlättar klättring och smygpassager under broar.' },
+    { match: 'fiskarnyckeln',           kategori: 'ransel',   info: 'Mässingsnyckel till båtskjulet vid fjärde piren; ger bultsax vid tullkedjan.' },
+    { match: 'verau-kåda',              kategori: 'ransel',   info: 'Läkande skogssalva. Använd för att återfå +5 KP eller bota skadade.', anvand: 'verau_kada' },
+    { match: 'sielvars saltkristall',   kategori: 'ransel',   info: 'Lyser upp mörka gångar och skymmer din skugga för de Namnlösa.' },
+    { match: 'veyras bärnstensflaska',  kategori: 'ransel',   info: 'Varm tempellåga som lyser i beckmörker och hejdar vilsekomna skuggor.' },
+    { match: 'nedrynniskt tullbrev',    kategori: 'ransel',   info: 'Grönvaxat slusspapper som öppnar norra sidoporten och Vatrynns sluss.' },
+    { match: 'nedrynnisk slussnyckel',  kategori: 'ransel',   info: 'Tredje slussgillets bronsnyckel; öppnar bommen vid Vatrynn.' },
+    { match: 'blå oljelykta',           kategori: 'ransel',   info: 'Nattväktarens lykta. Lyser säkert genom smugglarsprickor och valv.' },
+    { match: 'mässingsastrolabium',     kategori: 'ransel',   info: 'Stjärnmätarinstrument för höjdvinklar och bäringar.' },
+    { match: 'nystan av blått lin',     kategori: 'ransel',   info: 'Kajvävarens igenkänningstecken bland hamnens pråmkarlar.' },
+    { match: 'skifferkarta',            kategori: 'ransel',   info: 'Inristad karta över Umbryts bakgator och utlopp.' },
+    { match: 'vyrkflaska',              kategori: 'ransel',   info: 'Svart tinktur (spåras under Vyrkdoser). Dövar skräck och glömska.' }
+  ];
+
+  let karaktar = null;
+  let bokData = null;
+
+  async function laddaBokData() {
+    if (bokData) return bokData;
+    try {
+      const resp = await fetch('data/fardigheter.json?v=11');
+      bokData = await resp.json();
+      return bokData;
+    } catch (e) {
+      console.error('Kunde inte ladda bokdata:', e);
+      return null;
+    }
+  }
+
+  function klassificeraForemal(namn) {
+    const low = (namn || '').toLowerCase();
+    const skadaMatch = namn.match(/\+(\d+)\s*skada/i);
+    if (skadaMatch) {
+      return {
+        namn,
+        kategori: 'vapen',
+        bonus: parseInt(skadaMatch[1], 10),
+        info: `Närstridsvapen (+${skadaMatch[1]} extra skada vid träff).`
+      };
+    }
+    const skyddMatch = namn.match(/\+(\d+)\s*skydd/i);
+    if (skyddMatch) {
+      return {
+        namn,
+        kategori: 'rustning',
+        bonus: parseInt(skyddMatch[1], 10),
+        info: `Skydd i strid (minskar inkommande skada med ${skyddMatch[1]}, minst 1).`
+      };
+    }
+    const hit = FOREMAL_KATALOG.find(e => low.includes(e.match));
+    if (hit) {
+      return { namn, kategori: hit.kategori, info: hit.info, anvand: hit.anvand || null };
+    }
+    return { namn, kategori: 'ransel', info: 'Utrustning i din ränsel.', anvand: null };
+  }
+
+  function migreraKaraktar(k) {
+    if (!k) return null;
+    if (!k.stats) k.stats = { KS: 6, SK: 8, KP: 20, KP_MAX: 20, vyrk: 0, gudabundenhet: 0 };
+    if (k.stats.silver === undefined) k.stats.silver = (k.kall && k.kall.start_silver !== undefined) ? k.kall.start_silver : 3;
+    if (k.stats.proviant === undefined) k.stats.proviant = (k.kall && k.kall.start_proviant !== undefined) ? k.kall.start_proviant : 2;
+    if (!Array.isArray(k.inventarie)) k.inventarie = [];
+    if (!Array.isArray(k.kronikemarken)) k.kronikemarken = [];
+    if (!Array.isArray(k.ledtradar)) k.ledtradar = [];
+    if (typeof k.egna_anteckningar !== 'string') k.egna_anteckningar = '';
+    if (!k.modifieringar) k.modifieringar = { skymningsbon_anvand: false };
+    // Säkerställ giltigt aktivt vapen
+    const vapen = k.inventarie.filter(f => klassificeraForemal(f).kategori === 'vapen');
+    if (!k.aktivt_vapen || !vapen.includes(k.aktivt_vapen)) {
+      k.aktivt_vapen = vapen.sort((a, b) => klassificeraForemal(b).bonus - klassificeraForemal(a).bonus)[0] || null;
+    }
+    return k;
+  }
+
+  function skapaKaraktar({ namn, kallId, fardighetIds, minnen }) {
+    if (!bokData) return null;
+    const valtKall = bokData.kall.find(k => k.id === kallId) || bokData.kall[0];
+    const valdaFard = bokData.fardigheter.filter(f => fardighetIds.includes(f.id));
+
+    karaktar = migreraKaraktar({
+      namn: (namn && namn.trim()) ? namn.trim() : 'Sorin',
+      kall: valtKall,
+      fardigheter: valdaFard,
+      stats: {
+        KS: valtKall.ks,
+        SK: valtKall.sk,
+        KP: valtKall.kp,
+        KP_MAX: valtKall.kp,
+        vyrk: valtKall.start_vyrk || 0,
+        silver: valtKall.start_silver !== undefined ? valtKall.start_silver : 4,
+        proviant: valtKall.start_proviant !== undefined ? valtKall.start_proviant : 2,
+        gudabundenhet: 0
+      },
+      minnen: [
+        { typ: 'namn',      etikett: 'Namnet',     text: minnen.namn || bokData.minnesankare_forslag.namn[0],           glomt: false },
+        { typ: 'hantverk',  etikett: 'Hantverket', text: minnen.hantverk || bokData.minnesankare_forslag.hantverk[0],   glomt: false },
+        { typ: 'hemlighet', etikett: 'Hemligheten',text: minnen.hemlighet || bokData.minnesankare_forslag.hemlighet[0], glomt: false }
+      ],
+      inventarie: [...(valtKall.start_foremal || [])],
+      kronikemarken: [],
+      ledtradar: [],
+      egna_anteckningar: '',
+      modifieringar: {
+        skymningsbon_anvand: false
+      }
+    });
+
+    sparaKaraktar();
+    return karaktar;
+  }
+
+  function hamtaKaraktar() { return karaktar; }
+
+  function hamtaUtrustningUppdelad() {
+    if (!karaktar) return { vapen: [], rustning: [], ransel: [], sarskilt: [] };
+    const grp = { vapen: [], rustning: [], ransel: [], sarskilt: [] };
+    karaktar.inventarie.forEach(item => {
+      const info = klassificeraForemal(item);
+      grp[info.kategori].push(info);
+    });
+    return grp;
+  }
+
+  function uppdateraStat(stat, delta) {
+    if (!karaktar) return 0;
+    karaktar.stats[stat] = (karaktar.stats[stat] || 0) + delta;
+    if (stat === 'KP') {
+      karaktar.stats.KP = Math.max(0, Math.min(karaktar.stats.KP_MAX, karaktar.stats.KP));
+    }
+    if (stat === 'silver') {
+      karaktar.stats.silver = Math.max(0, Math.min(MAX_SILVER, karaktar.stats.silver));
+    }
+    if (['vyrk', 'proviant'].includes(stat)) {
+      karaktar.stats[stat] = Math.max(0, karaktar.stats[stat]);
+    }
+    if (stat === 'gudabundenhet') {
+      karaktar.stats.gudabundenhet = Math.max(0, Math.min(5, karaktar.stats.gudabundenhet));
+    }
+    sparaKaraktar();
+    return karaktar.stats[stat];
+  }
+
+  function atProviant() {
+    if (!karaktar) return { ok: false, meddelande: 'Ingen aktiv rollperson.' };
+    if (karaktar.stats.proviant <= 0) return { ok: false, meddelande: 'Du har ingen proviant kvar i packningen.' };
+    if (karaktar.stats.KP >= karaktar.stats.KP_MAX) return { ok: false, meddelande: 'Din uthållighet är redan full.' };
+    const fore = karaktar.stats.KP;
+    karaktar.stats.proviant -= 1;
+    karaktar.stats.KP = Math.min(karaktar.stats.KP_MAX, karaktar.stats.KP + 3);
+    const vinst = karaktar.stats.KP - fore;
+    sparaKaraktar();
+    return { ok: true, vinst, kvar: karaktar.stats.proviant };
+  }
+
+  function drickVyrkForSkarpa() {
+    if (!karaktar) return { ok: false, meddelande: 'Ingen aktiv rollperson.' };
+    if ((karaktar.stats.vyrk || 0) <= 0) return { ok: false, meddelande: 'Du har ingen vyrk kvar.' };
+    if (karaktar.stats.KP <= 1) return { ok: false, meddelande: 'Din kropp är för svag för vyrk just nu.' };
+    karaktar.stats.vyrk -= 1;
+    karaktar.stats.KP = Math.max(1, karaktar.stats.KP - 1);
+    karaktar.modifieringar.nasta_slag_bonus = (karaktar.modifieringar.nasta_slag_bonus || 0) + 2;
+    sparaKaraktar();
+    return { ok: true, meddelande: 'Bitter aska bränner i halsen (−1 KP). Ditt nästa slag eller stridsrunda får +2.' };
+  }
+
+  function anvandForemal(namn) {
+    if (!karaktar) return { ok: false, meddelande: 'Ingen rollperson.' };
+    const info = klassificeraForemal(namn);
+    if (info.anvand === 'verau_kada') {
+      if (karaktar.stats.KP >= karaktar.stats.KP_MAX) {
+        return { ok: false, meddelande: 'Du är inte skadad — spara Verau-kådan tills den behövs.' };
+      }
+      const fore = karaktar.stats.KP;
+      karaktar.stats.KP = Math.min(karaktar.stats.KP_MAX, karaktar.stats.KP + 5);
+      taBortForemal(namn);
+      return { ok: true, meddelande: `Verau-kådan sluter dina sår (+${karaktar.stats.KP - fore} KP).` };
+    }
+    return { ok: false, meddelande: info.info };
+  }
+
+  function valjAktivtVapen(namn) {
+    if (!karaktar) return false;
+    if (!karaktar.inventarie.includes(namn)) return false;
+    if (klassificeraForemal(namn).kategori !== 'vapen') return false;
+    karaktar.aktivt_vapen = namn;
+    sparaKaraktar();
+    return true;
+  }
+
+  function laggTillForemal(foremal) {
+    if (!karaktar || !foremal) return;
+    const lista = Array.isArray(foremal) ? foremal : [foremal];
+    lista.forEach(item => {
+      if (karaktar.inventarie.includes(item)) return;
+      const nyInfo = klassificeraForemal(item);
+      const grp = hamtaUtrustningUppdelad();
+
+      // Vapen: max 2 — om fullt, byt ut svagaste vapnet automatiskt
+      if (nyInfo.kategori === 'vapen' && grp.vapen.length >= MAX_VAPEN) {
+        const svagast = [...grp.vapen].sort((a, b) => a.bonus - b.bonus)[0];
+        if (svagast && nyInfo.bonus >= svagast.bonus) {
+          taBortForemal(svagast.namn);
+        } else {
+          return;
+        }
+      }
+      // Rustning: behåll starkaste skyddet
+      if (nyInfo.kategori === 'rustning' && grp.rustning.length >= 1) {
+        const nuv = grp.rustning[0];
+        if (nyInfo.bonus > nuv.bonus) {
+          taBortForemal(nuv.namn);
+        } else {
+          return;
+        }
+      }
+
+      karaktar.inventarie.push(item);
+
+      if (nyInfo.kategori === 'vapen') {
+        const aktivInfo = karaktar.aktivt_vapen ? klassificeraForemal(karaktar.aktivt_vapen) : null;
+        if (!aktivInfo || nyInfo.bonus > (aktivInfo.bonus || 0)) {
+          karaktar.aktivt_vapen = item;
+        }
+      }
+    });
+    sparaKaraktar();
+  }
+
+  function taBortForemal(foremal) {
+    if (!karaktar || !foremal) return;
+    const lista = Array.isArray(foremal) ? foremal : [foremal];
+    lista.forEach(item => {
+      const idx = karaktar.inventarie.findIndex(f => f.toLowerCase().includes(item.toLowerCase()));
+      if (idx !== -1) {
+        const borttagen = karaktar.inventarie[idx];
+        karaktar.inventarie.splice(idx, 1);
+        if (karaktar.aktivt_vapen === borttagen) {
+          const kvarVapen = karaktar.inventarie.filter(f => klassificeraForemal(f).kategori === 'vapen');
+          karaktar.aktivt_vapen = kvarVapen[0] || null;
+        }
+      }
+    });
+    sparaKaraktar();
+  }
+
+  function laggTillKronikemarke(marke) {
+    if (!karaktar || !marke) return;
+    const lista = Array.isArray(marke) ? marke : [marke];
+    lista.forEach(m => {
+      if (!karaktar.kronikemarken.includes(m)) {
+        karaktar.kronikemarken.push(m);
+      }
+    });
+    sparaKaraktar();
+  }
+
+  function beskrivKronikemarke(marke) {
+    return KRONIKEMARKE_BESKRIVNINGAR[marke] || marke.replace(/_/g, ' ');
+  }
+
+  function laggTillLedtrad(ledtrad) {
+    if (!karaktar || !ledtrad) return;
+    const lista = Array.isArray(ledtrad) ? ledtrad : [ledtrad];
+    lista.forEach(l => {
+      if (!l || !l.id) return;
+      if (!karaktar.ledtradar.some(x => x.id === l.id)) {
+        karaktar.ledtradar.push({
+          id: l.id,
+          rubrik: l.rubrik || 'Anteckning',
+          plats: l.plats || '',
+          text: l.text || ''
+        });
+      }
+    });
+    sparaKaraktar();
+  }
+
+  function sparaEgnaAnteckningar(text) {
+    if (!karaktar) return;
+    karaktar.egna_anteckningar = text || '';
+    sparaKaraktar();
+  }
+
+  function strykMinne(typ) {
+    if (!karaktar) return false;
+    const m = karaktar.minnen.find(x => x.typ === typ && !x.glomt);
+    if (!m) return false;
+    m.glomt = true;
+    sparaKaraktar();
+    return true;
+  }
+
+  function aktivaMinnen() {
+    if (!karaktar) return [];
+    return karaktar.minnen.filter(m => !m.glomt);
+  }
+
+  function harMinne(typ) {
+    if (!karaktar) return false;
+    return karaktar.minnen.some(m => m.typ === typ && !m.glomt);
+  }
+
+  function harFardighet(id) {
+    if (!karaktar) return false;
+    return karaktar.fardigheter.some(f => f.id === id);
+  }
+
+  function harForemal(namn) {
+    if (!karaktar) return false;
+    return karaktar.inventarie.some(f => f.toLowerCase().includes(namn.toLowerCase()));
+  }
+
+  function harKronikemarke(marke) {
+    if (!karaktar) return false;
+    return karaktar.kronikemarken.includes(marke);
+  }
+
+  function utforGudaAkallan() {
+    if (!karaktar) return { gudabundenhet: 0, kpKostnad: 0 };
+    let kpKostnad = 1;
+    if (harFardighet('skymningsbon') && !karaktar.modifieringar.skymningsbon_anvand) {
+      kpKostnad = 0;
+      karaktar.modifieringar.skymningsbon_anvand = true;
+    }
+    if (kpKostnad > 0) uppdateraStat('KP', -kpKostnad);
+    const nyNiva = uppdateraStat('gudabundenhet', 1);
+    return { gudabundenhet: nyNiva, kpKostnad };
+  }
+
+  function applicera(effekter) {
+    if (!karaktar || !effekter) return;
+    if (effekter.modifiera) {
+      const m = effekter.modifiera;
+      ['KP', 'KS', 'SK', 'vyrk', 'silver', 'proviant', 'gudabundenhet'].forEach(s => {
+        if (m[s] !== undefined) uppdateraStat(s, m[s]);
+      });
+      Object.keys(m).forEach(key => {
+        if (!['KP', 'KS', 'SK', 'vyrk', 'silver', 'proviant', 'gudabundenhet'].includes(key)) {
+          karaktar.modifieringar[key] = m[key];
+        }
+      });
+    }
+    if (effekter.ge_foremal) laggTillForemal(effekter.ge_foremal);
+    if (effekter.ta_bort_foremal) taBortForemal(effekter.ta_bort_foremal);
+    if (effekter.kronikemarke) laggTillKronikemarke(effekter.kronikemarke);
+    if (effekter.ge_ledtrad) laggTillLedtrad(effekter.ge_ledtrad);
+    sparaKaraktar();
+  }
+
+  function hamtaSlagBonus(typ, fardighetBonusId) {
+    if (!karaktar) return 0;
+    let bonus = 0;
+    if (fardighetBonusId && harFardighet(fardighetBonusId)) {
+      bonus += 2;
+    }
+    if (karaktar.modifieringar && karaktar.modifieringar.nasta_slag_bonus) {
+      bonus += karaktar.modifieringar.nasta_slag_bonus;
+      delete karaktar.modifieringar.nasta_slag_bonus;
+      sparaKaraktar();
+    }
+    return bonus;
+  }
+
+  function hamtaAktivtVapen() {
+    if (!karaktar || !karaktar.aktivt_vapen) return null;
+    return klassificeraForemal(karaktar.aktivt_vapen);
+  }
+
+  function hamtaVapenBonus() {
+    const v = hamtaAktivtVapen();
+    return v ? (v.bonus || 0) : 0;
+  }
+
+  function arObevapnad() {
+    return !hamtaAktivtVapen();
+  }
+
+  function hamtaSkyddBonus() {
+    if (!karaktar) return 0;
+    let maxBonus = 0;
+    karaktar.inventarie.forEach(item => {
+      const m = item.match(/\+(\d+)\s*skydd/i);
+      if (m) maxBonus = Math.max(maxBonus, parseInt(m[1], 10));
+    });
+    return maxBonus;
+  }
+
+  function harRustning() {
+    return hamtaSkyddBonus() > 0;
+  }
+
+  function arVidLiv() { return karaktar && karaktar.stats.KP > 0; }
+
+  function kpProcent() {
+    if (!karaktar) return 100;
+    return Math.max(0, Math.min(100, (karaktar.stats.KP / karaktar.stats.KP_MAX) * 100));
+  }
+
+  function sparaKaraktar() {
+    if (karaktar) localStorage.setItem(STORAGE_KEY, JSON.stringify(karaktar));
+  }
+
+  function sattKaraktar(k) {
+    karaktar = migreraKaraktar(JSON.parse(JSON.stringify(k)));
+    sparaKaraktar();
+    return karaktar;
+  }
+
+  function laddaKaraktar() {
+    try {
+      const s = localStorage.getItem(STORAGE_KEY);
+      if (s) {
+        karaktar = migreraKaraktar(JSON.parse(s));
+        return karaktar;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function rensaKaraktar() {
+    karaktar = null;
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(STATE_KEY);
+  }
+
+  return {
+    STORAGE_KEY, STATE_KEY, MAX_SILVER, MAX_VAPEN, MAX_RANSEL,
+    laddaBokData, skapaKaraktar, hamtaKaraktar,
+    klassificeraForemal, hamtaUtrustningUppdelad,
+    uppdateraStat, atProviant, drickVyrkForSkarpa, anvandForemal, valjAktivtVapen,
+    laggTillForemal, taBortForemal,
+    laggTillKronikemarke, beskrivKronikemarke,
+    laggTillLedtrad, sparaEgnaAnteckningar,
+    strykMinne, aktivaMinnen, harMinne,
+    harFardighet, harForemal, harKronikemarke,
+    utforGudaAkallan, applicera, hamtaSlagBonus,
+    hamtaAktivtVapen, hamtaVapenBonus, arObevapnad, hamtaSkyddBonus, harRustning,
+    arVidLiv, kpProcent,
+    sparaKaraktar, sattKaraktar, laddaKaraktar, rensaKaraktar
+  };
+
+})();
