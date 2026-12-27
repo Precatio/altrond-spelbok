@@ -783,8 +783,8 @@
       },
       "val": [
         {
-          "text": "Stöt bort vattnet ur ögonen och stappla fram mot Slussvars södra dammport i skymningen",
-          "goto": 133
+          "text": "Stöt bort vattnet ur ögonen och stappla fram mot Övre Kvarndalen och timmerbyn Vattunäs i skymningen",
+          "goto": 271
         }
       ],
       "kartpunkt": "slussvar"
@@ -3502,8 +3502,8 @@
       "text": "Bolk lyfter undan en lös, halvt murad skifferplatta i valvets norra vägg och blottar en låg, torr inspektionsgång huggen rakt genom klippan. ”Gå fyrahundra steg rakt fram tills du känner lukten av nymalet mjöl och vått trä”, brummar han. ”Där mynnar gången rakt ovanför Slussvars södra damm, förbi de värsta lerbrinkarna. Gå varsamt, ytfolk — och glöm inte hur marken känns under sulorna.”\n\nDu kryper in i den svala stengången. Tio minuter senare öppnar sig ett lågt busksnår mot det grå eftermiddagsljuset, och rakt framför dig breder kvarnstaden **Slussvar** ut sig i dalgången.",
       "val": [
         {
-          "text": "Kliv ut ur busksnåret och närma dig Slussvars södra infart i skymningen",
-          "goto": 133
+          "text": "Kliv ut ur busksnåret och närma dig Övre Kvarndalen och Vattunäss södra infart i skymningen",
+          "goto": 271
         }
       ]
     },
@@ -3719,8 +3719,8 @@
       "text": "Du slår ifrån hårt med höger stövel i bjälkens ytterkant, flyger ett kort, hisnande ögonblick genom det kalla stänket och landar rullande och oskadd på de våta brädorna på norra sidan. Flottarpojken där nere tappar hakan och ger ifrån sig ett beundrande visslande genom dimman.\n\nUtan att förlora en enda minut reser du dig, borstar av kappan och skyndar vidare den sista korta sträckan in mot Slussvars yttre dammport.",
       "val": [
         {
-          "text": "Fortsätt fram till infarten till kvarnstaden Slussvar",
-          "goto": 133
+          "text": "Fortsätt fram till infarten till kvarnstaden Övre Kvarndalen och Vattunäs",
+          "goto": 271
         }
       ]
     },
@@ -3738,8 +3738,8 @@
       },
       "val": [
         {
-          "text": "Skaka vattnet ur kappan och gå vidare in mot Slussvars yttre tullport",
-          "goto": 133
+          "text": "Skaka vattnet ur kappan och gå vidare in mot Övre Kvarndalen och Vattunäss yttre tullport",
+          "goto": 271
         }
       ]
     },
@@ -3802,8 +3802,8 @@
       "text": "När du kliver av flotten på norra sidan breder **Slussvar** ut sig i all sin mörka, knarrande storhet framför dig. Det är en stad byggd mer på vatten än på jord: trettiotvå tjärsvärtade vattenkvarnar klättrar på väldiga ekpålar över flodkröken, sammanbundna av höga, gungande korgbroar, trånga timmermagasin och spända linbanor där mjölsäckar hänger stilla i dimman.\n\nLyktor tänds i fönstren ett efter ett, och från stadens yttersta gränsbrygga i norr anar du redan den mörka silhuetten av bergen som leder upp mot Skarntal.",
       "val": [
         {
-          "text": "Gå fram mot infarten till Slussvar i det tätnande skymningsdiset",
-          "goto": 133
+          "text": "Gå fram mot infarten till Övre Kvarndalen och Vattunäs i det tätnande skymningsdiset",
+          "goto": 271
         }
       ]
     },
@@ -3811,7 +3811,7 @@
       "id": 133,
       "titel": "Infarten till Slussvar i skymningen",
       "plats": "Nedrynn · Slussvars södra dammport",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Skymningen har sjunkit tungt över **Slussvar**. Framför dig reser sig stadens yttre dammvall av tjärat ektimmer och våta granitblock. Trettiotvå stora vattenhjul knarrar och stönar i det tätnande diset — hälften av dem snurrar baklänges i den vända strömmen, medan andra låsts med grova järnkilar av skrämda mjölnare.\n\nStora stenbron in mot stadskärnan är spärrad av en nedfälld ekbom och fyra nedrynniska kvarnvakter i tjocka regnkappor med tända facklor. De släpper bara in kända mjölnare och folk med giltiga gränspapper; ryktet om de främmande plåtklädda männen vid Vattubågen har redan nått staden och gjort vakterna stickiga som getingar.\n\nMen Slussvar är en stad byggd på rännor, pålar och vatten. För den som bär rätt märke eller har stadiga fötter finns fyra sätt in mot de inre korgbroarna: visa gränsspejaren Siras märke eller tullbrevet vid bommen, betala två silvermynt vid den mindre kvarnluckan, smyga ned under tredje vattenhjulet via Oves eller smugglarnas kanalväg, eller balansera över den våta, skakande timmerrännan ovanför det södra bräddavloppet.",
       "val": [
@@ -3876,7 +3876,7 @@
       "id": 134,
       "titel": "Slussvars korgbroar i skymningen",
       "plats": "Nedrynn · Slussvars kvarnö",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Du står inne på **Slussvars** centrala kvarnö, där smala spångar av flätad pil och tjärad furu spänner mellan dånande vattenhjul och höga mjölmagasin. Luften luktar fuktigt mjöldamm, våt granbark och sur torvrök.\n\nStadens invånare rör sig skyndsamt mellan portarna med neddragna huvor. Långt ute vid norra kanten, bortom tullmuren och de tre långa korgbroarna, vet du att **Gundir av Kalskar** väntar vid gryningsbryggan. Men vägen dit ut är inte fri: redan nu skymtar du lyktor från både nervösa kvarnvakter och tysta, grå figurer som smugit in i staden före dig för att skära av alla bryggor mot norr.\n\nInnan du gör din sista rusning ut mot gryningsbryggan har du ännu tid att söka vänner, vapen eller en dold väg genom staden:\nVid **västra kvarnhjulet** håller slussvakten **Tarek** — örtkokaren Linas bror — vakt vid sin lyktbod. På **Kvarngillets torg** brinner ännu ljusen i smedjeboden och mjölnarnas förråd. I gränden bakom torget står **Tullhusets** bakfönster på glänt med nycklar och papper om norra gränsen. Och nere över kanalen lyser de rökiga rutorna i värdshuset **Vattenhjulet**, där sjöfolk och spejare byter nyheter i dunklet.",
       "val": [
@@ -3909,6 +3909,20 @@
           "goto": 151
         },
         {
+          "text": "Sök dig ned genom järnporten under stadens äldsta stenkvarn till Gamla Malmvalvet, där en stenlyssnare av Grudvar vakar",
+          "krav": {
+            "ej_besokt": 316
+          },
+          "goto": 316
+        },
+        {
+          "text": "Gå in under det stora spannmålsmagasinet på fjärde holmen, där vägfarare slagit läger kring varma vedkorgar (sista måltid & vila)",
+          "krav": {
+            "ej_besokt": 325
+          },
+          "goto": 325
+        },
+        {
           "text": "Rör dig direkt norrut mot tullmuren och de tre korgbroarna ut till gryningsbryggan",
           "goto": 156
         }
@@ -3918,7 +3932,7 @@
       "id": 135,
       "titel": "Genom hjulhuset i mörkret",
       "plats": "Nedrynn · Under tredje vattenhjulet",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Precis när det tunga vattenhjulet ger ifrån sig ett långdraget gnissel och stannar två sekunder i den bakvända strömmen, glider du tyst mellan de tjärade ekarna in på stenavsatsen innanför hjulhuset. Kallt vatten droppar från paddlarna rakt ned i nacken, men vakterna uppe på bron hör ingenting.\n\nI ett torrt hörn bredvid smörjtunnan hittar du en kvarglömd mjölnarkappa med ett blankt silvermynt i fickan innan du trycker upp den olåsta luckan och kliver ljudlöst ut på Slussvars centrala korgbroar.",
       "effekter": {
@@ -3937,7 +3951,7 @@
       "id": 136,
       "titel": "Halka i kvarndammen",
       "plats": "Nedrynn · Södra kvarnkanalen",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Foten slinter mot den slemmiga ekbrädan, och du faller tungt ned i den iskalla kvarnkanalen. Det bakvända suget drar dig två alnar mot vattenhjulets tunga träskovlar innan du får tag i en järnring i kajväggen och med brännande armar häver dig upp på närmaste spång.\n\nEn kvarndräng ropar misstänksamt bortifrån bron, men du dyker snabbt in i dimman mellan två höga mjölmagasin och skakar av dig honom. Kroppen värker av slaget mot stenen, men du är inne i Slussvar.",
       "effekter": {
@@ -3956,7 +3970,7 @@
       "id": 137,
       "titel": "Slussvakten vid västra kvarnhjulet",
       "plats": "Nedrynn · Västra kvarnhjulet i Slussvar",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Längst ute på den västra pirarmen skakar en liten vaktkur av tjärat furutimmer i takt med det tunga, knarrande vattenhjulet nedanför. Genom den immiga rutan lyser en varm tranlampa.\n\nNär du knackar öppnar **Tarek** — en bredaxlad, trött man i fyrtioårsåldern med mjöldamm i skägget och samma skarpa, vaksamma ögon som örtkokaren Lina i Umbryt. Han håller en tung järnnyckel i höger hand och ser misstänksamt på din våta reskappa.\n\n”Slussen är stängd för natten”, säger han strävt. ”Och om du hör till de där tysta krigarna som snokat kring kajen i eftermiddag kan du vända med detsamma. Vad vill du mig?”",
       "val": [
@@ -4004,7 +4018,7 @@
       "id": 138,
       "titel": "Linas brev och Tareks tack",
       "plats": "Nedrynn · Tareks kvarnloft",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Så snart Tarek ser det röda vaxsigillet och sin systers prydliga handstil på kuvertet sjunker axlarna en hel tum. Han drar in dig i värmen, låser dörren bakom er och bryter brevet med skälvande, valkiga fingrar. När han läst färdigt och ser den lilla påsen torkade örter Lina stuckit in i kuvertet mot dotterns hösthosta, blinkar han hastigt bort fukten ur ögonvrån.\n\n”Du bar det här hela vägen från Umbryt genom allt som hänt i dag?” säger han lågt och skakar sakta på huvudet. ”Min syster har alltid känt igen ärligt folk. Sätt dig vid spisen — jag har varm kornvälling och en hel kaka rågbröd i skåpet.”\n\nMedan du får tillbaka värmen och styrkan i kroppen drar Tarek ned en tung, blanksliten järnnyckel från spiken över eldstaden och lägger den i din hand.\n\n”Lyssna nu”, viskar han. ”De där bläckfingrade främlingarna och deras grå knektar har redan spärrat stora korgbron ut mot norra udden där bergsmannen från Skarntal väntar. Men uppe under takåsen på fjärde magasinet löper **mjölnarnas gamla loftbro** — en täckt linbana och spång fem famnar över vattnet som mynnar rätt ut bakom den yttersta bryggan. Med min nyckel kommer du förbi hela deras fälla utan att de ens ser en skymt av dig.”",
       "effekter": {
@@ -4037,7 +4051,7 @@
       "id": 139,
       "titel": "Loftnyckeln vid västra hjulet",
       "plats": "Nedrynn · Västra kvarnhjulet i Slussvar",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Tarek väger dina ord — eller mynten — länge under det svaga lyktskenet. Till slut spottar han torrt i kolhinken och tar ned en blanksliten järnnyckel från väggen.\n\n”Jag vill inte ha de där grå spökena kvar i vår stad en timme längre än nödvändigt”, grymtar han. ”Om det du bär får dem att ge sig av norrut så må det vara hänt. Nyckeln här öppnar dörren till fjärde magasinets takloft. Där uppe går en smal, gammal **loftbro** rakt över kvarnhjulen ut mot den yttersta bryggan där mannen i den skiffergrå kappan står. Tappa inte fotfästet däruppe — brädorna är femtio år gamla.”",
       "effekter": {
@@ -4059,7 +4073,7 @@
       "id": 141,
       "titel": "En stängd dörr i skymningen",
       "plats": "Nedrynn · Västra kvarnhjulet i Slussvar",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Tarek skakar bestämt på huvudet och lägger handen på dörrkarmen. ”Jag har en sjuk flicka i rummet innanför och tänker inte blanda mig i Umbryts affärer eller främmande krigare. Gå din väg, främling, och låt mitt kvarnhjul vara i fred.”\n\nDörren slår igen med ett tungt regelskrap. Du får finna din egen väg ut till gryningsbryggan.",
       "val": [
@@ -4073,7 +4087,7 @@
       "id": 142,
       "titel": "Kvarngillets torg och smedjebod",
       "plats": "Nedrynn · Kvarngillets torg",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "På **Kvarngillets torg**, som vilar på väldiga ekbjälkar rakt över huvudkanalen, håller bodarna redan på att bomma igen för natten. En ensam korgmakare packar ihop sina varor i hast, och vid smedjeboden i hörnet slår en ung, senig smedslärling undan glöden under sin lilla fältässja.\n\n”Sista chansen före mörkningen!” ropar hon när hon ser din slitna reskappa. ”Här finns en tung **nedrynnisk båtyxa** med nyekat skaft, en tjock, vaxad och järnförstärkt **kvarnkappa** som tar emot både kyla och svärdshugg, samt färskt rågbröd och rökt ål till färdkost. Betala i rent silver — papper duger inte i kväll.”\n\nBorta vid torgbrunnen står samtidigt två äldre mjölnare och viskar ivrigt om den tystlåtne mannen i skiffergrå kappa som väntat på yttersta korgbron sedan i förrgår.",
       "val": [
@@ -4133,7 +4147,7 @@
       "id": 143,
       "titel": "Handeln vid fältässjan",
       "plats": "Nedrynn · Kvarngillets torg",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Smedslärlingen väger silvret i sin sotiga näve, nickar nöjt och räcker över varan. ”Gå inte ut över stora korgbron ensam efter skymningen”, tillägger hon lågt medan hon skjuter igen träluckorna. ”Två av mina kusiner såg grå, ansiktslösa knektar gömma sig bakom mjölbåsen på norra udden för en kvart sedan.”",
       "val": [
@@ -4154,7 +4168,7 @@
       "id": 144,
       "titel": "Mjölnarna vid torgbrunnen",
       "plats": "Nedrynn · Kvarngillets torg",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "De två gamla mjölnarna tystnar först när du närmar dig brunnskanten, men när du frågar lugnt om bergsmannen vid den yttersta bryggan lutar den äldre sig närmare.\n\n”Han säger att han heter **Gundir**, från Malgurds västschakt i Skarntal”, mumlar mjölnaren. ”Han har stått där ute i två dygn, äter bara hårt havrebröd ur egen ficka och rörde inte en min ens när kvarnhjulen började gå baklänges. En ärlig karl — men säg honom att han får se upp. De grå männen som kom in över bron nyss frågade efter honom, och vid fjärde hjulet har en svag stock redan knäckts.”\n\nDu nickar tacksamt och lägger på minnet var fällorna väntar ute vid norra udden.",
       "val": [
@@ -4168,7 +4182,7 @@
       "id": 146,
       "titel": "Bakfönstret vid Slussvars tullhus",
       "plats": "Nedrynn · Tullhusgränden",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Bakom det höga, tjärade **Tullhuset** löper en smal, mörk lastbrygga direkt över det skummande vattnet. En halv våning upp står ett blyinfattat kontorsfönster på glänt för att vädra ut lampoljeröken; inifrån hörs bara knarret av en enda trött skrivares stol och rasslet av papper.\n\nOm det finns några underrättelser om vägen norrut mot Skarntal — eller ett officiellt gränspass som låter både dig och Gundir passera Nedrynns tullar obehindrat — ligger det i det rummet. En stadig klättrare kan ta sig upp längs stupröret och smyga in vid skrivbordet medan skrivaren hämtar ny ved i förstugan, eller också kan du gå runt till huvuddörren och försöka bluffa dig till papperen.",
       "val": [
@@ -4203,7 +4217,7 @@
       "id": 147,
       "titel": "De förseglade gränsrullarna",
       "plats": "Nedrynn · Tullhusets skrivkammare",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Inne i den trånga skrivkammaren luktar det vax, fuktigt pergament och kall aska. På ekpulpeten ligger stadens norra gränsliggare uppslagen — och det du läser där får nackhåren att resa sig.\n\n> *Tredje natten i andra höstmånaden: Två ridande budbärare med svart vaxsigill från Altrum passerade söderut vid midnatt. Båda saknas på återvägen mot Skarntals bergspass. Vid skymningen i dag anmäldes fyra främmande krigare i ärgad brons norr om kvarnbron.*\n\nBredvid liggaren ligger ett färdigstämplat **Skarntalskt vägpass** (utfärdat åt två handelsresande mot Malgurd) samt en liten kassa med två blanka silvermynt som du kan sticka i fickan. Just när du fäller igen liggaren hörs tunga stövelsteg och skarpa vaktrop i trappan utanför dörren!",
       "effekter": {
@@ -4248,7 +4262,7 @@
       "id": 148,
       "titel": "Undan över lastbryggorna",
       "plats": "Nedrynn · Gränden bakom Tullhuset",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Mjölsäckarna tar emot fallet med en dov duns och ett litet vitt moln som genast slukas av skymningsdimman. Uppe från fönstret hörs arga rop, men du är redan borta kring nästa magasinshörn med det skarntalska vägpasset tryggt innanför rocken — ett dokument som kommer att bli guld värt för Gundir i **Bok II**.",
       "val": [
@@ -4266,7 +4280,7 @@
       "id": 149,
       "titel": "Knarket på fönsterblecket",
       "plats": "Nedrynn · Tullhusgränden",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "En rostig järnklamma ger vika under ditt knä med ett gällt, metalliskt skri. Du glider ned mot lastbryggan med ett hårt skrap över revbenen — och i samma sekund slås sidodörren upp av två arga tullvakter med tända lyktor och kortpåkar.",
       "effekter": {
@@ -4285,7 +4299,7 @@
       "id": 150,
       "titel": "Tullvakternas påkar",
       "plats": "Nedrynn · Tullhusets lastbrygga",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "”Tjuv vid tullhuset!” ryter den främste vakten och svingar sin järnskodda påk mot din axel medan hans kamrat försöker stänga gränden mot torget. Du måste slå ned motståndet — eller kasta dig förbi dem ut över spångarna innan hela kvarngardet vaknar.",
       "val": [
@@ -4310,7 +4324,7 @@
       "id": 151,
       "titel": "Värdshuset Vattenhjulet",
       "plats": "Nedrynn · Värdshuset Vattenhjulet",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Värdshuset **Vattenhjulet** vilar på tjocka, svarta ekpålar rakt över en skummande kvarnränna, så att hela golvet skälver svagt för varje slag från hjulet under plankorna. Luften där inne är tjock av bränt korn, blöt vadmal och rå lök.\n\nVid ett bord nära härden sitter en gammal nedrynnisk båtbyggare med grå skäggfläta och ritar båtskrov i utspillt öl med pekfingret. Och i det skuggigaste hörnet nära dörren sitter en mager, tystlåten man i torr grå huva. Han har ett oöppnat stop framför sig, och hans smala blick granskar varenda människa som kliver in genom porten — särskilt deras bälten och ränslar. När hans ögon glider över din oljade lädertub spänns senorna på hans hand kring bordskanten.\n\nEn av Bläckskrivarens mänskliga spejare sitter redan här inne i Slussvar — och om han hinner smita ut före dig kommer de Namnlösa ute på norra udden att veta exakt när du närmar dig bryggan.",
       "val": [
@@ -4342,7 +4356,7 @@
       "id": 152,
       "titel": "Spionens erkännande",
       "plats": "Nedrynn · Värdshuset Vattenhjulet",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Du går rakt fram till hörnbordet, lutar dig ned så nära att ingen annan i salen hör och lägger ena handen stadigt ovanpå mannens handled innan han når dolkskaftet.\n\n”Sitt stilla”, viskar du iskallt. ”Hela salen är full av nedrynniska mjölnare som redan är rädda för främmande knektar. Skriker jag högt att du hjälper plåtgubbarna vid Vattubågen kommer du inte ut härifrån med hela ben. Var står de?”\n\nMannen bleknar under huvan. Svetten pärlar på hans överläpp. ”På stora korgbron!” väser han snabbt. ”Två grå spjutbärare bakom mjölbåset vid brons mitt — och skrivaren själv vid fästet på norra sidan! Släpp mig — jag fick bara tre silvermynt av honom i morse, jag svär!”\n\nDu drar åt dig hans lilla börs med de tre silvermynten samt en liten flaska vyrk som han fått som förskott, och trycker ned honom på bänken med en sträng blick innan du försvinner ut genom bakdörren i skymningen.",
       "effekter": {
@@ -4373,7 +4387,7 @@
       "id": 153,
       "titel": "Knivslagsmål i dunklet",
       "plats": "Nedrynn · Bakgården vid Vattenhjulet",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Spionen kastar omkull sitt tennstop rakt mot ditt ansikte, sliter fram en smal, svart dolk och backar ut genom bakdörren på den mörka lastbryggan ovanför det dånande vattenhjulet! Du följer efter ut i regnet innan han hinner slå larm — och där vänder han sig om med blottade tänder och hugger.",
       "val": [
@@ -4398,7 +4412,7 @@
       "id": 154,
       "titel": "Båtbyggaren vid härden",
       "plats": "Nedrynn · Värdshuset Vattenhjulet",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Du vänder ryggen åt hörnbordet och slår dig ned hos den gamle båtbyggaren. För två silvermynt bär värden fram varm ålsoppa och grovt bröd som sprider god styrka i kroppen.\n\nBåtbyggaren lutar sig fram och viskar lågt: ”Om du tänker ta dig över till norra gryningsbryggan i kväll utan att gå över stora korgbron, titta på de två yttersta vattenhjulen nedanför tullmuren. Deras skovlar sitter så tätt att en vig människa kan hoppa rakt över hjulryggen till bryggans norra påle när strömmen stannar.”\n\nMedan du äter märker du i ögonvrån att mannen i den grå huvan tyst glidit ut genom dörren i skymningen — fienden ute på bron lär snart vara förvarnad.",
       "val": [
@@ -4427,7 +4441,7 @@
       "id": 155,
       "titel": "Spionens börs och tystnad",
       "plats": "Nedrynn · Bakgården vid Vattenhjulet",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Spionen sjunker flämtande ihop mot vedstapeln med dolken slagen ur handen och svär skakande att hålla tyst tills morgonen. I hans bältespung finner du tre silvermynt och en liten lapp med hastigt nedklottrade order från Bläckskrivaren: *Stora korgbron spärrad. Invänta bäraren vid norra fästet.*\n\nDu lämnar honom bakom vedstapeln och ger dig ut mot den sista etappen.",
       "effekter": {
@@ -4450,7 +4464,7 @@
       "id": 156,
       "titel": "Tullmuren och de tre vägarna ut",
       "plats": "Nedrynn · Slussvars norra tullmur",
-      "tid": "Den femte kvällen i andra höstmånaden · Sen skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Sen skymning",
       "kartpunkt": "slussvar",
       "text": "Nu återstår bara ett enda hinder mellan dig och den yttersta gryningsbryggan där **Gundir av Kalskar** väntar i sin skiffergrå kappa.\n\nFramför dig reser sig Slussvars norra tullmur, genombruten av kanaler, skummande hjulgravar och tre smala överfarter ut mot den dimhöljda norra udden:\n\nRakt fram gungar den breda, flätade **stora korgbron** i skymningsvinden. Halvvägs ut över det svarta vattnet skymtar två orörliga, grå silhuetter bakom mjölbåset — och vid brons norra fäste brinner en ensam, blek lykta intill en kutryggig skugga i våt kappa: **Bläckskrivaren** gör ett sista förtvivlat försök att stoppa kartrullen innan den lämnar människornas riken.\n\nTill vänster reser sig det höga, mörka fjärde magasinet, där **Tareks dolda loftbro** löper fem famnar över taken för den som bär hans järnnyckel. Till höger vrider sig de två jättelika **yttersta vattenhjulen** långsamt och tungt i den bakvända strömmen — en halsbrytande väg för den som vågar hoppa från skovel till skovel rakt ut mot bryggan. Och längst nere vid vattenbrynet driver täta dimsjok över de låga, hala timmerstockarna där bara turen på Slumptabellen avgör vem som ser dig.",
       "val": [
@@ -4514,13 +4528,13 @@
       "id": 157,
       "titel": "Högt över vattenhjulen",
       "plats": "Nedrynn · Mjölnarnas loftbro i Slussvar",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Tareks blankslitna järnnyckel glider in i magasinets tunga portlås utan ett gnissel. Du klättrar snabbt uppför tre dammiga trätrappor mellan staplade mjölsäckar tills du står uppe på det smala, täckta takloftet fem famnar över det svarta flodvattnet.\n\nGenom smala glipor mellan brädorna skymtar du stora korgbron långt under dina fötter — och ser Bläckskrivarens ensamma lykta och hans två orörliga bronskrigare vakta en tom väg medan du kliver ljudlöst rakt över deras huvuden.\n\nTvå minuter senare sänker du dig ned för stegen bakom det yttersta torkhuset och kliver rakt ut på **Slussvars yttersta brygga**, med hela ditt försprång och all din kraft i behåll.",
       "val": [
         {
           "text": "Gå fram över ekplankorna mot den skiffergrå främlingen som väntar vid bryggans spets",
-          "goto": 28
+          "goto": 334
         }
       ]
     },
@@ -4528,13 +4542,13 @@
       "id": 158,
       "titel": "Språnget över skovlarna",
       "plats": "Nedrynn · Yttersta vattenhjulen i Slussvar",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Du väntar tills det första väldiga ekhjulet sackar in i en motvirvel, tar tre snabba kliv längs den våta muren och kastar dig rakt ut på den breda, tjärade skovelryggen.\n\nHjulet kränger under din tyngd med ett djupt stön. Innan det hinner vrida sig ned i djupet sätter du av i ett andra, svindlande språng genom forsröken rakt över till det andra hjulet — och därifrån ut på de blöta ekplankorna vid norra bryggfästet.\n\nPå stora korgbron trettio steg bort rycker Bläckskrivaren till och ropar ett förtvivlat kommando, men mellan er ligger en bred kanal av virvlande vatten. Du ler kort i regnet och fortsätter fram mot den ensamma gestalten vid gryningsbryggans yttersta påle.",
       "val": [
         {
           "text": "Kliv ut på den yttersta korgbron och möt Gundir av Kalskar",
-          "goto": 28
+          "goto": 334
         }
       ]
     },
@@ -4542,7 +4556,7 @@
       "id": 159,
       "titel": "Fallet vid hjulgraven",
       "plats": "Nedrynn · Hjulgraven vid norra udden",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Andra språnget blir en halv fot för kort. Stöveln slinter på det gröna, hala träet och du slår hårt med bröstkorgen mot kanten av den yttersta pålbryggan innan du lyckas häva dig upp på de våta plankorna, hostande och genomblöt (−2 KP).\n\nPlasket och skrapet hörs ända upp till stora korgbron — och sekunder senare kliver en av Timravars grå krigare ned på bryggfästet för att skära av din väg mot Gundir!",
       "effekter": {
@@ -4561,7 +4575,7 @@
       "id": 160,
       "titel": "Sista svärdshugget före bryggan",
       "plats": "Nedrynn · Norra bryggfästet",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "En hög, tyst gestalt ur **Timravar** spärrar hela bredden på den våta träspången. Dess ärgade bronsbrynja glänser matt i skenet från kvarnlyktorna, och på bröstplåten hänger en ny, kolsvart bläckremsa som fladdrar i skymningsvinden: *Stoppa bäraren före gryningsbryggan.*\n\nBakom krigaren, knappt femtio steg ut i dimman, ser du redan en bredaxlad man i skiffergrå kappa vända huvudet mot larmet. Du är en enda strid från målet.",
       "val": [
@@ -4575,7 +4589,7 @@
             "motstandare_kampstyrka": 8,
             "motstandare_kp": 14,
             "motstandare_skada": 3,
-            "seger_goto": 28,
+            "seger_goto": 334,
             "flykt_goto": 27,
             "flykt_KP_kostnad": 3
           }
@@ -4586,7 +4600,7 @@
       "id": 161,
       "titel": "Uppgörelsen på stora korgbron",
       "plats": "Nedrynn · Stora korgbron i Slussvar",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Korgbron gungar tungt under dina stövlar när du går rakt ut i skymningsdimman. Två grå krigare kliver fram bakom det tomma mjölbåset med sänkta spjut — och bakom dem träder den magre, kutryggige mannen med kolsvarta fingrar fram i skenet från sin ensamma lykta.\n\nPå nära håll ser han fruktansvärt sliten ut. Kappan hänger våt över hans smala axlar, ögonen är djupa, rödkantade hålor efter för mycket vyrk, och bläck har torkat i mörka ränder längs kinden.\n\n”Du kom ändå fram”, viskar han andfått medan korgbrons rep knarrar i vinden. ”Förbi portarna. Förbi Vattubågen. Och om fem minuter lämnar du rullen till bergsmannen där borta, så att hela det gamla maskineriet fortsätter mala ännu ett årtusende.”\n\nHan höjer sin darrande hand för att ge sina grå krigare tecken till anfall — men du ser hur osäkert han håller om sin vyrkflaska.",
       "val": [
@@ -4623,7 +4637,7 @@
       "id": 162,
       "titel": "Varens sista bläck",
       "plats": "Nedrynn · Stora korgbron i Slussvar",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "”Om kartan aldrig når Altrim”, säger du lugnt i vinden, ”då får du inte tillbaka din dotters ansikte, **Varen**. Då glömmer du hennes röst också. Och hennes skratt i trappan. Mästaren i norr lovar dig inte helande — han lovar dig bara en tystnad så tom att inte ens sorgen blir kvar.”\n\nTystnaden på bron blir så djup att man bara hör vattnet långt under flätverket.\n\nVaren stirrar på dig länge. Sedan sjunker hans axlar samman, och hans bläcksvarta hand faller tungt ned mot sidan. Den lilla mässingsflaskan med vyrk glider ur hans fingrar, slår mot brädorna och rullar rätt ut över kanten ned i den svarta floden.\n\n”Lira…” viskar han knappt hörbart.\n\nLångsamt böjer han sig fram och sliter loss de två färska pappersremsorna från bröstplåtarna på sina egna krigare. I samma sekund som bläcket skiljs från bronsen sjunker spjutspetsarna, och de två grå gestalterna av **Timravar** stiger åt sidan och står helt stilla i regnet som gamla statyer utan herre.\n\n”Gå”, säger Varen med bruten, äntligen mänsklig röst och viker själv undan mot broräcket. ”Bär den till Skarntal. Och om någon i norr frågar efter mig — säg att jag har slutat skriva.”",
       "effekter": {
@@ -4638,7 +4652,7 @@
       "val": [
         {
           "text": "Gå förbi den böjde skrivaren och kliv ut på Slussvars yttersta brygga",
-          "goto": 28
+          "goto": 334
         }
       ]
     },
@@ -4646,13 +4660,13 @@
       "id": 163,
       "titel": "Mörker över korgbron",
       "plats": "Nedrynn · Stora korgbron i Slussvar",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "På din viskade åkallan reser sig floddimman på ett enda hjärtslag som en ogenomtränglig, iskall vägg rätt upp genom korgbrons flätverk. Bläckskrivarens lykta slocknar med ett väsande. Du hör honom ropa förvirrat i blindheten och de grå krigarnas spjut slå mot tomma räcken medan du glider ljudlöst rakt förbi dem ut mot den yttersta bryggan — men kylan i dina egna fingrar dröjer kvar längre än någonsin.",
       "val": [
         {
           "text": "Fortsätt ut i skymningen fram till Gundir av Kalskar",
-          "goto": 28
+          "goto": 334
         }
       ]
     },
@@ -4660,13 +4674,13 @@
       "id": 164,
       "titel": "Tyst över timmerstockarna",
       "plats": "Nedrynn · Norra bryggkanten i Slussvar",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "Med kattlika steg glider du över de tjärade timmerstockarna i vattenbrynet medan skymningsdimman sveper tätt som en grå filt kring knäna. Uppe på stora korgbron skymtar Bläckskrivarens lykta utan att vända sig nedåt. Sekunder senare häver du dig tyst upp på yttersta gryningsbryggan, torr och oskadd.",
       "val": [
         {
           "text": "Gå fram mot den bredaxlade främlingen i skiffergrå kappa",
-          "goto": 28
+          "goto": 334
         }
       ]
     },
@@ -4674,7 +4688,7 @@
       "id": 165,
       "titel": "Kall landstigning vid bryggan",
       "plats": "Nedrynn · Norra bryggkanten i Slussvar",
-      "tid": "Den femte kvällen i andra höstmånaden · Skymning",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "slussvar",
       "text": "En tung svallvåg från kvarnhjulen slår upp över stockarna och sköljer iskallt vatten upp till knäna, men du griper tag i en förtöjningsring och drar dig tyst upp bakom bryggans yttersta påle innan spejarna på bron hinner märka dig.",
       "effekter": {
@@ -4685,7 +4699,7 @@
       "val": [
         {
           "text": "Kliv upp på gryningsbryggan och möt Gundir av Kalskar",
-          "goto": 28
+          "goto": 334
         }
       ]
     },
@@ -7388,6 +7402,2142 @@
         {
           "text": "Dra upp huvan mot den tjutande vinden och kämpa dig ut på södra klyftkrönet",
           "goto": 255
+        }
+      ]
+    },
+    {
+      "id": 271,
+      "titel": "Övre Kvarndalen och Vattunäs",
+      "plats": "Nedrynn · Södra infarten till Vattunäs",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Bortom Vattubågens dånande klyfta vidgar sig dalgången långsamt till ett bistert, dimhöljt bergslandskap av branta skifferslänter, mörka granar och strida bäckar som störtar ned från Trimfjälls utlöpare. Höstregnet har här uppe övergått i ett tunt, drivande **snöglopp** som fäster likt våt aska i kappans veck och får björkstammarna att glänsa som blött bly.\n\nLängre ned längs den skummande älvkröken ligger **Vattunäs** — en liten, tjärdoftande timmerflottar- och sågverksby vars branta spåntak klamrar sig fast vid klipphyllorna under en hög, snöpudrad bergstopp. I vanliga fall borde byn ljuda av ramsågar, oxvagnar och flottarnas rop, men i dag driver bara en enda tunn rökstrimma ur sågmästarens skorsten. Mer än hälften av stugorna står med tillbommade fönsterluckor efter gårdagens fjortonde sättning och ryktena om de ansiktslösa krigarna vid Vattubågen.\n\nÄnnu återstår en halv dags tung färd över Kvarnåsen och det gamla skifferbrottet innan du kan skymta Slussvars trettiotvå kvarnar. Vattunäs är din sista chans att skaffa utrustning, hämta andan eller höra nytt om vägen norrut.",
+      "val": [
+        {
+          "text": "Gå ned på den snöslaskiga bygatan i Vattunäs och se dig omkring innan du fortsätter upp mot Kvarnåsen",
+          "goto": 272
+        }
+      ]
+    },
+    {
+      "id": 272,
+      "titel": "Bygatan i Vattunäs",
+      "plats": "Nedrynn · Vattunäs torg",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Den smala bygatan i **Vattunäs** ligger kusligt tyst under det fallande snögloppet. Bara dånet från forsen nedanför och en knarrande järnskylt som gungar i vinden bryter stillheten.\n\nTre platser pockar på din uppmärksamhet innan bergsstigen bär uppåt igen. Nere vid forsen skriker en ensam man i läderförkläde medan våta granstockar kilat fast i **timmerrännan** vid sågverket. Längre in mot klippväggen skymtar ett lågt, uråldrigt **klippkapell** inhugget i graniten, där en blodig handflata lämnat ett mörkt avtryck på den våta dörrposten. Och borta vid den övre, övergivna **smeds- och flottarbryggan** rör sig tre låga, grå skuggor tyst mellan de tomma stugorna.\n\nNorra bergsstigen upp mot Kvarnåsen börjar strax bortom det sista båtskjulet.",
+      "val": [
+        {
+          "text": "Gå ned till sågverket och tala med sågmästaren vid den blockerade timmerrännan",
+          "krav": {
+            "ej_besokt": 273
+          },
+          "goto": 273
+        },
+        {
+          "text": "Närma dig det uråldriga klippkapellet i bergväggen och undersök blodspåret vid porten",
+          "krav": {
+            "ej_besokt": 277
+          },
+          "goto": 277
+        },
+        {
+          "text": "Gå upp längs den tysta gatan mot den övergivna flottarbryggan och de grå skuggorna i snön",
+          "krav": {
+            "ej_besokt": 281
+          },
+          "goto": 281
+        },
+        {
+          "text": "Lämna Vattunäs bakom dig och påbörja klättringen uppför dimskogen mot Kvarnåsen",
+          "goto": 285
+        }
+      ]
+    },
+    {
+      "id": 273,
+      "titel": "Sågmästare Halvards timmerbröt",
+      "plats": "Nedrynn · Vattunäs sågverk",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Nere vid den skummande kvarndammen kämpar **sågmästare Halvard** — en senig, gråskäggig nedrynnare med tunga, kådfärgade nävar — ensam med en lång båtshake mot en väldig bröt av hala timmerstockar som vridit sig tvärs över dammluckan. Bakom stockarna stiger det svarta, iskalla vattnet redan farligt högt mot såghusets grundstenar.\n\n”Halva byn stack till Slussvar i morse när ryktet kom om de där tysta plåtkarlarna”, flämtar han utan att släppa båtshaken. ”Släpper inte nyckelstocken där i mitten inom fem minuter tar forsen hela min dammvall med sig! Hjälp en gammal karl att bända loss låsstocken, resenär — så bjuder jag både på silver, torkat älgkött och en ärlig handel i boden!”",
+      "val": [
+        {
+          "text": "Greppa en lång järnstör och hjälp Halvard bända loss den fastkilade nyckelstocken ur forsen",
+          "notis": "Hantverks- & styrkeprov (SK) · Bonus från Hantverkets minne",
+          "strid_slag": {
+            "rubrik": "Lossna timmerbröten i Vattunäs",
+            "beskrivning": "De våta granstockarna rullar och knakar under vattnets väldiga tryck.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "hantverk",
+            "svarighet": 10,
+            "lyckad_goto": 274,
+            "misslyckad_goto": 275
+          }
+        },
+        {
+          "text": "Blanda dig inte i forsen, men fråga om du får köpa färdkost eller utrustning ur hans handelsbod",
+          "goto": 276
+        },
+        {
+          "text": "Önska Halvard lycka till och återvänd upp till bygatan",
+          "goto": 272
+        }
+      ]
+    },
+    {
+      "id": 274,
+      "titel": "Bröten släpper",
+      "plats": "Nedrynn · Vattunäs sågverk",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Du sätter stöveln stadigt mot en järnkrampa i dammkanten, kilar in järnstören under den korslagda nyckelstocken och lägger hela din tyngd i hävstången tillsammans med Halvard. Med ett dånande brak som får vattnet att spruta vit skumkaskad högt i luften ger bröten vika. Stockarna rullar loss, kastar sig ned genom utloppsrännan och lättar omedelbart trycket mot dammvallen.\n\nHalvard skrattar hest av lättnad, torkar svett och snöglopp ur pannan och lägger två blanka silvermynt samt ett stycke hårt rökt älgkött i dina händer. ”Du har räddat min vinter, främling! Säg mitt namn till vakterna vid **Höga Bommen** före Slussvar — de är mina svågrar och släpper igenom varje vän till Halvard av Vattunäs utan ett enda silvermynt. Och vill du handla något ur boden nu så står dörren öppen.”",
+      "effekter": {
+        "modifiera": {
+          "silver": 2,
+          "proviant": 1
+        },
+        "kronikemarke": "HALVARDS_TACK",
+        "ge_ledtrad": {
+          "id": "halvards_namn_bommen",
+          "rubrik": "Sågmästare Halvards ord vid Höga Bommen",
+          "plats": "Vattunäs sågverk",
+          "text": "Sågmästare Halvards svågrar håller vakt vid Höga Bommen söder om Slussvar och släpper förbi den som räddade hans sågdamm."
+        }
+      },
+      "val": [
+        {
+          "text": "Titta in i Halvards torra redskapsbod för att se vad du kan köpa inför vägen över åsen",
+          "goto": 276
+        },
+        {
+          "text": "Tacka Halvard och återvänd ut på bygatan i Vattunäs",
+          "goto": 272
+        }
+      ]
+    },
+    {
+      "id": 275,
+      "titel": "Slaget från stockändan",
+      "plats": "Nedrynn · Vattunäs sågverk",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Järnstören slinter på den isiga barken just som en tung stockända snärtar bakåt i strömvirveln och träffar dig hårt över revbenen. Halvard griper tag i din krage och drar dig tillbaka in på plankgången innan det iskalla vattnet hinner ta dig, medan bröten själv slutligen brister med ett våldsamt dån och river med sig halva dammluckan.\n\n”Det var nära ögat — tack för att du försökte i alla fall”, mumlar sågmästaren blekt och räcker dig en torr trasa. ”Kom in i boden om du behöver handla något till färden.”",
+      "effekter": {
+        "modifiera": {
+          "KP": -2
+        }
+      },
+      "val": [
+        {
+          "text": "Hämta andan och titta vad Halvard har till salu i redskapsboden",
+          "goto": 276
+        },
+        {
+          "text": "Gå tillbaka upp till bygatan i Vattunäs",
+          "goto": 272
+        }
+      ]
+    },
+    {
+      "id": 276,
+      "titel": "Sågmästarens redskapsbod",
+      "plats": "Nedrynn · Halvards bod i Vattunäs",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Inne i den tjärdoftande timmerboden råder torr stillhet. Längs väggarna hänger välslipade verktyg, rep och tjocka regnkläder som flottarna använder i höststormarna. Halvard pekar tyst mot hyllorna medan han torkar sina händer på förklädet.",
+      "val": [
+        {
+          "text": "Köp två dagars torkad färdkost av rökt älgkött och tunnbröd (2 silver)",
+          "notis": "Kostar 2 silver · Ger +2 proviant",
+          "krav": {
+            "silver": 2
+          },
+          "effekter_val": {
+            "modifiera": {
+              "silver": -2,
+              "proviant": 2
+            }
+          },
+          "goto": 276
+        },
+        {
+          "text": "Köp en välbalanserad, kortskaftad Timmermansyxa (+2 skada) för 4 silver",
+          "notis": "Kostar 4 silver · Ger Timmermansyxa (+2 skada)",
+          "krav": {
+            "silver": 4
+          },
+          "effekter_val": {
+            "modifiera": {
+              "silver": -4
+            },
+            "ge_foremal": "Timmermansyxa (+2 skada)"
+          },
+          "goto": 276
+        },
+        {
+          "text": "Köp en tung, vaxad flottarmantel (+1 skydd) mot köld och hugg för 3 silver",
+          "notis": "Kostar 3 silver · Ger Vaxad flottarmantel (+1 skydd)",
+          "krav": {
+            "silver": 3
+          },
+          "effekter_val": {
+            "modifiera": {
+              "silver": -3
+            },
+            "ge_foremal": "Vaxad flottarmantel (+1 skydd)"
+          },
+          "goto": 276
+        },
+        {
+          "text": "Lämna redskapsboden och gå tillbaka ut på bygatan i Vattunäs",
+          "goto": 272
+        }
+      ]
+    },
+    {
+      "id": 277,
+      "titel": "Klippkapellet vid forsen",
+      "plats": "Nedrynn · Skarns klippkapell i Vattunäs",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Djupt insprängt i den mörka granitväggen ligger byns urgamla **klippkapell** — ett kalt, valvslaget rum helgat åt *Skarn*, som bär bergets tyngd. I stenfogarna sitter hundratals rostiga järnspikar som resenärer och timmerflottare slagit in i århundraden som bön om stadig mark under fötterna.\n\nInne i dunklet bakom det låga stenaltaret sitter en ung, grönklädd kvinna med ljusa, sammanflätade hårband och en blödande reva över vänstra axeln. Hon rycker genast upp en smal, böjd skogsdolk när du kliver in, men sänker bladet när hon ser att du andas tungt i kylan och saknar bronsbrynja.\n\n”Är du från kusten?” viskar hon på bruten, sjungande sydländska — hon är en **Verau**, en spejare ur de djupa västra skogarna. ”Mitt namn är **Miren**. Tre ansiktslösa spanare jagade mig hela vägen från gamla skifferbrottet på Kvarnåsen. De satte ett bakhåll vid mulåsnestigen där uppe. Om du har något som stillar blodet eller lite mat att dela — snälla, mina händer skakar för mycket för att knyta förbandet själv.”",
+      "val": [
+        {
+          "text": "Stryk din läkande Verau-kåda över Mirens sår och bind om axeln ordentligt",
+          "notis": "Kräver Verau-kåda · Förbrukar kådan · Ger stort tack, 1 vyrk och Mirens löfte",
+          "krav": {
+            "foremal": "Verau-kåda"
+          },
+          "effekter_val": {
+            "ta_bort_foremal": "Verau-kåda"
+          },
+          "goto": 278
+        },
+        {
+          "text": "Dela en dags proviant med Miren och tvätta och förbind såret med rent linne ur din packning",
+          "notis": "Kostar 1 proviant · Ger Mirens löfte och hemlig väg över skifferbrottet",
+          "krav": {
+            "proviant": 1
+          },
+          "effekter_val": {
+            "modifiera": {
+              "proviant": -1
+            }
+          },
+          "goto": 279
+        },
+        {
+          "text": "Böj knä kort vid den uråldriga järnspikade gränsstenen för att stadga ditt sinne, men skynda sedan vidare utan att dröja",
+          "goto": 280
+        }
+      ]
+    },
+    {
+      "id": 278,
+      "titel": "Verau-kådan i kapellets dunkel",
+      "plats": "Nedrynn · Skarns klippkapell i Vattunäs",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Mirens ögon vidgas av förundran när den starka, kådiga skogsdoften sprider sig i den kalla stenkammaren. ”Vårt eget träds blod — så långt från Veyrdhal!” viskar hon. Inom några minuter har den gröna salvan stannat blödningen och återgett färg åt hennes kinder.\n\nHon drar fram en liten, snidad benflaska fylld med ren, mörk **vyrk** ur sin bältesväska och trycker den i din hand tillsammans med tre silvermynt. ”Ta det här, bärare av ljusets linjer. Och lyssna noga: uppe vid **det gamla skifferbrottet** har tre av de Namnlösa gömt sig i den instörtade gruvgången vid mulåsnestigen. Använd mina skogsmärken — tre sneda skåror i granbarken — så leder jag dig förbi deras blick helt utan strid. Och om du når Slussvar, nämn mitt namn om du möter någon ur vårt folk.”",
+      "effekter": {
+        "modifiera": {
+          "vyrk": 1,
+          "silver": 3,
+          "nasta_slag_bonus": 2
+        },
+        "kronikemarke": "MIRENS_LÖFTE",
+        "ge_ledtrad": {
+          "id": "mirens_skifferbrott",
+          "rubrik": "Mirens varning och skogsmärken vid skifferbrottet",
+          "plats": "Vattunäs klippkapell",
+          "text": "Verau-spejaren Miren varnade för tre spanare av Timravar i skifferbrottet på Kvarnåsen och lärde dig tre skogsmärken som kringgår deras bakhåll."
+        }
+      },
+      "val": [
+        {
+          "text": "Önska Miren en trygg färd tillbaka mot väster och återvänd ut på bygatan",
+          "goto": 272
+        }
+      ]
+    },
+    {
+      "id": 279,
+      "titel": "Bröd och förband vid stenaltaret",
+      "plats": "Nedrynn · Skarns klippkapell i Vattunäs",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Du bryter ditt bröd, delar det tyst med den frusna spejaren och drar ihop hennes sår med strimlor av torrt linne. Hon äter långsamt med sluten blick, och när skakningarna i hennes axlar lägger sig ser hon upp på dig med allvarlig tacksamhet.\n\n”I dessa dagar delar få sin sista kaka med en främling”, säger Miren stilla. ”Hör därför min gåva: uppe vid **skifferbrottet** på Kvarnåsen gömmer sig tre ansiktslösa spanare i den rasade gruvgången intill mulåsnestigen. Håll utkik efter mina gröna skogsmärken i barken — tre sneda snitt på norrsidan av stammarna — så rundar du hela deras bakhåll osedd.”",
+      "effekter": {
+        "kronikemarke": "MIRENS_LÖFTE",
+        "ge_ledtrad": {
+          "id": "mirens_skifferbrott",
+          "rubrik": "Mirens varning och skogsmärken vid skifferbrottet",
+          "plats": "Vattunäs klippkapell",
+          "text": "Verau-spejaren Miren varnade för tre spanare av Timravar i skifferbrottet på Kvarnåsen och lärde dig tre skogsmärken som kringgår deras bakhåll."
+        }
+      },
+      "val": [
+        {
+          "text": "Nicka till avsked mot Miren och återvänd ut på bygatan i Vattunäs",
+          "goto": 272
+        }
+      ]
+    },
+    {
+      "id": 280,
+      "titel": "Järnspikarna i graniten",
+      "plats": "Nedrynn · Skarns klippkapell i Vattunäs",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Du lägger din bara hand mot den iskalla, järnspikade granitväggen och känner bergets djupa, orubbliga stillhet löpa genom fingrarna upp i axlarna. Miren ser tyst och vaksamt efter dig från altarets skugga när du vänder om, men säger inget mer. Ute på trappan känns dina steg märkligt stadigare än tidigare.",
+      "effekter": {
+        "modifiera": {
+          "nasta_slag_bonus": 1
+        }
+      },
+      "val": [
+        {
+          "text": "Lämna klippkapellet och återvänd till bygatan i Vattunäs",
+          "goto": 272
+        }
+      ]
+    },
+    {
+      "id": 281,
+      "titel": "Gråvargarna i Vattunäs",
+      "plats": "Nedrynn · Övre bygatan i Vattunäs",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_dark_mountain_village_wolf_p_1986d243-4747-419c-8efc-355b85854542_3.jpg",
+      "bildtext": "Tre utsvultna gråvargar stryker fram genom den öde bergsbyn i det fallande snögloppet.",
+      "text": "Mellan de höga, mörka trägavlarna på byns övre gata är snön redan upptrampad av breda tassavtryck. Där, bara tjugo steg framme mot den igenspikade flottarbryggan och byns gamla **förrådshus**, stryker **tre stora, raggiga bergsvargar** tyst fram i dimman — neddrivna från höjderna av morgonens storm och de oroliga skälvningarna i marken.\n\nDen största, en bredskuldrad grå hane med ett gammalt ärr över nosryggen, stannar tvärt, reser ragg och låter ett lågt, kallt morrande rulla genom snögloppet när han får vittring av dig. Bortom vargarna står förrådshusets tunga dörr på glänt — övergiven i brådskan när byborna flydde i morse.",
+      "val": [
+        {
+          "text": "Kasta en bit torkad färdkost långt ut i snödrivan åt sidan för att locka bort vargflocken från förrådshuset",
+          "notis": "Kostar 1 proviant · Säker tillgång till det övergivna förrådshuset",
+          "krav": {
+            "proviant": 1
+          },
+          "effekter_val": {
+            "modifiera": {
+              "proviant": -1
+            }
+          },
+          "goto": 283
+        },
+        {
+          "text": "Smyg ljudlöst upp längs den skuggiga stenmuren vid sidan av gatan och slink in i förrådshuset bakvägen",
+          "notis": "Smygprov (SK) · Bonus från Bakgator och skuggor",
+          "strid_slag": {
+            "rubrik": "Smyga förbi gråvargarna",
+            "beskrivning": "Vargarnas sinnen är skarpa i den kalla luften, och varje steg i den våta snön hörs tydligt.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor",
+            "svarighet": 10,
+            "lyckad_goto": 283,
+            "misslyckad_goto": 282
+          }
+        },
+        {
+          "text": "Dra ditt vapen och driv tillbaka ledarvargen i snöslasket",
+          "notis": "Närstrid mot gråvargarnas alfahane",
+          "goto": 282
+        },
+        {
+          "text": "Backa långsamt utan att vända ryggen åt flocken och återvänd till nedre bygatan",
+          "goto": 272
+        }
+      ]
+    },
+    {
+      "id": 282,
+      "titel": "Vargkäftar i snögloppet",
+      "plats": "Nedrynn · Övre bygatan i Vattunäs",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Den ärrade ledarvargen gör ett plötsligt, mäktigt språng framåt genom det virvlande snögloppet med blottade, gulvita betar medan de två yngre djuren cirklar morrande kring din rygg. Fäller du alfahannen tappar resten av flocken modet och drar sig tillbaka mot skogen — men vargen är blixtsnabb i den hala snön.",
+      "val": [
+        {
+          "text": "Möt den ärrade ledarvargen på bygatan i Vattunäs",
+          "notis": "Närstrid mot gråvargarnas alfahane",
+          "strid": {
+            "aktiv": true,
+            "motstandare_namn": "Gråvargarnas alfahane",
+            "beskrivning": "En utsvulten, kraftig bergsvarg med vassa betar och snabb, låg attack i snön.",
+            "motstandare_kampstyrka": 7,
+            "motstandare_kp": 11,
+            "motstandare_skada": 2,
+            "seger_goto": 284,
+            "flykt_goto": 272,
+            "flykt_KP_kostnad": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 283,
+      "titel": "Flottarnas övergivna förrådshus",
+      "plats": "Nedrynn · Förrådshuset i Vattunäs",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Utan ett enda sår slinker du in genom den tunga plankdörren och reglar den tyst bakom dig. Inne i det mörka, tjärdoftande förrådshuset har flottarna i sin hast lämnat kvar både förnödenheter och redskap: två väl förslutna knyten med rökt fläsk och knäckebröd, tre blanka silvermynt i en vält kassalåda och en rulle starkt **hamparep med järnhake** på en väggkrok.\n\nNär du försiktigt kikar ut genom bakgluggen drar vargflocken redan uppåt mot granbackarna. Du tar med dig det du behöver och återvänder tryggt ned till bygatan.",
+      "effekter": {
+        "modifiera": {
+          "proviant": 2,
+          "silver": 3
+        },
+        "ge_foremal": "Änterhake och hamparep"
+      },
+      "val": [
+        {
+          "text": "Återvänd ned till nedre bygatan i Vattunäs",
+          "goto": 272
+        }
+      ]
+    },
+    {
+      "id": 284,
+      "titel": "Flocken drar sig tillbaka",
+      "plats": "Nedrynn · Övre bygatan i Vattunäs",
+      "tid": "Den sjätte dagen i andra höstmånaden · Eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Med ett gällt, sårat tjut slänger sig den blödande alfahannen sidledes i snön och lunkar haltande upp mot de mörka bergsgranarna med sina två följeslagare tätt efter sig. Gatan ligger åter öde under det tysta snöfallet.\n\nDu hinner hämta andan och kliva in genom den halvöppna dörren till flottarnas förrådshus, där du finner två dagars torrt bröd och rökt kött samt tre silvermynt i en kvarglömd kassaskrin.",
+      "effekter": {
+        "modifiera": {
+          "proviant": 2,
+          "silver": 3
+        }
+      },
+      "val": [
+        {
+          "text": "Packa ned fynden och återvänd ned till bygatan i Vattunäs",
+          "goto": 272
+        }
+      ]
+    },
+    {
+      "id": 285,
+      "titel": "Stigen upp i dimskogen mot Kvarnåsen",
+      "plats": "Nedrynn · Norr om Vattunäs",
+      "tid": "Den sjätte dagen i andra höstmånaden · Sen eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Du lämnar Vattunäs tysta spåntak bakom dig och viker in på den gamla, branta skogsvägen som klättrar uppför **Kvarnåsens** västra flank. Granarna står tätare och äldre här uppe, med långa skägglavar som hänger tunga och isgrå från grenarna.\n\nUnder sulorna knastrar nu frusen slask och våta skifferskärvor. För varje hundra steg uppåt känns luften tunnare och skarpare i lungorna, och bortom de närmaste åsarna väller en mörk, blyblå snöby in från Trimfjälls höga, osynliga krön.",
+      "val": [
+        {
+          "text": "Dra huvan djupt ned över pannan och fortsätt klättringen upp över Kvarnåsen",
+          "goto": 286
+        }
+      ]
+    },
+    {
+      "id": 286,
+      "titel": "Väderomslaget på Kvarnåsen",
+      "plats": "Nedrynn · Kvarnåsens höjdrygg",
+      "tid": "Den sjätte dagen i andra höstmånaden · Sen eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Halvvägs över den ödsliga åsryggen slår bergsvädret om med en sådan häftighet att himmel och skog på fem minuter smälter samman till ett enda piskande, vitt töcken. Blött snöglopp och isande vindstötar driver sidledes mellan stammarna, lägger sig som en vit skorpa över din ränsel och suddar ut den trånga stigen tjugo steg framför dig.\n\nDina händer domnar i kylan och benen skakar efter den branta stigningen. Att fortsätta rakt ut mot det gamla, djupa **skifferbrottet** utan att få upp värmen och stilla hungern vore dårskap — ett enda felsteg på den hala brottkanten skulle kosta både dig och kartrullen livet.\n\nTrettio steg in från leden ser du en djup, skyddad skreva under ett utskjutande tak av mörk skiffer, omgiven av täta, kådiga enbuskar.",
+      "val": [
+        {
+          "text": "Sök skydd i skifferskrevan, spänn upp vindskyddet och gör upp eld medan snöbyn rasar",
+          "goto": 287
+        }
+      ]
+    },
+    {
+      "id": 287,
+      "titel": "Rastläger och eld i skifferskrevan",
+      "plats": "Nedrynn · Skifferskrevan på Kvarnåsen",
+      "tid": "Den sjätte dagen i andra höstmånaden · Sen eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Inne i den djupa skrevan är berget torrt och i lä för den tjutande snöbyn. Du spänner ut din regnkappa som en låg tältduk tvärs över öppningen med två kluvna granslanor, bryter torra, döda enkvistar inne under buskarna och slår eld med stålet tills en liten, varm och kryddigt doftande brasa sprakar mellan två flata skifferhällar.\n\nVärmen når sakta tillbaka in i stelfrusna knogar medan snön faller tätt utanför vindskyddet. Men kroppen kräver mer än värme efter sex timmars marsch genom bergen: **det är dags för en ny måltid**. Har du proviant i ränseln kan du äta vid elden och återhämta styrka innan byn drar förbi. Saknar du ransoner — eller vill spara dem inför Slussvar — har du sett färska spår av vitprickig fjällripa och skogsmård under de snötyngda enbuskarna alldeles i lä av klippan. Fortsätter du utan varken ranson eller jakt skär hungern och kylan djupt i din uthållighet.",
+      "val": [
+        {
+          "text": "Ät en dags proviant vid den sprakande enriselden och vila tills den värsta snöbyn bedarrar",
+          "notis": "Måltid · Kostar 1 proviant · Återställer +3 KP",
+          "krav": {
+            "proviant": 1
+          },
+          "effekter_val": {
+            "modifiera": {
+              "proviant": -1,
+              "KP": 3
+            }
+          },
+          "goto": 290
+        },
+        {
+          "text": "Kliv ut i läsidan av snögloppet längs enbusksnåren för att jaga fjällripa eller söka enbär och ätliga rötter",
+          "notis": "Jakt i snöglopp · Lyckad jakt ger +2 KP & +1 proviant; misslyckad ger −3 KP av hunger",
+          "goto": 288
+        },
+        {
+          "text": "Släck elden utan att äta eller jaga och pressa dig hungrig vidare genom snöbyn mot skifferbrottet",
+          "notis": "Ingen måltid · Hungern och kylan drar −3 KP",
+          "goto": 291
+        }
+      ]
+    },
+    {
+      "id": 288,
+      "titel": "Jakt i snögloppet",
+      "plats": "Nedrynn · Enbusksnåren på Kvarnåsen",
+      "tid": "Den sjätte dagen i andra höstmånaden · Sen eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Du lämnar ränseln varm vid elden och hukar dig ut längs klippans läsida, där snön blåser upp i mjuka drivor och tunga enbuskar bildar låga, gröna tunnlar. Tio steg bort, nästan helt osynliga mot den nysnöade ljungen, trycker tre **fjällripor** i skydd för blåsten och pickar frusna kråkbär och blåsvarta enbär.\n\nVinden visslar högt över klyftkanten och döljer ljudet av dina andetag — men minsta skrap mot en hal skiffersten får hela kullen att explodera på vingar ut över stupet.",
+      "val": [
+        {
+          "text": "Åla tyst genom ljungen i motvind och slå till snabbt innan riporna hinner ta till vingarna",
+          "notis": "Jaktprov (SK) · Bonus från Bakgator och skuggor · Lyckad: +2 KP & +1 proviant; Misslyckad: −3 KP",
+          "strid_slag": {
+            "rubrik": "Fjällripejakt i snögloppet",
+            "beskrivning": "De spräckliga fåglarna smälter nästan helt in i den fläckiga nysnön.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor",
+            "svarighet": 10,
+            "lyckad_goto": 289,
+            "misslyckad_goto": 291
+          }
+        },
+        {
+          "text": "Försök fånga en fågel med en snabb kastsnara och samla enbär — låt Slumptabellen avgöra din lycka",
+          "notis": "Slumptabell (1–6) · Avgör jakten i snöbyn",
+          "slump": {
+            "rubrik": "Jaktlyckan på Kvarnåsen",
+            "beskrivning": "Välj en ruta i Slumptabellen för att se om du återvänder med byte till elden eller tomhänt.",
+            "utfall": [
+              {
+                "min": 1,
+                "max": 3,
+                "text": "En häftig vindstöt piskar snö i ögonen och riporna lyfter skränande ut i stormen — du går tomhänt tillbaka.",
+                "goto": 291
+              },
+              {
+                "min": 4,
+                "max": 6,
+                "text": "Snaran slår igen med perfekt tajming — du bär tillbaka två feta fjällripor och en näve enbär till elden!",
+                "goto": 289
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 289,
+      "titel": "Stekt fjällripa över enrisglöden",
+      "plats": "Nedrynn · Skifferskrevan på Kvarnåsen",
+      "tid": "Den sjätte dagen i andra höstmånaden · Sen eftermiddag",
+      "kartpunkt": "vattubagen",
+      "text": "Du återvänder in under ditt snötyngda vindskydd med byte i händerna och en näve kryddiga, blådaggiga enbär i fickan. Inom tjugo minuter fräser det mörka, mustiga fågelköttet över den klara enrisglöden, och den varma måltiden sprider en djup, lugn styrka ända ut i tår och fingrar.\n\nDet som blir över av det rökta, kryddade fågelköttet sveper du varsamt in i torrt linne som en hel dags extra färdkost i ränseln. När du tittar ut förbi tältduken håller snöbyn redan på att lätta och rulla vidare mot öster.",
+      "effekter": {
+        "modifiera": {
+          "KP": 2,
+          "proviant": 1
+        }
+      },
+      "val": [
+        {
+          "text": "Samla ihop vindskyddet, släck glöden med nysnö och gå vidare mot det gamla skifferbrottet",
+          "goto": 290
+        }
+      ]
+    },
+    {
+      "id": 290,
+      "titel": "Klarnande luft över Kvarnåsen",
+      "plats": "Nedrynn · Norra kanten av Kvarnåsen",
+      "tid": "Den sjätte dagen i andra höstmånaden · Skymning",
+      "kartpunkt": "vattubagen",
+      "text": "När du kliver ut från skrevan har snöbyn dragit bort och lämnat en vidunderlig, kall klarhet över bergen. Ett tunt, gnistrande lager av blöt nysnö ligger över granarnas grenar, och långt i väster brinner solnedgången likt smält koppar under en tunn molnspringa.\n\nMätt, varm om händerna och med nytt mod i stegen packar du ihop kappan, kontrollerar kartrullens snörning och följer den smala, nysnöade leden fram mot det övergivna **skifferbrottet** som spärrar krönet före dalen ned mot Slussvar.",
+      "val": [
+        {
+          "text": "Fortsätt fram till randen av det översvämmade skifferbrottet",
+          "goto": 292
+        }
+      ]
+    },
+    {
+      "id": 291,
+      "titel": "Genomfrusen och hungrig i snöbyn",
+      "plats": "Nedrynn · Norra kanten av Kvarnåsen",
+      "tid": "Den sjätte dagen i andra höstmånaden · Skymning",
+      "kartpunkt": "vattubagen",
+      "text": "Ingen mat stillar suget under dina revben. Med tom mage och skakande käkar river du ned din våta kappa, trampar ut den sista glöden i snöslasket och tvingar dig åter ut på åsstigen. Kylan skär nu dubbelt så djupt genom kläderna och stjäl både kraft och stadga ur dina knän när du slutligen stapplar fram mot randen av det gamla skifferbrottet.",
+      "effekter": {
+        "modifiera": {
+          "KP": -3
+        }
+      },
+      "val": [
+        {
+          "text": "Bita ihop mot kylan och närma dig det översvämmade skifferbrottet",
+          "goto": 292
+        }
+      ]
+    },
+    {
+      "id": 292,
+      "titel": "Det översvämmade skifferbrottet",
+      "plats": "Nedrynn · Gamla skifferbrottet på Kvarnåsen",
+      "tid": "Den sjätte dagen i andra höstmånaden · Skymning",
+      "kartpunkt": "vattubagen",
+      "text": "Hela bergskammen har här skurits sönder av hundra års gruvbrytning till en kolossal, trappstegsformad kittel av svart skiffer — numera vattenfylld till en mörk, bottenlös bergstjärn där nysnön smälter ljudlöst på den spegelblanka ytan.\n\nTvå vägar bär över till norra kanten av brottet och nedfarten mot Slussvars dal. Rakt över den smala midjan av det svarta vattnet sträcker sig en hög, gammal **timmerkran** med en halvmeters bred, snöhal plankgång fäst vid en grov ekbalk. Eller också kan du runda hela brottet till höger längs den smala, huggna **mulåsnestigen** som löper förbi mynningen till en rasad gruvgång.",
+      "val": [
+        {
+          "text": "Gå ut på den höga, snöhala timmerkranens plankgång rakt över den mörka brottsjön",
+          "goto": 293
+        },
+        {
+          "text": "Välj hellre den smala mulåsnestigen längs bergväggen förbi den gamla gruvgången",
+          "goto": 296
+        }
+      ]
+    },
+    {
+      "id": 293,
+      "titel": "Plankgången över brottsjön",
+      "plats": "Nedrynn · Timmerkranen i skifferbrottet",
+      "tid": "Den sjätte dagen i andra höstmånaden · Skymning",
+      "kartpunkt": "vattubagen",
+      "text": "Femtio fot under dina sulor ligger den svarta, iskalla tjärnen helt stilla. Kranens grova ekbjälke knakar dovt under din vikt, och ett tunt lager hal nysnö täcker de nötta plankorna. Halvvägs ut saknas tre ruttna brädor och lämnar ett mörkt, två alnar brett glapp rätt ned i avgrunden — men strax bortom brottet, vid norra kranfästet, står förmannens gamla, låsta verktygslåda av järnbeslagen ek ännu kvar.",
+      "val": [
+        {
+          "text": "Säkra dig med din änterhake runt den övre kranvajern och svinga dig tryggt över glappet",
+          "notis": "Kräver Änterhake och hamparep · Säker passage + tillgång till förmannens låda",
+          "krav": {
+            "foremal": "Änterhake och hamparep"
+          },
+          "goto": 294
+        },
+        {
+          "text": "Ta tre snabba steg på den snöhala plankan och hoppa rakt över det brustna glappet",
+          "notis": "Hopp- & balansprov (SK) · Bonus från Bakgator och skuggor",
+          "strid_slag": {
+            "rubrik": "Språnget över kranbrottet",
+            "beskrivning": "Vinden tar i kappan medan nysnön gör avstampet förrädiskt halt.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor",
+            "svarighet": 10,
+            "lyckad_goto": 294,
+            "misslyckad_goto": 295
+          }
+        }
+      ]
+    },
+    {
+      "id": 294,
+      "titel": "Förmannens verktygslåda",
+      "plats": "Nedrynn · Norra kranfästet i skifferbrottet",
+      "tid": "Den sjätte dagen i andra höstmånaden · Skymning",
+      "kartpunkt": "vattubagen",
+      "text": "Du landar säkert och med stadiga fötter på den hela bjälken på andra sidan glappet. Vid norra kranfästet bryter du lätt upp det rostiga hänglåset på förmannens ekkista och hittar tre tunga silvermynt ur den gamla avlöningskassan, ett stycke torr bivax för att täta lädertuben mot regnet och en utmärkt utsikt rakt ned mot den dimhöljda dalen i norr.",
+      "effekter": {
+        "modifiera": {
+          "silver": 3,
+          "nasta_slag_bonus": 1
+        }
+      },
+      "val": [
+        {
+          "text": "Klättra ut på utsiktsklippan ovanför Slussvars dalgång",
+          "goto": 300
+        }
+      ]
+    },
+    {
+      "id": 295,
+      "titel": "Iskallt fall i gruvtjärnen",
+      "plats": "Nedrynn · Norra stranden av skifferbrottet",
+      "tid": "Den sjätte dagen i andra höstmånaden · Skymning",
+      "kartpunkt": "vattubagen",
+      "text": "Stöveln slinter på den våta nysnön i själva avstampet! Du slår hårt med bröstkorgen mot kranens bortre plankkant innan du störtar rakt ned i det isande, kolsvarta vattnet. Kylan slår som en hammare mot lungorna, men du håller krampaktigt lädertuben fastspänd över axeln och simmar med tunga, förtvivlade tag in mot norra skifferstranden där du häver dig upp skakande och genomblöt.",
+      "effekter": {
+        "modifiera": {
+          "KP": -3
+        }
+      },
+      "val": [
+        {
+          "text": "Kramar vattnet ur ärmarna och klättrar upp mot utsiktskrönet ovanför Slussvar",
+          "goto": 300
+        }
+      ]
+    },
+    {
+      "id": 296,
+      "titel": "Bakhållet vid mulåsnestigen",
+      "plats": "Nedrynn · Mulåsnestigen vid skifferbrottet",
+      "tid": "Den sjätte dagen i andra höstmånaden · Skymning",
+      "kartpunkt": "vattubagen",
+      "text": "Den smala, urhuggna mulåsnestigen slingrar sig tätt intill den svarta skifferväggen ovanför tjärnen. Just där stigen passerar mynningen till en rasad gruvgång stannar du instinktivt. På den nysnöade stenhällen syns svaga, regelbundna fotspår av järnskodda stövlar — och inne i stollens svarta skugga blänker ärgad brons helt stilla.\n\nTre spanare av **Timravar** ligger i bakhåll inne i gruvöppningen, redo att kliva ut och stänga den trånga stigen i samma ögonblick du passerar. Ovanför gruvmynningen hänger ett tungt, sprickigt överhäng av lös skiffer på bräckliga trästöttor.",
+      "val": [
+        {
+          "text": "Följ Verau-spejaren Mirens tre skogsmärken i granbarken upp på den dolda bergshyllan runt hela bakhållet",
+          "notis": "Öppnat av Mirens löfte · Säker passage utan strid",
+          "krav": {
+            "kronikemarke": "MIRENS_LÖFTE"
+          },
+          "goto": 297
+        },
+        {
+          "text": "Slut handen om din Cederbarkstalisman och glid ljudlöst och skugglöst förbi gruvmynningen",
+          "notis": "Kräver Cederbarkstalisman · Ljudlös passage utan strid",
+          "krav": {
+            "foremal": "Cederbarkstalisman"
+          },
+          "goto": 297
+        },
+        {
+          "text": "Sparka loss den murkna trästöttan från kanten så att skifferöverhänget rasar ned och stänger in spanarna i gruvgången",
+          "notis": "Hantverks- & tajmingprov (SK) · Bonus från Hantverkets minne",
+          "strid_slag": {
+            "rubrik": "Utlösa skifferraset över gruvmynningen",
+            "beskrivning": "Du har bara ett ögonblick att slå loss huvudstöttan innan spanarna hör dig och rusar ut.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "hantverk",
+            "svarighet": 11,
+            "lyckad_goto": 298,
+            "misslyckad_goto": 299
+          }
+        },
+        {
+          "text": "Dra ditt vapen och möt den främste skifferspanaren i den trånga stigen innan de andra hinner fram",
+          "notis": "Närstrid mot Timravars skifferspanare",
+          "goto": 299
+        }
+      ]
+    },
+    {
+      "id": 297,
+      "titel": "Den dolda stigen över brottet",
+      "plats": "Nedrynn · Norra kanten av skifferbrottet",
+      "tid": "Den sjätte dagen i andra höstmånaden · Skymning",
+      "kartpunkt": "vattubagen",
+      "text": "Du ler lättat när du ser de tre sneda skårorna — eller känner skymningstecknets svala stillhet sluta sig kring axlarna. Tyst som en räv i nysnö rundar du den rasade gruvmynningen tio alnar ovanför de väntande krigarna utan att en enda skärva faller ned.\n\nBakom krönet lämnar du skifferbrottet helt bakom dig och stiger ut mot den storslagna utsikten över dalen i norr.",
+      "val": [
+        {
+          "text": "Kliv ut på utsiktsklippan ovanför Slussvars dalgång",
+          "goto": 300
+        }
+      ]
+    },
+    {
+      "id": 298,
+      "titel": "Skifferraset som stängde gruvan",
+      "plats": "Nedrynn · Norra kanten av skifferbrottet",
+      "tid": "Den sjätte dagen i andra höstmånaden · Skymning",
+      "kartpunkt": "vattubagen",
+      "text": "Med en enda, träffsäker spark mot den ruttna hörnstöttan knäcker du bjälken som ett torrt strå. Med ett mäktigt, rullande dån störtar flera ton lös skiffer rakt ned framför gruvmynningen och begraver hela öppningen i ett moln av vitt snödamm och svarta flisor. Inga ansiktslösa krigare kommer ut ur den gången i natt.\n\nLättad och oskadd borstar du stendammet av kappan och skyndar vidare mot dalens krön.",
+      "val": [
+        {
+          "text": "Kliv fram till utsiktsklippan ovanför Slussvars dalgång",
+          "goto": 300
+        }
+      ]
+    },
+    {
+      "id": 299,
+      "titel": "Stål mot brons på mulåsnestigen",
+      "plats": "Nedrynn · Mulåsnestigen vid skifferbrottet",
+      "tid": "Den sjätte dagen i andra höstmånaden · Skymning",
+      "kartpunkt": "vattubagen",
+      "text": "En skifferskärva skrapar under din klack och varnar spanarna en sekund för tidigt! Med ljudlösa, långa kliv stiger den främste krigaren av **Timravar** ut ur den mörka stollen med lyft kortsvärd och stänger den trånga bergsstigen mellan bergväggen och det djupa vattnet.",
+      "val": [
+        {
+          "text": "Kämpa dig förbi Timravars skifferspanare på den smala bergsstigen",
+          "notis": "Närstrid mot Timravars skifferspanare",
+          "strid": {
+            "aktiv": true,
+            "motstandare_namn": "Timravars skifferspanare",
+            "beskrivning": "En uthållig, tyst krigare i regnblank bronsbrynja som behärskar strid i trånga bergspass.",
+            "motstandare_kampstyrka": 7,
+            "motstandare_kp": 12,
+            "motstandare_skada": 3,
+            "seger_goto": 300,
+            "flykt_goto": 300,
+            "flykt_KP_kostnad": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": 300,
+      "titel": "Utsikten över de trettiotvå kvarnarna",
+      "plats": "Nedrynn · Södra utsiktskrönet över Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Tidig skymning",
+      "kartpunkt": "slussvar",
+      "text": "Så öppnar sig äntligen hela den stora nordliga dalgången under dina fötter, och du hejdar dig ofrivilligt för ett andetag.\n\nTrehundra alnar nedanför dig, där den vilda Vatfloden delar sig i sju skummande, vita forsfåror runt svarta granitholmar, reser sig **Slussvar** — Nedrynns mäktiga kvarnstad och målet för hela din långa färd från Umbryt. **Trettiotvå mörka, tjärade vattenkvarnar** klamrar sig fast på öarna likt höga trätorn, förbundna av svajande korgbroar i rep och ekplankor. Genom den stigande, rödfärgade skymningsdimman glöder hundratals bärnstensgula lyktor från fönster, slussportar och väntande flodpråmar. Och längst ute vid den yttersta norra gryningsbryggan, där bergsvägen mot Malgurd börjar, väntar kuriren från Skarntal.\n\nMen den branta nedstigningen från krönet ned till Slussvars södra dammport är ännu full av hinder — och långt nere i berggrunden under dina stövlar löper plötsligt en svag, varnande skälvning: ett första förebud om att **den femtonde sättningen** inte kan vara långt borta.",
+      "val": [
+        {
+          "text": "Undersök de tre vägarna ned längs den branta dalväggen mot Slussvar",
+          "goto": 301
+        }
+      ]
+    },
+    {
+      "id": 301,
+      "titel": "Tre vägar ned mot dalbotten",
+      "plats": "Nedrynn · Nedfarten mot Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Skymningen faller snabbt över de snöstrimmade sluttningarna, och du måste välja hur du tar dig de sista branta alnarna ned till Slussvars södra dammport:\n\nTill vänster störtar en uråldrig, mossklädd **flottningsränna i sten** rakt ned genom granskogen — brant och vådlig, men helt obevakad. Rakt fram slingrar sig stora landsvägen ned genom **Höga Bommen**, där Slussvars nervösa kvarngarde satt upp facklor och vägbom för att stoppa obehöriga. Och till höger spänner smedernas gamla **malmlinbana** en tjock järnvajer med hängande korg rakt över klyftan ned mot kvarndammens övre krön.",
+      "val": [
+        {
+          "text": "Klättra ned i den gamla, mossiga flottningsrännan och ta den branta, obevakade genvägen ned mot forsen",
+          "goto": 302
+        },
+        {
+          "text": "Gå öppet ned längs stora landsvägen mot Kvarngillets yttre vaktpost vid Höga Bommen",
+          "goto": 306
+        },
+        {
+          "text": "Kliv ned i smedernas gamla järnkorg och skicka dig själv längs linbanan rakt över den svindlande klyftan",
+          "goto": 311
+        }
+      ]
+    },
+    {
+      "id": 302,
+      "titel": "Den gamla flottningsrännan",
+      "plats": "Nedrynn · Stenrännan söder om Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Den huggna stenrännan stupar brant ned mellan mörka granstammar. En strid, knädjup rännil av smältvatten skummar över runda, alggröna stenar och gamla tvärslåar av ek. Halvvägs ned hörs ett dovt, gnisslande knak högre upp i skogen — en kvarglömd, rutten timmerstock har lossnat i snösmältningen och kommer rullande ned genom rännan bakom din rygg!",
+      "val": [
+        {
+          "text": "Kasta dig upp på rännans höga stenkant och kläng dig fast i granrötterna medan stocken dundrar förbi",
+          "notis": "Klätter- & smidighetsprov (SK) · Bonus från Bakgator och skuggor",
+          "strid_slag": {
+            "rubrik": "Undvika timmerstocken i flottningsrännan",
+            "beskrivning": "De våta stenväggarna är hala av mossa medan stocken kommer allt närmare bakom dig.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor",
+            "svarighet": 10,
+            "lyckad_goto": 303,
+            "misslyckad_goto": 304
+          }
+        },
+        {
+          "text": "Låt fötterna glida med vattenströmmen genom rännans sista kurva — låt Slumptabellen avgöra färden",
+          "notis": "Slumptabell (1–6) · Avgör din våghalsiga färd ned genom rännan",
+          "slump": {
+            "rubrik": "Färden i flottningsrännan",
+            "beskrivning": "Välj en ruta i Slumptabellen för att se om du rider rännan säkert eller slår i stenarna.",
+            "utfall": [
+              {
+                "min": 1,
+                "max": 2,
+                "text": "En lös tvärslå slår dig över smalbenen innan du sköljs ut på strandgruset!",
+                "goto": 304
+              },
+              {
+                "min": 3,
+                "max": 4,
+                "text": "Du styr skickligt förbi hindren och glider torrskodd in vid rännans slut!",
+                "goto": 303
+              },
+              {
+                "min": 5,
+                "max": 6,
+                "text": "Du hittar en förlorad tullpung fastkilad i ett galler och når dalbotten helt oskadd!",
+                "goto": 305
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 303,
+      "titel": "Oskadd vid rännans mynning",
+      "plats": "Nedrynn · Nedre änden av flottningsrännan",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Du svingar dig vigt upp bland de knotiga granrötterna i sista stund medan den tunga timmerstocken störtar förbi en fot under dina stövlar med ett skummande brak. Utan en enda skråma klättrar du ned de sista tjugo alnarna och kliver ut på den fasta grusvägen strax söder om Slussvars stora dammport, helt förbi vaktposten uppe på höjden.",
+      "val": [
+        {
+          "text": "Skynda vidare den sista kröken fram mot Slussvars södra dammport",
+          "goto": 315
+        }
+      ]
+    },
+    {
+      "id": 304,
+      "titel": "Krossad mot stenväggen",
+      "plats": "Nedrynn · Nedre änden av flottningsrännan",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Vattnet rycker undan fötterna på dig i kurvan och kastar dig hårt mot den skrovliga stenväggen medan stocken snuddar vid din skuldra. Mörbultad, hostande och med svidande knän släpar du dig upp ur utloppsgölen nedanför rännan — men kartrullen ligger lyckligtvis torr i sin oljade lädertub, och du har nått dalbotten förbi vägbommen.",
+      "effekter": {
+        "modifiera": {
+          "KP": -2
+        }
+      },
+      "val": [
+        {
+          "text": "Skaka vattnet ur kappan och gå fram mot Slussvars södra dammport",
+          "goto": 315
+        }
+      ]
+    },
+    {
+      "id": 305,
+      "titel": "Tullpungen i gallret",
+      "plats": "Nedrynn · Nedre änden av flottningsrännan",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Du håller balansen som en gammal flottare ända ned till rännans nedre järngaller, där strömmen saktar av. Just innan du kliver upp på banken glänser något mörkt i gallrets hörn: en tung, vaxad skinnpung med tre stadiga silvermynt och ett förseglat, torrt paket sötat havrebröd som fallit ur en handelsvagn uppe på krönet! Du tar med dig fynden och skrider ut på vägen mot dammporten.",
+      "effekter": {
+        "modifiera": {
+          "silver": 3,
+          "proviant": 1
+        }
+      },
+      "val": [
+        {
+          "text": "Fortsätt den sista kröken fram till Slussvars södra dammport",
+          "goto": 315
+        }
+      ]
+    },
+    {
+      "id": 306,
+      "titel": "Kvarngillets vaktpost vid Höga Bommen",
+      "plats": "Nedrynn · Höga Bommen söder om Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_heavy_snow_--sref_httpss.mj._064e3d60-775b-4a94-8f37-f45624e6ebd4_2.jpg",
+      "bildtext": "Det höga vakttornet och stenbron över forsen vid Höga Bommen före Slussvar.",
+      "text": "Där bergsvägen korsar en smal, snöpudrad stenbro under ett mörkt, högt vakttorn i grov granit har **Slussvars kvarngarde** fällt ned en järnbeslagen vägbom. Tre vakter i tunga, grå vadmalskappor med hillebarder och rykande tjärfacklor stiger genast fram ur tornporten när dina steg hörs över bron.\n\n”Stanna där, främling!” ropar vaktchefen med spänd, hes röst. ”Ingen släpps ned i Slussvar efter skymningen i kväll utan giltigt pass, känt namn i dalen eller två silver i nattavgift. Kvarnstaden är full av spioner och tysta krigare från kusten!”",
+      "val": [
+        {
+          "text": "Nämn sågmästare Halvard av Vattunäs — vars damm du nyss räddade — eller postryttaren Jorik vid Kolmilan",
+          "notis": "Öppnat av Halvards tack · Fri och hedrad passage + varm soppa (+2 KP)",
+          "krav": {
+            "kronikemarke": "HALVARDS_TACK"
+          },
+          "goto": 307
+        },
+        {
+          "text": "Visa upp Siras vägvisarmärke och förklara att du bär brådskande budskap till norra bryggan",
+          "notis": "Kräver Siras vägvisarmärke · Fri passage utan kostnad",
+          "krav": {
+            "foremal": "Siras vägvisarmärke"
+          },
+          "goto": 308
+        },
+        {
+          "text": "Tala med lugn, orubblig auktoritet om vad som rört sig vid Vattubågen och övertyga vakterna att släppa dig fram",
+          "notis": "Övertalningsprov (SK) · Bonus från Kall skärpa",
+          "strid_slag": {
+            "rubrik": "Övertyga vakterna vid Höga Bommen",
+            "beskrivning": "Vakterna är skrämda och trötta, men tveksamma till att bryta sina order.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "kall_skarpa",
+            "svarighet": 11,
+            "lyckad_goto": 308,
+            "misslyckad_goto": 310
+          }
+        },
+        {
+          "text": "Betala två silvermynt i nattavgift och passera lugnt under vägbommen",
+          "notis": "Kostar 2 silver · Trygg och snabb passage",
+          "krav": {
+            "silver": 2
+          },
+          "effekter_val": {
+            "modifiera": {
+              "silver": -2
+            }
+          },
+          "goto": 308
+        },
+        {
+          "text": "Låtsas vända om i snön men smyg i stället ned under brovalvet och runda vakttornet i mörkret",
+          "notis": "Smygprov (SK) · Bonus från Bakgator och skuggor",
+          "strid_slag": {
+            "rubrik": "Smyga under Höga Bommens brovalv",
+            "beskrivning": "Fackelskenet når nästan ända ned till den isiga bäckkanten under stenbågen.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor",
+            "svarighet": 10,
+            "lyckad_goto": 309,
+            "misslyckad_goto": 310
+          }
+        }
+      ]
+    },
+    {
+      "id": 307,
+      "titel": "Halvards svågrar vid vakttornet",
+      "plats": "Nedrynn · Höga Bommen söder om Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Vaktchefens spända ansikte spricker upp i ett brett, lättat leende när du berättar hur timmerbröten släppte vid Vattunäs. ”Du räddade gamle Halvards damm? Då är du välkommen som en bror vid vår eld!”\n\nHan slår själv upp vägbommen, bjuder dig en skopa rykande ärtsoppa direkt ur vakternas järngryta som värmer ända ned i maggropen och sänker sedan rösten till en viskning. ”Håll dig borta från huvudgatan nere vid Tullhuset i kväll — en smal man med bläcksvarta fingrar köpte upp halva värdshuset i eftermiddags och frågade efter en främling med en oljad lädertub.”",
+      "effekter": {
+        "modifiera": {
+          "KP": 2,
+          "nasta_slag_bonus": 1
+        },
+        "ge_ledtrad": {
+          "id": "vaktens_varning_blacksrivaren",
+          "rubrik": "Bläckskrivaren är redan inne i Slussvar",
+          "plats": "Höga Bommen",
+          "text": "Vaktchefen vid Höga Bommen avslöjade att en smal man med bläcksvarta fingrar redan spanar inne i Slussvar efter din lädertub."
+        }
+      },
+      "val": [
+        {
+          "text": "Tacka vakterna och gå ned den sista kröken mot Slussvars södra dammport",
+          "goto": 315
+        }
+      ]
+    },
+    {
+      "id": 308,
+      "titel": "Genom Höga Bommen",
+      "plats": "Nedrynn · Nedanför Höga Bommen",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Vaktchefen granskar dig ännu ett långt ögonblick i fackelskenet innan han slutligen nickar kort och ger tecken åt sin kamrat att lyfta den tunga bommen. ”Gå snabbt, resenär — och håll blicken öppen nere bland kvarnarna. Marken har redan skälvt svagt två gånger sedan middagen, och mjölnarna är på helspänn.”\n\nDu kliver under bommen och fortsätter med raska steg ned mot de upplysta dammportarna.",
+      "val": [
+        {
+          "text": "Fortsätt den sista kröken ned till Slussvars södra dammport",
+          "goto": 315
+        }
+      ]
+    },
+    {
+      "id": 309,
+      "titel": "Under stenbågen i fackelskuggan",
+      "plats": "Nedrynn · Bäckravinen nedanför Höga Bommen",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Du låter mörkret sluta sig om dig, klättrar ljudlöst ned längs den snötäckta bäckbrinken och vadar snabbt över de grunda stenarna rakt under stenbrons höga valv medan vakternas stövlar trampar otåligt två famnar ovanför ditt huvud. På norra sidan drar du dig lätt upp bland albuskarna och glider tillbaka in på vägen helt osedd.",
+      "val": [
+        {
+          "text": "Skynda vidare den sista kröken fram till Slussvars södra dammport",
+          "goto": 315
+        }
+      ]
+    },
+    {
+      "id": 310,
+      "titel": "Skärmytsling vid vägbommen",
+      "plats": "Nedrynn · Höga Bommen söder om Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "”Halt! En spion från kusten!” vrålar en av vakterna och sveper hillebardens tunga träskaft rakt mot dina revben. Du hinner parera den värsta kraften men får ett hårt slag över axeln innan du kastar dig under bommen och springer nedför den branta, dimhöljda serpentinvägen. Vakterna vågar inte lämna sin post på bron och ger upp jakten efter femtio steg, men slaget värker tungt när du hämtar andan nere vid dalbotten.",
+      "effekter": {
+        "modifiera": {
+          "KP": -2
+        }
+      },
+      "val": [
+        {
+          "text": "Hämta andan i dimman och närma dig Slussvars södra dammport",
+          "goto": 315
+        }
+      ]
+    },
+    {
+      "id": 311,
+      "titel": "Smedernas linbana över klyftan",
+      "plats": "Nedrynn · Övre linbanefästet ovanför Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Från ett kraftigt, järnförankrat timmerfäste löper en tjock, oljad stålvajer brant utför rakt över en hisnande, femtio famnar djup skogsklyfta ned mot malmbryggan strax ovanför Slussvars damm. Den gamla järnkorgen gungar sakta i kvällsvinden.\n\nDu kliver ned i korgen, slår bromshaken åt sidan och far ut över tomma intet med ett skrikande tjut från järnhjulet. Halvvägs över klyftan — högt över de svarta grantopparna och de röda skymningsmolnen — går plötsligt en **tung, dov förskälvning** rakt genom hela dalen! Berget på andra sidan skakar till, järnvajern sjunger som en spänd harpsträng och korgen kränger våldsamt i sidled medan bromsklossen fastnar!",
+      "val": [
+        {
+          "text": "Kasta din tyngd framåt och slå loss den fastkilade bromsklossen med säkert handlag innan korgen välter",
+          "notis": "Hantverks- & nervprov (SK) · Bonus från Hantverkets minne",
+          "strid_slag": {
+            "rubrik": "Rädda linbanekorgen i förskälvningen",
+            "beskrivning": "Vajern vibrerar vilt femtio famnar över granarna medan bromsjärnet slår gnistor.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "hantverk",
+            "svarighet": 10,
+            "lyckad_goto": 312,
+            "misslyckad_goto": 313
+          }
+        },
+        {
+          "text": "Klamra dig stenhårt fast vid korgens järnbygel och låt ödet och Slumptabellen avgöra nedfärden",
+          "notis": "Slumptabell (1–6) · Avgör hur linbanan klarar förskälvningen",
+          "slump": {
+            "rubrik": "Skälvningen över linbaneklyftan",
+            "beskrivning": "Välj en ruta i Slumptabellen för att se hur korgen tar emot stöten från berget.",
+            "utfall": [
+              {
+                "min": 1,
+                "max": 2,
+                "text": "Korgen slår hårt i det nedre timmerstoppet och kastar dig ut i gruset!",
+                "goto": 313
+              },
+              {
+                "min": 3,
+                "max": 4,
+                "text": "Vajern håller och du bromsar in mjukt på nedre malmbryggan!",
+                "goto": 312
+              },
+              {
+                "min": 5,
+                "max": 6,
+                "text": "Perfekt nedfärd — uppe på nedre bryggan finner du en glömd smedskista med silver och örtsalva!",
+                "goto": 314
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 312,
+      "titel": "Säker landning på malmbryggan",
+      "plats": "Nedrynn · Nedre linbanebryggan vid Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Med två hårda slag mot bromssprinten släpper låsningen i en skur av röda gnistor. Korgen rätar upp sig, glider i stadigt fall ned genom den kalla kvällsdimman och stannar med ett dovt, tryggt dunk mot de tjocka höbalarna på den nedre malmbryggan.\n\nMed bultande hjärta och ett svagt leende kliver du ur järnkorgen, oskadd och bara ett stenkast från Slussvars upplysta dammport.",
+      "val": [
+        {
+          "text": "Gå ned från malmbryggan mot den sista kröken före Slussvars södra dammport",
+          "goto": 315
+        }
+      ]
+    },
+    {
+      "id": 313,
+      "titel": "Hårt nedslag i timmerstoppet",
+      "plats": "Nedrynn · Nedre linbanebryggan vid Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Bromsklossen slår aldrig i riktigt förrän korgen i full fart smäller rakt in i det nedre timmerstoppet! Du slungas framåt över korgkanten och rullar tungt ut i den frusna sanden med uppskrapade händer och en brännande värk över knäna. Lädertuben har klarat smällen, men fallet kostar dig dyrbar ork när du reser dig och haltar ned mot dammporten.",
+      "effekter": {
+        "modifiera": {
+          "KP": -2
+        }
+      },
+      "val": [
+        {
+          "text": "Borsta gruset ur kläderna och fortsätt fram mot Slussvars södra dammport",
+          "goto": 315
+        }
+      ]
+    },
+    {
+      "id": 314,
+      "titel": "Smedens glömda fältlåda",
+      "plats": "Nedrynn · Nedre linbanebryggan vid Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Korgen glider mjukt som en svala genom skymningen och stannar nästan ljudlöst mot nedre bryggan. Under regnskyddet intill linbanehjulet har en smed i sin brådska mot stan lämnat kvar en olåst fältlåda med två tjocka silvermynt och en liten tennburk stark, värmande **kådsalva** som genast lindrar dina värkande axlar och småsår efter bergsmarschen.",
+      "effekter": {
+        "modifiera": {
+          "silver": 2,
+          "KP": 2
+        }
+      },
+      "val": [
+        {
+          "text": "Kliv ned från bryggan mot den sista kröken före Slussvars dammport",
+          "goto": 315
+        }
+      ]
+    },
+    {
+      "id": 315,
+      "titel": "Sista kröken före Slussvars dammport",
+      "plats": "Nedrynn · Södra tillfarten till Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Alla vägar från Kvarnåsen löper samman på den breda, stenlagda dammvallen alldeles söder om **Slussvars** väldiga träportar.\n\nHär nere fyller dånet från trettiotvå snurrande vattenhjul hela kvällsluften med ett djupt, ständigt muller som känns i bröstbenet. Doften av färskt kornmjöl, blöt ek, tjära och brinnande kol svävar tung över de skummande kanalerna. Men under kvarnhjulens jämna takt märker ett vaket öra något oroande: med jämna mellanrum rycker ett av de stora hjulen till och stannar ett halvt hjärtslag när den svaga skälvningen i berggrunden rullar förbi.\n\n**Den femtonde sättningen** närmar sig. Din resa genom Umbryt, Vatlandet, Dimmossen, storskogen och Kvarnåsen för dig nu rakt in i Slussvars skymningsupplysta kvarnlabyrint — där kartrullen måste nå Gundir av Kalskar innan marken brister på nytt.",
+      "val": [
+        {
+          "text": "Kliv fram mot Slussvars södra dammport och de trettiotvå kvarnarna",
+          "goto": 133
+        }
+      ]
+    },
+    {
+      "id": 316,
+      "titel": "Trappan ned i Gamla Malmvalvet",
+      "plats": "Nedrynn · Under Slussvars äldsta stenmöllor",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Under den äldsta, mossgröna stenkvarnen på Slussvars mellersta holme öppnar sig en låg, välvd järnport som få av stadens yngre mjölnare ens känner till. Bakom gallret löper en smal, vattendrypande stentrappa brant ned i **Gamla Malmvalvet** — Grundälderns underjordiska dräneringshallar, huggna rakt i den svarta urbergsgrunden.\n\nNere från djupet stiger ett starkt, svalt luftdrag som luktar våt granit, rost och gammal rökelse — och längst inne i mörkret glimmar en stadig, orange oljelampa. Någon sitter vaken nere vid urberget medan hela kvarnstaden darrar inför kvällens sättning. Men trappstegen är täckta av tjock, grön algslem och vattnet dånar i kanalen alldeles intill kanten.",
+      "val": [
+        {
+          "text": "Klättra försiktigt ned längs den hala, algtäckta stentrappan mot ljuset i Malmvalvet",
+          "notis": "Klätter- & balansprov (SK) · Bonus från Hantverkets minne",
+          "strid_slag": {
+            "rubrik": "Nedstigning i Gamla Malmvalvet",
+            "beskrivning": "De urgröpta trappstegen saknar räcke och sluttar rakt ned mot den svarta underjordiska rännan.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "hantverk",
+            "svarighet": 10,
+            "lyckad_goto": 317,
+            "misslyckad_goto": 318
+          }
+        },
+        {
+          "text": "Använd din änterhake och ditt rep för att fira dig säkert ned till det nedre valvgolvets torra avsats",
+          "notis": "Kräver Änterhake och hamparep · Trygg nedstigning",
+          "krav": {
+            "foremal": "Änterhake och hamparep"
+          },
+          "goto": 317
+        },
+        {
+          "text": "Låt djupet vara och gå tillbaka upp till Slussvars korgbroar",
+          "goto": 134
+        }
+      ]
+    },
+    {
+      "id": 317,
+      "titel": "Pelarhallen under vattenhjulen",
+      "plats": "Nedrynn · Gamla Malmvalvet under Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Du når säkert ned på den breda, torra granitavsatsen där tre väldiga, vattenfyllda valvkanaler korsar varandra under kvarnstadens grundstenar. Högt över ditt huvud hörs det dova, rytmiska dunkandet från vattenhjulens axlar som avlägsna hjärtslag.\n\nPå en låg pall mitt i hallen, med örat nästan pressat mot en väldig, sprickig slutsten, sitter en bredaxlad, gråhårig kvinna i tung, sotfläckad lädermantel med mässingsringar i flätorna — en **stenlyssnare av Grudvar**. Men mellan dig och hennes lampa rör sig en mörk skugga i sidokanalens dimma: en ensam, våtdrypande väktare av **Timravar** har smugit ned genom dräneringstunneln för att störa hennes vakt.",
+      "val": [
+        {
+          "text": "Kasta en liten sten i sidokanalen för att lura bort den våte väktaren och smyg fram till stenlyssnaren",
+          "notis": "Smygprov (SK) · Bonus från Bakgator och skuggor",
+          "strid_slag": {
+            "rubrik": "Smyga förbi väktaren i Malmvalvet",
+            "beskrivning": "Vattnets eko förvränger alla ljud i stenhallen — men bronsspjutet är bara fem steg bort.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor",
+            "svarighet": 10,
+            "lyckad_goto": 320,
+            "misslyckad_goto": 319
+          }
+        },
+        {
+          "text": "Dra ditt vapen och kasta dig rakt mot väktaren i skenet av oljelampan för att varna kvinnan",
+          "notis": "Närstrid mot Dräneringsvalvets väktare",
+          "goto": 319
+        }
+      ]
+    },
+    {
+      "id": 318,
+      "titel": "Fallet i den våta trappan",
+      "plats": "Nedrynn · Gamla Malmvalvet under Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Din stövel slinter på en algtäckta skärva tre steg från botten! Du slår hårt med höften mot den vassa stenkanten och glider med ett högt skrap ned på valvgolvets våta stenar. Innan du ens hunnit på fötter vänder sig en lång, droppande krigare av **Timravar** blixtsnabbt om från sidokanalens mörker med lyft bronsklinga!",
+      "effekter": {
+        "modifiera": {
+          "KP": -2
+        }
+      },
+      "val": [
+        {
+          "text": "Slit upp ditt vapen och möt väktaren på det våta valvgolvets stenar",
+          "notis": "Närstrid mot Dräneringsvalvets väktare",
+          "goto": 319
+        }
+      ]
+    },
+    {
+      "id": 319,
+      "titel": "Strid i Malmvalvets eko",
+      "plats": "Nedrynn · Gamla Malmvalvet under Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Svärdsklingorna slår gnistor i den fuktiga underjordiska dimman medan vattnet i kanalerna forsar och dånar kring pelarna. Den grå krigaren av **Timravar** hugger med kall, ljudlös ihärdighet, och borta vid slutstenen reser sig den gamla stenlyssnaren snabbt med sin tunga mässingshammare i beredskap.",
+      "val": [
+        {
+          "text": "Fäll Dräneringsvalvets väktare innan fler hinner följa genom tunneln",
+          "notis": "Närstrid mot Dräneringsvalvets väktare",
+          "strid": {
+            "aktiv": true,
+            "motstandare_namn": "Dräneringsvalvets väktare",
+            "beskrivning": "En genomblöt, tyst spjutknekt av Timravar som trängt in under Slussvars grundmurar.",
+            "motstandare_kampstyrka": 7,
+            "motstandare_kp": 11,
+            "motstandare_skada": 3,
+            "seger_goto": 320,
+            "flykt_goto": 134,
+            "flykt_KP_kostnad": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 320,
+      "titel": "Stenlyssnaren Ragna av Grudvar",
+      "plats": "Nedrynn · Gamla Malmvalvet under Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Den gråhåriga stenlyssnaren sänker sin tunga hammare, lyfter oljelampan mot ditt ansikte och fäster sin klara, orubbliga blick på lädertuben vid din rygg.\n\n”Jag heter **Ragna av Grudvar**”, säger hon med en djup, malmrik röst som bär lätt över forsdånet. ”Jag har suttit här under Slussvars rötter i tre dygn och lyssnat till hur urberget vrider sig inför den femtonde sättningen. Om knappt två timmar kommer grundstenarna här nere att sjunka en halv tum — och då sliter skälvningen sönder allt som saknar fäste på ytan. Bär du verkligen Kartritargillets nya skinn, främling? Har du hälsning från mitt folk, eller händer nog att hjälpa mig kila fast den här sprickande valvstenen innan taket ger vika?”",
+      "val": [
+        {
+          "text": "Uttala Bolk av Grudvars hemliga hälsningsord — 'Skarn-kald' — och visa din obsidianskärva eller kartrulle",
+          "notis": "Öppnat av Grudvars ord · Ger Grudvars järnring, +3 KP & +3 silver",
+          "krav": {
+            "kronikemarke": "GRUDVARS_ORD"
+          },
+          "goto": 321
+        },
+        {
+          "text": "Hjälp Ragna slå in tre smidda järnkilar i den sprickande slutstenen för att stadga valvet under staden",
+          "notis": "Hantverksprov (SK) · Bonus från Hantverkets minne · Ger Grudvars järnring",
+          "strid_slag": {
+            "rubrik": "Kila fast Malmvalvets slutsten",
+            "beskrivning": "Skälvningarna i graniten vibrerar genom hammarskalet medan stendammet faller från taket.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "hantverk",
+            "svarighet": 10,
+            "lyckad_goto": 322,
+            "misslyckad_goto": 323
+          }
+        },
+        {
+          "text": "Tacka Ragna för varningen om den kommande sättningen och återvänd upp till korgbroarna",
+          "goto": 324
+        }
+      ]
+    },
+    {
+      "id": 321,
+      "titel": "Skarn-kald i djupet",
+      "plats": "Nedrynn · Gamla Malmvalvet under Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "När det korta, tunga lösenordet **Skarn-kald** ekar mot valvtaket sänker Ragna vördnadsfullt huvudet. ”Broder Bolk lever ännu under Vattubågen — då har berget inte släppt oss än.”\n\nHon drar en tung, kallsmidd **järnring** märkt med sex korslagda linjer från sin tumme och trycker den i din handflata tillsammans med en klunk brännande, stärkande bergsvört ur sin fältflaska och tre tunga silvermynt. ”Bär denna **Grudvars järnring** när du korsar Norra Forsspetsen. Den är smidd av samma svarta järn som Valvets grundbåge — ingen av de Namnlösa tål dess klang på nära håll, och den kommer att hjälpa dig förbi deras sista fältkapten vid fyrtornet. Hälsa Gundir av Kalskar att Grudvar vakar i berget.”",
+      "effekter": {
+        "ge_foremal": "Grudvars järnring",
+        "modifiera": {
+          "KP": 3,
+          "silver": 3
+        },
+        "kronikemarke": "GRUDVARS_ANKARE",
+        "ge_ledtrad": {
+          "id": "ragnas_jarnring",
+          "rubrik": "Ragnas varning om Fältkaptenen vid fyrtornet",
+          "plats": "Gamla Malmvalvet",
+          "text": "Stenlyssnaren Ragna av Grudvar gav dig en kallsmidd järnring som tvingar Timravars sista fältkapten vid norra fyrtornet att vika."
+        }
+      },
+      "val": [
+        {
+          "text": "Klättra stärkt tillbaka upp till Slussvars upplysta korgbroar",
+          "goto": 134
+        }
+      ]
+    },
+    {
+      "id": 322,
+      "titel": "Kilarna som höll grundstenen",
+      "plats": "Nedrynn · Gamla Malmvalvet under Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Du håller de tre tunga järnkilarna stadigt mot sprickan medan Ragna slår in dem med tre rena, rungande hammarslag. Ett stilla, fast knak löper genom slutstenen — och det ständiga strilandet av stengrus upphör på ett ögonblick.\n\nRagna ler brett i lampskenet och räcker dig en kallsmidd **Grudvars järnring** samt en stärkande klunk ur sin kryddade fältflaska. ”Du har stadig hand för en kustbo! Bär den här ringen när du går ut mot norra fyrtornet — dess rena järn får Timravars äldsta väktare att rygga tillbaka i dimman.”",
+      "effekter": {
+        "ge_foremal": "Grudvars järnring",
+        "modifiera": {
+          "KP": 2,
+          "nasta_slag_bonus": 1
+        },
+        "kronikemarke": "GRUDVARS_ANKARE"
+      },
+      "val": [
+        {
+          "text": "Tacka Ragna och återvänd upp till Slussvars korgbroar",
+          "goto": 134
+        }
+      ]
+    },
+    {
+      "id": 323,
+      "titel": "Stenflisor i dunklet",
+      "plats": "Nedrynn · Gamla Malmvalvet under Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Den andra kilen snedställer sig i en hastig skälvning och slår loss en vass skärva granit som rispar din underarm innan Ragna snabbt stöttar stenen själv. ”Ingen skada skedd, resenär — den här stenen är envisare än en gammal smed”, muttrar hon, men delar ändå med sig av en viktig varning: ”Ute vid fyrtornet på Norra Holmen väntar en gammal fältkapten av Timravar. Gå inte rakt in i lyktskenet utan plan.”",
+      "effekter": {
+        "modifiera": {
+          "KP": -1
+        },
+        "ge_ledtrad": {
+          "id": "ragnas_varning_fyrtorn",
+          "rubrik": "Fältkaptenen vid norra fyrtornet",
+          "plats": "Gamla Malmvalvet",
+          "text": "Ragna varnade för att en gammal, livsfarlig fältkapten av Timravar vakar vid fyrtornet på sista holmen före Gundirs brygga."
+        }
+      },
+      "val": [
+        {
+          "text": "Klättra tillbaka upp till Slussvars korgbroar",
+          "goto": 134
+        }
+      ]
+    },
+    {
+      "id": 324,
+      "titel": "Upp ur bergets tystnad",
+      "plats": "Nedrynn · Under Slussvars äldsta stenmölla",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
+      "kartpunkt": "slussvar",
+      "text": "Du bugar kort till avsked mot den ensamma stenlyssnaren vid hennes flämtande oljelampa och klättrar försiktigt tillbaka uppför den våta stentrappan. När du åter skjuter upp järnporten möts du av Slussvars brusande vattenhjul och doften av mjöl och våt gran — men minnet av hur urberget rörde sig där nere sitter kvar som en kall påminnelse i dina hälar.",
+      "val": [
+        {
+          "text": "Återvänd ut på Slussvars korgbroar",
+          "goto": 134
+        }
+      ]
+    },
+    {
+      "id": 325,
+      "titel": "Korgbro-lägret under spannmålsmagasinet",
+      "plats": "Nedrynn · Fjärde kvarnholmen i Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Sen skymning",
+      "kartpunkt": "slussvar",
+      "text": "Under det väldiga, pelarburna spannmålsmagasinet på Slussvars fjärde holme har dussintals vägfarare, herdar och skogshuggare från övre dalen spänt upp **tältdukar och regnskydd** kring fyra sprakande vedkorgar. Här råder en sällsam, sammanbiten gemenskap medan nattkylan och snödiset driver in från bergen.\n\nEn äldre örtkunnig kvinna ur Verau-folket, **Elin**, kokar en stor järngryta med korngrynsvälling över öppen eld, och borta vid den stilla sidodammen bakom magasinet syns vakande ringar från feta kvarnöringar i det mörka vattnet.\n\nInnan du kastar dig ut i slutstriden vid norra tullmuren och den femtonde sättningen känns dina krafter tydligt tärda efter två dygns oavbruten färd. **Det här är din sista chans att äta en stadig kvällsmåltid och hämta ork** — antingen av din egen proviant, genom att betala för varm mat vid elden, eller genom att själv försöka skaffa föda vid kvarndammen.",
+      "val": [
+        {
+          "text": "Ät en dags proviant vid lägerelden och värm dig en stund under spannmålsmagasinets tak",
+          "notis": "Måltid · Kostar 1 proviant · Återställer +4 KP",
+          "krav": {
+            "proviant": 1
+          },
+          "effekter_val": {
+            "modifiera": {
+              "proviant": -1,
+              "KP": 4
+            }
+          },
+          "goto": 326
+        },
+        {
+          "text": "Lägg ett blankt silvermynt i Elins skål för en stor, ångande skål korngrynsvälling och nybakat bröd",
+          "notis": "Kostar 1 silver · Återställer +4 KP",
+          "krav": {
+            "silver": 1
+          },
+          "effekter_val": {
+            "modifiera": {
+              "silver": -1,
+              "KP": 4
+            }
+          },
+          "goto": 326
+        },
+        {
+          "text": "Låna en enkel krok och lina av en flottarpojke och försök fånga kvällsmat vid den mörka kvarndammen",
+          "notis": "Fiske & födosök · Lyckat ger +3 KP & +1 proviant; misslyckat ger −3 KP av hunger",
+          "goto": 327
+        },
+        {
+          "text": "Strunta i kvällsmaten och fortsätt hungrig vidare genom lägret — ingen tid att förlora",
+          "notis": "Ingen måltid · Trötthet och hunger drar −3 KP",
+          "goto": 329
+        }
+      ]
+    },
+    {
+      "id": 326,
+      "titel": "Samtal kring lägerelden",
+      "plats": "Nedrynn · Korgbro-lägret i Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Sen skymning",
+      "kartpunkt": "slussvar",
+      "text": "Den varma maten och den torra hettan från vedkorgarna gjuter nytt liv i trötta axlar och frusna fingrar. Medan du äter lutar sig örtkokaren **Elin** närmare och talar med låg röst så att bara du hör henne över vattnets brus.\n\n”Jag såg mannen från Skarntal — **Gundir** — gå ut till den yttersta norra gryningsbryggan för en timme sedan med en blå stormlykta och sin tunga malmstav”, viskar hon. ”Han svor att stå kvar ända tills den femtonde sättningen gått över, men inte en minut längre om ingen når honom. Och hör du: alldeles nyss smög en gråklädd skugga förbi borta vid vedstapeln — en tjuv försökte nyss stjäla en resenärs sista brödknippe!”\n\nJust då hörs ett upprört rop från lagrets bortre ände när en mager, barhuvad yngling i trasig tröja springer rakt förbi din eld med en stulen mjölpåse under armen!",
+      "val": [
+        {
+          "text": "Kasta dig fram och hejda ynglingen innan han försvinner in bland vedstaplarna",
+          "goto": 330
+        },
+        {
+          "text": "Tacka Elin tyst för budskapet om Gundirs blå lykta och återvänd ut på korgbroarna",
+          "goto": 134
+        }
+      ]
+    },
+    {
+      "id": 327,
+      "titel": "Fiske i den mörka kvarndammen",
+      "plats": "Nedrynn · Sidodammen bakom fjärde magasinet",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Sen skymning",
+      "kartpunkt": "slussvar",
+      "text": "Du hukar dig ute på en hal, mossig stenbrygga bakom spannmålsmagasinet där lugnvattnet virvlar mjukt under de hängande alrötterna. Kylan från forsen biter i fingrarna när du sänker ned den enkla järnkroken med en bit deg i det svarta vattnet.\n\nTvå stora, blanka **kvarnöringar** skymtar nere vid en nedsänkt ekstock — men skymningen tätnar snabbt och den svaga skälvningen i vattnet gör fisken skygg.",
+      "val": [
+        {
+          "text": "Håll linan blick stilla med stadigt tålamod och ryck till i rätt bråkdel av en sekund",
+          "notis": "Fiske- & skicklighetsprov (SK) · Bonus från Kall skärpa · Lyckad: +3 KP & +1 proviant; Misslyckad: −3 KP",
+          "strid_slag": {
+            "rubrik": "Fiska i Slussvars kvarndamm",
+            "beskrivning": "Vattnet krusas av både forsvind och svaga skälvningar — tajmingen måste vara knivskarp.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "kall_skarpa",
+            "svarighet": 10,
+            "lyckad_goto": 328,
+            "misslyckad_goto": 329
+          }
+        },
+        {
+          "text": "Låt linan driva med bakvattnet in under alrötterna — låt Slumptabellen avgöra fångsten",
+          "notis": "Slumptabell (1–6) · Avgör din fiskelycka i kvarndammen",
+          "slump": {
+            "rubrik": "Kvällsfisket i kvarndammen",
+            "beskrivning": "Välj en ruta i Slumptabellen för att se om du drar upp en stadig kvarnöring eller förlorar betet.",
+            "utfall": [
+              {
+                "min": 1,
+                "max": 3,
+                "text": "Kroken fastnar i en sjunken ekrot och linan brister i kylan — du blir utan kvällsmat.",
+                "goto": 329
+              },
+              {
+                "min": 4,
+                "max": 6,
+                "text": "Det hugger tungt! Du drar upp en stor, silverblank kvarnöring och halstrar den genast över elden!",
+                "goto": 328
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 328,
+      "titel": "Halstrad kvarnöring över glöden",
+      "plats": "Nedrynn · Korgbro-lägret i Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Sen skymning",
+      "kartpunkt": "slussvar",
+      "text": "Med ett snabbt, stadigt ryck sätter du kroken och drar upp en tung, fet kvarnöring som glänser som silver i eldsskenet. Örtkokaren Elin nickar uppskattande och lånar dig en järnpanna över glöden. Inom en kvart äter du varm, saftig fisk med en nypa salt och enbär — och har dessutom en välrökt halva över att linda in som extra proviant i ränseln. Styrkan strömmar varmt tillbaka in i dina trötta lemmar.",
+      "effekter": {
+        "modifiera": {
+          "KP": 3,
+          "proviant": 1
+        }
+      },
+      "val": [
+        {
+          "text": "Lyssna till Elins nyheter vid lägerelden innan du ger dig av",
+          "goto": 326
+        }
+      ]
+    },
+    {
+      "id": 329,
+      "titel": "Tom mage i skymningsdimman",
+      "plats": "Nedrynn · Korgbro-lägret i Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Sen skymning",
+      "kartpunkt": "slussvar",
+      "text": "Ingen mat faller på din lott denna bistra kväll. Kylan från forsen kryper rakt in genom den våta kappan och hungern skär skarpt under bröstbenet medan du reser dig och lämnar lägerelden bakom dig. Dina steg känns märkbart tyngre när du kliver ut på de svajande korgbroarna igen.",
+      "effekter": {
+        "modifiera": {
+          "KP": -3
+        }
+      },
+      "val": [
+        {
+          "text": "Återvänd ut på Slussvars korgbroar mot norra tullmuren",
+          "goto": 134
+        }
+      ]
+    },
+    {
+      "id": 330,
+      "titel": "Kvarnpojken vid vedstapeln",
+      "plats": "Nedrynn · Bakom fjärde spannmålsmagasinet",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Sen skymning",
+      "kartpunkt": "slussvar",
+      "text": "Du genskjuter den utmärglade pojken vid vedstapeln och griper hans arm utan att göra honom illa. Han ryggar skräckslagen mot timmerväggen och kramar mjölpåsen hårt mot bröstet — knappt fjorton år gammal, med sotiga kinder och två småsyskon som kikar fram ur en ihålig tunna tre steg bort.\n\n”Ta inte mjölet — vår far var pråmkarl och försvann när floden vände i går!” flämtar pojken desperat. ”Men jag känner varenda bräda i Slussvar! Låter du oss behålla påsen — eller ger oss ett enda silvermynt så vi kan betala bagaren — visar jag dig en hemlig pråmkarlsgång som ger dig övertag vid norra tullmuren!”",
+      "val": [
+        {
+          "text": "Ge pojken ett silvermynt så att han kan lämna tillbaka mjölpåsen och köpa riktigt bröd åt sina syskon",
+          "notis": "Kostar 1 silver · Ger +2 nästa slag och en värdefull genväg inför norra tullmuren",
+          "krav": {
+            "silver": 1
+          },
+          "effekter_val": {
+            "modifiera": {
+              "silver": -1
+            }
+          },
+          "goto": 331
+        },
+        {
+          "text": "Ta lugnt tillbaka mjölpåsen åt dess rätte ägare — som i gengäld belönar dig med två silvermynt",
+          "notis": "Ger +2 silver",
+          "goto": 332
+        },
+        {
+          "text": "Släpp pojkens arm, vänd bort blicken och låt honom springa in i mörkret med sin påse",
+          "goto": 333
+        }
+      ]
+    },
+    {
+      "id": 331,
+      "titel": "Pråmkarlssonens tacksamhet",
+      "plats": "Nedrynn · Fjärde kvarnholmen i Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Sen skymning",
+      "kartpunkt": "slussvar",
+      "text": "Pojken stirrar först misstroget på det blanka silvermyntet i din hand, men när han inser att du menar allvar sätter han genast tillbaka mjölpåsen vid bagarens kärra och griper myntet som en skatt.\n\n”Tack — tack, främling!” viskar han ivrigt och pekar bort mot norra tullmurens hjulgrav. ”Under tredje kvarnhjulets utlopp hänger en lös kätting som pappa brukade använda när isen låg. Och borta på Norra Forsspetsen står en gammal flottarpråm bunden vid den sneda pilen — den tar dig förbi raset om vattnet stiger!”",
+      "effekter": {
+        "modifiera": {
+          "nasta_slag_bonus": 2
+        },
+        "ge_ledtrad": {
+          "id": "pojkens_forsspets",
+          "rubrik": "Flottarpråmen vid Norra Forsspetsen",
+          "plats": "Korgbro-lägret",
+          "text": "En tacksam pråmkarlsson avslöjade hur du bäst håller fotfästet över de brustna dammarna vid Norra Forsspetsen."
+        }
+      },
+      "val": [
+        {
+          "text": "Klappa pojken lätt på axeln och återvänd ut på Slussvars korgbroar",
+          "goto": 134
+        }
+      ]
+    },
+    {
+      "id": 332,
+      "titel": "Bagarens belöning",
+      "plats": "Nedrynn · Korgbro-lägret i Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Sen skymning",
+      "kartpunkt": "slussvar",
+      "text": "Pojken släpper påsen med en bitter blick och försvinner som en skugga bland vedtravarna. Den tjocke mjölnarbagaren flåsar fram, rycker tacksamt åt sig sitt mjöl och trycker två blanka silvermynt i din hand som hittelön. Silvret klirrar tungt i börsen, men pojkens mörka ögon dröjer sig kvar i minnet när du går tillbaka ut mot bron.",
+      "effekter": {
+        "modifiera": {
+          "silver": 2
+        }
+      },
+      "val": [
+        {
+          "text": "Återvänd ut på Slussvars korgbroar",
+          "goto": 134
+        }
+      ]
+    },
+    {
+      "id": 333,
+      "titel": "Tyst barmhärtighet i mörkret",
+      "plats": "Nedrynn · Fjärde kvarnholmen i Slussvar",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Sen skymning",
+      "kartpunkt": "slussvar",
+      "text": "Du släpper greppet om pojkens magra ärm och tar ett steg åt sidan. Han stannar ett halvt hjärtslag, nickar tyst med fuktiga ögon och slinker sedan bort mot tunnan där småsyskonen väntar. I en värld som håller på att glömma sina namn känns en liten, omärklig handling av barmhärtighet märkligt lätt att bära med sig.",
+      "effekter": {
+        "modifiera": {
+          "nasta_slag_bonus": 1
+        }
+      },
+      "val": [
+        {
+          "text": "Gå tillbaka ut på Slussvars korgbroar mot norra tullmuren",
+          "goto": 134
+        }
+      ]
+    },
+    {
+      "id": 334,
+      "titel": "Norra Forsspetsen — Det sista skedet",
+      "plats": "Nedrynn · Norra Forsspetsen bortom Slussvars tullmur",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Äntligen ligger Slussvars norra tullmur bakom din rygg — och framför dig sträcker sig den smala, vindpinade **Norra Forsspetsen** ut i det skummande mörkret som en spjutspets av våt granit och murket trä.\n\nTvåhundra alnar längre norrut, tvärs över den yttersta, brådskande forsen, ser du den äntligen: en stadig, **klart lysande blå stormlykta** högt på den norra gryningsbryggan. Där står kuriren från Skarntal, **Gundir av Kalskar**, och väntar på Altronds kartrulle innan bergsvägen in mot Malgurd sluts av vintern och glömskan.\n\nMen just som du tar dina första snabba steg ut på den smala landtungan går en **tung, vrålande förskälvning** rakt genom hela forsbottnen! Kvarndammarna till höger spricker med ett åskliknande brak, och en lösriven, tung **timmerpråm** slungas ur förtöjningen rakt tvärs över den enda spången ut mot fyrtornsholmen — medan dess järnbeslagna bom sveper vilt fram och tillbaka över de skummande vågorna!",
+      "val": [
+        {
+          "text": "Ta sats och gör ett smidigt språng rakt över den svängande pråmbommen till andra sidan brottet",
+          "notis": "Hopp- & balansprov (SK) · Bonus från Bakgator och skuggor",
+          "strid_slag": {
+            "rubrik": "Språnget över den lösrivna timmerpråmen",
+            "beskrivning": "Vattnet sprutar iskallt över plankorna medan pråmens tunga bom kastar vilt i strömmen.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor",
+            "svarighet": 10,
+            "lyckad_goto": 336,
+            "misslyckad_goto": 337
+          }
+        },
+        {
+          "text": "Slå en snabb låsknop med din änterhake — eller kasta dig över gångspelet — för att tvinga fast pråmen som en tillfällig bro",
+          "notis": "Hantverksprov (SK) · Bonus från Hantverkets minne",
+          "strid_slag": {
+            "rubrik": "Låsa fast pråmen vid forsspetsen",
+            "beskrivning": "Trossen bränner mot händerna när hela flodens tyngd drar i skrovet.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "hantverk",
+            "svarighet": 10,
+            "lyckad_goto": 338,
+            "misslyckad_goto": 339
+          }
+        },
+        {
+          "text": "Hoppa ned i den lilla, förtöjda kvarnekan vid sidan av dammen och låt strömvirveln och Slumptabellen föra dig över",
+          "notis": "Slumptabell (1–6) · Avgör din våghalsiga färd i bakvattnet",
+          "slump": {
+            "rubrik": "Bakvattnet vid Norra Forsspetsen",
+            "beskrivning": "Välj en ruta i Slumptabellen för att se hur kvarnekan tar sig över den skummande rännan.",
+            "utfall": [
+              {
+                "min": 1,
+                "max": 2,
+                "text": "Ekan slår hårt i en stenpelare och du får kasta dig genom iskallt vatten upp på holmen!",
+                "goto": 337
+              },
+              {
+                "min": 3,
+                "max": 4,
+                "text": "Strömvirveln bär dig rakt in i lä bakom fyrtornsholmen helt torrskodd!",
+                "goto": 336
+              },
+              {
+                "min": 5,
+                "max": 6,
+                "text": "I ekans för ligger en borttappad kurirväska med en hel dos vyrk — och du glider säkert i land!",
+                "goto": 340
+              }
+            ]
+          }
+        },
+        {
+          "text": "Följ pråmkarlssonens eller broder Alriks tecken över de yttersta pilrötterna och pråmens köl",
+          "notis": "Öppnat av Gråholms väg · Snabb, trygg väg över raset",
+          "krav": {
+            "kronikemarke": "GRÅHOLMS_VÄG"
+          },
+          "goto": 335
+        }
+      ]
+    },
+    {
+      "id": 335,
+      "titel": "Genvägen över pråmens köl",
+      "plats": "Nedrynn · Norra Forsspetsen",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Du håller blicken stadigt på Gundirs blå lykta i mörkret, låter fötterna finna fäste i forsens rytm och tar dig raskt vidare ut mot den sista stenholmen före yttersta korgbron.",
+      "val": [
+        {
+          "text": "Kliv upp på den kala stenholmen under norra fyrtornet",
+          "goto": 341
+        }
+      ]
+    },
+    {
+      "id": 336,
+      "titel": "Rent språng över forsdånet",
+      "plats": "Nedrynn · Norra Holmens södra landfäste",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Du tajmar vågens lyft på bråkdelen av en sekund, kastar dig spänstigt över den svepande järnbommen och landar stadigt på den våta granithällen på andra sidan raset. Bakom dig sliter strömmen med sig de sista brädorna av dammspången ut i mörkret — vägen tillbaka till Slussvar är nu avskuren. Bara fyrtornsholmen och yttersta korgbron skiljer dig från Gundirs blå lykta.",
+      "val": [
+        {
+          "text": "Fortsätt fram mot fyrtornet på Norra Holmen",
+          "goto": 341
+        }
+      ]
+    },
+    {
+      "id": 337,
+      "titel": "Vågen som slog över kanten",
+      "plats": "Nedrynn · Norra Holmens södra landfäste",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "En iskall, skummande vågkam slår rakt över brädan i samma sekund du tar sats och sopar dig hårt in mot pråmens tjärade reling! Du får ett smärtsamt slag över revbenen och blir genomblöt upp till midjan innan du lyckas häva dig upp på Norra Holmens kalla granitstrand. Lädertuben är hel — men kölden biter hårt när du stapplar vidare mot fyrtornet.",
+      "effekter": {
+        "modifiera": {
+          "KP": -2
+        }
+      },
+      "val": [
+        {
+          "text": "Samla andan och kliv upp mot fyrtornet på Norra Holmen",
+          "goto": 341
+        }
+      ]
+    },
+    {
+      "id": 338,
+      "titel": "Pråmen som blev en bro",
+      "plats": "Nedrynn · Norra Holmens södra landfäste",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Med två blixtsnabba varv kring den grova järnpollaren låser du fast den tjocka förtöjningstrossen. Pråmen vrider sig tungt med strömmen, kilar sig stenhårt mellan de två granitblocken och ligger plötsligt som en bred, stadig träbro tvärs över den vrålande rännan! Du löper rakt över däcket med torra stövlar och kliver upp på Norra Holmen.",
+      "effekter": {
+        "modifiera": {
+          "nasta_slag_bonus": 1
+        }
+      },
+      "val": [
+        {
+          "text": "Fortsätt fram mot det flämtande fyrtornet på Norra Holmen",
+          "goto": 341
+        }
+      ]
+    },
+    {
+      "id": 339,
+      "titel": "Brusten tross i strömmen",
+      "plats": "Nedrynn · Norra Holmens södra landfäste",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Trossen brister med ett piskande snärt som river huden av dina handflator när strömmen sliter pråmen loss! Du tvingas kasta dig framstupa över det sista brustna plankparet och slår knäna hårt i den våta graniten innan du drar dig upp på Norra Holmen med bultande puls.",
+      "effekter": {
+        "modifiera": {
+          "KP": -2
+        }
+      },
+      "val": [
+        {
+          "text": "Res dig och fortsätt fram mot fyrtornet på Norra Holmen",
+          "goto": 341
+        }
+      ]
+    },
+    {
+      "id": 340,
+      "titel": "Kurirväskan i kvarnekan",
+      "plats": "Nedrynn · Norra Holmens södra landfäste",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Bakvattnet fångar den lilla ekan med sällsam precision och styr den mjukt rakt in i den stilla viken på Norra Holmens läsida. Just som du kliver i land ser du en liten, vaxad läderväska fastklämd under förtoften — kvarlämnad av en tidigare kurir — innehållande en väl förseglad liten flaska ren **vyrk** som kan bli din räddning i den kommande sättningen!",
+      "effekter": {
+        "modifiera": {
+          "vyrk": 1
+        }
+      },
+      "val": [
+        {
+          "text": "Stoppa vyrkflaskan i bältet och stig upp mot fyrtornet på Norra Holmen",
+          "goto": 341
+        }
+      ]
+    },
+    {
+      "id": 341,
+      "titel": "Fyrtornet på Norra Holmen",
+      "plats": "Nedrynn · Norra Holmen före yttersta korgbron",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Uppe på den kala, blåstpinade stenholmen reser sig Slussvars gamla **norra fyrbåk** — en tjugo fot hög järnkorg där tjärad torrved ännu brinner med långa, sneda lågor i stormvinden och kastar vilda, dansande skuggor över de våta klipphällarna.\n\nRakt under eldkorgen, mitt framför infästningen till den sista stora korgbron, står en enda, reslig gestalt blick stilla.\n\nDet är inte en vanlig spjutknekt av Timravar. Han är ett huvud högre än någon krigare du mött längs vägen, klädd i en urgammal, praktfull men ärgad **förgylld bronsrustning** från Minneskrigets dagar — **Timravars Fältkapten**, sänd av Mästaren i norr som den yttersta spärren före Gundirs brygga. Hans ansikte under den öppna hjälmen är helt slätt, utplånat av fyra århundradens glömska, men hans långa, mörka stridssvärd pekar stadigt rakt mot din lädertub.\n\nDetta är den sista prövningen före Yttersta Korgbron.",
+      "val": [
+        {
+          "text": "Ropa ut Bläckskrivarens sanna namn — Varen — och minnet av hans dotter Lira, så att tvekan och ett glömt eko slår rot i fältkaptenens sinne",
+          "notis": "Öppnat av Varens dagbok eller att du skonade Varen · Skakar Fältkaptenen och öppnar fri väg",
+          "krav": {
+            "kronikemarke": "SKRIVARENS_DAGBOK"
+          },
+          "goto": 343
+        },
+        {
+          "text": "Håll fram Grudvars kallsmidda järnring i eldsskenet — samma mörka järn som i Valvets båge — och tvinga den Namnlöse att rygga",
+          "notis": "Kräver Grudvars järnring · Tvingar Fältkaptenen bakåt utan strid",
+          "krav": {
+            "foremal": "Grudvars järnring"
+          },
+          "goto": 344
+        },
+        {
+          "text": "Slut handen om din Cederbarkstalisman och glid skugglöst förbi under fyrbåkens fladdrande skuggor",
+          "notis": "Kräver Cederbarkstalisman · Ljudlös passage utan strid",
+          "krav": {
+            "foremal": "Cederbarkstalisman"
+          },
+          "goto": 344
+        },
+        {
+          "text": "Håll upp Sielvars saltkristall så att skuggorna från fyrbåken döljer dina steg förbi fältkaptenen",
+          "notis": "Kräver Sielvars saltkristall · Ljudlös passage i skuggan",
+          "krav": {
+            "foremal": "Sielvars saltkristall"
+          },
+          "goto": 342
+        },
+        {
+          "text": "Kasta dig ned längs den isiga, våta klippavsatsen till höger om fyrbåken och försök klättra förbi honom ut på korgbrons landfäste",
+          "notis": "Smyg- & klätterprov (SK) · Bonus från Bakgator och skuggor",
+          "strid_slag": {
+            "rubrik": "Kringgå Timravars Fältkapten vid fyrtornet",
+            "beskrivning": "Gnistorna från fyrbåken yr i mörkret medan den höge krigaren bevakar varje steg ut mot bron.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor",
+            "svarighet": 11,
+            "lyckad_goto": 345,
+            "misslyckad_goto": 346
+          }
+        },
+        {
+          "text": "Dra ditt vapen i skenet av den flammande fyrbåken och möt Timravars Fältkapten i avgörande tvekamp",
+          "notis": "Avgörande närstrid mot Timravars Fältkapten",
+          "goto": 346
+        }
+      ]
+    },
+    {
+      "id": 342,
+      "titel": "Skuggan under eldkorgen",
+      "plats": "Nedrynn · Norra Holmen",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Fyrbåkens röda gnistor virvlar ut över det svarta vattnet medan du tar de sista sprången bort från den tyste krigaren ut mot korgbrons grova repfästen.",
+      "val": [
+        {
+          "text": "Kasta dig ut på den svajande Yttersta Korgbron mot Gundirs lykta",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 343,
+      "titel": "Ett namn som bröt glömskan",
+      "plats": "Nedrynn · Fyrtornet på Norra Holmen",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "När du skriker ut orden över stormbruset — *Varen! Lira! Timravar var en gång levande människor som bar namn!* — stelnar den väldige fältkaptenen som träffad av blixten. Det långa stridssvärdet sjunker en tum i hans pansrade näve. För tre långa, overkliga hjärtslag darrar hans tomma, släta ansikte i eldsskenet, som om en avlägsen, fyrahundrafemtiofem år gammal röst kallade på honom från andra sidan ett fruset hav.\n\nDu spiller inte en sekund. Medan krigaren ännu tvekar i sin urgamla sorg rusar du rakt förbi honom ut mot korgbrons landfäste.",
+      "val": [
+        {
+          "text": "Kliv ut på den svajande Yttersta Korgbron medan skälvningen tilltar",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 344,
+      "titel": "Klangen från Valvets järn",
+      "plats": "Nedrynn · Fyrtornet på Norra Holmen",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "När du lyfter ditt skyddstecken i fyrbåkens heta, fladdrande sken hörs en kort, isande ton som skär rakt genom vindbruset — eller så drar sig skuggorna tätare kring din gestalt som en sköld av ren tystnad. Timravars Fältkapten ryggar två tunga steg tillbaka och höjer armen framför sitt släta ansikte som inför en bländande låga.\n\nVägen ut mot Yttersta Korgbron ligger vidöppen framför dina fötter!",
+      "val": [
+        {
+          "text": "Spring ut mot den gungande Yttersta Korgbron mot Gundirs blå lykta",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 345,
+      "titel": "Klippavsatsen över skummet",
+      "plats": "Nedrynn · Östra kanten av Norra Holmen",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Du glider ljudlöst ned på den isiga, smalhuggna klippkanten fem fot under eldkorgens ljusradie och flyttar hand efter hand längs den våta graniten medan forsen vrålar rakt under dina hälar. När du häver dig upp bakom korgbrons grova ekstolpe står fältkaptenen ännu vänd mot söder och spejar ut i dimman — helt ovetande om att du redan passerat hans vakt.",
+      "val": [
+        {
+          "text": "Fortsätt genast ut på Yttersta Korgbron mot norra gryningsbryggan",
+          "goto": 349
+        }
+      ]
+    },
+    {
+      "id": 346,
+      "titel": "Tvekampen under fyrbåken",
+      "plats": "Nedrynn · Fyrtornet på Norra Holmen",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Fältkaptenen av **Timravar** kliver fram ur gnistregnet med mäktiga, skramlande steg. Hans förgyllda bronsplåt lyser blodröd i skenet från fyrbåken när han fattar sitt långa svärd med båda händer och klyver luften med ett vinande hugg! Varje slag bär tyngden av ett förlorat rike som vägrar sjunka tyst i glömska — men du har burit Altronds karta genom hela riket för just detta ögonblick.",
+      "val": [
+        {
+          "text": "Möt Timravars Fältkapten i avgörande tvekamp under den flammande fyrbåken",
+          "notis": "Slutstrid · Timravars Fältkapten (KS 8, 14 KP)",
+          "strid": {
+            "aktiv": true,
+            "motstandare_namn": "Timravars Fältkapten",
+            "beskrivning": "En reslig, ärorik befälhavare från det fallna Timravar i förgylld bronsbrynja och tungt långsvärd. Den hårdaste fienden på hela resan.",
+            "motstandare_kampstyrka": 8,
+            "motstandare_kp": 14,
+            "motstandare_skada": 3,
+            "seger_goto": 347,
+            "flykt_goto": 348,
+            "flykt_KP_kostnad": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": 347,
+      "titel": "Fältkaptenens fall",
+      "plats": "Nedrynn · Fyrtornet på Norra Holmen",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Med en sista, kraftfull stöt krossar du fältkaptenens gard. Det tunga långsvärdet faller klingande mot graniten, och den väldiga krigaren sjunker långsamt på knä i gnistregnet. När hans hjälm rullar åt sidan hörs ett svagt, långt utandande — nästan som lättnad — innan den tomma bronsrustningen faller tungt och livlös till marken.\n\nFrån hans bröst lossnar en sprucken, gyllenbrun **bronsmedaljong från Timravar** med en halvt utplånad stadssilhuett — ett vittnesbörd om det rike som en gång fanns. Du fäster medaljongen vid ditt bälte och rusar ut mot den sista bron.",
+      "effekter": {
+        "ge_foremal": "Timravars bronsmedaljong",
+        "kronikemarke": "FÄLTKAPTENS_BESEGRARE",
+        "modifiera": {
+          "nasta_slag_bonus": 2
+        }
+      },
+      "val": [
+        {
+          "text": "Kasta dig ut på den svajande Yttersta Korgbron mot Gundirs lykta",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 348,
+      "titel": "Genombrottet förbi klingan",
+      "plats": "Nedrynn · Norra Holmens yttersta udde",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Fältkaptenens långsvärd rispar din sida när du kastar dig under hans hugg och rullar rakt igenom gnistregnet förbi fyrbåkens fot! Du stannar inte för att se tillbaka — tung, blödande och andfådd slänger du dig ut på korgbrons landfäste innan den pansrade gestalten hinner vända sig i stormvinden.",
+      "val": [
+        {
+          "text": "Pressa dig ut över den svajande Yttersta Korgbron mot den blå lyktan",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 349,
+      "titel": "Sista andetaget före bron",
+      "plats": "Nedrynn · Yttersta Korgbrons södra fäste",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Du griper hårt om det frusna hamparepet vid brons södra stolpe och fäster blicken stadigt på det klara, blå ljuset på andra sidan forsen.",
+      "val": [
+        {
+          "text": "Ge dig ut på Yttersta Korgbron",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 350,
+      "titel": "Språngmarschen över Yttersta Korgbron",
+      "plats": "Nedrynn · Yttersta Korgbron mot norra gryningsbryggan",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Sextio alnar av gungande ekplankor och tjocka, froststyva hamparep spänner över Slussvars bredaste, vildaste forsarm. Halvvägs ut över det vita, dånande djupet stiger plötsligt **den djupa, mörka skälvningen** upp ur själva berggrunden som en levande våg!\n\nHela kvarnstaden bakom dig ger ifrån sig ett samfällt, skrämmande stönande när trettiotvå vattenhjul skakar i sina lager. Korgbron piskar våldsamt från sida till sida över skummet; två murkna brädor knäcks rakt framför dina stövlar och störtar ned i forsen. På andra sidan vinkar en bredaxlad, kappklädd gestalt febrilt med sin **blå stormlykta** och skriker över dånet:\n\n”Spring, bärare! **Sättningen faller nu!**”",
+      "val": [
+        {
+          "text": "Lägg hela din vilja i varje steg, håll blicken stadigt på den blå lyktan och spring rakt över de gungande plankorna",
+          "notis": "Vilje- & balansprov (SK) · Bonus från Kall skärpa",
+          "strid_slag": {
+            "rubrik": "Språngmarschen över Yttersta Korgbron",
+            "beskrivning": "Hela bron kränger i vågor medan skälvningen sliter i förtöjningsstolparna på båda stränderna.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "kall_skarpa",
+            "svarighet": 10,
+            "lyckad_goto": 351,
+            "misslyckad_goto": 352
+          }
+        },
+        {
+          "text": "Känn skälvningens rytm med stjärnläsarens lugna öga och tajma dina steg mot brons vågrörelse",
+          "notis": "Kräver Stjärnläsning · Säker, obruten framfart över bron",
+          "krav": {
+            "fardighet": "stjarnlasning"
+          },
+          "goto": 353
+        },
+        {
+          "text": "Kasta dig framåt mellan de gungande repen och låt ödet och Slumptabellen avgöra de sista trettio alnarna",
+          "notis": "Slumptabell (1–6) · Avgör din språngmarsch över korgbron",
+          "slump": {
+            "rubrik": "Yttersta Korgbron i skälvningen",
+            "beskrivning": "Välj en ruta i Slumptabellen för att se hur du klarar de sista alnarna över forsen.",
+            "utfall": [
+              {
+                "min": 1,
+                "max": 2,
+                "text": "En bräda ger vika under foten — du får häva dig upp i broräcket med brännande händer!",
+                "goto": 352
+              },
+              {
+                "min": 3,
+                "max": 4,
+                "text": "Fötterna sviker inte en enda gång — du flyger över de sista plankorna mot fast mark!",
+                "goto": 351
+              },
+              {
+                "min": 5,
+                "max": 6,
+                "text": "En plötslig vindstöt sliter sönder molntäcket i norr och lyser upp hela din väg rakt fram till Gundir!",
+                "goto": 354
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 351,
+      "titel": "Stadig fot i ovädret",
+      "plats": "Nedrynn · Norra landfästet vid gryningsbryggan",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Du trampar säkert över brottet utan att se ned i det skummande avgrundsdjupet. För varje steg växer den blå stormlyktan sig klarare och varmare framför dig, tills dina stövlar slutligen slår hårt och tryggt mot den norra strandens fasta, huggna granitkaj! Bakom dig skriker korgbrons rep som en pisksnärt i vinden.",
+      "val": [
+        {
+          "text": "Stig fram i skenet av den blå stormlyktan inför kuriren från Skarntal",
+          "goto": 355
+        }
+      ]
+    },
+    {
+      "id": 352,
+      "titel": "Hängande i broräcket",
+      "plats": "Nedrynn · Norra landfästet vid gryningsbryggan",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "En murken ekplanka spricker rakt under din högra häl! Du störtar halvt igenom brogolvet, slår bröstkorgen hårt mot nästa tvärslå och hänger ett fasansfullt ögonblick i bara armarna över den skummande forsen medan hamparepet bränner in i handflatorna. Med sista viljekraften drar du dig upp igen, stapplar de sista tio stegen och faller på knä upp på den fasta graniten på norra stranden.",
+      "effekter": {
+        "modifiera": {
+          "KP": -2
+        }
+      },
+      "val": [
+        {
+          "text": "Res dig andfådd i skenet av den blå stormlyktan framför Gundir av Kalskar",
+          "goto": 355
+        }
+      ]
+    },
+    {
+      "id": 353,
+      "titel": "Rytmen i det gungande träet",
+      "plats": "Nedrynn · Norra landfästet vid gryningsbryggan",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Precis som du lärt dig läsa tidvattnets och stjärnornas rytm i Umbryt ser du mönstret i den krängande bron: tre långa slag åt öster, ett kort stillestånd när vajern sträcks. Du rör dig i fullständig samklang med skälvningen, hoppar lätt över det brustna glappet och kliver helt oskadd och med lugn andhämtning ut på norra gryningsbryggans fasta sten.",
+      "val": [
+        {
+          "text": "Stig fram mot Gundir av Kalskars blå stormlykta",
+          "goto": 355
+        }
+      ]
+    },
+    {
+      "id": 354,
+      "titel": "Glimten av Malgurds mörka berg",
+      "plats": "Nedrynn · Norra landfästet vid gryningsbryggan",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Mitt över forsen sliter en häftig, klar nordanvind upp en vid reva i de tunga molnen. För tre oförglömliga sekunder lyser det kalla stjärnljuset upp hela horisonten bortom Slussvar: de mörka, snökrönta kammarna av **Trimfjäll** och ingången mot **Malgurds** väldiga gruvriken — dit Altronds kartrulle nu skall färdas vidare i nya händer.\n\nMed hjärtat bultande av både utmattning och förundran landar du stadigt på norra bryggans fasta granit.",
+      "effekter": {
+        "modifiera": {
+          "KP": 1
+        }
+      },
+      "val": [
+        {
+          "text": "Gå de sista stegen fram mot Gundirs blå stormlykta",
+          "goto": 355
+        }
+      ]
+    },
+    {
+      "id": 355,
+      "titel": "Gundirs lykta i dimman",
+      "plats": "Nedrynn · Slussvars yttersta norra gryningsbrygga",
+      "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
+      "kartpunkt": "slussvar",
+      "text": "Tio steg framför dig på den smala, vindpinade bryggan står en bredaxlad, mörkskäggig man i tjock, sotgrå gruvmantel och järnskodda vandringsstövlar — **Gundir av Kalskar**, kuriren från Skarntal i Malgurd. Hans stadiga, allvarliga ögon lyser upp i skenet från den blå stormlyktan när han ser den oljade lädertuben tryckt mot ditt bröst.\n\n”Du kom igenom, bärare från Umbryt!” ropar han och sträcker fram sin breda, ärrade näve över forsdånet. ”Jag trodde nästan att dalen tagit dig!”\n\nMen innan dina fingrar ens hinner nå hans stelnar ni båda två. Vinden dör på ett enda andetag. Kvarnhjulens dån bakom er tycks sjunka bort som genom tjockt vatten — och den kalla, omisskännliga tystnaden före **den femtonde sättningen** sluter sig obevekligt över hela Slussvar.",
+      "val": [
+        {
+          "text": "Stå fast på den yttersta bryggan när den femtonde sättningen rullar in genom berggrunden",
+          "goto": 28
         }
       ]
     }

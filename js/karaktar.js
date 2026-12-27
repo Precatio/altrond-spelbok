@@ -48,7 +48,11 @@ const KaraktarManager = (() => {
     'EVORS_TECKEN':         'En tyst skymningsvandrare av Evor lämnade en snidad cederbarkstalisman vid din lägerplats vid Dimmossen.',
     'GRÅHOLMS_BÄRING':      'Ur Gråholms spruckna bronsglob ristade du in ännu en sann stjärnbäring mot Valvet i Altrum.',
     'GRÅHOLMS_VÄG':         'Broder Alrik i Gråholms klosterruin visade dig den gamla pilgrimsstigen ut ur Dimmossen.',
-    'POSTRYTTARENS_TACK':   'Du befriade den nedrynniske postryttaren Jorik vid Kolmilan och vann hans tack och varning.'
+    'POSTRYTTARENS_TACK':   'Du befriade den nedrynniske postryttaren Jorik vid Kolmilan och vann hans tack och varning.',
+    'HALVARDS_TACK':        'Du räddade sågmästare Halvards dammvall i Vattunäs och vann fritt tillträde vid Höga Bommen.',
+    'MIRENS_LÖFTE':         'Du hjälpte den skadade Verau-spejaren Miren i Vattunäs klippkapell och lärde dig skogsmärkena över skifferbrottet.',
+    'GRUDVARS_ANKARE':      'Stenlyssnaren Ragna av Grudvar i Slussvars Malmvalv anförtrodde dig en kallsmidd järnring av Valvets mörka malm.',
+    'FÄLTKAPTENS_BESEGRARE':'Du fällde Timravars förgyllde fältkapten under fyrtornet på Norra Holmen och tog hans spruckna bronsmedaljong.'
   };
 
   // Katalog som anger kategori, regelbeskrivning och eventuell aktiv effekt
@@ -64,6 +68,8 @@ const KaraktarManager = (() => {
     { match: 'skarntalskt vägpass',     kategori: 'sarskilt', info: 'Stämplat gränspass mot Malgurd, värdefullt för nästa bärare i Bok II.' },
     { match: 'grundskriftens fragment', kategori: 'sarskilt', info: 'Avrivet hörn av Grundskriften som slår fast lagen om sex skilda bärare.' },
     { match: 'cederbarkstalisman',      kategori: 'sarskilt', info: 'Skymningsvandrarens tecken av rödbrun cederbark. Skymmer dina spår för de Namnlösa i dimman.' },
+    { match: 'grudvars järnring',       kategori: 'sarskilt', info: 'Kallsmidd järnring från Ragna av Grudvar. Tvingar Timravars äldsta väktare att rygga tillbaka.' },
+    { match: 'timravars bronsmedaljong',kategori: 'sarskilt', info: 'Sprucken medaljong från ett förlorat rike. Vittnesbörd inför Bok II.' },
     { match: 'tareks loftnyckel',       kategori: 'ransel',   info: 'Blanksliten järnnyckel till fjärde magasinets dolda loftbro i Slussvar.' },
     { match: 'änterhake och hamparep',  kategori: 'ransel',   info: 'Starkt hamparep med järnhake. Underlättar klättring och smygpassager under broar.' },
     { match: 'fiskarnyckeln',           kategori: 'ransel',   info: 'Mässingsnyckel till båtskjulet vid fjärde piren; ger bultsax vid tullkedjan.' },
@@ -85,7 +91,7 @@ const KaraktarManager = (() => {
   async function laddaBokData() {
     if (bokData) return bokData;
     try {
-      const resp = await fetch('data/fardigheter.json?v=11');
+      const resp = await fetch('data/fardigheter.json?v=12');
       bokData = await resp.json();
       return bokData;
     } catch (e) {

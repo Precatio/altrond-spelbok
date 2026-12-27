@@ -38,7 +38,7 @@ const Spelbok = (() => {
 
   async function laddaParagrafer() {
     try {
-      const resp = await fetch('data/paragrafer.json?v=11');
+      const resp = await fetch('data/paragrafer.json?v=12');
       const data = await resp.json();
       allaParagrafer = data.paragrafer || [];
     } catch (e) {
