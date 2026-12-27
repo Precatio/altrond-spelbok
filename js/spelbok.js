@@ -118,7 +118,67 @@ const Spelbok = (() => {
     return false;
   }
 
+  const ADMIN_KEY = 'altrond_admin_mode';
+
+  function arAdminLage() {
+    try {
+      return localStorage.getItem(ADMIN_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function sattAdminLage(aktiv, visaNotis = true) {
+    try {
+      if (aktiv) localStorage.setItem(ADMIN_KEY, '1');
+      else localStorage.removeItem(ADMIN_KEY);
+    } catch (e) {}
+    renderaBokhylla();
+    if (visaNotis) {
+      visaToast(aktiv ? 'Admin-läge aktiverat — alla böcker är nu klickbara.' : 'Admin-läge avstängt — normal spelarvy aktiv.', 'gold');
+    }
+  }
+
+  function initAdminLage() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1' || params.get('admin') === 'true') {
+        localStorage.setItem(ADMIN_KEY, '1');
+      } else if (params.get('admin') === '0' || params.get('admin') === 'false') {
+        localStorage.removeItem(ADMIN_KEY);
+      }
+    } catch (e) {}
+
+    // Diskret växling: 3 snabba klick på huvudrubriken "ALTROND" på startsidan
+    const titelRubrik = document.querySelector('#page-titel .title-main');
+    if (titelRubrik) {
+      let klick = 0;
+      let timer = null;
+      titelRubrik.style.cursor = 'pointer';
+      titelRubrik.addEventListener('click', () => {
+        klick += 1;
+        clearTimeout(timer);
+        if (klick >= 3) {
+          klick = 0;
+          sattAdminLage(!arAdminLage(), true);
+        } else {
+          timer = setTimeout(() => { klick = 0; }, 900);
+        }
+      });
+    }
+
+    // Tangentbordsväxling: Shift + A när startsidan är aktiv (ej i textfält)
+    document.addEventListener('keydown', (e) => {
+      if (!e.shiftKey || e.key.toLowerCase() !== 'a') return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (!document.getElementById('page-titel')?.classList.contains('active')) return;
+      e.preventDefault();
+      sattAdminLage(!arAdminLage(), true);
+    });
+  }
+
   function arBokUpplast(bok) {
+    if (arAdminLage()) return true;
     if (!bok.spelbar) return false;
     if (!bok.kraver) return true;
     return hamtaAvklaradeBocker().includes(bok.kraver);
@@ -140,15 +200,38 @@ const Spelbok = (() => {
     const grid = document.getElementById('book-shelf-grid');
     if (!grid) return;
     const avklarade = hamtaAvklaradeBocker();
+    const admin = arAdminLage();
+
+    // Visa en tydlig men diskret admin-rad överst på bokhyllan när admin-läge är på
+    let adminBar = document.getElementById('admin-mode-bar');
+    if (admin) {
+      if (!adminBar) {
+        adminBar = document.createElement('div');
+        adminBar.id = 'admin-mode-bar';
+        adminBar.className = 'admin-mode-bar';
+        grid.parentElement?.insertBefore(adminBar, grid);
+      }
+      adminBar.innerHTML = `
+        <span>✦ <strong>Admin-läge aktivt</strong> &middot; Alla sex böcker är upplåsta och klickbara för författaren.</span>
+        <button type="button" class="btn btn-sm" id="btn-stang-admin">Visa spelarvy (stäng av admin)</button>
+      `;
+      adminBar.querySelector('#btn-stang-admin')?.addEventListener('click', () => sattAdminLage(false, true));
+    } else if (adminBar) {
+      adminBar.remove();
+    }
 
     grid.innerHTML = SERIE_BOCKER.map(bok => {
       const upplast = arBokUpplast(bok);
       const klar = avklarade.includes(bok.id);
-      const sparad = upplast ? hamtaSparadBokInfo(bok.id) : null;
+      const sparad = (upplast && bok.spelbar) ? hamtaSparadBokInfo(bok.id) : null;
 
       let ribbonHtml = '';
       if (klar) {
         ribbonHtml = '<span class="cover-status-ribbon done">✦ Fullbordad</span>';
+      } else if (admin && !bok.spelbar) {
+        ribbonHtml = '<span class="cover-status-ribbon">Admin · Kommande</span>';
+      } else if (admin && bok.kraver && !avklarade.includes(bok.kraver)) {
+        ribbonHtml = '<span class="cover-status-ribbon">Admin · Upplåst</span>';
       } else if (!upplast) {
         ribbonHtml = `<span class="cover-status-ribbon locked-pill">${bok.spelbar ? 'Låst' : 'Kommande'}</span>`;
       } else if (sparad) {
@@ -156,13 +239,19 @@ const Spelbok = (() => {
       }
 
       let bottomHtml = '';
-      if (upplast) {
+      if (upplast && bok.spelbar) {
         bottomHtml = `
           <div class="cover-actions">
             ${sparad
               ? `<button type="button" class="btn btn-primary" data-cover-continue="${bok.id}">› Fortsätt som ${sparad.namn}</button>
                  <button type="button" class="btn btn-sm" data-cover-open="${bok.id}">✦ Börja ny läsning</button>`
               : `<button type="button" class="btn btn-primary" data-cover-open="${bok.id}">✦ Öppna ${bok.nummer}</button>`}
+          </div>
+        `;
+      } else if (admin && !bok.spelbar) {
+        bottomHtml = `
+          <div class="cover-actions">
+            <button type="button" class="btn btn-sm" data-cover-preview="${bok.id}">✦ Admin-förhandsvisning</button>
           </div>
         `;
       } else {
@@ -197,6 +286,24 @@ const Spelbok = (() => {
       });
     });
 
+    grid.querySelectorAll('[data-cover-preview]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const b = SERIE_BOCKER.find(x => x.id === btn.dataset.coverPreview);
+        if (!b) return;
+        visaToast(`${b.nummer}: ${b.titel} (${b.rike}) — ännu ej skriven. Säg till när vi ska bygga den!`, 'gold');
+      });
+    });
+
+    // Gör hela omslagskortet klickbart för upplåsta/admin-böcker
+    grid.querySelectorAll('.book-cover-card.unlocked').forEach(card => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        const primary = card.querySelector('[data-cover-continue], [data-cover-open], [data-cover-preview]');
+        primary?.click();
+      });
+    });
+
     grid.querySelectorAll('[data-cover-continue]').forEach(btn => {
       btn.addEventListener('click', async () => {
         await valjBok(btn.dataset.coverContinue, false);
@@ -222,13 +329,15 @@ const Spelbok = (() => {
       bok1PrologHtmlCache = prologBodyEl.innerHTML;
     }
 
+    initAdminLage();
     bindaGlobalaKnappar();
 
     const senastValdBok = localStorage.getItem('altrond_aktiv_bok') || 'bok1';
     const avkl = hamtaAvklaradeBocker();
+    const admin = arAdminLage();
     let startBok = 'bok1';
-    if (senastValdBok === 'bok3' && avkl.includes('bok2')) startBok = 'bok3';
-    else if (senastValdBok === 'bok2' && avkl.includes('bok1')) startBok = 'bok2';
+    if (senastValdBok === 'bok3' && (admin || avkl.includes('bok2'))) startBok = 'bok3';
+    else if (senastValdBok === 'bok2' && (admin || avkl.includes('bok1'))) startBok = 'bok2';
     await valjBok(startBok, false);
     renderaBokhylla();
     visaSida('titel');
@@ -1574,10 +1683,132 @@ const Spelbok = (() => {
     return 'umbryt';
   }
 
+  let kartZoom = 1;
+  const KART_MIN_ZOOM = 1;
+  const KART_MAX_ZOOM = 3;
+
+  function sattKartZoom(nyZoom, fokusX = null, fokusY = null) {
+    const scrollEl = document.getElementById('map-stage-scroll');
+    const stageEl = document.getElementById('map-stage');
+    const resetBtn = document.getElementById('btn-map-zoom-reset');
+    const outBtn = document.getElementById('btn-map-zoom-out');
+    const inBtn = document.getElementById('btn-map-zoom-in');
+    if (!scrollEl || !stageEl) return;
+
+    const clamped = Math.max(KART_MIN_ZOOM, Math.min(KART_MAX_ZOOM, Math.round(nyZoom * 100) / 100));
+    const rect = scrollEl.getBoundingClientRect();
+    const relX = fokusX !== null ? (fokusX - rect.left) : rect.width / 2;
+    const relY = fokusY !== null ? (fokusY - rect.top) : rect.height / 2;
+
+    const oldW = stageEl.offsetWidth || 1;
+    const oldH = stageEl.offsetHeight || 1;
+    const mapFracX = (scrollEl.scrollLeft + relX) / oldW;
+    const mapFracY = (scrollEl.scrollTop + relY) / oldH;
+
+    kartZoom = clamped;
+    stageEl.style.setProperty('--map-zoom', String(kartZoom));
+    scrollEl.classList.toggle('is-pannable', kartZoom > 1.01);
+
+    if (resetBtn) resetBtn.textContent = `${Math.round(kartZoom * 100)}%`;
+    if (outBtn) outBtn.disabled = kartZoom <= KART_MIN_ZOOM + 0.01;
+    if (inBtn) inBtn.disabled = kartZoom >= KART_MAX_ZOOM - 0.01;
+
+    requestAnimationFrame(() => {
+      const newW = stageEl.offsetWidth || oldW;
+      const newH = stageEl.offsetHeight || oldH;
+      scrollEl.scrollLeft = Math.max(0, mapFracX * newW - relX);
+      scrollEl.scrollTop = Math.max(0, mapFracY * newH - relY);
+    });
+  }
+
+  function centreraKartaPaAktiv() {
+    const scrollEl = document.getElementById('map-stage-scroll');
+    const stageEl = document.getElementById('map-stage');
+    const aktivPin = document.querySelector('#map-pins .pin-aktiv');
+    if (!scrollEl || !stageEl || !aktivPin) return;
+
+    const pctX = parseFloat(aktivPin.style.left) / 100;
+    const pctY = parseFloat(aktivPin.style.top) / 100;
+    if (isNaN(pctX) || isNaN(pctY)) return;
+
+    requestAnimationFrame(() => {
+      const targetX = pctX * stageEl.offsetWidth - scrollEl.clientWidth / 2;
+      const targetY = pctY * stageEl.offsetHeight - scrollEl.clientHeight / 2;
+      scrollEl.scrollTo({
+        left: Math.max(0, targetX),
+        top: Math.max(0, targetY),
+        behavior: 'smooth'
+      });
+    });
+  }
+
+  function initKartaZoom() {
+    const scrollEl = document.getElementById('map-stage-scroll');
+    if (!scrollEl) return;
+
+    document.getElementById('btn-map-zoom-in')?.addEventListener('click', () => sattKartZoom(kartZoom + 0.35));
+    document.getElementById('btn-map-zoom-out')?.addEventListener('click', () => sattKartZoom(kartZoom - 0.35));
+    document.getElementById('btn-map-zoom-reset')?.addEventListener('click', () => sattKartZoom(1));
+    document.getElementById('btn-map-center')?.addEventListener('click', () => {
+      if (kartZoom < 1.5) sattKartZoom(1.7);
+      setTimeout(centreraKartaPaAktiv, 40);
+    });
+
+    // Zooma mjukt vid muspekaren med scrollhjulet
+    scrollEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.22 : -0.22;
+      sattKartZoom(kartZoom + delta, e.clientX, e.clientY);
+    }, { passive: false });
+
+    // Dubbelklicka på kartan för snabbzoom in/ut
+    scrollEl.addEventListener('dblclick', (e) => {
+      if (e.target.closest('.map-pin')) return;
+      sattKartZoom(kartZoom < 1.5 ? 1.85 : 1, e.clientX, e.clientY);
+    });
+
+    // Klicka och dra för att panorera när kartan är inzoomad
+    let drar = false;
+    let startX = 0;
+    let startY = 0;
+    let startScrollL = 0;
+    let startScrollT = 0;
+
+    scrollEl.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('.map-pin')) return;
+      if (scrollEl.scrollWidth <= scrollEl.clientWidth && scrollEl.scrollHeight <= scrollEl.clientHeight) return;
+      drar = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      startScrollL = scrollEl.scrollLeft;
+      startScrollT = scrollEl.scrollTop;
+      scrollEl.classList.add('is-panning');
+      scrollEl.setPointerCapture?.(e.pointerId);
+    });
+
+    scrollEl.addEventListener('pointermove', (e) => {
+      if (!drar) return;
+      scrollEl.scrollLeft = startScrollL - (e.clientX - startX);
+      scrollEl.scrollTop = startScrollT - (e.clientY - startY);
+    });
+
+    const slutaDra = () => {
+      drar = false;
+      scrollEl.classList.remove('is-panning');
+    };
+    scrollEl.addEventListener('pointerup', slutaDra);
+    scrollEl.addEventListener('pointercancel', slutaDra);
+  }
+
   function visaKartaDialog() {
     const dialog = document.getElementById('dialog-karta');
     const pinsContainer = document.getElementById('map-pins');
     if (!dialog || !pinsContainer) return;
+
+    const mapEye = document.getElementById('map-dialog-eyebrow');
+    if (mapEye && bokData?.bok) {
+      mapEye.textContent = `Kartritargillets fältkarta · ${bokData.bok.nummer}: ${bokData.bok.titel}`;
+    }
 
     const aktivId = harledAktuellKartpunkt();
     pinsContainer.innerHTML = '';
@@ -1610,6 +1841,7 @@ const Spelbok = (() => {
     const aktivPunkt = KARTPUNKTER.find(x => x.id === aktivId) || KARTPUNKTER[0];
     visaPlatsInfo(aktivPunkt);
     dialog.showModal();
+    sattKartZoom(1);
   }
 
   function visaAnteckningarDialog() {
@@ -2170,6 +2402,7 @@ const Spelbok = (() => {
     initDialogLightDismissFallback();
     initMobilDrawer();
     initSidebarTooltips();
+    initKartaZoom();
 
     document.getElementById('btn-visa-karta')?.addEventListener('click', () => {
       stangMobilTavla(false);

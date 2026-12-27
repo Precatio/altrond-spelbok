@@ -1544,11 +1544,65 @@ dialog::backdrop {
   overflow-y: auto;
 }
 
-/* Interaktiv karta */
+/* Interaktiv karta med zoom & konturskarpa platsnamn */
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.map-toolbar-hint {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.map-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.map-zoom-btn {
+  min-width: 2.1rem;
+  padding: 0.32rem 0.55rem !important;
+  font-size: 0.88rem !important;
+  line-height: 1.1;
+}
+
+.map-zoom-reset,
+.map-center-btn {
+  padding: 0.35rem 0.62rem !important;
+  font-size: 0.64rem !important;
+  letter-spacing: 0.08em;
+}
+
+.map-stage-scroll {
+  position: relative;
+  max-height: 62vh;
+  overflow: auto;
+  border: 1px solid var(--rule-dark);
+  background: #231e17;
+  -webkit-overflow-scrolling: touch;
+  user-select: none;
+}
+
+.map-stage-scroll.is-pannable {
+  cursor: grab;
+}
+
+.map-stage-scroll.is-panning {
+  cursor: grabbing;
+}
+
 .map-stage {
   position: relative;
-  width: 100%;
-  border: 1px solid var(--rule-dark);
+  width: calc(100% * var(--map-zoom, 1));
+  min-width: 100%;
   overflow: hidden;
   background: #d8ccb4;
 }
@@ -1557,6 +1611,7 @@ dialog::backdrop {
   display: block;
   width: 100%;
   height: auto;
+  pointer-events: none;
 }
 
 .map-route-svg {
@@ -1593,18 +1648,18 @@ dialog::backdrop {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  color: var(--ink-black);
+  gap: 0.3rem;
+  color: #ffffff;
   font-family: var(--font-title);
-  font-size: 0.64rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   transition: transform 0.15s ease;
 }
 
 .map-pin:hover,
 .map-pin.selected {
-  transform: translate(-50%, -50%) scale(1.08);
+  transform: translate(-50%, -50%) scale(1.1);
   z-index: 4;
 }
 
@@ -1612,37 +1667,54 @@ dialog::backdrop {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--ink-black);
-  border: 1.5px solid var(--paper-card);
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.45);
+  background: #1b1610;
+  border: 2px solid #fffdf7;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.85);
   flex-shrink: 0;
 }
 
 .pin-bok1 .pin-dot {
   width: 12px;
   height: 12px;
-  background: var(--ink-red);
+  background: #b03024;
+  border-color: #fffdf7;
 }
 
 .pin-aktiv .pin-dot {
   width: 14px;
   height: 14px;
-  background: var(--ink-red);
-  box-shadow: 0 0 0 4px rgba(125, 41, 32, 0.28), 0 0 10px rgba(125, 41, 32, 0.55);
+  background: #d13828;
+  border-color: #fff4cc;
+  box-shadow: 0 0 0 3px rgba(209, 56, 40, 0.42), 0 0 10px rgba(0, 0, 0, 0.9);
 }
 
 .pin-label {
-  background: rgba(244, 236, 220, 0.9);
-  padding: 0.1rem 0.36rem;
-  border: 1px solid var(--rule-dark);
+  background: transparent;
+  border: none;
+  padding: 0;
   white-space: nowrap;
+  color: #ffffff;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3.2px #120d08;
+  text-shadow:
+    -1px -1px 0 #120d08,
+     1px -1px 0 #120d08,
+    -1px  1px 0 #120d08,
+     1px  1px 0 #120d08,
+     0    2px 5px rgba(0, 0, 0, 0.9);
 }
 
 .pin-varld .pin-label {
-  font-size: 0.58rem;
-  font-weight: 600;
-  background: rgba(244, 236, 220, 0.8);
-  border-color: var(--rule-mid);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #f3ecdc;
+  -webkit-text-stroke: 2.8px #120d08;
+}
+
+.pin-aktiv .pin-label,
+.map-pin.selected .pin-label {
+  color: #ffe89e;
+  -webkit-text-stroke: 3.5px #120d08;
 }
 
 .map-info-card {
@@ -2269,7 +2341,7 @@ body.drawer-scroll-lock {
   }
 
   .map-stage-scroll .map-stage {
-    min-width: 580px;
+    min-width: calc(580px * var(--map-zoom, 1));
     border: none;
   }
 
@@ -2646,6 +2718,21 @@ body.drawer-scroll-lock {
 .library-header {
   text-align: center;
   margin-bottom: 2.2rem;
+}
+
+.admin-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0.95rem;
+  margin-bottom: 1.35rem;
+  background: var(--paper-warm);
+  border: 1px solid var(--ink-ochre);
+  border-left: 3px solid var(--ink-red);
+  font-size: 0.86rem;
+  color: var(--ink-black);
 }
 
 .library-intro {

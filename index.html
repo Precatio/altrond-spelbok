@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4ecdc">
   <title>ALTROND · Bok I: En slocknad stjärna</title>
   <meta name="description" content="En interaktiv spelbok i krönikan ALTROND (sex böcker). Skapa din egen rollperson i stjärnskådarnas stad Umbryt och bär kartrullen vidare innan världen glömmer.">
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=22">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
@@ -388,7 +388,7 @@
 <dialog id="dialog-karta" class="book-dialog book-dialog-wide" closedby="any" aria-labelledby="dialog-karta-titel">
   <div class="dialog-header">
     <div>
-      <div class="dialog-eyebrow">Kartritargillets fältkarta &bull; Bok I</div>
+      <div class="dialog-eyebrow" id="map-dialog-eyebrow">Kartritargillets fältkarta</div>
       <h1 id="dialog-karta-titel">Karta över Altrond</h1>
     </div>
     <form method="dialog">
@@ -396,10 +396,18 @@
     </form>
   </div>
   <div class="dialog-body">
-    <p class="map-mobile-hint">Svep kartan i sidled och tryck på en plats för mer information.</p>
-    <div class="map-stage-scroll" role="region" aria-label="Karta över kontinenten Altrond" tabindex="0">
+    <div class="map-toolbar">
+      <span class="map-toolbar-hint">Zooma med knapparna eller mushjulet &middot; dra för att panorera &middot; klicka på en plats.</span>
+      <div class="map-zoom-controls" role="group" aria-label="Kartzoom">
+        <button type="button" class="btn btn-sm map-zoom-btn" id="btn-map-zoom-out" aria-label="Zooma ut">−</button>
+        <button type="button" class="btn btn-sm map-zoom-reset" id="btn-map-zoom-reset" title="Återställ zoom">100%</button>
+        <button type="button" class="btn btn-sm map-zoom-btn" id="btn-map-zoom-in" aria-label="Zooma in">+</button>
+        <button type="button" class="btn btn-sm map-center-btn" id="btn-map-center" title="Centrera på din nuvarande plats">✦ Här</button>
+      </div>
+    </div>
+    <div class="map-stage-scroll" id="map-stage-scroll" role="region" aria-label="Karta över kontinenten Altrond" tabindex="0">
       <div class="map-stage" id="map-stage">
-        <img src="assets/kartor/atrium2.jpg" alt="Handritad karta över kontinenten Altrond" class="map-image">
+        <img src="assets/kartor/atrium2.jpg" alt="Handritad karta över kontinenten Altrond" class="map-image" draggable="false">
         <svg class="map-route-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="M 68 81 Q 66.5 76 65 72 Q 64 69 63 66 Q 62 63.5 61 61" class="map-route-bok1" />
           <path d="M 61 61 Q 44 50 24 34 Q 38 30 52 31" class="map-route-vidare" />
@@ -606,9 +614,9 @@
 
 <div class="toast" id="toast-global"></div>
 
-<script src="js/karaktar.js?v=21"></script>
-<script src="js/strid.js?v=21"></script>
-<script src="js/spelbok.js?v=21"></script>
+<script src="js/karaktar.js?v=22"></script>
+<script src="js/strid.js?v=22"></script>
+<script src="js/spelbok.js?v=22"></script>
 
 </body>
 </html>
