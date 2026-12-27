@@ -53,7 +53,7 @@
       "titel": "Vävstolen vid flodbrinken",
       "plats": "Umbryt · Vatflodens brink",
       "tid": "Fjärde natten i andra höstmånaden · Före fjärde vakttimmen",
-      "text": "Det är långt efter tredje vakttimmen, men du sitter ännu kvar vid din ekvävstol i det svaga skenet från två tranlampor. Skytteln löper med sin vana, jämna takt genom den grova vadmalsvarpen — klack, gnissel, bommens tunga duns. Du måste ha stycket färdigvävt innan morgonpråmen från Nedrynn lättar ankar vid sjätte piren, ty du står ännu i skuld till pråmskepparen på fyra silvermynt och vill ogärna möta stadens huvudtull med tomma händer.\n\nGenom det smala fönstret mot Vatfloden syns i vanliga fall de låga bärnstenslyktorna nere vid den svarta tidvattensstranden, där *Veloruns Klyvtempel* reser sina två släta obsidianpelare ur havsdisen. I natt ligger dimman så tjock och tung att inte ens skenet från skålarna når upp till brinken. Och ännu märkligare: det eviga, sövande dånet från kvarnhjulet vid södra bron har tystnat.\n\nEn skarp, otålig knackning slår mot fönsterbågen.\n\nNär du drar upp dörren står väverskan Elora från grannstugan ute i kylan med en tjock, rökgrå ylleschal kastad över axlarna. Hennes mörka, grafitgrå hår är stramt flätat ned över ryggen, och i höger hand håller hon en oljelampa vars låga skälver lätt — inte av vinden, ty luften står alldeles stilla, utan för att hennes handled darrar.\n\n”Har du hört vattnet?” säger hon utan hälsning och stiger halvt in över tröskeln. Hennes blick sveper ett ögonblick över din vävstol, som om hon ville förvissa sig om att du ännu visste vad en skyttel var. ”Tidvattnet har stannat, precis mitt i inflödet. Mjölnaren vid södra bron stod och såg sitt vattenhjul frysa i full ström i tolv andetag. Och nere vid bageriet sitter gamle Harl med armarna i mjöl till armbågarna och frågar sin hustru vad surdeg är.”\n\nDu känner en isande dragning längs ryggen. Under hela det gångna året har folk viskat om de tretton sättningar som hörts uppe i norr, i Isvaldrim och över högslätten, men ingen i Umbryt har trott att något sådant kunde nå hit ned till kusten. Staden har stått i trettio sekel.\n\nJust då skär två höga, vassa skrin genom mörkret ovanför klippan: de stora, fyrögda klippuvarna som häckar under Stjärntornets kopparkupol kastar sig rakt ut i natten, med sina undre ögon glödande svagt rött mot dimman. Sekunden efter ringer tornets malmklocka av sig själv i ett tunt, skälvande ekoljud.\n\nElora vänder ansiktet upp mot klippan, och för första gången ser du verklig rädsla i hennes annars så skarpa blick. ”Min bror har vakt i kupolen i natt”, viskar hon. ”Och nere vid bryggorna driver pråmarna utan ström. Något är på väg att brista här i natt. Följer du mig upp till tornet — eller hjälper du mig att varna kajen innan paniken slår ut?”",
+      "text": "Det är långt efter tredje vakttimmen, men du sitter ännu kvar vid din ekvävstol i det svaga skenet från två tranlampor. Skytteln löper med sin vana, jämna takt genom den grova vadmalsvarpen — klack, gnissel, bommens tunga duns. Du måste ha stycket färdigvävt innan morgonpråmen från Nedrynn lättar ankar vid sjätte piren, ty du står ännu i skuld till pråmskepparen på fyra silvermynt och vill ogärna möta stadens huvudtull med tomma händer.\n\nGenom det smala fönstret mot Vatfloden syns i vanliga fall de låga bärnstenslyktorna nere vid den svarta tidvattensstranden, där *Veloruns tempel* reser sina två släta obsidianpelare ur havsdisen. I natt ligger dimman så tjock och tung att inte ens skenet från skålarna når upp till brinken. Och ännu märkligare: det eviga, sövande dånet från kvarnhjulet vid södra bron har tystnat.\n\nEn skarp, otålig knackning slår mot fönsterbågen.\n\nNär du drar upp dörren står väverskan Elora från grannstugan ute i kylan med en tjock, rökgrå ylleschal kastad över axlarna. Hennes mörka, grafitgrå hår är stramt flätat ned över ryggen, och i höger hand håller hon en oljelampa vars låga skälver lätt — inte av vinden, ty luften står alldeles stilla, utan för att hennes handled darrar.\n\n”Har du hört vattnet?” säger hon utan hälsning och stiger halvt in över tröskeln. Hennes blick sveper ett ögonblick över din vävstol, som om hon ville förvissa sig om att du ännu visste vad en skyttel var. ”Tidvattnet har stannat, precis mitt i inflödet. Mjölnaren vid södra bron stod och såg sitt vattenhjul frysa i full ström i tolv andetag. Och nere vid bageriet sitter gamle Harl med armarna i mjöl till armbågarna och frågar sin hustru vad surdeg är.”\n\nDu känner en isande dragning längs ryggen. Under hela det gångna året har folk viskat om de tretton sättningar som hörts uppe i norr, i Isvaldrim och över högslätten, men ingen i Umbryt har trott att något sådant kunde nå hit ned till kusten. Staden har stått i trettio sekel.\n\nJust då skär två höga, vassa skrin genom mörkret ovanför klippan: de stora, fyrögda klippuvarna som häckar under Stjärntornets kopparkupol kastar sig rakt ut i natten, med sina undre ögon glödande svagt rött mot dimman. Sekunden efter ringer tornets malmklocka av sig själv i ett tunt, skälvande ekoljud.\n\nElora vänder ansiktet upp mot klippan, och för första gången ser du verklig rädsla i hennes annars så skarpa blick. ”Min bror har vakt i kupolen i natt”, viskar hon. ”Och nere vid bryggorna driver pråmarna utan ström. Något är på väg att brista här i natt. Följer du mig upp till tornet — eller hjälper du mig att varna kajen innan paniken slår ut?”",
       "val": [
         {
           "text": "Kasta kappan över axlarna och följ Elora uppför klipptrappan mot Stjärntornet",
@@ -207,7 +207,7 @@
       "val": [
         {
           "text": "Kliv ut på Umbryts dimmiga gator för att söka förråd, vänner och en väg förbi Oros blockad",
-          "notis": "Umbryts nattgator · Värdshus, smedja, norra porten, Klyvtemplet och hamnen",
+          "notis": "Umbryts nattgator · Värdshus, smedja, norra porten, Veloruns tempel och hamnen",
           "goto": 36
         },
         {
@@ -235,7 +235,7 @@
       "val": [
         {
           "text": "Kliv ut på Umbryts dimmiga gator för att söka förråd, vänner och en väg förbi Oros blockad",
-          "notis": "Umbryts nattgator · Värdshus, smedja, norra porten, Klyvtemplet och hamnen",
+          "notis": "Umbryts nattgator · Värdshus, smedja, norra porten, Veloruns tempel och hamnen",
           "goto": 36
         },
         {
@@ -260,7 +260,7 @@
       "val": [
         {
           "text": "Kliv ut på Umbryts dimmiga gator för att söka förråd, vänner och en väg förbi Oros blockad",
-          "notis": "Umbryts nattgator · Värdshus, smedja, norra porten, Klyvtemplet och hamnen",
+          "notis": "Umbryts nattgator · Värdshus, smedja, norra porten, Veloruns tempel och hamnen",
           "goto": 36
         },
         {
@@ -275,7 +275,7 @@
       "titel": "Den blå silketråden",
       "plats": "Umbryt · Eloras vävstuga",
       "tid": "Fjärde natten i andra höstmånaden · Före gryningen",
-      "text": "I den lilla kalkstensstugan på sydbrinken brinner en ensam oljelampa, och redan tio steg från grinden hör du vävstolens jämna, envisa takt genom den halvöppna dörren: skyttelns klack, trampornas gnissel, bommens tunga slag.\n\nNär du kliver in i värmen av torr björkved och rå ull sitter Elora vid sin ekvävstol. Men väven på varpen är inte vanlig grå vadmal. Genom det täta, rökgrå tyget löper smala, skarpt avgränsade band i olika färger — ett bärnstensgult streck, en linje av djup mossa, en knut av oblekt lin. På pallen intill eldstaden sitter gamla Merra från grannkvarteret med en kopp varmt örtvatten mellan darrande händer och ett smalt band knutet kring sin smala handled.\n\n”Varje färg är en människa på den här gatan som nyss tappade något”, säger Elora utan att först vända sig om. ”En tråd för gamla Merras spinnrock. En för bagarens surdeg. En för fiskaren Halds nät. Om inte gillet där uppe på klippan kan binda fast det som glider bort, får väl vi som sitter vid vävstolarna försöka.”\n\nHon stannar med skytteln i luften och vänder huvudet mot dig. Hennes blick faller direkt på den oljade lädertuben vid ditt bälte — och på silverstiftets kalla skaft. Ett ögonblick står stugan helt tyst så när som på vedens sprakande i härden.\n\nUtan stora ord reser hon sig, knäpper upp den järnbeslagna kistan under fönstret och tar fram en liten spole av sällsynt, klart blått silke — det finaste garn som skeppas in söderifrån. Hon stiger fram till dig, håller fram din hand och virar tre fasta, prydliga varv av den blå tråden kring lädertubens läderrem, innan hon knyter en tät vävarknut som aldrig glider upp i väta.\n\n”En tråd som väl slagits in med bommen håller ihop stycket även när varpen glesnar”, säger hon skarpt, men hennes hand dröjer ett halvt ögonblick längre mot din handled än nödvändigt. Hon räcker dig en skiva grovt rågbröd och en mugg varmt vatten som får kylan att släppa ur bröstet.\n\n”Och hör nu på mig”, tillägger hon lägre vid dörren. ”Oros har redan sänt män till norra landsvägsporten — jag såg deras facklor över muren för en kvart sedan. Men nere under sydmuren, bakom salteriet, mynnar de gamla vattenrännorna som dränerade staden på Grundälderns tid. Den som känner vägen — eller rör sig tyst i mörkret — kommer ut till strandstigen utan att en enda vakt ser en skymt av kappan. Annars återstår bara stranden vid Klyvtemplet eller pråmarna nere vid Södra kajen.”",
+      "text": "I den lilla kalkstensstugan på sydbrinken brinner en ensam oljelampa, och redan tio steg från grinden hör du vävstolens jämna, envisa takt genom den halvöppna dörren: skyttelns klack, trampornas gnissel, bommens tunga slag.\n\nNär du kliver in i värmen av torr björkved och rå ull sitter Elora vid sin ekvävstol. Men väven på varpen är inte vanlig grå vadmal. Genom det täta, rökgrå tyget löper smala, skarpt avgränsade band i olika färger — ett bärnstensgult streck, en linje av djup mossa, en knut av oblekt lin. På pallen intill eldstaden sitter gamla Merra från grannkvarteret med en kopp varmt örtvatten mellan darrande händer och ett smalt band knutet kring sin smala handled.\n\n”Varje färg är en människa på den här gatan som nyss tappade något”, säger Elora utan att först vända sig om. ”En tråd för gamla Merras spinnrock. En för bagarens surdeg. En för fiskaren Halds nät. Om inte gillet där uppe på klippan kan binda fast det som glider bort, får väl vi som sitter vid vävstolarna försöka.”\n\nHon stannar med skytteln i luften och vänder huvudet mot dig. Hennes blick faller direkt på den oljade lädertuben vid ditt bälte — och på silverstiftets kalla skaft. Ett ögonblick står stugan helt tyst så när som på vedens sprakande i härden.\n\nUtan stora ord reser hon sig, knäpper upp den järnbeslagna kistan under fönstret och tar fram en liten spole av sällsynt, klart blått silke — det finaste garn som skeppas in söderifrån. Hon stiger fram till dig, håller fram din hand och virar tre fasta, prydliga varv av den blå tråden kring lädertubens läderrem, innan hon knyter en tät vävarknut som aldrig glider upp i väta.\n\n”En tråd som väl slagits in med bommen håller ihop stycket även när varpen glesnar”, säger hon skarpt, men hennes hand dröjer ett halvt ögonblick längre mot din handled än nödvändigt. Hon räcker dig en skiva grovt rågbröd och en mugg varmt vatten som får kylan att släppa ur bröstet.\n\n”Och hör nu på mig”, tillägger hon lägre vid dörren. ”Oros har redan sänt män till norra landsvägsporten — jag såg deras facklor över muren för en kvart sedan. Men nere under sydmuren, bakom salteriet, mynnar de gamla vattenrännorna som dränerade staden på Grundälderns tid. Den som känner vägen — eller rör sig tyst i mörkret — kommer ut till strandstigen utan att en enda vakt ser en skymt av kappan. Annars återstår bara stranden vid Veloruns tempel eller pråmarna nere vid Södra kajen.”",
       "effekter": {
         "ge_foremal": "Eloras blå silketråd",
         "kronikemarke": "ELORAS_TRÅD",
@@ -301,7 +301,7 @@
           "goto": 63
         },
         {
-          "text": "Ta den tysta stigen nedför slänten mot Veloruns Klyvtempel på den svarta stranden",
+          "text": "Ta den tysta stigen nedför slänten mot Veloruns tempel på den svarta stranden",
           "goto": 12
         },
         {
@@ -317,12 +317,12 @@
     },
     {
       "id": 12,
-      "titel": "Veloruns Klyvtempel",
+      "titel": "Veloruns tempel",
       "plats": "Umbryt · Den svarta tidvattensstranden",
       "tid": "Fjärde natten i andra höstmånaden · Gryningens rand",
       "bild": "assets/bilder/precatio5592_fantasy_landscape_portray_the_sacred_temple_of_D_206dc1a8-9a09-4582-b1ed-b9fe6f48afb1_0.jpg",
-      "bildtext": "Veloruns Klyvtempel — två kluvna obsidianpelare över den svarta tidvattensstranden",
-      "text": "Du följer den smala, vindpinade stentrappan ned från klippan tills stadens murar försvinner bakom dig i dimman och fötterna möter den svarta, våta sanden vid havsbrynet.\n\nHär nere, där Isfjordens dyningar annars slår i tunga, vita bränningar, ligger vattnet mörkt och orörligt som gjutet bly. Ur själva strandlinjen reser sig **Veloruns Klyvtempel**: två kolossala, spegelblanka obsidianpelare, resta långt innan den första stenen lades till Umbriatornet, kluvna längs mitten så att de ramar in en enda knivsmal springa av nattlig himmel. Längs den breda stentrappan mellan dem brinner låga bärnstensskålar vars djupa, honungsgula lågor knappt darrar i den stillastående luften.\n\nIngen tempelväktare syns till. Bara tystnaden från havet — och långt bakom dig, högt uppe längs klippkrönet, det smått flackande skenet från lyktor som långsamt rör sig nedåt. Någon följer dina spår, eller letar längs kusten.\n\nNär du stannar vid nedersta trappsteget känner du hur luften mellan de två svarta pelarna förändras. Den blir tunn och sval, som sekunderna precis innan årets första snöfall. Genom den smala springan mellan obsidianväggarna skymtar en klar reva i dimman: högt i norr lyser *Isuldrals Öga* i sin tunna frostgloria, orörlig som en nålspets av is.\n\nVarje människa i Umbryt har hört de gamles varning om Klyvtemplet: att skymningens väverska, Velorun, ännu lyssnar till den som viskar mellan pelarna, och att hon kan lägga sin svala slöja över en flyende så att ingen förföljare ser henne. Men ingen urkraft i Altrond ger sin hjälp utan att själv sätta sitt märke i den som ber. Samtidigt slår en annan tanke ned i dig: från den här punktens sanna bäring, mitt i springan mellan pelarna, skulle en skicklig hand kunna rista Umbryts första exakta stjärnlinje på kalvskinnet innan staden försvinner bakom dig.",
+      "bildtext": "Veloruns tempel — två kluvna obsidianpelare över den svarta tidvattensstranden",
+      "text": "Du följer den smala, vindpinade stentrappan ned från klippan tills stadens murar försvinner bakom dig i dimman och fötterna möter den svarta, våta sanden vid havsbrynet.\n\nHär nere, där Isfjordens dyningar annars slår i tunga, vita bränningar, ligger vattnet mörkt och orörligt som gjutet bly. Ur själva strandlinjen reser sig **Veloruns tempel**: två kolossala, spegelblanka obsidianpelare, resta långt innan den första stenen lades till Umbriatornet, kluvna längs mitten så att de ramar in en enda knivsmal springa av nattlig himmel. Längs den breda stentrappan mellan dem brinner låga bärnstensskålar vars djupa, honungsgula lågor knappt darrar i den stillastående luften.\n\nIngen tempelväktare syns till. Bara tystnaden från havet — och långt bakom dig, högt uppe längs klippkrönet, det smått flackande skenet från lyktor som långsamt rör sig nedåt. Någon följer dina spår, eller letar längs kusten.\n\nNär du stannar vid nedersta trappsteget känner du hur luften mellan de två svarta pelarna förändras. Den blir tunn och sval, som sekunderna precis innan årets första snöfall. Genom den smala springan mellan obsidianväggarna skymtar en klar reva i dimman: högt i norr lyser *Isuldrals Öga* i sin tunna frostgloria, orörlig som en nålspets av is.\n\nVarje människa i Umbryt har hört de gamles varning om Veloruns tempel: att skymningens väverska, Velorun, ännu lyssnar till den som viskar mellan pelarna, och att hon kan lägga sin svala slöja över en flyende så att ingen förföljare ser henne. Men ingen urkraft i Altrond ger sin hjälp utan att själv sätta sitt märke i den som ber. Samtidigt slår en annan tanke ned i dig: från den här punktens sanna bäring, mitt i springan mellan pelarna, skulle en skicklig hand kunna rista Umbryts första exakta stjärnlinje på kalvskinnet innan staden försvinner bakom dig.",
       "val": [
         {
           "text": "Stig in mellan de kluvna obsidianpelarna och viska en bön om Veloruns slöja för att dölja din flykt",
@@ -337,7 +337,7 @@
           "text": "Knäböj på trappan, ta ut vinkeln mot Isuldrals Öga genom pelarspringan och rista första linjen på kartrullen",
           "notis": "Skicklighetsprov · Bonus från Stjärnläsning",
           "strid_slag": {
-            "rubrik": "Mäta vid Klyvtemplet",
+            "rubrik": "Mäta vid Veloruns tempel",
             "beskrivning": "Dina fingrar är kalla av havsdimman, men silverstiftet söker sin vinkel mellan pelarna.",
             "typ": "skicklighet",
             "fardighet_bonus": "stjarnlasning",
@@ -348,7 +348,7 @@
         },
         {
           "text": "Klättra ned i de blottade strandgrottorna under obsidianpelarna där en ensam bärnstenslåga lyser i lågvattnet",
-          "notis": "Utforska strandgrottorna under Klyvtemplet",
+          "notis": "Utforska strandgrottorna under Veloruns tempel",
           "goto": 52
         },
         {
@@ -356,7 +356,7 @@
           "goto": 13
         }
       ],
-      "kartpunkt": "klyvtemplet"
+      "kartpunkt": "veloruns_tempel"
     },
     {
       "id": 13,
@@ -438,7 +438,7 @@
       "titel": "Förföljare på stranden",
       "plats": "Umbryt · Den svarta tidvattensstranden",
       "tid": "Fjärde natten i andra höstmånaden · Gryningens rand",
-      "text": "Kylan från havet har satt sig i dina knogar. Just när du lutar dig fram för att läsa vinkeln mot *Isuldrals Öga* slinter fingrarna mot den daggvåta metallen, och mässingsastrolabiet slår med ett skarpt, klart klangljud mot obsidianstenen.\n\nÖver den onaturligt döda bukten bär ljudet som ett pistolskott.\n\nDu hinner knappt rycka åt dig instrumentet och stoppa ned rullen innan skuggorna uppe på klippkrönet sätter fart. Först tror du att det är Oros stadsvakter, men ingen ropar något kommando och inga lyktor svänger i mörkret. I stället glider tre långa, grå gestalter nedför den branta slänten med en skrämmande, jämn snabbhet — utan att halka i rullstenen, utan att flämta i kylan. Deras ärgade bronsbrynjor gnisslar knappt när de når den svarta sanden och sprider ut sig i en vid halvcirkel för att skära av vägen in mot staden.\n\nDet är **Timravar**. De Namnlösa har nått kusten.\n\nBara trettio steg österut gapar det låga, mörka valvet där Umbryts gamla vattenrännor mynnar ut i strandklipporna. Om du når dit före dem kan du slinka undan in mot flodvägen. Annars återstår bara den smala stentrappan vid Klyvtemplet där du åtminstone har stenpelarna i ryggen.",
+      "text": "Kylan från havet har satt sig i dina knogar. Just när du lutar dig fram för att läsa vinkeln mot *Isuldrals Öga* slinter fingrarna mot den daggvåta metallen, och mässingsastrolabiet slår med ett skarpt, klart klangljud mot obsidianstenen.\n\nÖver den onaturligt döda bukten bär ljudet som ett pistolskott.\n\nDu hinner knappt rycka åt dig instrumentet och stoppa ned rullen innan skuggorna uppe på klippkrönet sätter fart. Först tror du att det är Oros stadsvakter, men ingen ropar något kommando och inga lyktor svänger i mörkret. I stället glider tre långa, grå gestalter nedför den branta slänten med en skrämmande, jämn snabbhet — utan att halka i rullstenen, utan att flämta i kylan. Deras ärgade bronsbrynjor gnisslar knappt när de når den svarta sanden och sprider ut sig i en vid halvcirkel för att skära av vägen in mot staden.\n\nDet är **Timravar**. De Namnlösa har nått kusten.\n\nBara trettio steg österut gapar det låga, mörka valvet där Umbryts gamla vattenrännor mynnar ut i strandklipporna. Om du når dit före dem kan du slinka undan in mot flodvägen. Annars återstår bara den smala stentrappan vid Veloruns tempel där du åtminstone har stenpelarna i ryggen.",
       "val": [
         {
           "text": "Kasta dig fram över de hala strandklipporna och sprinta mot de gamla vattenrännornas mynning",
@@ -469,7 +469,7 @@
           }
         }
       ],
-      "kartpunkt": "klyvtemplet",
+      "kartpunkt": "veloruns_tempel",
       "bild": "assets/bilder/precatio5592_fantasy_landscape_melancholy_large_castles_built_13ab3499-b14e-42ef-b664-f05950f7eaca_2.jpg",
       "bildtext": "Tysta förföljare över den svarta tidvattensstranden nedanför Umbryts klippa"
     },
@@ -485,12 +485,12 @@
           "goto": 21
         }
       ],
-      "kartpunkt": "klyvtemplet"
+      "kartpunkt": "veloruns_tempel"
     },
     {
       "id": 16,
       "titel": "Den första linjen",
-      "plats": "Umbryt · Veloruns Klyvtempel",
+      "plats": "Umbryt · Veloruns tempel",
       "tid": "Fjärde natten i andra höstmånaden · Gryningens rand",
       "text": "Trots kylan från den svarta stranden och lyktorna som närmar sig uppe på klippan ligger silverstiftet tungt och fullständigt stadigt i din hand. Det är som om själva metallen, smidd för tre århundraden sedan i Askravels djupaste ugnar, känner igen uppgiften innan du själv gör det.\n\nDu knäböjer på det översta trappsteget, drar ut ett hörn av det nyberedda kalvskinnet ur lädertuben och lyfter blicken upp genom den knivsmala springan mellan obsidianpelarna. Där, rakt i klyftans mitt, brinner *Isuldrals Öga* skarpt och oföränderligt genom en liten reva i dimbanken. Du tar ut bäringen mot tornklippan och flodmynningen, sätter stiftets spets mot skinnet och drar Umbryts sanna linje — inte efter trettio sekel gamla tabeller, utan efter nattens verkliga himmel, den himmel där Orunvel inte längre finns.\n\nEtt enda, hjärtslags kort ögonblick glimmar strecket till i ett svalt, klarnande silversken innan bläcket sjunker djupt ned i kalvskinnet. Luften mellan pelarna tycks dra efter andan. Du känner en märklig, skarp klarhet sprida sig genom tröttheten i dina leder: för första gången i natt är det inte du som jagas av världen — det är du som håller den fast.\n\nUppe på stentrappan skrapar stövlar mot grus och en låg röst kallar i mörkret. Du rullar snabbt ihop skinnet, skruvar på tubens lock och glider ljudlöst ned i det torra stendiket som löper längs strandkanten, ut förbi stadsmurens östra hörn och in bland Vatflodens täta vassbälten.",
       "effekter": {
@@ -504,7 +504,7 @@
           "goto": 211
         }
       ],
-      "kartpunkt": "klyvtemplet"
+      "kartpunkt": "veloruns_tempel"
     },
     {
       "id": 17,
@@ -948,7 +948,7 @@
       "kartpunkt": "umbryt",
       "bild": "assets/bilder/stad.jpg",
       "bildtext": "Umbryts lyktbelysta gator under det dimhöljda tornet före gryningen",
-      "text": "Du stannar i skuggan av den våta kalkstensmuren vid foten av Tornklippan och drar ett långt andetag av kall, saltmättad luft. Lädertuben ligger tung och oljeglatt mot din höft; innanför kappan känns silverstiftet som en tunn strimma av is mot bröstkorgen.\n\nUnder dig breder **Umbryt** ut sig som en sovande snäcka vänd mot Isfjorden — men i natt sover staden inte. Bakom fönsterluckorna i de övre kvarteren flämtar bleka talgljus. En kvinna kallar dämpat in en hund från en bakgård. Långt borta, uppe vid den norra landsvägsporten, färgar Oros vaktfacklor den låga dimbanken i ett sjukt, rödaktigt sken. Nere från Södra hamnen stiger lukten av tjära, sur fisklake och det döda, stillastående tidvattnet.\n\nDu är ensam med en börda som ingen annan i staden ännu förstår vidden av — och du har högst två timmar innan gryningsljuset lägger gränderna bara. Ännu kan du ta en kort omväg genom staden för att samla utrustning, kunskap eller vänner före avfärden norrut, eller också söker du genast en väg ut mot Vatfloden och Nedrynn.\n\nSkeppsvärdshuset *Skymningsankaret* nere vid västra kajtrappan har ännu sin gröna stormlykta tänd över porten; där samlas alltid pråmkarlar, tullknektar och främlingar som inte sover gott om nätterna. I den smala gränden bakom salteriet hörs regelbundna, metalliska hammarslag — gamle smeden Bram som arbetar i mörkret för att händerna inte skall glömma sitt grepp. Längre söderut brinner en ensam lampa i väverskan Eloras stuga på flodbrinken, och bortom klipporna väntar Klyvtemplet, Södra hamnen och den spärrade norra landsvägsporten.",
+      "text": "Du stannar i skuggan av den våta kalkstensmuren vid foten av Tornklippan och drar ett långt andetag av kall, saltmättad luft. Lädertuben ligger tung och oljeglatt mot din höft; innanför kappan känns silverstiftet som en tunn strimma av is mot bröstkorgen.\n\nUnder dig breder **Umbryt** ut sig som en sovande snäcka vänd mot Isfjorden — men i natt sover staden inte. Bakom fönsterluckorna i de övre kvarteren flämtar bleka talgljus. En kvinna kallar dämpat in en hund från en bakgård. Långt borta, uppe vid den norra landsvägsporten, färgar Oros vaktfacklor den låga dimbanken i ett sjukt, rödaktigt sken. Nere från Södra hamnen stiger lukten av tjära, sur fisklake och det döda, stillastående tidvattnet.\n\nDu är ensam med en börda som ingen annan i staden ännu förstår vidden av — och du har högst två timmar innan gryningsljuset lägger gränderna bara. Ännu kan du ta en kort omväg genom staden för att samla utrustning, kunskap eller vänner före avfärden norrut, eller också söker du genast en väg ut mot Vatfloden och Nedrynn.\n\nSkeppsvärdshuset *Skymningsankaret* nere vid västra kajtrappan har ännu sin gröna stormlykta tänd över porten; där samlas alltid pråmkarlar, tullknektar och främlingar som inte sover gott om nätterna. I den smala gränden bakom salteriet hörs regelbundna, metalliska hammarslag — gamle smeden Bram som arbetar i mörkret för att händerna inte skall glömma sitt grepp. Längre söderut brinner en ensam lampa i väverskan Eloras stuga på flodbrinken, och bortom klipporna väntar Veloruns tempel, Södra hamnen och den spärrade norra landsvägsporten.",
       "val": [
         {
           "text": "Kliv in på skeppsvärdshuset Skymningsankaret för att lyssna på rykten, skaffa förråd och se vilka främlingar som strandat i natt",
@@ -1007,7 +1007,7 @@
           "goto": 11
         },
         {
-          "text": "Ta den branta kuststigen ned mot Veloruns Klyvtempel på den svarta tidvattensstranden",
+          "text": "Ta den branta kuststigen ned mot Veloruns tempel på den svarta tidvattensstranden",
           "goto": 12
         },
         {
@@ -1560,9 +1560,9 @@
     {
       "id": 52,
       "titel": "De blottade strandgrottorna",
-      "plats": "Umbryt · Under Veloruns Klyvtempel",
+      "plats": "Umbryt · Under Veloruns tempel",
       "tid": "Fjärde natten i andra höstmånaden · Gryningens rand",
-      "kartpunkt": "klyvtemplet",
+      "kartpunkt": "veloruns_tempel",
       "text": "När du tar dig ned förbi den svarta stentrappan mot havsbrynet ser du något som få i Umbryt någonsin skådat med egna ögon. Eftersom tidvattnet frös mitt i sitt lopp under den fjortonde sättningen har havet dragit sig längre tillbaka än vid det djupaste vårlågvattnet på femtio år.\n\nRakt under de två kolossala obsidianpelarnas sockel gapar **Strandgrottorna** — höga, släta valv urgröpta av tre årtusendens dyningar, där mörka sjöstjärnor och blank tång glänser på svart sten. Luften där inne är märkligt torr och bär en svag, kådig doft av varm bärnstensolja.\n\nTjugo steg in i den största grottkammaren brinner en ensam, låg eldsskål på en häll av polerad basalt. I skenet från lågan skymtar två ting: dels en gammal, djupt huggen stjärnrelief högt uppe i grottvalvet — äldre än själva Kartritargillet — och dels en liten, hopsjunken gestalt i grå ylleschal som sitter helt orörlig intill skålen och fyller på olja med en skopa av ben.\n\nOch längst in i grottans norra vägg drar ett svagt, salt drag genom en smal spricka i klippan — en gammal smugglargång som tycks leda rakt bortom stadens udde.",
       "val": [
         {
@@ -1591,9 +1591,9 @@
     {
       "id": 53,
       "titel": "Veyra, skymningens väktare",
-      "plats": "Umbryt · Klyvtemplets strandgrotta",
+      "plats": "Umbryt · Veloruns tempels strandgrotta",
       "tid": "Fjärde natten i andra höstmånaden · Gryningens rand",
-      "kartpunkt": "klyvtemplet",
+      "kartpunkt": "veloruns_tempel",
       "bild": "assets/bilder/precatio5592_Closeup_portrait_of_a_veiled_saint_style_of_Gust_6d77328d-4977-43c1-b1e1-158656e476eb_1.jpg",
       "bildtext": "Veyra — den blinda, beslöjade väktaren vid bärnstenslågorna",
       "text": "Du har knappt tagit tre steg på den våta stenen innan den gamla kvinnan lyfter huvudet. En tunn, askgrå slöja faller över hennes panna, och hennes ögon är mjölkvita av femtio års blindhet — ändå vänder hon ansiktet rakt mot dig med kuslig säkerhet.\n\n”Två fötter i våta läderstövlar”, säger **Veyra** med en röst torr och klar som vass i höstvind. ”En tung rulle av kalvskinn. Och himmelsjärn i fickan. Så har den natten äntligen kommit.”\n\nHon häller långsamt ytterligare en sked gyllene olja i skålen. Lågan stiger en tum och kastar varma skuggor över de svarta grottväggarna.\n\n”Många i staden tror att vi tänder bärnstensskålarna här nere för sjöfararnas skull”, fortsätter hon lugnt. ”Det gör vi inte. Vi tänder dem för att hålla gränsen synlig. Mellan obsidianpelarna ovanför oss är hinnan mot De Sex Trimarernas värld så tunn som ett lökskal. Den som ropar på deras hjälp i nöd blir ofta hörd — men varje gång du tar av deras kraft tar de en bit av din tyngd i gengäld, tills inte ens din egen mor kan se dig i dagsljus.”\n\nHon sträcker ut en tunn, ådrig hand mot en liten, tjockbottnad glasflaska fylld med klar, glödande bärnstensolja.\n\n”Norr om udden, genom sprickan där inne i berget, ligger en dold vik som smugglarna använde på min fars tid. Där ligger ännu en gammal eka. Men mörkret i gången är tätt, och skuggorna från norr letar redan längs kusten. Har du en skiva bröd att dela med en gammal kvinna — eller bär du skymningsbönen i hjärtat — så ger jag dig min bärnstenslykta med på färden.”",
@@ -1601,7 +1601,7 @@
         "ge_ledtrad": {
           "id": "veyras_varning",
           "rubrik": "Veyras ord om Gudabundenhet och smugglarviken",
-          "plats": "Klyvtemplets strandgrotta",
+          "plats": "Veloruns tempels strandgrotta",
           "text": "Den blinda väktaren Veyra varnade för priset av att åkalla makterna, och avslöjade att en gammal smugglargång leder från grottan till en dold båtvik norr om udden."
         }
       },
@@ -1640,7 +1640,7 @@
           "goto": 55
         },
         {
-          "text": "Vänd tillbaka upp till Klyvtemplets trappa ovanför stranden",
+          "text": "Vänd tillbaka upp till Veloruns tempels trappa ovanför stranden",
           "goto": 12
         }
       ]
@@ -1648,9 +1648,9 @@
     {
       "id": 54,
       "titel": "De trettiotvå märkena i berget",
-      "plats": "Umbryt · Klyvtemplets strandgrotta",
+      "plats": "Umbryt · Veloruns tempels strandgrotta",
       "tid": "Fjärde natten i andra höstmånaden · Gryningens rand",
-      "kartpunkt": "klyvtemplet",
+      "kartpunkt": "veloruns_tempel",
       "text": "Du lyfter din lykta — eller låter bärnstensskålens låga falla upp mot taket — och låter blicken följa de huggna fårorna i den svarta stenen.\n\nFör ett otränat öga ser mönstret ut som ett nät av sprickor och snäckskal. Men med stjärnläsarens vana märker du genast vinklarna: i takets mitt är en sömlös båge inhuggen — **Altrim** — omgiven av sex strålar för De Sex Trimarerna, och runt hela cirkeln löper exakt **trettiotvå små, vassa urgröpningar**. Fjorton av dem är djupt svartnade, som om vattnet i grottan fyllt just dem med mörkt slam. Men det som får håren på dina armar att resa sig är den lilla, knappt synliga linjen som förbinder den fjortonde skåran med en punkt rakt i sydväst: *Umbryt*, och vidare norrut längs Vatflodens flodkrök upp i Skarntals berg.\n\nDen här kartan ritades för tretusen år sedan — inför ett tidigare andetag, av tidigare bärare. Ni är inte de första som burit kalvskinn genom dimman.\n\nDu drar fram silverstiftet och tecknar snabbt reliefens vinkel i marginalen av din kartrulle. Händerna känns märkligt lätta och klara när du sänker blicken mot grottans mörka gång.",
       "effekter": {
         "modifiera": {
@@ -1659,8 +1659,8 @@
         "ge_ledtrad": {
           "id": "grottans_stjarnbild",
           "rubrik": "Trimälderns relief i strandgrottan",
-          "plats": "Klyvtemplets strandgrotta",
-          "text": "I grottvalvet under Klyvtemplet finns en tretusenårig ristning av Valvet och de trettiotvå tonerna — ett bevis på att kartans färd vandrats redan i förra åldern."
+          "plats": "Veloruns tempels strandgrotta",
+          "text": "I grottvalvet under Veloruns tempel finns en tretusenårig ristning av Valvet och de trettiotvå sättningarna — ett bevis på att kartans färd vandrats redan i förra åldern."
         }
       },
       "val": [
@@ -1682,7 +1682,7 @@
       "titel": "Smugglarsprickan under udden",
       "plats": "Umbryt · Klippgången mot norr",
       "tid": "Fjärde natten i andra höstmånaden · Gryningens rand",
-      "kartpunkt": "klyvtemplet",
+      "kartpunkt": "veloruns_tempel",
       "text": "Du tränger dig in i den smala, saltdrypande klyftan längst inne i strandgrottan. Väggarna av svart skiffer sluter sig så tätt att din packning skrapar mot stenen på båda sidor, och under stövlarna rinner små, iskalla rännilar mot havet.\n\nEfter femtio steg viker gången skarpt åt nordost och mörkret blir totalt — så tätt att du inte ens ser din egen utsträckta hand. Långt framför dig hörs det dova klucket av stilla vatten och lukten av färsk gran och våt sjögräs: utgången mot den dolda smugglarviken ligger nära, men golvet här inne är fullt av vassa block och smala skrevor.\n\nBär du ljus — en blå oljelykta, Sielvars saltkristall eller Veyras bärnstensflaska — ser du vägen klart och tar dig oskadd igenom. I mörkret får ödet och Slumptabellen avgöra hur du klarar passagen.",
       "val": [
         {
@@ -1744,7 +1744,7 @@
       "titel": "Smugglarnas dolda vik",
       "plats": "Umbryt · Norra udden",
       "tid": "Den femte morgonen i andra höstmånaden · Gryning",
-      "kartpunkt": "klyvtemplet",
+      "kartpunkt": "veloruns_tempel",
       "bild": "assets/bilder/precatio5592_A_seascape_of_narrow_straits_and_channels_black__64083764-7de0-46cb-997b-0469410441ce_0.jpg",
       "bildtext": "Smugglarnas dolda båtvik och de svarta skären norr om Umbryts udde",
       "text": "Klyftan vidgar sig tvärt, och kall gryningsluft slår mot ditt ansikte. Du kliver ut i en trång, brant klipphåla helt dold från stadens murar och vakttorn — en liten halvmåne av svart grus inramad av mörka skär.\n\nPrecis som Veyra sade ligger en lätt, tjärad träeka uppdragen under ett utskjutande klippblock, med två torra granåror surrade under toften och en rulle bra hamparep i fören. Ingen skugga rör sig på klipporna ovanför dig; hela hamnblockaden och Oros vakter vid norra porten ligger redan bakom din rygg.\n\nDu skjuter ut ekan i det tysta, blyblanka vattnet, kliver ombord och glider ljudlöst runt udden in i Vatflodens breda mynning. På avstånd hörs bara det svaga bruset från gryningsvinden i vassen.",
@@ -4918,7 +4918,7 @@
               {
                 "min": 5,
                 "max": 6,
-                "text": "Raset blottar en gammal, igenvuxen kusttrappa rakt ned mot Veloruns Klyvtempel!",
+                "text": "Raset blottar en gammal, igenvuxen kusttrappa rakt ned mot Veloruns tempel!",
                 "goto": 175
               }
             ]
@@ -4964,11 +4964,11 @@
       "titel": "Kyrkogårdens gamla kusttrappa",
       "plats": "Umbryt · Kustbranten bakom kyrkogården",
       "tid": "Fjärde natten i andra höstmånaden · Före gryningen",
-      "kartpunkt": "klyvtemplet",
-      "text": "Där muren rasade i efterskalvet öppnar sig en smal, bortglömd trappa av saltvittrad kalksten som slingrar sig rakt nedför klippan mot havsbrynet. Du slipper både stadsvakternas gränder och huvudvägen, och redan hundra steg längre ned skymtar de varma bärnstenslågorna vid **Veloruns Klyvtempel** genom dimman.",
+      "kartpunkt": "veloruns_tempel",
+      "text": "Där muren rasade i efterskalvet öppnar sig en smal, bortglömd trappa av saltvittrad kalksten som slingrar sig rakt nedför klippan mot havsbrynet. Du slipper både stadsvakternas gränder och huvudvägen, och redan hundra steg längre ned skymtar de varma bärnstenslågorna vid **Veloruns tempel** genom dimman.",
       "val": [
         {
-          "text": "Följ kusttrappan rakt ned mot Veloruns Klyvtempel på den svarta stranden",
+          "text": "Följ kusttrappan rakt ned mot Veloruns tempel på den svarta stranden",
           "goto": 12
         },
         {
@@ -7272,7 +7272,7 @@
       "plats": "Nedrynn · Södra inloppet till Vattubågen",
       "tid": "Den sjätte dagen i andra höstmånaden · Tidig eftermiddag",
       "kartpunkt": "vattubagen",
-      "text": "Med blixtsnabba, säkra rörelser drar du fram silverstiftet ur bältet, fångar vinkeln mot den höga akveduktbågen och den branta klyftväggen och drar ännu en ren, blänkande linje över det oljade kalvskinnet. Precis som vid Klyvtemplet i Umbryt glimmar silvret till ett kort ögonblick innan bläcket sjunker djupt ned i skinnet — som om själva klyftan och dess vattenfall bundits fast mot den kommande sättningen.\n\nMed lugnare puls och skarpare blick rullar du ihop kartan och väljer din väg över Vattubågen.",
+      "text": "Med blixtsnabba, säkra rörelser drar du fram silverstiftet ur bältet, fångar vinkeln mot den höga akveduktbågen och den branta klyftväggen och drar ännu en ren, blänkande linje över det oljade kalvskinnet. Precis som vid Veloruns tempel i Umbryt glimmar silvret till ett kort ögonblick innan bläcket sjunker djupt ned i skinnet — som om själva klyftan och dess vattenfall bundits fast mot den kommande sättningen.\n\nMed lugnare puls och skarpare blick rullar du ihop kartan och väljer din väg över Vattubågen.",
       "effekter": {
         "modifiera": {
           "nasta_slag_bonus": 2

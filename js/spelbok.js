@@ -620,7 +620,7 @@ const Spelbok = (() => {
       text: 'Stjärnskådarnas kuststad vid Vatflodens mynning. På klippan reser sig Umbriatornet med sin kopparkupol; i gränderna nedanför vakar nattväktare med blå lyktor.'
     },
     {
-      id: 'klyvtemplet', namn: 'Veloruns Klyvtempel', rike: 'Umbryt · Svarta stranden', x: 64.5, y: 84.5, bok1: true,
+      id: 'veloruns_tempel', namn: 'Veloruns tempel', rike: 'Umbryt · Svarta stranden', x: 64.5, y: 84.5, bok1: true,
       text: 'Två kolossala, kluvna obsidianpelare vid havsbrynet, resta före stadens murar. Mellan dem lyssnar skymningens väverska.'
     },
     {
@@ -1359,7 +1359,7 @@ const Spelbok = (() => {
     if (p.includes('slussvar') || p.includes('gränsbrygga') || p.includes('brygga')) return 'slussvar';
     if (p.includes('vattubågen') || p.includes('fallen') || p.includes('forsen')) return 'vattubagen';
     if (p.includes('vatflod') || p.includes('flodstigen') || p.includes('nedrynn')) return 'vatfloden';
-    if (p.includes('klyvtempel') || p.includes('pelarna') || p.includes('strand')) return 'klyvtemplet';
+    if (p.includes('veloruns tempel') || p.includes('pelarna') || p.includes('strand')) return 'veloruns_tempel';
     return 'umbryt';
   }
 
