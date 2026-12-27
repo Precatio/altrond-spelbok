@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4ecdc">
   <title>ALTROND · Bok I: En slocknad stjärna</title>
   <meta name="description" content="En interaktiv spelbok i krönikan ALTROND (sex böcker). Skapa din egen rollperson i stjärnskådarnas stad Umbryt och bär kartrullen vidare innan världen glömmer.">
-  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/style.css?v=17">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
@@ -92,12 +92,17 @@
         <p>I varje bok i krönikan kliver du i en ny människas stövlar — med hennes eget hantverk, hennes egna skulder och tre minnen att vakta.</p>
       </div>
 
-      <!-- 1. Namn -->
+      <!-- 1. Namn & Utseende -->
       <div class="creation-section">
-        <h2>1. Ditt namn</h2>
+        <h2>1. Ditt namn &amp; utseende</h2>
         <div class="name-input-row">
           <input type="text" id="input-namn" class="text-input" maxlength="28" value="Sorin" placeholder="Skriv ett eget namn...">
           <div class="name-chips" id="namn-chips"></div>
+        </div>
+        <div class="appearance-setup">
+          <label for="input-utseende">Utseende &amp; kännetecken (valfritt)</label>
+          <input type="text" id="input-utseende" class="text-input" maxlength="140" placeholder="T.ex. ärr över vänstra ögonbrynet, grå vadmalskappa, bläckfläckade fingrar...">
+          <div class="mini-chips" id="utseende-chips"></div>
         </div>
       </div>
 
@@ -133,6 +138,22 @@
       <div class="creation-section">
         <h2>3. Välj två färdigheter <span class="count-badge" id="fard-count">0 / 2</span></h2>
         <div class="skill-grid" id="skill-grid"></div>
+      </div>
+
+      <!-- 3b. Karaktärsdrag (1 Positivt + 1 Negativt, valfritt par) -->
+      <div class="creation-section">
+        <h2>3b. Karaktärsdrag <span class="count-badge" id="drag-count">Valfritt: 1 positivt + 1 negativt</span></h2>
+        <p class="section-hint">Vill du ge din rollperson extra skärpa? Välj <strong>ett positivt</strong> och <strong>ett negativt</strong> karaktärsdrag som balanserar varandra (ger verkliga plus och minus på prov, uthållighet eller strid).</p>
+        <div class="traits-columns">
+          <div>
+            <div class="traits-subhead traits-pos-head">✦ Positivt karaktärsdrag</div>
+            <div class="traits-list" id="traits-pos-grid"></div>
+          </div>
+          <div>
+            <div class="traits-subhead traits-neg-head">× Negativt karaktärsdrag</div>
+            <div class="traits-list" id="traits-neg-grid"></div>
+          </div>
+        </div>
       </div>
 
       <!-- 4. Tre Minnesankare -->
@@ -236,20 +257,21 @@
         <div class="sidebar-section">
           <div class="sidebar-section-header"><h3>Handlingstavla</h3></div>
           <div class="sidebar-stats">
-            <div class="stat-row">
+            <div class="stat-row has-tip" tabindex="0" data-tip="Din rollpersons namn i denna bok av krönikan.">
               <span class="stat-row-label">Namn</span>
               <span class="stat-row-value" style="font-size:0.9rem" id="sid-namn">—</span>
             </div>
-            <div class="stat-row">
+            <div class="stat-row has-tip" tabindex="0" data-tip="Ditt yrke och ursprung — ger grundvärden, startutrustning och egna val i berättelsen.">
               <span class="stat-row-label">Kall</span>
               <span class="stat-row-value" style="font-size:0.75rem;color:var(--ink-mist);text-align:right" id="sid-folk">—</span>
             </div>
           </div>
+          <div class="sid-utseende" id="sid-utseende" style="display:none"></div>
         </div>
 
         <div class="sidebar-section">
           <div class="sidebar-section-header"><h3>Uthållighet</h3></div>
-          <div class="kp-bar-container">
+          <div class="kp-bar-container has-tip" tabindex="0" data-tip="Din livs- och orkeskraft (KP). Sjunker av strid, fall och hunger. Når den 0 dör din rollperson.">
             <div class="kp-label-row">
               <span class="kp-label">KP</span>
               <span class="kp-number" id="kp-number">—</span>
@@ -263,23 +285,23 @@
         <div class="sidebar-section">
           <div class="sidebar-section-header"><h3>Värden &amp; Börs</h3></div>
           <div class="sidebar-stats">
-            <div class="stat-row">
+            <div class="stat-row has-tip" tabindex="0" data-tip="Kampstyrka (KS): Läggs till 1T6 i närstrid. Obeväpnad ger −1 KS; Gudabundenhet 4 ger +1 KS.">
               <span class="stat-row-label">Kampstyrka</span>
               <span class="stat-row-value" style="color:var(--accent-fire)" id="sid-ks">—</span>
             </div>
-            <div class="stat-row">
+            <div class="stat-row has-tip" tabindex="0" data-tip="Skicklighet (SK): Läggs till 1T6 vid klättring, smygande, jakt, mätning och bluff. Relevanta färdigheter ger +2.">
               <span class="stat-row-label">Skicklighet</span>
               <span class="stat-row-value" style="color:var(--ink-silver)" id="sid-sk">—</span>
             </div>
-            <div class="stat-row">
+            <div class="stat-row has-tip" tabindex="0" data-tip="Silvermynt (max 50): Betalar för värdshus, pråmresor, vapen, rustning, färdkost och mutor.">
               <span class="stat-row-label">Börs (max 50)</span>
               <span class="stat-row-value" style="color:var(--ink-gold)" id="sid-silver">0 silver</span>
             </div>
-            <div class="stat-row">
+            <div class="stat-row has-tip" tabindex="0" data-tip="Proviant: Äts vid obligatoriska lägermåltider eller direkt från tavlan för att återfå KP. Saknar du mat kan du jaga — annars dras −3 KP.">
               <span class="stat-row-label">Proviant</span>
               <span class="stat-row-value" style="color:var(--ink-mist)" id="sid-proviant">0</span>
             </div>
-            <div class="stat-row">
+            <div class="stat-row has-tip" tabindex="0" data-tip="Vyrkdoser: Bitter aska-tinktur. Kostar 1 KP men ger +2 på nästa slag eller stridsrunda, och skyddar Minnesankare vid sättningar.">
               <span class="stat-row-label">Vyrkdoser</span>
               <span class="stat-row-value" style="color:var(--ink-gold-dim)" id="sid-vyrk">0</span>
             </div>
@@ -291,39 +313,44 @@
         </div>
 
         <div class="sidebar-section">
-          <div class="sidebar-section-header"><h3>Vapen (max 2) &amp; Skydd</h3></div>
+          <div class="sidebar-section-header has-tip" tabindex="0" data-tip="Du kan bära högst 2 vapen och klicka på ett för att göra det aktivt (+1/+2 skada). Rustning minskar inkommande skada."><h3>Vapen (max 2) &amp; Skydd</h3></div>
           <div class="equip-list" id="vapen-lista"></div>
           <div class="equip-list equip-rustning" id="rustning-lista"></div>
         </div>
 
         <div class="sidebar-section">
-          <div class="sidebar-section-header"><h3>Gudabundenhet</h3></div>
+          <div class="sidebar-section-header has-tip" tabindex="0" data-tip="Stiger med +1 när du åkallar Trimarerna eller gränsmakter. Ger övernaturliga fördelar i fem steg men gör att vanlig mat mättar sämre. Vid 5 når du det mytiska slutet."><h3>Gudabundenhet</h3></div>
           <div class="bundenhet-track" id="sid-bundenhet"></div>
           <div class="bundenhet-detalj" id="sid-bundenhet-detalj"></div>
         </div>
 
         <div class="sidebar-section">
-          <div class="sidebar-section-header"><h3>Minnesankare</h3></div>
+          <div class="sidebar-section-header has-tip" tabindex="0" data-tip="Dina tre personliga ankare. Öppnar unika val i berättelsen men kan raderas av sättningarna. Förlorar du alla tre sjunker du i Glömskan."><h3>Minnesankare</h3></div>
           <div class="memory-list" id="sid-minnen"></div>
         </div>
 
         <div class="sidebar-section">
-          <div class="sidebar-section-header"><h3>Färdigheter</h3></div>
+          <div class="sidebar-section-header has-tip" tabindex="0" data-tip="Dina valda färdigheter ger +2 på relevanta prov och öppnar särskilda handlingsvägar. Hovra över varje färdighet för detaljer."><h3>Färdigheter</h3></div>
           <div class="ability-list" id="farm-lista"></div>
         </div>
 
+        <div class="sidebar-section" id="sid-drag-sektion" style="display:none">
+          <div class="sidebar-section-header has-tip" tabindex="0" data-tip="Ditt positiva och negativa karaktärsdrag — ger permanenta plus och minus på värden och prov."><h3>Karaktärsdrag</h3></div>
+          <div class="ability-list" id="sid-drag-lista"></div>
+        </div>
+
         <div class="sidebar-section">
-          <div class="sidebar-section-header"><h3>Ränsel <span id="ransel-count" class="header-count">0 / 8</span></h3></div>
+          <div class="sidebar-section-header has-tip" tabindex="0" data-tip="Vanliga verktyg, nycklar och salvor (högst 8). Hovra över ett föremål för att se vad det gör."><h3>Ränsel <span id="ransel-count" class="header-count">0 / 8</span></h3></div>
           <div class="inventory-list" id="inv-lista"></div>
         </div>
 
         <div class="sidebar-section">
-          <div class="sidebar-section-header"><h3>Särskilda föremål</h3></div>
+          <div class="sidebar-section-header has-tip" tabindex="0" data-tip="Viktiga berättelseföremål som bärs på kroppen och aldrig tar plats i ränseln."><h3>Särskilda föremål</h3></div>
           <div class="inventory-list" id="sarskilt-lista"></div>
         </div>
 
         <div class="sidebar-section">
-          <div class="sidebar-section-header"><h3>Krönikemärken</h3></div>
+          <div class="sidebar-section-header has-tip" tabindex="0" data-tip="Permanenta spår efter dina stora val i världen. Påverkar sena scener och förs vidare till nästa bok via Krönikekortet."><h3>Krönikemärken</h3></div>
           <div class="mark-list" id="sid-marken">
             <div class="inventory-item" style="font-style:italic;opacity:0.6">Inga märken ännu</div>
           </div>
@@ -337,7 +364,7 @@
           </div>
           <div class="bokverktyg-grid">
             <button type="button" class="btn btn-sm" id="btn-visa-karta">Karta</button>
-            <button type="button" class="btn btn-sm" id="btn-visa-anteckningar">Anteckningar <span id="badge-ledtradar" class="tool-badge">0</span></button>
+            <button type="button" class="btn btn-sm" id="btn-visa-anteckningar">Fältbok <span id="badge-ledtradar" class="tool-badge">0</span></button>
             <button type="button" class="btn btn-sm" id="btn-visa-slump">Slumptabell</button>
             <button type="button" class="btn btn-sm" id="btn-visa-bokmarken">Bokmärken</button>
             <button type="button" class="btn btn-sm" id="btn-visa-regler">Regler</button>
@@ -345,7 +372,7 @@
           </div>
           <div class="sidebar-bottom-btns">
             <button type="button" class="btn btn-sm" id="btn-byt-bok-sid">Byt bok (I / II)</button>
-            <button type="button" class="btn btn-sm" id="btn-ny-karaktar-sid" style="opacity:0.85">Ny rollperson</button>
+            <button type="button" class="btn btn-sm" id="btn-ny-karaktar-sid">Ny rollperson</button>
           </div>
         </div>
 
@@ -576,9 +603,9 @@
 
 <div class="toast" id="toast-global"></div>
 
-<script src="js/karaktar.js?v=16"></script>
-<script src="js/strid.js?v=16"></script>
-<script src="js/spelbok.js?v=16"></script>
+<script src="js/karaktar.js?v=17"></script>
+<script src="js/strid.js?v=17"></script>
+<script src="js/spelbok.js?v=17"></script>
 
 </body>
 </html>

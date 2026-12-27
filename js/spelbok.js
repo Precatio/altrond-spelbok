@@ -14,8 +14,18 @@ const Spelbok = (() => {
 
   let valtKallId = 'kartritare';
   let valdaFardigheter = ['stjarnlasning', 'kall_skarpa'];
+  let valtPosDragId = null;
+  let valtNegDragId = null;
   let importeradeBok1Marken = [];
   let bok1PrologHtmlCache = null;
+
+  function escapeAttr(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
 
   const UNLOCK_KEY = 'altrond_avklarade_bocker';
 
@@ -264,7 +274,7 @@ const Spelbok = (() => {
     } else {
       document.title = 'ALTROND · Bok I: En slocknad stjärna';
       if (tagEl) {
-        tagEl.innerHTML = 'I natt slocknade Solögat i norrhimlen och den fjortonde sättningen gick genom Umbryts berggrund.<br>En interaktiv roman i sex böcker — där du styr handlingen, kliver in i en ny människa i varje bok<br>och bär världens karta vidare innan glömskan tar vid.';
+        tagEl.innerHTML = 'I natt slocknade Orunvel i norrhimlen och den fjortonde sättningen gick genom Umbryts berggrund.<br>En interaktiv roman i sex böcker — där du styr handlingen, kliver in i en ny människa i varje bok<br>och bär världens karta vidare innan glömskan tar vid.';
       }
       if (fotEl) fotEl.innerHTML = `ALTROND &bull; UMBRYT &rarr; NEDRYNN &bull; BOK I AV VI`;
     }
@@ -285,7 +295,7 @@ const Spelbok = (() => {
     } else {
       if (pEye) pEye.innerHTML = 'ALTROND &bull; BOK I &bull; PROLOG';
       if (pTit) pTit.textContent = 'Om det som andades fram världen';
-      if (pSub) pSub.innerHTML = 'Ur Umbriatornets gamla förord &mdash; och om natten då Solögat slocknade';
+      if (pSub) pSub.innerHTML = 'Ur Umbriatornets gamla förord &mdash; och om natten då Orunvel slocknade';
       if (pBody && bok1PrologHtmlCache) pBody.innerHTML = bok1PrologHtmlCache;
       if (pVidare) pVidare.textContent = '✦ Välj vem du är i Umbryt';
     }
@@ -371,6 +381,25 @@ const Spelbok = (() => {
       });
     }
 
+    // Utseendeförslag
+    const utseendeInput = document.getElementById('input-utseende');
+    const utseendeChips = document.getElementById('utseende-chips');
+    if (utseendeInput) utseendeInput.value = '';
+    if (utseendeChips && utseendeInput && Array.isArray(KaraktarManager.UTSEENDE_FORSLAG)) {
+      utseendeChips.innerHTML = KaraktarManager.UTSEENDE_FORSLAG.map((txt, idx) =>
+        `<button type="button" class="mini-chip" data-uts-idx="${idx}">${txt}</button>`
+      ).join('');
+      utseendeChips.querySelectorAll('.mini-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          utseendeInput.value = btn.textContent;
+        });
+      });
+    }
+
+    // Återställ valda karaktärsdrag
+    valtPosDragId = null;
+    valtNegDragId = null;
+
     // Kall-kort
     const grid = document.getElementById('folk-grid');
     if (grid) {
@@ -393,16 +422,19 @@ const Spelbok = (() => {
           document.querySelectorAll('.folk-card').forEach(k => k.classList.remove('selected'));
           kort.classList.add('selected');
           valtKallId = kall.id;
-          uppdateraKallPreview(kall);
+          uppdateraKallPreview();
         });
         grid.appendChild(kort);
       });
-      uppdateraKallPreview(bokData.kall[0]);
+      uppdateraKallPreview();
     }
 
     // Färdigheter (välj 2)
     valdaFardigheter = [bokData.fardigheter[0].id, bokData.fardigheter[2].id];
     renderaFardigheterVal();
+
+    // Karaktärsdrag (valfritt balanserat par: 1 positivt + 1 negativt)
+    renderaKaraktarsdragVal();
 
     // Minnesankare-förslag
     const f = bokData.minnesankare_forslag;
@@ -502,13 +534,72 @@ const Spelbok = (() => {
     });
   }
 
-  function uppdateraKallPreview(kall) {
-    document.getElementById('prev-ks').textContent = kall.ks;
+  function uppdateraKallPreview(kallOpt) {
+    const kall = kallOpt || (bokData?.kall?.find(k => k.id === valtKallId) || bokData?.kall?.[0]);
+    if (!kall) return;
+    const pos = valtPosDragId ? KaraktarManager.hamtaDragObjekt(valtPosDragId) : null;
+    const neg = valtNegDragId ? KaraktarManager.hamtaDragObjekt(valtNegDragId) : null;
+    const ksDelta = (pos?.ksDelta || 0) + (neg?.ksDelta || 0);
+    const kpDelta = (pos?.kpDelta || 0) + (neg?.kpDelta || 0);
+    const ksSum = Math.max(1, kall.ks + ksDelta);
+    const kpSum = Math.max(8, kall.kp + kpDelta);
+
+    document.getElementById('prev-ks').textContent = ksDelta !== 0 ? `${ksSum} (${ksDelta > 0 ? '+' : ''}${ksDelta})` : kall.ks;
     document.getElementById('prev-sk').textContent = kall.sk;
-    document.getElementById('prev-kp').textContent = kall.kp;
+    document.getElementById('prev-kp').textContent = kpDelta !== 0 ? `${kpSum} (${kpDelta > 0 ? '+' : ''}${kpDelta})` : kall.kp;
     const skuldEl = document.getElementById('prev-skuld');
     if (skuldEl) {
       skuldEl.innerHTML = `<strong>Kulturell skuld:</strong> ${kall.skuld}<br><strong>Utrustning:</strong> ${kall.start_foremal.join(' · ')}`;
+    }
+  }
+
+  function renderaKaraktarsdragVal() {
+    const posGrid = document.getElementById('traits-pos-grid');
+    const negGrid = document.getElementById('traits-neg-grid');
+    const countEl = document.getElementById('drag-count');
+    if (!posGrid || !negGrid) return;
+
+    const renderaLista = (el, lista, arPos) => {
+      el.innerHTML = '';
+      lista.forEach(d => {
+        const vald = arPos ? valtPosDragId === d.id : valtNegDragId === d.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `trait-card ${arPos ? 'pos' : 'neg'}${vald ? ' selected' : ''}`;
+        btn.setAttribute('aria-pressed', String(vald));
+        btn.innerHTML = `
+          <div class="trait-card-top">
+            <span class="trait-card-name">${d.namn}</span>
+            <span class="trait-card-mod">${d.effektText}</span>
+          </div>
+          <p>${d.beskrivning}</p>
+        `;
+        btn.addEventListener('click', () => {
+          if (arPos) {
+            valtPosDragId = valtPosDragId === d.id ? null : d.id;
+          } else {
+            valtNegDragId = valtNegDragId === d.id ? null : d.id;
+          }
+          renderaKaraktarsdragVal();
+          uppdateraKallPreview();
+        });
+        el.appendChild(btn);
+      });
+    };
+
+    renderaLista(posGrid, KaraktarManager.POSITIVA_DRAG, true);
+    renderaLista(negGrid, KaraktarManager.NEGATIVA_DRAG, false);
+
+    if (countEl) {
+      if (valtPosDragId && valtNegDragId) {
+        countEl.textContent = '1 + 1 valda (balanserade)';
+      } else if (valtPosDragId) {
+        countEl.textContent = '1 positivt · välj även 1 negativt';
+      } else if (valtNegDragId) {
+        countEl.textContent = '1 negativt · välj även 1 positivt';
+      } else {
+        countEl.textContent = 'Valfritt: 1 positivt + 1 negativt';
+      }
     }
   }
 
@@ -1217,6 +1308,19 @@ const Spelbok = (() => {
 
     document.getElementById('sid-namn').textContent = k.namn;
     document.getElementById('sid-folk').textContent = k.kall.namn;
+    const utsEl = document.getElementById('sid-utseende');
+    if (utsEl) {
+      if (k.utseende && k.utseende.trim()) {
+        utsEl.style.display = 'block';
+        utsEl.className = 'sid-utseende has-tip';
+        utsEl.tabIndex = 0;
+        utsEl.setAttribute('data-tip', 'Din rollpersons utseende och kännetecken.');
+        utsEl.textContent = k.utseende.trim();
+      } else {
+        utsEl.style.display = 'none';
+        utsEl.textContent = '';
+      }
+    }
     const obev = KaraktarManager.arObevapnad();
     const nastaBonus = (k.modifieringar && k.modifieringar.nasta_slag_bonus) ? k.modifieringar.nasta_slag_bonus : 0;
     document.getElementById('sid-ks').textContent = obev ? `${k.stats.KS} (−1 obev.)` : k.stats.KS;
@@ -1251,18 +1355,21 @@ const Spelbok = (() => {
     document.getElementById('kp-number').textContent = `${k.stats.KP} / ${k.stats.KP_MAX}`;
 
     // Gudabundenhet (5 pips + kroppsligt tecken & aktiv effekt)
+    const steg = KaraktarManager.hamtaGudabundenhetSteg();
     const bundEl = document.getElementById('sid-bundenhet');
     if (bundEl) {
+      bundEl.className = 'bundenhet-track has-tip';
+      bundEl.tabIndex = 0;
+      bundEl.setAttribute('data-tip', `Steg ${steg.niva}/5 (${steg.namn}): ${steg.tecken} ${steg.regel}`);
       let html = '';
       for (let i = 1; i <= 5; i++) {
-        html += `<span class="bund-pip${i <= k.stats.gudabundenhet ? ' active' : ''}" title="Gudabundenhet ${k.stats.gudabundenhet}/5"></span>`;
+        html += `<span class="bund-pip${i <= k.stats.gudabundenhet ? ' active' : ''}"></span>`;
       }
       html += `<span class="bund-label">${k.stats.gudabundenhet} / 5</span>`;
       bundEl.innerHTML = html;
     }
     const bundDet = document.getElementById('sid-bundenhet-detalj');
     if (bundDet) {
-      const steg = KaraktarManager.hamtaGudabundenhetSteg();
       bundDet.innerHTML = `
         <span class="bund-steg-namn">${steg.namn}</span>
         <span class="bund-steg-tecken">${steg.tecken}</span>
@@ -1273,18 +1380,44 @@ const Spelbok = (() => {
     // Minnesankare
     const minEl = document.getElementById('sid-minnen');
     if (minEl) {
-      minEl.innerHTML = k.minnen.map(m => `
-        <div class="memory-item${m.glomt ? ' glomt' : ''}">
-          <span class="memory-tag">${m.etikett}</span>
-          <span>${m.text}</span>
-        </div>
-      `).join('');
+      minEl.innerHTML = k.minnen.map(m => {
+        const tip = m.glomt
+          ? 'Detta minne har slukats av sättningarna och öppnar inte längre sina vägar i berättelsen.'
+          : `Aktivt Minnesankare (${m.etikett}): förankrar ditt sinne mot Glömskan och öppnar särskilda val.`;
+        return `
+          <div class="memory-item has-tip${m.glomt ? ' glomt' : ''}" tabindex="0" data-tip="${escapeAttr(tip)}">
+            <span class="memory-tag">${m.etikett}</span>
+            <span>${m.text}</span>
+          </div>
+        `;
+      }).join('');
     }
 
     // Färdigheter
     const fEl = document.getElementById('farm-lista');
     if (fEl) {
-      fEl.innerHTML = k.fardigheter.map(f => `<div class="ability-item">${f.namn}</div>`).join('');
+      fEl.innerHTML = k.fardigheter.map(f => {
+        const tip = f.beskrivning ? `${f.beskrivning} (+2 på relevanta prov.)` : 'Ger +2 på relevanta färdighetsprov.';
+        return `<div class="ability-item has-tip" tabindex="0" data-tip="${escapeAttr(tip)}">${f.namn}</div>`;
+      }).join('');
+    }
+
+    // Karaktärsdrag (positivt & negativt)
+    const dragSek = document.getElementById('sid-drag-sektion');
+    const dragLista = document.getElementById('sid-drag-lista');
+    if (dragSek && dragLista) {
+      const dragArr = Array.isArray(k.karaktarsdrag) ? k.karaktarsdrag : [];
+      if (dragArr.length > 0) {
+        dragSek.style.display = 'block';
+        dragLista.innerHTML = dragArr.map(d => {
+          const arPos = d.typ === 'positivt';
+          const tip = `${d.effektText}: ${d.beskrivning}`;
+          return `<div class="ability-item has-tip ${arPos ? 'trait-item-pos' : 'trait-item-neg'}" tabindex="0" data-tip="${escapeAttr(tip)}">${arPos ? '✦' : '×'} ${d.namn} <span style="opacity:0.75;font-size:0.78em">(${d.effektText})</span></div>`;
+        }).join('');
+      } else {
+        dragSek.style.display = 'none';
+        dragLista.innerHTML = '';
+      }
     }
 
     // Uppdelad utrustning: Vapen (max 2), Rustning, Ränsel (max 8) och Särskilda föremål
@@ -1293,12 +1426,13 @@ const Spelbok = (() => {
     const vapenEl = document.getElementById('vapen-lista');
     if (vapenEl) {
       if (grp.vapen.length === 0) {
-        vapenEl.innerHTML = '<div class="equip-empty">Obeväpnad (−1 KS i strid)</div>';
+        vapenEl.innerHTML = '<div class="equip-empty has-tip" tabindex="0" data-tip="Utan vapen får du −1 på Kampstyrka i närstrid.">Obeväpnad (−1 KS i strid)</div>';
       } else {
         vapenEl.innerHTML = grp.vapen.map(v => {
           const aktiv = k.aktivt_vapen === v.namn;
+          const tip = `${v.info}${aktiv ? ' (Aktivt i strid.)' : ' Klicka för att göra aktivt.'}`;
           return `
-            <button type="button" class="equip-item-btn${aktiv ? ' aktiv' : ''}" data-valj-vapen="${v.namn}" title="${v.info}">
+            <button type="button" class="equip-item-btn has-tip${aktiv ? ' aktiv' : ''}" data-valj-vapen="${escapeAttr(v.namn)}" data-tip="${escapeAttr(tip)}">
               <span class="equip-dot">${aktiv ? '✦' : '○'}</span>
               <span class="equip-name">${v.namn}</span>
             </button>
@@ -1317,10 +1451,10 @@ const Spelbok = (() => {
     const rustEl = document.getElementById('rustning-lista');
     if (rustEl) {
       if (grp.rustning.length === 0) {
-        rustEl.innerHTML = '<div class="equip-empty">Inget skydd (vanlig reskappa)</div>';
+        rustEl.innerHTML = '<div class="equip-empty has-tip" tabindex="0" data-tip="Du bär ingen rustning och har inget extra skadeavdrag i närstrid.">Inget skydd (vanlig reskappa)</div>';
       } else {
         rustEl.innerHTML = grp.rustning.map(r =>
-          `<div class="equip-armor-row" title="${r.info}"><span>🛡</span><span>${r.namn}</span></div>`
+          `<div class="equip-armor-row has-tip" tabindex="0" data-tip="${escapeAttr(r.info)}"><span>🛡</span><span>${r.namn}</span></div>`
         ).join('');
       }
     }
@@ -1334,9 +1468,9 @@ const Spelbok = (() => {
         invEl.innerHTML = '<div class="equip-empty">Tom ränsel</div>';
       } else {
         invEl.innerHTML = grp.ransel.map(f => `
-          <div class="inventory-row" title="${f.info}">
+          <div class="inventory-row has-tip" tabindex="0" data-tip="${escapeAttr(f.info)}">
             <div class="inventory-item">${f.namn}</div>
-            ${f.anvand ? `<button type="button" class="mini-use-btn" data-anvand-foremal="${f.namn}">Använd</button>` : ''}
+            ${f.anvand ? `<button type="button" class="mini-use-btn" data-anvand-foremal="${escapeAttr(f.namn)}">Använd</button>` : ''}
           </div>
         `).join('');
         invEl.querySelectorAll('[data-anvand-foremal]').forEach(btn => {
@@ -1355,7 +1489,7 @@ const Spelbok = (() => {
         sarskEl.innerHTML = '<div class="equip-empty">Inga särskilda föremål ännu</div>';
       } else {
         sarskEl.innerHTML = grp.sarskilt.map(f =>
-          `<div class="inventory-item special-item" title="${f.info}">${f.namn}</div>`
+          `<div class="inventory-item special-item has-tip" tabindex="0" data-tip="${escapeAttr(f.info)}">${f.namn}</div>`
         ).join('');
       }
     }
@@ -1364,7 +1498,7 @@ const Spelbok = (() => {
     const mEl = document.getElementById('sid-marken');
     if (mEl) {
       mEl.innerHTML = k.kronikemarken.length > 0
-        ? k.kronikemarken.map(m => `<div class="mark-item">${m}</div>`).join('')
+        ? k.kronikemarken.map(m => `<div class="mark-item has-tip" tabindex="0" data-tip="${escapeAttr(KaraktarManager.beskrivKronikemarke(m))}">${m.replace(/_/g, ' ')}</div>`).join('')
         : '<div class="inventory-item" style="font-style:italic;opacity:0.6">Inga märken ännu</div>';
     }
 
@@ -1905,9 +2039,96 @@ const Spelbok = (() => {
     }
   }
 
+  function initSidebarTooltips() {
+    let tipBox = document.getElementById('sidebar-tooltip-box');
+    if (!tipBox) {
+      tipBox = document.createElement('div');
+      tipBox.id = 'sidebar-tooltip-box';
+      tipBox.className = 'sidebar-tooltip-box';
+      tipBox.setAttribute('role', 'tooltip');
+      tipBox.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(tipBox);
+    }
+
+    let aktivTarget = null;
+
+    const gomTip = () => {
+      aktivTarget = null;
+      tipBox.classList.remove('visible');
+      tipBox.setAttribute('aria-hidden', 'true');
+    };
+
+    const visaTip = (el) => {
+      const text = el?.getAttribute('data-tip');
+      if (!text) return gomTip();
+      aktivTarget = el;
+      tipBox.textContent = text;
+      tipBox.style.left = '-9999px';
+      tipBox.style.top = '-9999px';
+      tipBox.classList.add('visible');
+      tipBox.setAttribute('aria-hidden', 'false');
+
+      const rect = el.getBoundingClientRect();
+      const tipRect = tipBox.getBoundingClientRect();
+      const pad = 10;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      let left;
+      let top;
+
+      // På dator: lägg förklaringen rent till vänster om handlingstavlan så den aldrig skymmer fältet
+      if (rect.left - tipRect.width - pad >= pad) {
+        left = rect.left - tipRect.width - pad;
+        top = rect.top + (rect.height - tipRect.height) / 2;
+      } else {
+        // På smal skärm eller i utdragbar låda: placera ovanför (eller under om det är trångt upptill)
+        left = Math.min(vw - tipRect.width - pad, Math.max(pad, rect.left + (rect.width - tipRect.width) / 2));
+        if (rect.top - tipRect.height - pad >= pad) {
+          top = rect.top - tipRect.height - pad;
+        } else {
+          top = rect.bottom + pad;
+        }
+      }
+
+      top = Math.min(vh - tipRect.height - pad, Math.max(pad, top));
+      left = Math.min(vw - tipRect.width - pad, Math.max(pad, left));
+      tipBox.style.left = `${Math.round(left)}px`;
+      tipBox.style.top = `${Math.round(top)}px`;
+    };
+
+    document.addEventListener('mouseover', (e) => {
+      const el = e.target.closest?.('.has-tip[data-tip]');
+      if (!el) {
+        if (aktivTarget) gomTip();
+        return;
+      }
+      if (el !== aktivTarget) visaTip(el);
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (!aktivTarget) return;
+      const rel = e.relatedTarget?.closest?.('.has-tip[data-tip]');
+      if (rel !== aktivTarget) gomTip();
+    });
+
+    document.addEventListener('focusin', (e) => {
+      const el = e.target.closest?.('.has-tip[data-tip]');
+      if (el) visaTip(el);
+    });
+
+    document.addEventListener('focusout', () => {
+      gomTip();
+    });
+
+    document.addEventListener('scroll', gomTip, true);
+    document.addEventListener('pointerdown', gomTip, true);
+  }
+
   function bindaGlobalaKnappar() {
     initDialogLightDismissFallback();
     initMobilDrawer();
+    initSidebarTooltips();
 
     document.getElementById('btn-visa-karta')?.addEventListener('click', () => {
       stangMobilTavla(false);
@@ -2033,10 +2254,16 @@ const Spelbok = (() => {
         visaToast('Välj exakt två färdigheter innan du börjar.', 'danger');
         return;
       }
+      if ((valtPosDragId && !valtNegDragId) || (!valtPosDragId && valtNegDragId)) {
+        visaToast('Välj både ett positivt och ett negativt karaktärsdrag — eller avmarkera båda.', 'danger');
+        return;
+      }
       const k = KaraktarManager.skapaKaraktar({
         namn: document.getElementById('input-namn')?.value,
+        utseende: document.getElementById('input-utseende')?.value,
         kallId: valtKallId,
         fardighetIds: valdaFardigheter,
+        dragIds: [valtPosDragId, valtNegDragId].filter(Boolean),
         minnen: {
           namn: document.getElementById('mem-namn')?.value,
           hantverk: document.getElementById('mem-hantverk')?.value,

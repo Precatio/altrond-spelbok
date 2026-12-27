@@ -83,21 +83,144 @@ const KaraktarManager = (() => {
   const BOK_KONFIG = {
     bok1: {
       id: 'bok1',
-      fardigheterUrl: 'data/fardigheter.json?v=16',
-      paragraferUrl: 'data/paragrafer.json?v=16',
+      fardigheterUrl: 'data/fardigheter.json?v=17',
+      paragraferUrl: 'data/paragrafer.json?v=17',
       storageKey: 'altrond_bok1_karaktar',
       stateKey: 'altrond_bok1_state',
       bookmarksKey: 'altrond_bok1_bokmarken'
     },
     bok2: {
       id: 'bok2',
-      fardigheterUrl: 'data/fardigheter_bok2.json?v=16',
-      paragraferUrl: 'data/paragrafer_bok2.json?v=16',
+      fardigheterUrl: 'data/fardigheter_bok2.json?v=17',
+      paragraferUrl: 'data/paragrafer_bok2.json?v=17',
       storageKey: 'altrond_bok2_karaktar',
       stateKey: 'altrond_bok2_state',
       bookmarksKey: 'altrond_bok2_bokmarken'
     }
   };
+
+  const POSITIVA_DRAG = [
+    {
+      id: 'falthardad',
+      namn: 'Fälthärdad',
+      typ: 'positivt',
+      effektText: '+2 max KP',
+      beskrivning: 'Van vid snålblåst, våta stövlar och långa nätter under bar himmel (+2 max uthållighet).',
+      kpDelta: 2,
+      ksDelta: 0,
+      fardigheter: []
+    },
+    {
+      id: 'kallblodig',
+      namn: 'Kallblodig',
+      typ: 'positivt',
+      effektText: '+1 vilja, bluff & övertalning',
+      beskrivning: 'Håller rösten stadig under hot (+1 på prov med Kall skärpa, Skuggor & handelslist och Skymningsbön).',
+      kpDelta: 0,
+      ksDelta: 0,
+      fardigheter: ['kall_skarpa', 'skuggor_handel', 'skymningsbon', 'gruvsang'],
+      slagDelta: 1
+    },
+    {
+      id: 'fingertoppskansla',
+      namn: 'Fingertoppskänsla',
+      typ: 'positivt',
+      effektText: '+1 hantverk, smide & klättring',
+      beskrivning: 'Säkra, smidiga händer på rep, lås och verktyg (+1 på Hantverk, Smide & låsverk och Schaktklättring).',
+      kpDelta: 0,
+      ksDelta: 0,
+      fardigheter: ['hantverk', 'smide_las', 'schaktklattring'],
+      slagDelta: 1
+    },
+    {
+      id: 'skarpogd',
+      namn: 'Skarpögd',
+      typ: 'positivt',
+      effektText: '+1 mätning, smyg & jakt',
+      beskrivning: 'Läser spår i mörker och stjärnlinjer med ovanlig skärpa (+1 på Stjärnläsning, Bakgator och skuggor och Malmhörsel).',
+      kpDelta: 0,
+      ksDelta: 0,
+      fardigheter: ['stjarnlasning', 'skuggor', 'malmhorsel'],
+      slagDelta: 1
+    },
+    {
+      id: 'stridsvan',
+      namn: 'Stridsvan',
+      typ: 'positivt',
+      effektText: '+1 Kampstyrka (KS)',
+      beskrivning: 'Har stått öga mot öga med skarpt stål förut (+1 Kampstyrka i alla närstrider).',
+      kpDelta: 0,
+      ksDelta: 1,
+      fardigheter: []
+    }
+  ];
+
+  const NEGATIVA_DRAG = [
+    {
+      id: 'gammal_skada',
+      namn: 'Gammal skada',
+      typ: 'negativt',
+      effektText: '−2 max KP',
+      beskrivning: 'Ett gammalt brott i knä eller skuldra värker när kylan och fukten drar in (−2 max uthållighet).',
+      kpDelta: -2,
+      ksDelta: 0,
+      fardigheter: []
+    },
+    {
+      id: 'hetsig',
+      namn: 'Hetsig',
+      typ: 'negativt',
+      effektText: '−1 smyg, bluff & lugn',
+      beskrivning: 'Tålamodet tryter lätt när spänningen stiger (−1 på prov med Bakgator och skuggor, Kall skärpa och Skuggor & handelslist).',
+      kpDelta: 0,
+      ksDelta: 0,
+      fardigheter: ['skuggor', 'kall_skarpa', 'skuggor_handel'],
+      slagDelta: -1
+    },
+    {
+      id: 'stelhant',
+      namn: 'Stelhänt',
+      typ: 'negativt',
+      effektText: '−1 hantverk, smide & klättring',
+      beskrivning: 'Kalla, stela fingrar gör finmotorik och branta grepp svårare (−1 på Hantverk, Smide & låsverk och Schaktklättring).',
+      kpDelta: 0,
+      ksDelta: 0,
+      fardigheter: ['hantverk', 'smide_las', 'schaktklattring'],
+      slagDelta: -1
+    },
+    {
+      id: 'nattblind',
+      namn: 'Nattblind / Smedssyn',
+      typ: 'negativt',
+      effektText: '−1 mätning, stjärnor & lyssna',
+      beskrivning: 'Ögonen har tagit stryk av glöd eller dunkel (−1 på Stjärnläsning, Malmhörsel och Gruvsång).',
+      kpDelta: 0,
+      ksDelta: 0,
+      fardigheter: ['stjarnlasning', 'malmhorsel', 'gruvsang'],
+      slagDelta: -1
+    },
+    {
+      id: 'tveksam_strid',
+      namn: 'Tveksam i närstrid',
+      typ: 'negativt',
+      effektText: '−1 Kampstyrka (KS)',
+      beskrivning: 'Du föredrar ord, list eller flykt framför att dra blankt (−1 Kampstyrka i närstrid).',
+      kpDelta: 0,
+      ksDelta: -1,
+      fardigheter: []
+    }
+  ];
+
+  const UTSEENDE_FORSLAG = [
+    'Ärr över vänstra ögonbrynet, grå vadmalskappa och smala bläckfläckade fingrar',
+    'Kortklippt mörkt hår, oljad sjömansrock och en nött silverring på tummen',
+    'Bredaxlad med sotiga knogar, grov ylletröja och skarpa, vaksamma grå ögon',
+    'Lång och senig, saltstänkt lädermantel och en liten fläta invid tinningen'
+  ];
+
+  function hamtaDragObjekt(id) {
+    return POSITIVA_DRAG.find(d => d.id === id) || NEGATIVA_DRAG.find(d => d.id === id) || null;
+  }
 
   function sattAktivBok(bokId) {
     const cfg = BOK_KONFIG[bokId] || BOK_KONFIG.bok1;
@@ -273,6 +396,8 @@ const KaraktarManager = (() => {
     if (!Array.isArray(k.inventarie)) k.inventarie = [];
     if (!Array.isArray(k.kronikemarken)) k.kronikemarken = [];
     if (!Array.isArray(k.ledtradar)) k.ledtradar = [];
+    if (!Array.isArray(k.karaktarsdrag)) k.karaktarsdrag = [];
+    if (typeof k.utseende !== 'string') k.utseende = '';
     if (typeof k.egna_anteckningar !== 'string') k.egna_anteckningar = '';
     if (!k.modifieringar) k.modifieringar = { skymningsbon_anvand: false };
     // Säkerställ giltigt aktivt vapen
@@ -283,21 +408,29 @@ const KaraktarManager = (() => {
     return k;
   }
 
-  function skapaKaraktar({ namn, kallId, fardighetIds, minnen, startKronikemarken = [] }) {
+  function skapaKaraktar({ namn, utseende = '', kallId, fardighetIds, dragIds = [], minnen, startKronikemarken = [] }) {
     if (!bokData) return null;
     const valtKall = bokData.kall.find(k => k.id === kallId) || bokData.kall[0];
     const valdaFard = bokData.fardigheter.filter(f => fardighetIds.includes(f.id));
+    const valdaDrag = (dragIds || []).map(hamtaDragObjekt).filter(Boolean);
     const renaMarken = Array.from(new Set((startKronikemarken || []).filter(Boolean)));
+
+    const dragKs = valdaDrag.reduce((s, d) => s + (d.ksDelta || 0), 0);
+    const dragKp = valdaDrag.reduce((s, d) => s + (d.kpDelta || 0), 0);
+    const startKs = Math.max(3, valtKall.ks + dragKs);
+    const startKp = Math.max(12, valtKall.kp + dragKp);
 
     karaktar = migreraKaraktar({
       namn: (namn && namn.trim()) ? namn.trim() : (bokData.namnforslag?.[0] || 'Sorin'),
+      utseende: (utseende || '').trim(),
       kall: valtKall,
       fardigheter: valdaFard,
+      karaktarsdrag: valdaDrag,
       stats: {
-        KS: valtKall.ks,
+        KS: startKs,
         SK: valtKall.sk,
-        KP: valtKall.kp,
-        KP_MAX: valtKall.kp,
+        KP: startKp,
+        KP_MAX: startKp,
         vyrk: valtKall.start_vyrk || 0,
         silver: valtKall.start_silver !== undefined ? valtKall.start_silver : 4,
         proviant: valtKall.start_proviant !== undefined ? valtKall.start_proviant : 2,
@@ -570,6 +703,14 @@ const KaraktarManager = (() => {
     if (fardighetBonusId && harFardighet(fardighetBonusId)) {
       bonus += 2;
     }
+    // Karaktärsdrag (positiva +1 / negativa −1 på matchande färdighetsprov)
+    if (fardighetBonusId && Array.isArray(karaktar.karaktarsdrag)) {
+      karaktar.karaktarsdrag.forEach(drag => {
+        if (drag.slagDelta && Array.isArray(drag.fardigheter) && drag.fardigheter.includes(fardighetBonusId)) {
+          bonus += drag.slagDelta;
+        }
+      });
+    }
     // Gudabundenhetens skärpta sinnen vid färdighetsprov
     const gb = karaktar.stats.gudabundenhet || 0;
     if (typ === 'skicklighet' && gb > 0) {
@@ -656,6 +797,7 @@ const KaraktarManager = (() => {
     MAX_SILVER, MAX_VAPEN, MAX_RANSEL,
     sattAktivBok, hamtaAktivBokKonfig, hamtaBok1SparadData,
     GUDABUNDENHET_STEG, hamtaGudabundenhetSteg, hamtaProviantLaking, hamtaGudabundenhetStridBonus,
+    POSITIVA_DRAG, NEGATIVA_DRAG, UTSEENDE_FORSLAG, hamtaDragObjekt,
     laddaBokData, skapaKaraktar, hamtaKaraktar,
     klassificeraForemal, hamtaUtrustningUppdelad,
     uppdateraStat, atProviant, drickVyrkForSkarpa, anvandForemal, valjAktivtVapen,
