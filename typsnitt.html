@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALTROND · Typsnittsprov för rubriker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+SC:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Fondamento:ital@0;1&family=IM+Fell+English+SC&family=MedievalSharp&family=Pirata+One&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-desk: #ddd1ba;
+      --paper-base: #f4ecdc;
+      --paper-card: #f8f2e4;
+      --paper-tint: #ebe0ca;
+      --ink-black: #1f1b16;
+      --ink-body: #2d261e;
+      --ink-muted: #5d5142;
+      --ink-red: #7d2920;
+      --ink-ochre: #8c6228;
+      --rule-dark: #5e4f3a;
+      --rule-mid: #a89578;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 4rem;
+      background: var(--paper-desk);
+      color: var(--ink-body);
+      font-family: 'EB Garamond', Georgia, serif;
+      line-height: 1.65;
+    }
+
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--paper-base);
+      border: 1px solid var(--rule-dark);
+      outline: 4px double var(--rule-mid);
+      outline-offset: -10px;
+      padding: 2.5rem 2.2rem 2.8rem;
+      box-shadow: 0 18px 50px rgba(42, 30, 16, 0.22);
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 2px double var(--rule-mid);
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-ochre);
+      margin-bottom: 0.4rem;
+    }
+
+    header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      color: var(--ink-black);
+      margin: 0 0 0.5rem;
+    }
+
+    header p {
+      max-width: 660px;
+      margin: 0 auto;
+      color: var(--ink-muted);
+      font-style: italic;
+      font-size: 1.02rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.8rem;
+      padding: 0.9rem 1rem;
+      background: var(--paper-tint);
+      border: 1px solid var(--rule-mid);
+    }
+
+    .controls label {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .controls input {
+      min-width: 280px;
+      flex: 1;
+      max-width: 440px;
+      padding: 0.45rem 0.75rem;
+      background: var(--paper-card);
+      border: 1px solid var(--rule-dark);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.02rem;
+      color: var(--ink-black);
+    }
+
+    .back-link {
+      display: inline-block;
+      padding: 0.42rem 0.9rem;
+      border: 1px solid var(--rule-dark);
+      background: var(--paper-card);
+      color: var(--ink-black);
+      text-decoration: none;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .back-link:hover {
+      background: var(--ink-black);
+      color: var(--paper-base);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .font-card {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-mid);
+      border-top: 3px solid var(--ink-red);
+      padding: 1.25rem 1.35rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .font-card.current {
+      border-top-color: var(--ink-ochre);
+      background: #fbf6eb;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      border-bottom: 1px dotted var(--rule-mid);
+      padding-bottom: 0.45rem;
+    }
+
+    .font-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-red);
+    }
+
+    .font-tag {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .sample-logo {
+      font-size: 2.15rem;
+      line-height: 1.15;
+      color: var(--ink-black);
+      letter-spacing: 0.06em;
+      margin: 0.2rem 0 0;
+    }
+
+    .sample-book {
+      font-size: 1.12rem;
+      line-height: 1.28;
+      color: var(--ink-red);
+      margin: 0;
+    }
+
+    .sample-para {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      color: var(--ink-black);
+      margin: 0.25rem 0 0;
+      padding-top: 0.45rem;
+      border-top: 1px solid rgba(168, 149, 120, 0.35);
+    }
+
+    .sample-body {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      margin: 0.15rem 0 0;
+      line-height: 1.55;
+    }
+
+    .sample-nordic {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      font-size: 0.96rem;
+      color: var(--ink-ochre);
+      letter-spacing: 0.08em;
+    }
+
+    .note {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="eyebrow">ALTROND &bull; Typografiskt provblad</div>
+      <h1>Fantasy-typsnitt för rubriker och omslag</h1>
+      <p>Alla alternativ nedan har prövats med svenska Å, Ä och Ö på samma åldrade bokpapper och ihop med brödtext i EB Garamond. Säg numret på det eller den kombination du gillar bäst (t.ex. ett för stora boktitlar och ett renare för paragrafrubriker).</p>
+    </header>
+
+    <div class="controls">
+      <label for="custom-text">Testa egen rubrik:</label>
+      <input id="custom-text" type="text" value="§ 14 · Där tidvattnet stannar i Malgurds skugga">
+      <a href="index.html" class="back-link">‹ Tillbaka till boken</a>
+    </div>
+
+    <div class="grid" id="font-grid"></div>
+  </div>
+
+  <script>
+    const FONTS = [
+      {
+        nr: '0 · Nuvarande',
+        namn: 'Cinzel',
+        css: "'Cinzel', Georgia, serif",
+        vibe: 'Klassisk romersk stengravyr',
+        note: 'Det typsnitt boken använder i dag — stramt, seriöst och mycket lättläst.',
+        current: true
+      },
+      {
+        nr: '1 · Episk gravyr',
+        namn: 'Cinzel Decorative',
+        css: "'Cinzel Decorative', Georgia, serif",
+        vibe: 'Kunglig & utsmyckad för boktitlar',
+        note: 'Bäst som omslags- och huvudrubrik (ALTROND) tillsammans med vanlig Cinzel i små rubriker.'
+      },
+      {
+        nr: '2 · 80-tals spelbok',
+        namn: 'Almendra',
+        css: "'Almendra', Georgia, serif",
+        vibe: 'Nordisk / keltisk rollspelskänsla',
+        note: 'Mycket nära klassiska 80-tals rollspelsböcker (Ensamma Vargen & Drakar och Demoner). Stark karaktär och fina ÅÄÖ.'
+      },
+      {
+        nr: '3 · Gammalt boktryck',
+        namn: 'IM Fell English SC',
+        css: "'IM Fell English SC', Georgia, serif",
+        vibe: 'Äkta 1600-tals förlagstryck',
+        note: 'Historiska blytyper med svagt nött bläckkant — smälter ihop otroligt fint med åldrat papper och litterär ton.'
+      },
+      {
+        nr: '4 · Tolkien-krönika',
+        namn: 'Uncial Antiqua',
+        css: "'Uncial Antiqua', Georgia, serif",
+        vibe: 'Forntida handskrift & sagobok',
+        note: 'Runda, uråldriga uncialer som för tankarna direkt till Silmarillion och medeltida pergament.'
+      },
+      {
+        nr: '5 · Förfinad förlagsstil',
+        namn: 'Cormorant SC',
+        css: "'Cormorant SC', Georgia, serif",
+        vibe: 'Litterär, skarp & elegant',
+        note: 'Hög förlagsstandard — mjukare och mer fantasifull än Cinzel men knivskarp även i små rubriker och §-nummer.'
+      },
+      {
+        nr: '6 · Krönike-kalligrafi',
+        namn: 'Fondamento',
+        css: "'Fondamento', Georgia, serif",
+        vibe: 'Handskriven krönikepenna',
+        note: 'Varm, mänsklig kalligrafi som känns skriven med gåspenna i en gammal resedagbok.'
+      },
+      {
+        nr: '7 · Träsnitt & stål',
+        namn: 'MedievalSharp',
+        css: "'MedievalSharp', Georgia, serif",
+        vibe: 'Kantig mörk medeltidsfantasy',
+        note: 'Huggna, distinkta former som påminner om runor och träsnitt — ger tydlig äventyrskaraktär.'
+      },
+      {
+        nr: '8 · Mörk fraktur',
+        namn: 'Pirata One',
+        css: "'Pirata One', Georgia, serif",
+        vibe: 'Gotiskt bokomslag & trätryck',
+        note: 'Dramatisk, tung frakturkänsla för boktitlar och kapitel — stark 80-tals-stämning.'
+      }
+    ];
+
+    const grid = document.getElementById('font-grid');
+    const inp = document.getElementById('custom-text');
+
+    function render() {
+      const custom = inp.value.trim() || '§ 14 · Där tidvattnet stannar';
+      grid.innerHTML = FONTS.map(f => `
+        <article class="font-card ${f.current ? 'current' : ''}">
+          <div class="card-meta">
+            <span class="font-num">${f.nr} &middot; ${f.namn}</span>
+            <span class="font-tag">${f.vibe}</span>
+          </div>
+          <div class="sample-logo" style="font-family:${f.css}">ALTROND</div>
+          <div class="sample-book" style="font-family:${f.css}">Bok I · En slocknad stjärna</div>
+          <div class="sample-para" style="font-family:${f.css}">${custom}</div>
+          <p class="sample-body">I natt slocknade Orunvel i norrhimlen och den fjortonde sättningen gick genom Umbryts berggrund.</p>
+          <div class="sample-nordic" style="font-family:${f.css}">Å Ä Ö &middot; å ä ö &middot; § 1–350</div>
+          <p class="note">${f.note}</p>
+        </article>
+      `).join('');
+    }
+
+    inp.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
