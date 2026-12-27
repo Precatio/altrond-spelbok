@@ -49,7 +49,8 @@ const KaraktarManager = (() => {
   ];
 
   const MYSTISKA_FARDIGHETER = new Set([
-    'stjarnlasning', 'skymningsbon', 'gruvsang', 'malmhorsel', 'kall_skarpa'
+    'stjarnlasning', 'skymningsbon', 'gruvsang', 'malmhorsel', 'kall_skarpa',
+    'stromlasning', 'havssang'
   ]);
 
   function hamtaGudabundenhetSteg() {
@@ -83,19 +84,27 @@ const KaraktarManager = (() => {
   const BOK_KONFIG = {
     bok1: {
       id: 'bok1',
-      fardigheterUrl: 'data/fardigheter.json?v=19',
-      paragraferUrl: 'data/paragrafer.json?v=19',
+      fardigheterUrl: 'data/fardigheter.json?v=20',
+      paragraferUrl: 'data/paragrafer.json?v=20',
       storageKey: 'altrond_bok1_karaktar',
       stateKey: 'altrond_bok1_state',
       bookmarksKey: 'altrond_bok1_bokmarken'
     },
     bok2: {
       id: 'bok2',
-      fardigheterUrl: 'data/fardigheter_bok2.json?v=19',
-      paragraferUrl: 'data/paragrafer_bok2.json?v=19',
+      fardigheterUrl: 'data/fardigheter_bok2.json?v=20',
+      paragraferUrl: 'data/paragrafer_bok2.json?v=20',
       storageKey: 'altrond_bok2_karaktar',
       stateKey: 'altrond_bok2_state',
       bookmarksKey: 'altrond_bok2_bokmarken'
+    },
+    bok3: {
+      id: 'bok3',
+      fardigheterUrl: 'data/fardigheter_bok3.json?v=20',
+      paragraferUrl: 'data/paragrafer_bok3.json?v=20',
+      storageKey: 'altrond_bok3_karaktar',
+      stateKey: 'altrond_bok3_state',
+      bookmarksKey: 'altrond_bok3_bokmarken'
     }
   };
 
@@ -118,7 +127,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Håller rösten stadig under hot (+1 på prov med Kall skärpa, Skuggor & handelslist och Skymningsbön).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['kall_skarpa', 'skuggor_handel', 'skymningsbon', 'gruvsang'],
+      fardigheter: ['kall_skarpa', 'skuggor_handel', 'skymningsbon', 'gruvsang', 'havssang', 'hamnlist'],
       slagDelta: 1
     },
     {
@@ -129,7 +138,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Säkra, smidiga händer på rep, lås och verktyg (+1 på Hantverk, Smide & låsverk och Schaktklättring).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['hantverk', 'smide_las', 'schaktklattring'],
+      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring'],
       slagDelta: 1
     },
     {
@@ -140,7 +149,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Läser spår i mörker och stjärnlinjer med ovanlig skärpa (+1 på Stjärnläsning, Bakgator och skuggor och Malmhörsel).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['stjarnlasning', 'skuggor', 'malmhorsel'],
+      fardigheter: ['stjarnlasning', 'skuggor', 'malmhorsel', 'stromlasning', 'hamnlist'],
       slagDelta: 1
     },
     {
@@ -174,7 +183,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Tålamodet tryter lätt när spänningen stiger (−1 på prov med Bakgator och skuggor, Kall skärpa och Skuggor & handelslist).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['skuggor', 'kall_skarpa', 'skuggor_handel'],
+      fardigheter: ['skuggor', 'kall_skarpa', 'skuggor_handel', 'hamnlist'],
       slagDelta: -1
     },
     {
@@ -185,7 +194,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Kalla, stela fingrar gör finmotorik och branta grepp svårare (−1 på Hantverk, Smide & låsverk och Schaktklättring).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['hantverk', 'smide_las', 'schaktklattring'],
+      fardigheter: ['hantverk', 'smide_las', 'schaktklattring', 'skeppssmide', 'riggklattring'],
       slagDelta: -1
     },
     {
@@ -196,7 +205,7 @@ const KaraktarManager = (() => {
       beskrivning: 'Ögonen har tagit stryk av glöd eller dunkel (−1 på Stjärnläsning, Malmhörsel och Gruvsång).',
       kpDelta: 0,
       ksDelta: 0,
-      fardigheter: ['stjarnlasning', 'malmhorsel', 'gruvsang'],
+      fardigheter: ['stjarnlasning', 'malmhorsel', 'gruvsang', 'stromlasning', 'havssang'],
       slagDelta: -1
     },
     {
@@ -239,6 +248,16 @@ const KaraktarManager = (() => {
   function hamtaBok1SparadData() {
     try {
       const raw = localStorage.getItem('altrond_bok1_karaktar');
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function hamtaSparadBokData(bokId) {
+    try {
+      const raw = localStorage.getItem(`altrond_${bokId}_karaktar`);
       if (!raw) return null;
       return JSON.parse(raw);
     } catch (e) {
@@ -312,7 +331,20 @@ const KaraktarManager = (() => {
     'VRAKGATTETS_BÄRING':   'Du säkrade vrakgattets ström vid Cavrennis grottmun och fann ebbgången bakom Jarnkhals bakhåll på Kavelkajen.',
     'JARNKHAL_AVSLOJAD':    'Du tog dig in i Klan Jarnkhals övre hall, avslöjade Gondryns pakt med Timravar och säkrade hans eget järnsigill.',
     'MERKAVINS_VAKT':       'Du övertygade Handelsgillets vaktkapten Darian i Cavrennis att skicka sina hillebardknektar mot Jarnkhals män på Kavelkajen.',
-    'KAVELPORTENS_KEDJA':   'Sjuttio fot ovanför hamnvattnet stoppade du Jarnkhals sabotörer vid Vågklockan och låste Kavelportens hamnkedja öppen för Vindskär.'
+    'KAVELPORTENS_KEDJA':   'Sjuttio fot ovanför hamnvattnet stoppade du Jarnkhals sabotörer vid Vågklockan och låste Kavelportens hamnkedja öppen för Vindskär.',
+    'TIRANS_SIGILL':        'Överkonsul Tiran av Raumdaval gav dig sitt skriftliga förtroende och tillträde till Fjordrådets arkiv i Tarahavn.',
+    'TARAVOSS_BÄRING':      'Med Taravels urgamla mässingsastrolabium ristade du in Taravoss sju fjordars sanna bäring på Altronds kartrulle.',
+    'TIRVENS_TACK':         'Skeppsbyggaren Orik av Huset Tirven lät dig rusta och säkra din köl på Tarahavns stora skeppsvarv.',
+    'HAVNIMIRS_VÄLSIGNELSE':'Prästinnorna i Raumas Stora Havstempel gav dig saltbönens skydd mot havets skälvningar och glömska.',
+    'TROSSAVELS_KORT':      'I Huset Trossavels sjölånebank säkrade du hemliga sjökort över Skärs-grynnorna vid Sundvar.',
+    'VARGHAULS_BREV':       'Du kom över bevisen på att Varghaul den Trotslöse öppnat sydfjorden för namnlösa skepp från norr.',
+    'KLOCKSKÄRS_TACK':      'Under den tjugoförsta sättningen räddade du en lotsfamilj med grön gränslykta på Klockskär.',
+    'MIRVELS_BÄRING':       'Du läste den varma, glödande strömmen från norra Mirvel-fjorden och märkte djupets förändring på kartan.',
+    'SUNDVARS_TULLSIGILL':  'Överkonsul Sundvar Sartovvarin på Fyrbåksön stämplade ditt fribrev med Urtullsigillet i brons.',
+    'SUNDVARS_BÄRING':      'Ur Faros-kompassen i Sundvar-rind ristade du in sundets exakta sjölinje på Altronds kartrulle.',
+    'FYRBÅKENS_LJUS':       'Du krossade den falska kristallen i Stora Basaltfyren och tände åter Sundvars gyllene fyrljus över Skärs-grynnorna.',
+    'RULLEN_TILL_VEYRDHAL': 'Altronds kartrulle nådde torr och hel över sundet till den gröna gränslyktan vid Veyrdhals strand.',
+    'FYRBÅKENS_VAKT':       'Du höll Fyrbåksöns vattenport mot tidvattnet och Timravar så att kartrullen kunde segla fritt mot Veyrdhal.'
   };
 
   // Katalog som anger kategori, regelbeskrivning och eventuell aktiv effekt
@@ -336,6 +368,16 @@ const KaraktarManager = (() => {
     { match: 'jarnkhals fraktbrev',     kategori: 'sarskilt', info: 'Violettsigillmärkt fraktbrev från Cavrallons bankgille. Öppnar Jarnkhals smuggeltunnel.' },
     { match: 'lysmossans stormlins',    kategori: 'sarskilt', info: 'Slipat glasprisma från Mäster Olen. Bländar fiender i mörkret och bryter dimman vid Kavelkajen.' },
     { match: 'gondryns järnsigill',     kategori: 'sarskilt', info: 'Gondryn Jarnkhals eget tunga järnsigill och förräderibrev. Öppnar hans västra tunnel och fäller honom inför Cavrennis råd.' },
+    { match: 'mässingskompass',         kategori: 'ransel',   info: 'Fjordlotsens pålitliga sjökompass. Hjälper dig hålla bäringen i tät dimma.' },
+    { match: 'tjugo alnar tjärad kastlina', kategori: 'ransel', info: 'Saltbeständig kastlina för äntring, klippklättring och räddning i storm.' },
+    { match: 'trossavels kopparvåg',    kategori: 'ransel',   info: 'Avslöjar falska mynt och väger salt, silver och hemliga sigill.' },
+    { match: 'vattentät vaxpåse',       kategori: 'ransel',   info: 'Skyddar dokument, kartor och brev från havsskum och dykningar.' },
+    { match: 'flintstål och stormlykta',kategori: 'ransel',   info: 'Vindfast oljelykta som lyser säkert i regn, dimma och kajgrottor.' },
+    { match: 'tirans rådsbrev',         kategori: 'sarskilt', info: 'Förseglat brev från Överkonsul Tiran av Raumdaval. Ger auktoritet i Taravoss och på Fyrbåksön.' },
+    { match: 'skärs-grynnornas sjökort',kategori: 'sarskilt', info: 'Hemligt revkort från Huset Trossavel som visar den säkra djuprännan genom Sundet.' },
+    { match: 'sundvars tullsigill',     kategori: 'sarskilt', info: 'Överkonsul Sundvar Sartovvarins tunga bronssigill. Öppnar Fyrbåksöns vattenport utan strid.' },
+    { match: 'havnimirs saltamulett',   kategori: 'sarskilt', info: 'Tätad glasampull med vigd sjösalt från Raumas tempel. Skyddar sinnet mot sättningarnas glömska.' },
+    { match: 'varghauls fraktkontrakt', kategori: 'sarskilt', info: 'Bevis på Varghaul den Trotslöses hemliga förbund med skepp från norr.' },
     { match: 'orins glasbricka',        kategori: 'sarskilt', info: 'Blåskimrande glastavla från Orin av Cavrennis. Öppnar Mäster Olens glashytta ovanför hamnen.' },
     { match: 'svartvattnets slussnyckel', kategori: 'ransel', info: 'Tung järnnyckel till västra gallerporten ut från Svartvattnets växelstation.' },
     { match: 'klätterhakar',            kategori: 'ransel',   info: 'Smidda järnhakar från Klan Malhall som greppar våt basalt och branta gruvstegar.' },
@@ -809,7 +851,7 @@ const KaraktarManager = (() => {
     get STORAGE_KEY() { return STORAGE_KEY; },
     get STATE_KEY() { return STATE_KEY; },
     MAX_SILVER, MAX_VAPEN, MAX_RANSEL,
-    sattAktivBok, hamtaAktivBokKonfig, hamtaBok1SparadData,
+    sattAktivBok, hamtaAktivBokKonfig, hamtaBok1SparadData, hamtaSparadBokData,
     GUDABUNDENHET_STEG, hamtaGudabundenhetSteg, hamtaProviantLaking, hamtaGudabundenhetStridBonus,
     POSITIVA_DRAG, NEGATIVA_DRAG, UTSEENDE_FORSLAG, hamtaDragObjekt,
     laddaBokData, skapaKaraktar, hamtaKaraktar,

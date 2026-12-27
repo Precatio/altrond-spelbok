@@ -1,0 +1,136 @@
+{
+  "bok": {
+    "id": "bok3",
+    "nummer": "Bok III",
+    "titel": "Där tidvattnet stannar",
+    "undertitel": "Taravoss → Sundvar",
+    "rike": "Taravoss → Sundvar",
+    "sattningar": "Sättningarna 20–22",
+    "tagline": "Smuggelkatamaranen Vindskär har fört Altronds kartrulle över västra fjorden till Tarahavn — men i natt har havet slutat andas.\nSegla genom De Sju Fjordhusens intriger, över blottad havsbotten vid Varghaulfjorden och genom Skärs-grynnornas dimma in i Sundvars basaltfyrar.",
+    "nasta_bok": "Bok IV: De borttagna stigarna (Veyrdhal → Dalviren)",
+    "slut_guda_id": 349,
+    "slut_glomska_id": 350
+  },
+  "prolog": {
+    "eyebrow": "ALTROND • BOK III • PROLOG",
+    "titel": "Om havet som lånar ut passage",
+    "undertitel": "Ur Havn-rullarna i Tarahavn — och om morgonen då tidvattnet stannade",
+    "stycken": [
+      "Längs Altronds västra kust, där djupa vattenarmar skär långt in mellan regnsvarta basaltklippor, ligger sjörepubliken **Taravoss**. Här finns ingen krönt konung. Riket styrs av **De Sju Fjordhusen** — *Raumdaval, Tirven, Varghaul, Trossavel, Havnimir, Suldral* och det övergivna norra huset *Mirvel* — vilka vart sjunde år väljer en **Överkonsul** till Kölstolen i huvudstaden **Tarahavn**. I Taravoss säger sjömännen att havet inte har några gränser inristade i sten: den som vill segla över **Raumas** djup måste först lära sig lyssna på strömmarna.",
+      "Söder om Taravoss smalnar havet till en dimhöljd, skärfylld flaskhals där **Sundvars** tre väldiga basaltfyrar vakar över **Skärs-grynnorna**. Från Fyrbåksöns konsulsråd *Sundvar-rind* styr **Överkonsul Sundvar Sartovvarin** sundets tullar med järnhand och obruten kompass: ingen främmande köl passerar utan stämplat tullsigill, och när dimlotsarna släcker fyrarnas mässingsspeglar krossas inkräktare blint mot reven.",
+      "Under de gångna veckorna har **nitton sättningar** redan gått genom Altronds berggrund. I Umbryt slocknade Orunvel; i Nedrynn vände Vatfloden sitt lopp; under Trimfjäll darrade Malgurds sju klanhallar tills smuggelkatamaranen **Vindskär** i sista ögonblicket bar **Altronds kartrulle** och **silverstiftet** ut genom Cavrennis klyftmynning. Ombord höll kapten **Tarekha av Taravoss** den violetta gränslyktan brinnande hela natten över de sju fjordarna.",
+      "Men nu, den tolfte morgonen i andra höstmånaden, står något fruktansvärt stilla i Tarahavn. Tidvattnet som aldrig vilat på trettio sekel har dragit sig tillbaka fyra alnar under lågvatten och frusit i en spegelblank, tung orörlighet. Uppe i norra **Mirvel-fjorden** har varma, blekblå strömmar stigit ur djupet; i söder vägrar **Varghaul den Trotslöse** att betala tull och bjuder in främmande skepp utan flagg; och vid tredje kajen i Tarahavn glider en sargad, saltstänkt katamaran in med en ensam bärare som inte längre orkar bära kartan längre själv."
+    ]
+  },
+  "namnforslag": ["Sorenna", "Marek", "Ylvira", "Davan", "Noria", "Kalen"],
+  "kall": [
+    {
+      "id": "fjordlots",
+      "namn": "Fjordlots (Huset Tirven)",
+      "start_paragraf": 1,
+      "ks": 7,
+      "sk": 8,
+      "kp": 21,
+      "start_vyrk": 0,
+      "start_silver": 3,
+      "start_proviant": 2,
+      "beskrivning": "Du har fört kölar genom Taravoss dimmiga sund i femton år och läser strömvirvlar, rev och saltvindar med blotta käken.",
+      "skuld": "Din far lät en smuggelkogg från Varghaul passera oförtullad i fjol — sedan dess vilar Huset Raumdavals tysta misstanke över ditt namn i Fjordrådet.",
+      "start_foremal": [
+        "Änterhuggare (+1 skada)",
+        "Mässingskompass",
+        "Tjugo alnar tjärad kastlina"
+      ]
+    },
+    {
+      "id": "saltvagare",
+      "namn": "Saltvägare & skrivare (Huset Trossavel)",
+      "start_paragraf": 2,
+      "ks": 6,
+      "sk": 9,
+      "kp": 19,
+      "start_vyrk": 1,
+      "start_silver": 5,
+      "start_proviant": 2,
+      "beskrivning": "Du granskar skeppsförsäkringar, tullsigill och fraktbrev i Tarahavns sjölånebanker — och vet vilka fjordherrar som mutar sig förbi Havn-avtalet.",
+      "skuld": "Du vägrade stämpla ett förfalskat bärgningsbrev åt Varghaul den Trotslöse i våras; hans knivmän i sydfjorden bär ännu ditt ansikte i minnet.",
+      "start_foremal": [
+        "Skrivardolk (+1 skada)",
+        "Trossavels kopparvåg",
+        "Vattentät vaxpåse"
+      ]
+    },
+    {
+      "id": "saltoffrare",
+      "namn": "Saltoffrare & dykarvakt (Huset Havnimir)",
+      "start_paragraf": 3,
+      "ks": 8,
+      "sk": 7,
+      "kp": 22,
+      "start_vyrk": 0,
+      "start_silver": 2,
+      "start_proviant": 2,
+      "beskrivning": "Du tjänar under Raumas Stora Havstempel som bärgare och dykarvakt, härdad av kalla vrakdyk och stormfloder över kajmuren.",
+      "skuld": "När varma, glödande strömmar bröt upp i den övergivna Mirvel-fjorden i vintras berättade du vad du såg under isen — mot överprästinnans tystnadsbud.",
+      "start_foremal": [
+        "Bärgningshake (+2 skada)",
+        "Oljad sälskinnsrock (+1 skydd)",
+        "Flintstål och stormlykta"
+      ]
+    }
+  ],
+  "fardigheter": [
+    {
+      "id": "stromlasning",
+      "namn": "Strömläsning",
+      "beskrivning": "Du läser tidvattnets omslag, dolda undervattensrev, väderomslag och kommande sättningar i vattnets minsta krusning (+2 vid navigations-, mät- och viljeprov till sjöss)."
+    },
+    {
+      "id": "havssang",
+      "namn": "Raumas saltbön",
+      "beskrivning": "Havnimirs urgamla, rytmiska sjöbön. Stillar panik på däck, väcker djup vördnad hos gamla sjömän och håller havets kalla skuggor på avstånd (+2 vid mötes- och viljeprov)."
+    },
+    {
+      "id": "riggklattring",
+      "namn": "Rigg- & klippklättring",
+      "beskrivning": "Säker balans i stormvåta märsar, på hala basaltklippor, fyrbåkstrappor och gungande landgångar (+2 vid klätter-, hopp- och balansprov)."
+    },
+    {
+      "id": "skeppssmide",
+      "namn": "Kölhantverk & lås",
+      "beskrivning": "Säkert handlag med roder, länspumpar, fyrbåkarnas mässingsspeglar, kättingspel och tullkistor (+2 vid hantverks- och mekanikprov)."
+    },
+    {
+      "id": "hamnlist",
+      "namn": "Hamnlist & tyst handel",
+      "beskrivning": "Konsten att smyga längs dimmiga kajer, genomskåda tullknektar, fiska på blottade grund och köpslå med smugglare (+2 vid smyg-, bluff- och födosöksprov)."
+    }
+  ],
+  "minnesankare_forslag": {
+    "namn": [
+      "Min syster Nira, som höll lyktan på yttre piren varje höst",
+      "Gamle lotsen Halvar, som lärde mig höra reven i dimma",
+      "Skeppsbyggaren Orik, som gav mig mitt första mässingslod"
+    ],
+    "hantverk": [
+      "Att slå en dubbel pålstek i blindo med valhänta fingrar",
+      "Att känna salthalten i fjordvattnet med ett enda dopp av tungan",
+      "Att räkna våglängden mellan tre dyningar utan att se horisonten"
+    ],
+    "hemlighet": [
+      "Den sjunkna fiskarbryggan bakom sjunde valvet i Tarahavn",
+      "Fyrbåksöns gamla nattmärke som aldrig skrivs i tullboken",
+      "Var min mor gömde familjens gröna gränslykta i båtskjulet"
+    ]
+  },
+  "bok2_import_marken": [
+    { "id": "RULLEN_OVER_HAVET", "namn": "Rullen över havet", "effekt": "Kapten Tarekha av Taravoss intygar att kartan anlände torr och hel (+1 på ditt första mätprov i Bok III)." },
+    { "id": "TARAVOSS_SKULD", "namn": "Taravoss skuld", "effekt": "Sjömän i Tarahavn minns hjälpen i Cavrennis och lånar ut jolle och färdkost utan betalning." },
+    { "id": "LYRIAS_LEJD", "namn": "Lyrias lejd (Cavrallon)", "effekt": "Mörkviolett silke öppnar Huset Trossavels sjölånebank och smuggelkaj utan muta." },
+    { "id": "SKARNILES_SIGILL", "namn": "Furste Skarniles sigill", "effekt": "Öppnar dörrarna direkt till Överkonsul Tiran av Raumdaval i Fjordrådet." },
+    { "id": "JARNKHAL_AVSLOJAD", "namn": "Jarnkhal avslöjad", "effekt": "Bevisen mot Timravars pakt varnar både Taravoss och Överkonsul Sundvar på Fyrbåksön." },
+    { "id": "VRAKGATTETS_BÄRING", "namn": "Vrakgattets bäring", "effekt": "Kaj-Brittas sjökort leder säkert förbi Skärs-grynnorna när fyrarna slocknar." },
+    { "id": "LYSMOSSANS_LINS", "namn": "Lysmossans stormlins", "effekt": "Mäster Olens slipade glasprisma skär genom sundets tätaste dimma vid Fyrbåksön." },
+    { "id": "VALDRIMYRS_STÄMPEL", "namn": "Valdrimyrs stämpel", "effekt": "Urbergets ankare skyddar ett Minnesankare under den tjugonde sättningen." }
+  ]
+}
