@@ -56,11 +56,11 @@ const Spelbok = (() => {
       nummer: 'Bok III',
       titel: 'Där tidvattnet stannar',
       rike: 'Taravoss → Sundvar',
-      meta: 'Sättning 20–22 · Under skrivning',
+      meta: '350 paragrafer · Sättning 20–22',
       omslag: 'assets/bilder/precatio5592_A_dramatic_seascape_of_narrow_straits_and_stormy_dde6c8c2-ad8b-41d2-997a-7967f001ed33_2.jpg',
       kraver: 'bok2',
       kraverNamn: 'Bok II',
-      spelbar: false
+      spelbar: true
     },
     {
       id: 'bok4',

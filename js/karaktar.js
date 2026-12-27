@@ -84,24 +84,24 @@ const KaraktarManager = (() => {
   const BOK_KONFIG = {
     bok1: {
       id: 'bok1',
-      fardigheterUrl: 'data/fardigheter.json?v=20',
-      paragraferUrl: 'data/paragrafer.json?v=20',
+      fardigheterUrl: 'data/fardigheter.json?v=21',
+      paragraferUrl: 'data/paragrafer.json?v=21',
       storageKey: 'altrond_bok1_karaktar',
       stateKey: 'altrond_bok1_state',
       bookmarksKey: 'altrond_bok1_bokmarken'
     },
     bok2: {
       id: 'bok2',
-      fardigheterUrl: 'data/fardigheter_bok2.json?v=20',
-      paragraferUrl: 'data/paragrafer_bok2.json?v=20',
+      fardigheterUrl: 'data/fardigheter_bok2.json?v=21',
+      paragraferUrl: 'data/paragrafer_bok2.json?v=21',
       storageKey: 'altrond_bok2_karaktar',
       stateKey: 'altrond_bok2_state',
       bookmarksKey: 'altrond_bok2_bokmarken'
     },
     bok3: {
       id: 'bok3',
-      fardigheterUrl: 'data/fardigheter_bok3.json?v=20',
-      paragraferUrl: 'data/paragrafer_bok3.json?v=20',
+      fardigheterUrl: 'data/fardigheter_bok3.json?v=21',
+      paragraferUrl: 'data/paragrafer_bok3.json?v=21',
       storageKey: 'altrond_bok3_karaktar',
       stateKey: 'altrond_bok3_state',
       bookmarksKey: 'altrond_bok3_bokmarken'
@@ -344,7 +344,11 @@ const KaraktarManager = (() => {
     'SUNDVARS_BÄRING':      'Ur Faros-kompassen i Sundvar-rind ristade du in sundets exakta sjölinje på Altronds kartrulle.',
     'FYRBÅKENS_LJUS':       'Du krossade den falska kristallen i Stora Basaltfyren och tände åter Sundvars gyllene fyrljus över Skärs-grynnorna.',
     'RULLEN_TILL_VEYRDHAL': 'Altronds kartrulle nådde torr och hel över sundet till den gröna gränslyktan vid Veyrdhals strand.',
-    'FYRBÅKENS_VAKT':       'Du höll Fyrbåksöns vattenport mot tidvattnet och Timravar så att kartrullen kunde segla fritt mot Veyrdhal.'
+    'FYRBÅKENS_VAKT':       'Du höll Fyrbåksöns vattenport mot tidvattnet och Timravar så att kartrullen kunde segla fritt mot Veyrdhal.',
+    'VATMARS_TACK':         'Vatmar-ättens äldste dimlots på Fyrbåksön står i tacksamhetsskuld till dig och håller sundets hemliga leder öppna.',
+    'SKÄRBRYTARENS_PASSAGE':'Kapten Bram Vatmar lovade dig och kartrullen säker färd ombord på den snabba tullgalejan Skärbrytaren.',
+    'SKÄRBRYTAREN_RÄDDAD':  'Du avvärjde sabotaget på Fyrbåksöns kölvarv och räddade tullgalejan Skärbrytaren inför utseglingen.',
+    'SJÖFÄLTHERREN_FÄLLD':  'Du fällde Timravars bronsklädde Sjöfältherre vid Fyrbåksöns vattenport under den tjugoandra sättningen.'
   };
 
   // Katalog som anger kategori, regelbeskrivning och eventuell aktiv effekt
@@ -378,6 +382,11 @@ const KaraktarManager = (() => {
     { match: 'sundvars tullsigill',     kategori: 'sarskilt', info: 'Överkonsul Sundvar Sartovvarins tunga bronssigill. Öppnar Fyrbåksöns vattenport utan strid.' },
     { match: 'havnimirs saltamulett',   kategori: 'sarskilt', info: 'Tätad glasampull med vigd sjösalt från Raumas tempel. Skyddar sinnet mot sättningarnas glömska.' },
     { match: 'varghauls fraktkontrakt', kategori: 'sarskilt', info: 'Bevis på Varghaul den Trotslöses hemliga förbund med skepp från norr.' },
+    { match: 'suldrals skeppspass',     kategori: 'sarskilt', info: 'Strandade sjömäns förseglade pass från Huset Suldral. Ger fritt tillträde vid sydfjordens kajer.' },
+    { match: 'trankokeriets mässingsnyckel', kategori: 'ransel', info: 'Oljig mässingsnyckel till bakdörren i Varghauls trankokeri.' },
+    { match: 'fiskenät',                kategori: 'ransel',   info: 'Tätknutet hampanät för fiske och sjöfågeljakt längs skären.' },
+    { match: 'tullkättingens fälgkrok', kategori: 'ransel',   info: 'Smidd järnkrok för att gripa och låsa Sundvars tunga tullkättingar.' },
+    { match: 'tätad signalbloss',       kategori: 'ransel',   info: 'Vattentätt magnesium- och tjärbloss som skär rakt genom tjockaste sjödimma.' },
     { match: 'orins glasbricka',        kategori: 'sarskilt', info: 'Blåskimrande glastavla från Orin av Cavrennis. Öppnar Mäster Olens glashytta ovanför hamnen.' },
     { match: 'svartvattnets slussnyckel', kategori: 'ransel', info: 'Tung järnnyckel till västra gallerporten ut från Svartvattnets växelstation.' },
     { match: 'klätterhakar',            kategori: 'ransel',   info: 'Smidda järnhakar från Klan Malhall som greppar våt basalt och branta gruvstegar.' },
