@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4ecdc">
   <title>ALTROND · Bok I: En slocknad stjärna</title>
   <meta name="description" content="En interaktiv spelbok i krönikan ALTROND (sex böcker). Skapa din egen rollperson i stjärnskådarnas stad Umbryt och bär kartrullen vidare innan världen glömmer.">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
@@ -182,7 +182,7 @@
           <p><strong>Resa, lägerslagning, jakt &amp; hunger:</strong> Längs vildmarkslederna slår du läger och reser tältplats när skymningen och natten faller. Vid obligatoriska måltider äter du <strong>1 proviant</strong> — har du ingen proviant (eller vill spara den) kan du <strong>jaga och söka föda</strong> i den skiftande naturen. Har du varken ranson eller lyckad jakt drar hungern och kylan <strong>−3 KP</strong>.</p>
           <p><strong>Minnesankare (3 st):</strong> Ett namn, ett hantverk och en hemlighet som håller kvar vem du är. När en sättning går genom berggrunden eller en Namnlös nuddar dig kan du tvingas stryka ett minne — och därmed förlora de val och vägar som just det minnet öppnade. Stryks alla tre sjunker du i Glömskan.</p>
           <p><strong>Krönikemärken:</strong> Spåren efter dina stora vägval (t.ex. vilka du räddade eller avslöjade). De påverkar både sena kapitel i Bok I och förs via <em>Krönikekortet</em> vidare in i <strong>Bok II</strong>.</p>
-          <p><strong>Gudabundenhet (0–5):</strong> Guda-åkallan räddar dig ur omöjliga lägen men märker din själ. Vid 5 löses du upp ur människornas värld.</p>
+          <p><strong>Gudabundenhet (0–5):</strong> Guda-åkallan (i scener eller mitt i desperata strider) böjer ödet utan tärningsslag men omformar sakta din kropp i fem steg — ger skärpta sinnen, extra skada mot Timravar och dolda tröskelvägar, men gör att vanlig mat mättar allt sämre och får människor att skygga. Vid <strong>5</strong> löses du upp ur människornas värld i ett eget mytiskt slut.</p>
         </div>
       </div>
 
@@ -299,6 +299,7 @@
         <div class="sidebar-section">
           <div class="sidebar-section-header"><h3>Gudabundenhet</h3></div>
           <div class="bundenhet-track" id="sid-bundenhet"></div>
+          <div class="bundenhet-detalj" id="sid-bundenhet-detalj"></div>
         </div>
 
         <div class="sidebar-section">
@@ -515,6 +516,15 @@
       <p>Färden från Umbryt till Nedrynn är en riktig vildmarksresa genom skiftande väder, myrar och höstliga storskogar. När du slår upp tältplats eller rastar i läger ställs du inför <strong>måltidsmoment</strong>: du äter <strong>1 proviant</strong> ur ränseln för att återhämta krafter. Saknar du ransoner — eller vill spara dem — kan du ge dig ut i skogen eller vassen för att <strong>jaga och söka föda</strong> (med skicklighetsprov eller Slumptabellen). Lyckas jakten blir du mätt och får ofta en extra ranson med dig; har du varken ranson eller fångst förlorar du <strong>−3 KP</strong> av hunger och kyla.</p>
     </section>
     <section class="regel-block">
+      <h2>Gudabundenhet (0–5) — kraftens fem steg</h2>
+      <p>I förtvivlade lägen — både vid särskilda vägval och mitt i en svår närstrid — kan du åkalla <strong>De Sex Trimarerna</strong> eller en gränsmakt. Det böjer ödet direkt, men höjer din <strong>Gudabundenhet (+1)</strong> och sätter bestående kroppsliga märken:</p>
+      <p><strong>1 · Skuggan släpar efter:</strong> +1 på mät-, lyssnar- och viljeprov; djur blir oroliga i din närhet.<br>
+      <strong>2 · Tunn hinna:</strong> +1 extra skada mot Timravar och urväsen; öppnar dolda tröskelvägar i mörkret.<br>
+      <strong>3 · Halvt bortom:</strong> +1 på <em>alla</em> Skicklighetsprov (SK), men vanlig proviant ger nu bara +2 KP.<br>
+      <strong>4 · På tröskeln:</strong> +1 på Kampstyrka (KS) och +2 på mytiska prov, men vanlig proviant ger bara +1 KP — och <em>en åkallan till</em> tar dig bortom människornas värld.<br>
+      <strong>5 · Tröskeln överskriden:</strong> Du löses upp i krafternas rike och leds in i bokens mytiska sidoslut. Enstaka sällsynta möten (som broder Alrik eller gamle Kormak) kan grunda dig tillbaka (−1 Gudabundenhet).</p>
+    </section>
+    <section class="regel-block">
       <h2>Färdighetsprov, Strid &amp; Slumptabell</h2>
       <p>Vid prov slår du <strong>1T6 + Skicklighet</strong> (+2 om du har relevant färdighet). I närstrid slår båda sidor <strong>1T6 + Kampstyrka</strong>. När ödet avgör drar du en siffra 1–6 på <strong>Slumptabellen</strong>.</p>
     </section>
@@ -566,9 +576,9 @@
 
 <div class="toast" id="toast-global"></div>
 
-<script src="js/karaktar.js?v=15"></script>
-<script src="js/strid.js?v=15"></script>
-<script src="js/spelbok.js?v=15"></script>
+<script src="js/karaktar.js?v=16"></script>
+<script src="js/strid.js?v=16"></script>
+<script src="js/spelbok.js?v=16"></script>
 
 </body>
 </html>

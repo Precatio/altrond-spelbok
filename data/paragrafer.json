@@ -6161,6 +6161,12 @@
           "text": "Dra ditt vapen och möt dyvältaren på den smala stenbanken innan den hinner rulla fram över dig",
           "notis": "Närstrid mot dyvältare",
           "goto": 221
+        },
+        {
+          "text": "Viska en bön till Rauma — Det Salta Andedraget — och be flodvattnet dra dyvältaren åter ned i djupet",
+          "notis": "Guda-åkallan · +1 Gudabundenhet · Säker passage utan strid",
+          "guda_akallan": true,
+          "goto": 223
         }
       ]
     },
@@ -6389,6 +6395,14 @@
           "notis": "Kräver Änterhake och hamparep · Säker passage över brottet",
           "krav": {
             "foremal": "Änterhake och hamparep"
+          },
+          "goto": 231
+        },
+        {
+          "text": "Låt din tunna hinna mot skymningsvärlden bära dina lätta steg rakt förbi de blå skogsblossen över brottet",
+          "notis": "Tröskelval · Öppnat av Gudabundenhet 2+ · Säker passage",
+          "krav": {
+            "min_gudabundenhet": 2
           },
           "goto": 231
         }
@@ -6703,6 +6717,20 @@
               "nasta_slag_bonus": 2
             },
             "kronikemarke": "GRÅHOLMS_VÄG"
+          },
+          "goto": 242
+        },
+        {
+          "text": "Be gamle broder Alrik lägga sina varma, ärrade händer över dina ögon och binda dig tillbaka till människornas värld",
+          "notis": "Grundning · Kräver Gudabundenhet 1+ · Sänker Gudabundenhet med −1 & ger +2 KP",
+          "krav": {
+            "min_gudabundenhet": 1
+          },
+          "effekter_val": {
+            "modifiera": {
+              "gudabundenhet": -1,
+              "KP": 2
+            }
           },
           "goto": 242
         }
@@ -7147,6 +7175,14 @@
       "bildtext": "Det smala, lyktkantade klippasset som leder genom tallskogen ned mot Vattubågens klyfta.",
       "text": "Stormbyn driver vidare österut över skogen och lämnar en kall, dimhöljd stillhet efter sig. Du stiger fram till det smala, höga **klippasset** där Nedrynns gamla väglyktor ännu hänger på sneda trästolpar i diset — och stelnar blick stilla.\n\nTrettio steg nedanför dig, där landstigen och flodbrinken löper samman inför **Vattubågens** trånga klyfta, har Bläckskrivaren lagt ut en **södra förpost**: två långa, tysta krigare av **Timravar** i regnblanka bronsbrynjor står orörliga i lyktornas bleka sken på varsin sida om portvalvet och granskar varje rörlig skugga i dimman.\n\nDet är det sista hindret innan du står rakt inför Vattubågens väldiga valv och bro. Du kan smyga längs den smala, regnvåta klipphyllan ovanför deras huvuden, lita till ett sällsamt skymnings- eller saltföremål för att dölja din skugga i diset, eller kasta dig ned från överhänget för att överraska den närmaste spejaren med draget vapen.",
       "val": [
+        {
+          "text": "Skrid ljudlöst rakt fram i regndiset som ett halvt tröskelväsen — Timravars spejare tvekar inför din genomskinliga skugga",
+          "notis": "Tröskelval · Öppnat av Gudabundenhet 3+ · Ljudlös passage utan strid",
+          "krav": {
+            "min_gudabundenhet": 3
+          },
+          "goto": 263
+        },
         {
           "text": "Slut handen om din Cederbarkstalisman och glid osedd genom regndiset förbi förposten",
           "notis": "Kräver Cederbarkstalisman · Ljudlös passage utan strid",

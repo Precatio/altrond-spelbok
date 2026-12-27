@@ -9,6 +9,73 @@ const KaraktarManager = (() => {
   let aktivBokId = 'bok1';
   let STORAGE_KEY = 'altrond_bok1_karaktar';
   let STATE_KEY   = 'altrond_bok1_state';
+  const GUDABUNDENHET_STEG = [
+    {
+      niva: 0,
+      namn: 'Ofärgad',
+      tecken: 'Dödlig och omärkt. Djur och vakter känner ingen oro i din närhet.',
+      regel: 'Proviant ger +3 KP.'
+    },
+    {
+      niva: 1,
+      namn: 'Skuggan släpar efter',
+      tecken: 'Din andedräkt blir svagt vit i varma rum; din skugga faller en hårsmån fel.',
+      regel: '+1 på mät-, lyssnar- & viljeprov. Hundar och hästar blir oroliga.'
+    },
+    {
+      niva: 2,
+      namn: 'Tunn hinna',
+      tecken: 'Ögonvitorna bär ett svalt askskimmer; regn och gruvdamm fäster knappt på huden.',
+      regel: '+1 skada mot Timravar & urväsen · Öppnar dolda tröskelvägar.'
+    },
+    {
+      niva: 3,
+      namn: 'Halvt bortom',
+      tecken: 'Dina steg ger knappt ljud mot sten; rösten bär ett tunt, dubbelt eko.',
+      regel: '+1 på alla SK-prov · +1 skada mot urväsen · Proviant ger endast +2 KP.'
+    },
+    {
+      niva: 4,
+      namn: 'På tröskeln',
+      tecken: 'Konturerna bleknar i dagsljus; sättningarna sjunger i benmärgen.',
+      regel: '+1 KS · +2 på mytiska prov · Proviant ger endast +1 KP · En åkallan kvar!'
+    },
+    {
+      niva: 5,
+      namn: 'Tröskeln överskriden',
+      tecken: 'Du har förlorat din mänskliga tyngd och klivit bortom människornas värld.',
+      regel: 'Mytiskt bokslut.'
+    }
+  ];
+
+  const MYSTISKA_FARDIGHETER = new Set([
+    'stjarnlasning', 'skymningsbon', 'gruvsang', 'malmhorsel', 'kall_skarpa'
+  ]);
+
+  function hamtaGudabundenhetSteg() {
+    const n = karaktar ? Math.max(0, Math.min(5, karaktar.stats.gudabundenhet || 0)) : 0;
+    return GUDABUNDENHET_STEG[n] || GUDABUNDENHET_STEG[0];
+  }
+
+  function hamtaProviantLaking() {
+    const n = karaktar ? (karaktar.stats.gudabundenhet || 0) : 0;
+    if (n >= 4) return 1;
+    if (n >= 3) return 2;
+    return 3;
+  }
+
+  function hamtaGudabundenhetStridBonus(fiendeNamn = '') {
+    const n = karaktar ? (karaktar.stats.gudabundenhet || 0) : 0;
+    const low = (fiendeNamn || '').toLowerCase();
+    const arOvernaturlig = /timravar|väktare|spejare|fältkapten|dyvältare|klyftvävare|vitpanter|skugga|namnlös/.test(low);
+    return {
+      niva: n,
+      ksBonus: n >= 4 ? 1 : 0,
+      extraSkada: (n >= 2 && arOvernaturlig) ? 1 : 0,
+      arOvernaturlig
+    };
+  }
+
   const MAX_SILVER  = 50;
   const MAX_VAPEN   = 2;
   const MAX_RANSEL  = 8;
@@ -16,16 +83,16 @@ const KaraktarManager = (() => {
   const BOK_KONFIG = {
     bok1: {
       id: 'bok1',
-      fardigheterUrl: 'data/fardigheter.json?v=15',
-      paragraferUrl: 'data/paragrafer.json?v=15',
+      fardigheterUrl: 'data/fardigheter.json?v=16',
+      paragraferUrl: 'data/paragrafer.json?v=16',
       storageKey: 'altrond_bok1_karaktar',
       stateKey: 'altrond_bok1_state',
       bookmarksKey: 'altrond_bok1_bokmarken'
     },
     bok2: {
       id: 'bok2',
-      fardigheterUrl: 'data/fardigheter_bok2.json?v=15',
-      paragraferUrl: 'data/paragrafer_bok2.json?v=15',
+      fardigheterUrl: 'data/fardigheter_bok2.json?v=16',
+      paragraferUrl: 'data/paragrafer_bok2.json?v=16',
       storageKey: 'altrond_bok2_karaktar',
       stateKey: 'altrond_bok2_state',
       bookmarksKey: 'altrond_bok2_bokmarken'
@@ -290,11 +357,12 @@ const KaraktarManager = (() => {
     if (karaktar.stats.proviant <= 0) return { ok: false, meddelande: 'Du har ingen proviant kvar i packningen.' };
     if (karaktar.stats.KP >= karaktar.stats.KP_MAX) return { ok: false, meddelande: 'Din uthållighet är redan full.' };
     const fore = karaktar.stats.KP;
+    const laking = hamtaProviantLaking();
     karaktar.stats.proviant -= 1;
-    karaktar.stats.KP = Math.min(karaktar.stats.KP_MAX, karaktar.stats.KP + 3);
+    karaktar.stats.KP = Math.min(karaktar.stats.KP_MAX, karaktar.stats.KP + laking);
     const vinst = karaktar.stats.KP - fore;
     sparaKaraktar();
-    return { ok: true, vinst, kvar: karaktar.stats.proviant };
+    return { ok: true, vinst, laking, kvar: karaktar.stats.proviant };
   }
 
   function drickVyrkForSkarpa() {
@@ -461,7 +529,7 @@ const KaraktarManager = (() => {
   }
 
   function utforGudaAkallan() {
-    if (!karaktar) return { gudabundenhet: 0, kpKostnad: 0 };
+    if (!karaktar) return { gudabundenhet: 0, kpKostnad: 0, steg: GUDABUNDENHET_STEG[0] };
     let kpKostnad = 1;
     if (harFardighet('skymningsbon') && !karaktar.modifieringar.skymningsbon_anvand) {
       kpKostnad = 0;
@@ -469,7 +537,7 @@ const KaraktarManager = (() => {
     }
     if (kpKostnad > 0) uppdateraStat('KP', -kpKostnad);
     const nyNiva = uppdateraStat('gudabundenhet', 1);
-    return { gudabundenhet: nyNiva, kpKostnad };
+    return { gudabundenhet: nyNiva, kpKostnad, steg: hamtaGudabundenhetSteg() };
   }
 
   function applicera(effekter) {
@@ -501,6 +569,16 @@ const KaraktarManager = (() => {
     let bonus = 0;
     if (fardighetBonusId && harFardighet(fardighetBonusId)) {
       bonus += 2;
+    }
+    // Gudabundenhetens skärpta sinnen vid färdighetsprov
+    const gb = karaktar.stats.gudabundenhet || 0;
+    if (typ === 'skicklighet' && gb > 0) {
+      const arMystisk = fardighetBonusId && MYSTISKA_FARDIGHETER.has(fardighetBonusId);
+      if (gb >= 4 && arMystisk) {
+        bonus += 2;
+      } else if (gb >= 3 || (gb >= 1 && arMystisk)) {
+        bonus += 1;
+      }
     }
     if (karaktar.modifieringar && karaktar.modifieringar.nasta_slag_bonus) {
       bonus += karaktar.modifieringar.nasta_slag_bonus;
@@ -577,6 +655,7 @@ const KaraktarManager = (() => {
     get STATE_KEY() { return STATE_KEY; },
     MAX_SILVER, MAX_VAPEN, MAX_RANSEL,
     sattAktivBok, hamtaAktivBokKonfig, hamtaBok1SparadData,
+    GUDABUNDENHET_STEG, hamtaGudabundenhetSteg, hamtaProviantLaking, hamtaGudabundenhetStridBonus,
     laddaBokData, skapaKaraktar, hamtaKaraktar,
     klassificeraForemal, hamtaUtrustningUppdelad,
     uppdateraStat, atProviant, drickVyrkForSkarpa, anvandForemal, valjAktivtVapen,

@@ -928,7 +928,7 @@ const Spelbok = (() => {
         } else if (valt.guda_akallan) {
           const res = KaraktarManager.utforGudaAkallan();
           uppdateraSidebar();
-          visaToast(`Guda-åkallan besvarad — Gudabundenhet ${res.gudabundenhet}/5.`, 'gold');
+          visaToast(`Gudabundenhet ${res.gudabundenhet}/5 · ${res.steg.namn} — ${res.steg.tecken}`, 'gold');
           gaTillParagraf(valt.goto);
         } else if (valt.strid && valt.strid.aktiv) {
           visaStridModal(valt.strid);
@@ -999,13 +999,18 @@ const Spelbok = (() => {
     const aktivtVapen = KaraktarManager.hamtaAktivtVapen();
     const vapenBonus = KaraktarManager.hamtaVapenBonus();
     const obevapnadAvdrag = KaraktarManager.arObevapnad() ? -1 : 0;
-    const effektivKS = Math.max(1, k.stats.KS + obevapnadAvdrag);
+    const gbBonus = KaraktarManager.hamtaGudabundenhetStridBonus(stridData.motstandare_namn);
+    const effektivKS = Math.max(1, k.stats.KS + obevapnadAvdrag + gbBonus.ksBonus);
+    const totalVapenBonus = vapenBonus + gbBonus.extraSkada;
     const skyddBonus = KaraktarManager.hamtaSkyddBonus();
     const utrustningInfo = [
       aktivtVapen ? aktivtVapen.namn : 'Obeväpnad (−1 KS)',
-      skyddBonus > 0 ? `Skydd −${skyddBonus} skada` : null
+      skyddBonus > 0 ? `Skydd −${skyddBonus} skada` : null,
+      gbBonus.extraSkada > 0 ? `Gudabundenhet +${gbBonus.extraSkada} skada` : null,
+      gbBonus.ksBonus > 0 ? `På tröskeln +${gbBonus.ksBonus} KS` : null
     ].filter(Boolean).join(' · ');
     let runda = 1;
+    let akallanRundaBonus = 0;
 
     const modal = skapaModal('strid-modal-bg', `
       <div class="strid-modal">
@@ -1037,6 +1042,7 @@ const Spelbok = (() => {
         </div>
         <div class="strid-actions">
           <button class="btn btn-primary" id="btn-sla-strid">Slå stridsrunda</button>
+          ${(k.stats.gudabundenhet || 0) < 5 ? `<button class="btn btn-sm" id="btn-strid-akallan" title="Åkalla Trimarerna för +3 KS denna runda (+1 Gudabundenhet)">✦ Åkalla (+3 KS)</button>` : ''}
           ${stridData.flykt_goto ? `<button class="btn btn-danger btn-sm" id="btn-fly">Fly (−${stridData.flykt_KP_kostnad || 2} KP)</button>` : ''}
         </div>
       </div>
@@ -1046,6 +1052,25 @@ const Spelbok = (() => {
     const loggDiv = modal.querySelector('#strid-log');
     const slaBtn = modal.querySelector('#btn-sla-strid');
     const flyBtn = modal.querySelector('#btn-fly');
+    const akallanBtn = modal.querySelector('#btn-strid-akallan');
+
+    if (akallanBtn) {
+      akallanBtn.addEventListener('click', () => {
+        const res = KaraktarManager.utforGudaAkallan();
+        spelarKP = KaraktarManager.hamtaKaraktar().stats.KP;
+        uppdateraSidebar();
+        uppdateraBars();
+        akallanRundaBonus += 3;
+        akallanBtn.disabled = true;
+        logga([{ typ: 'special', text: `✦ Du åkallar urkrafterna (+3 KS denna runda · Gudabundenhet ${res.gudabundenhet}/5: ${res.steg.namn}).` }]);
+        if (res.gudabundenhet >= 5) {
+          setTimeout(() => {
+            document.body.removeChild(modal);
+            gaTillParagraf(hamtaGudaSlutId());
+          }, 1100);
+        }
+      });
+    }
 
     function uppdateraBars() {
       modal.querySelector('#spelare-kp').textContent = Math.max(0, spelarKP);
@@ -1075,11 +1100,12 @@ const Spelbok = (() => {
         tS.classList.remove('spinning');
         tF.classList.remove('spinning');
 
-        const bonus = KaraktarManager.hamtaSlagBonus('kampstyrka', null);
+        const bonus = KaraktarManager.hamtaSlagBonus('kampstyrka', null) + akallanRundaBonus;
+        akallanRundaBonus = 0;
         const res = StridSystem.stridRunda(
           effektivKS + bonus,
           { kampstyrka: stridData.motstandare_kampstyrka, skada: stridData.motstandare_skada },
-          vapenBonus,
+          totalVapenBonus,
           skyddBonus
         );
 
@@ -1202,9 +1228,10 @@ const Spelbok = (() => {
     if (provEl) provEl.textContent = k.stats.proviant !== undefined ? k.stats.proviant : 0;
     const atBtn = document.getElementById('btn-at-proviant');
     if (atBtn) {
+      const laking = KaraktarManager.hamtaProviantLaking();
       const kanAta = (k.stats.proviant || 0) > 0 && k.stats.KP < k.stats.KP_MAX;
       atBtn.disabled = !kanAta;
-      atBtn.textContent = (k.stats.proviant || 0) > 0 ? `Ät proviant (+3 KP)` : 'Ingen proviant';
+      atBtn.textContent = (k.stats.proviant || 0) > 0 ? `Ät proviant (+${laking} KP)` : 'Ingen proviant';
     }
     const vyrkBtn = document.getElementById('btn-drick-vyrk');
     if (vyrkBtn) {
@@ -1223,7 +1250,7 @@ const Spelbok = (() => {
     }
     document.getElementById('kp-number').textContent = `${k.stats.KP} / ${k.stats.KP_MAX}`;
 
-    // Gudabundenhet (5 pips)
+    // Gudabundenhet (5 pips + kroppsligt tecken & aktiv effekt)
     const bundEl = document.getElementById('sid-bundenhet');
     if (bundEl) {
       let html = '';
@@ -1232,6 +1259,15 @@ const Spelbok = (() => {
       }
       html += `<span class="bund-label">${k.stats.gudabundenhet} / 5</span>`;
       bundEl.innerHTML = html;
+    }
+    const bundDet = document.getElementById('sid-bundenhet-detalj');
+    if (bundDet) {
+      const steg = KaraktarManager.hamtaGudabundenhetSteg();
+      bundDet.innerHTML = `
+        <span class="bund-steg-namn">${steg.namn}</span>
+        <span class="bund-steg-tecken">${steg.tecken}</span>
+        <span class="bund-steg-regel">${steg.regel}</span>
+      `;
     }
 
     // Minnesankare

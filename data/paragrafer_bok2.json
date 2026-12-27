@@ -393,6 +393,12 @@
           "goto": 17
         },
         {
+          "text": "Pressa handflatan i snön och åkalla Skarn — som bär världens tyngd — för att ankra ditt sinne i berget",
+          "notis": "Guda-åkallan · +1 Gudabundenhet · Skyddar alla dina Minnesankare",
+          "guda_akallan": true,
+          "goto": 17
+        },
+        {
           "text": "Stäm upp Djupgångarnas låga Gruvsång i bröstet och håll fast vid ditt minne med ren vilja",
           "notis": "Viljeprov (SK) · Bonus från Gruvsång · Misslyckande kostar 1 Minnesankare",
           "strid_slag": {
@@ -1788,6 +1794,12 @@
           "text": "Dra ditt vapen och möt klyftvävaren mitt på den gungande silkeshängbron",
           "notis": "Närstrid mot Klyftvävare",
           "goto": 70
+        },
+        {
+          "text": "Ropa till Tarvelon — Det Fria Andedraget — och låt en plötslig uppvind ur klyftan bära dig förbi spindelns ben",
+          "notis": "Guda-åkallan · +1 Gudabundenhet · Säker passage över hängbron",
+          "guda_akallan": true,
+          "goto": 69
         }
       ]
     },
@@ -2217,6 +2229,14 @@
       "kartpunkt": "cavrallon",
       "text": "Ute vid **yttersta Kavelkajen** vrålar den kalla havsvinden in genom bergets väldiga mynning. Femtio steg ut ligger den smäckra, mörkseglade tvåskrovsbåten **Vindskär** och gungar vilt mot förtöjningstrossarna medan kapten **Tarekha av Taravoss** ropar över skummet att trossarna kapas om två minuter!\n\nMen tvärs över den våta, lysmossa-belysta kajen stiger **Jarnkhals Svarta Kutter-lönnmördare** fram i sällskap med en tyst, bronsklädd krigare av **Timravar** — ditsända för att ta Altronds kartrulle innan skeppet hinner lämna Cavrennis!\n\nSamtidigt stiger det djupa, blytunga mullret från urberget rakt genom kajstenarna: **den nittonde sättningen** börjar skaka hela grotthamnen!",
       "val": [
+        {
+          "text": "Släpp ut frosten från din egen Gudabundenhet i kajens dimma så att lönnmördarnas händer stelnar medan du kliver ombord",
+          "notis": "Tröskelval · Öppnat av Gudabundenhet 3+ · Rakt ombord på Vindskär utan strid",
+          "krav": {
+            "min_gudabundenhet": 3
+          },
+          "goto": 87
+        },
         {
           "text": "Lås upp Lyrias smugglarlucka i kajmuren och glid direkt ut på Vindskärs landgång förbi bakhållet",
           "notis": "Kräver Lyrias smugglarnyckel · Trygg passage rakt ombord",
@@ -3712,6 +3732,20 @@
             }
           },
           "goto": 153
+        },
+        {
+          "text": "Be gamle Kormak lägga sin sotiga hand på din axel och kalla tillbaka din mänskliga tyngd vid den varma källan",
+          "notis": "Grundning · Kräver Gudabundenhet 1+ · Sänker Gudabundenhet med −1 & ger +2 KP",
+          "krav": {
+            "min_gudabundenhet": 1
+          },
+          "effekter_val": {
+            "modifiera": {
+              "gudabundenhet": -1,
+              "KP": 2
+            }
+          },
+          "goto": 152
         }
       ]
     },
