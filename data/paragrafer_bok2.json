@@ -162,11 +162,11 @@
       "kartpunkt": "skarntal",
       "bild": "assets/bilder/precatio5592_A_fantasy_landscape_in_the_chasm_of_rocky_stones_b7a44d55-8397-4410-a33c-68daf481b149_3.jpg",
       "bildtext": "Den höga, dimhöljda klippbågen där bergsleden stiger upp mot Malgurds port.",
-      "text": "Du lämnar gränsbron långt bakom dig och stiger in i **Trimfjälls södra klipp-pass** — en väldig, skuggig klyfta där lodräta väggar av blåsvart granit reser sig mot en snötung himmel och en naturlig stenbåge spänner högt mellan klippkrönen. Här uppe växlar vädret på minuter: först piskande nattstorm, sedan tung, frostig dimma som lägger vit rim över både skägg och kappkant.\n\nEfter tre timmars tung klättring uppför de isiga stenblocken börjar knäna darra och andedräkten skära kallt i bröstet. Ännu återstår en brant iskam innan du når Malgurds yttre port. Under ett brett, svart klippöverhäng i klyftans läsida ligger en torr, snöfri grushylla — en gammal viloplats för malmforor och bergsjägare.",
+      "text": "Du lämnar gränsbron långt bakom dig och stiger in i **Trimfjälls södra klipp-pass** — en väldig, skuggig klyfta där lodräta väggar av blåsvart granit reser sig mot en snötung himmel och en naturlig stenbåge spänner högt mellan klippkrönen. Här uppe växlar vädret på minuter: först piskande nattstorm, sedan tung, frostig dimma som lägger vit rim över både skägg och kappkant.\n\nBortom stenporten öppnar sig den kalla, skuggiga **Rimfrostens dal** innan du når nattlägrets klippöverhäng och den sista iskammen upp mot Malgurd.",
       "val": [
         {
-          "text": "Vika in under det svarta klippöverhänget för att slå upp tältplats och vila inför den sista branten",
-          "goto": 8
+          "text": "Stig igenom stenporten och fortsätt in i Rimfrostens dal",
+          "goto": 261
         }
       ],
       "musik": "assets/musik/Skarnhelm.mp3"
@@ -597,6 +597,13 @@
             "ej_besokt": 166
           },
           "goto": 166
+        },
+        {
+          "text": "Smyg dig mot Klan Jarnkhals hårdbevakade övre hall för att avslöja Gondryn Jarnkhals spel och söka hans järnsigill",
+          "krav": {
+            "ej_besokt": 283
+          },
+          "goto": 283
         },
         {
           "text": "Lämna klanhallarna och stig ned mot de ljusdöda djuporterna där Grudvar och vägen mot Cavrallon väntar",
@@ -1548,7 +1555,7 @@
       "val": [
         {
           "text": "Buga djupt för bergets väsen och stig in i den öppnade passagen mot Jarnkhals tunnel",
-          "goto": 62
+          "goto": 306
         }
       ],
       "musik": "assets/musik/Skarnhelm.mp3"
@@ -1566,7 +1573,7 @@
       "val": [
         {
           "text": "Res dig med kalla, stenhårda händer och stig in i sprickan mot väster",
-          "goto": 62
+          "goto": 306
         }
       ],
       "musik": "assets/musik/Skarnhelm.mp3"
@@ -1674,6 +1681,14 @@
       "kartpunkt": "cavrallon",
       "text": "Här löper **Skarntals bäst bevarade hemlighet**: en spikrak, nyligen sprängd tunnel försedd med dubbla järnskenor, oljade tjärfacklor och staplade kistor med obeskattat himmelsjärn — driven i smyg av klansöverhuvudet **Gondryn Jarnkhal** rakt in under Cavrallons västra bergsmassiv.\n\nFemtiotalet steg västerut spärras spåret av en tung bom och tre vakter i röda hammarband kring en lastad **malmvagn** på det sluttande järnspåret. Bakom dem hörs svagt brus — tunneln lutar brant västerut ned mot de stora sjögrottorna!",
       "val": [
+        {
+          "text": "Håll upp Gondryn Jarnkhals eget järnsigill i fackelskenet och beordra vakterna att dra undan bommen utan frågor",
+          "notis": "Kräver Gondryns järnsigill · Vakterna lyder blint utan strid",
+          "krav": {
+            "foremal": "Gondryns järnsigill"
+          },
+          "goto": 63
+        },
         {
           "text": "Kliv lugnt fram och säg lösenordet 'Bly och bälg' för att få fri väg förbi vaktbommen",
           "notis": "Öppnat av Jarnkhals lösenord · Säker passage utan strid",
@@ -2107,6 +2122,13 @@
           "goto": 245
         },
         {
+          "text": "Klättra upp till Handelsgillets svävande vaktgalleri och Vågklockan i valvtaket för att hindra att hamnkedjan fälls",
+          "krav": {
+            "ej_besokt": 328
+          },
+          "goto": 328
+        },
+        {
           "text": "Gå direkt ned mot den yttersta Kavelkajen där smuggelkatamaranen Vindskär ligger med hissade segel",
           "goto": 86
         }
@@ -2333,6 +2355,22 @@
           "notis": "Tröskelval · Öppnat av Gudabundenhet 3+ · Rakt ombord på Vindskär utan strid",
           "krav": {
             "min_gudabundenhet": 3
+          },
+          "goto": 87
+        },
+        {
+          "text": "Rusa rakt ombord på Vindskär medan kapten Darians hillebardknektar driver undan Jarnkhals lönnmördare från piren",
+          "notis": "Öppnat av Merkavins vakt · Fri väg rakt ombord på katamaranen",
+          "krav": {
+            "kronikemarke": "MERKAVINS_VAKT"
+          },
+          "goto": 87
+        },
+        {
+          "text": "Utnyttja förvirringen när Jarnkhals män inser att Kavelportens kedja är låst öppen, och spring rakt över landgången",
+          "notis": "Öppnat av Kavelportens kedja · Fri passage rakt ombord",
+          "krav": {
+            "kronikemarke": "KAVELPORTENS_KEDJA"
           },
           "goto": 87
         },
@@ -2706,7 +2744,7 @@
       "plats": "Skarntal · Utanför malmforornas vaktstuga",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Fjällplundrarnas anförare — en ärrad, rödskäggig bergstjuv i björnskinnsväst — vänder sig blixtsnabbt om med ett rått vrål och rusar emot dig genom den knädjupa snön! Hans två kumpaner ryggar ett steg för att se vem som håller marken när stålet möts.",
+      "text": "Utan ett enda försonande ord kastar sig bergsplundrarnas ledare fram genom drivsnön med en bred, rostfläckad skogsyxa lyft över axeln! Snön sprutar om hans klackar medan hans två kumpaner skriker upphetsat bakom den fastkörda malmforan. Här uppe i det vindsusande högpasset råder bara stålets lag — du måste bryta ledarens anfall snabbt innan resten av bandet hinner sluta ringen kring vagnen!",
       "val": [
         {
           "text": "Möt fjällplundrarnas anförare vid den fastkörda malmforan",
@@ -2775,7 +2813,7 @@
       "plats": "Skarntal · Malmforornas vaktstuga",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Inne i den tjärdoftande vaktstugan sprakar en hög eld av torr fjällbjörk. Den heta kryddglöggen driver snabbt ut frosten ur fingrarna. Ute vid vagnen visar Haldor det spruckna järnbeslaget kring bakre hjulnavet — det kräver stadig hand med slägga och järnkil i kylan, men lyckas du kommer hela foran in till Malgurd före kvällen.",
+      "text": "Medan blåsten sliter i kappkanterna och drivan lägger ny vit rim över forans järnbeslag kryper du in under det kalla, smutsiga ekunderredet. Den grova hjulaxeln har hoppat ur sin klyka och ligger tungt fastkilad mot en isig granitklack; bara om bärkilens sprint drivs tillbaka med exakt slagkraft kan den tunga malmvagnen lyftas fri innan nattkylan fryser axeln fast för gott.",
       "effekter": {
         "modifiera": {
           "KP": 2
@@ -2836,7 +2874,7 @@
       "plats": "Skarntal · Malmforornas vaktstuga",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Frosten har gjort järnkilen skör; den går av mitt på med ett vasst snärt och slår en skärva över dina knogar innan du och Haldor slutligen surrar hjulet med tjockt hamparep i stället. ”Det håller in till porten i alla fall — tack ändå, främling!” säger pojken tacksamt och delar en bit hårt bröd med dig innan ni skiljs.",
+      "text": "I den bitande bergsfrosten är järnsprinten skör som gammalt glas. Just när du slår till med hammaren brister kilens yttersta öra med ett skarpt, klagande knäpp och skickar vassa järnflisor över din knoge! Haldor svär tyst mellan tänderna men nickar ändå uppskattande när ni tillsammans drar fram reservstocken ur vagnskistan och bänder hjulet fritt på rå armstyrka — långsammare och med värkande rygg, men foran rullar åtminstone igen.",
       "effekter": {
         "modifiera": {
           "KP": -1,
@@ -2857,7 +2895,7 @@
       "plats": "Skarntal · Malmforornas vaktstuga",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Medan Haldor lindar axeln med tjärat rep berättar han viskande vad kuskarna talar om i Malgurd: klansöverhuvudet **Gondryn Jarnkhal** har nyss köpt upp halva stadens skuldebrev i Jarndreals skuldbörs och satt egna vakter vid porten för att beslagta alla brev och rullar som kommer norrut från Nedrynn. ”Håll din tub dold, främling — och akta dig för de röda hammarbanden.”",
+      "text": "Du tackar nej till arbetet under den iskalla vagnen men dröjer kvar tio minuter vid vaktstugans glödande kamin, där unge Haldor och forans körsven delar med sig av nyheter ur högpasset. \"Gondryn Jarnkhal har dubblat sina vakter vid porten sedan i går kväll,\" viskar körsvennen och värmer sina röda knogar över elden. \"Han har bråttom med något nere i västra djupet — sägs att inte ens Furste Skarnile får se fraktsedlarna längre.\"",
       "effekter": {
         "ge_ledtrad": {
           "id": "haldors_varning_jarnkhal",
@@ -2880,7 +2918,7 @@
       "plats": "Skarntal · Övre malmvägen under Malgurd",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Stärkt av elden och samtalet i vaktstugan stiger du snabbt uppför de sista, vindpinade hårnålskurvorna. Högt ovanför dig syns nu röken från Malgurds väldiga skorstensschakt driva som mörka band mot den blåvita bergshimlen.",
+      "text": "Malmforans tunga järnhjul bryter nu en rak, bred och stadig fåra genom drivsnön upp längs den övre bergsvägen. Med vinden i ryggen och Haldors uppmuntrande vinkning bakom dig följer du de färska hjulspåren i jämnt tempo tills vägen kröker upp över kammen mot Malgurds norra bergssida.",
       "val": [
         {
           "text": "Stig ut på vindkammen strax före den klippkluvna isbranten",
@@ -2895,7 +2933,7 @@
       "plats": "Skarntal · Utanför malmforornas vaktstuga",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Den skållheta, kryddiga glöggen bränner gott i halsen och väcker nytt liv i dina stela händer. Du nickar kort till farväl mot unge Haldor som vinkar från sin vagn, spänner manteln tätare mot blåsten och klättrar vidare upp mot Malgurds kam.",
+      "text": "Den skållheta, kryddiga glöggen av enbär, honung och starkt kornbrännvin bränner gott i halsen och väcker omedelbart nytt liv i dina stela, frostbitna fingrar. Värmen sprider sig ända ut i axlarna. Du nickar tacksamt till farväl mot unge Haldor som vinkar glatt från kuskbocken, spänner manteln tätare mot bergsblåsten och klättrar med lätta steg vidare upp mot Malgurds kam.",
       "effekter": {
         "modifiera": {
           "KP": 2
@@ -2915,7 +2953,7 @@
       "plats": "Skarntal · Västra slänten under Malgurd",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Du böjer ned huvudet och pulsar ensam genom midjedjupa snödrivor längs sänkans västra kant för att undvika både plundrarna och deras rop. Snön suger tungt kring stövlarna, men du tar dig förbi utan strid och klättrar åter upp på bergsryggen.",
+      "text": "Du böjer ned huvudet mot snöyran och pulsar helt ensam ut genom midjedjupa, tunga snödrivor längs sänkans västra kant för att undvika både bergsplundrarna och deras högljudda strid kring malmforan. Snön suger tungt och kallt kring stövlarna och tvingar fram svett under ylletröjan trots frosten — men ingen ser din skugga i diset, och efter en tung halvtimme når du åter upp på den övre bergsryggen.",
       "val": [
         {
           "text": "Kliv fram till vindkammen strax före isbranten",
@@ -3004,7 +3042,7 @@
       "plats": "Skarntal · Vitpanterns bro på östra kammen",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Du kastar försiktigt en stadig bit torkat kött ut på snön två famnar åt sidan. Vitpanterns huvud vrids genast efter doften; med ljudlösa, flytande steg glider den sexbenta kroppen av bron för att nosa på gåvan, och lämnar hela stigen öppen framför dina stövlar. Du passerar raskt medan besten ännu äter.",
+      "text": "Du knyter lugnt upp ränseln, skär av en rejäl bit saltat, torkat kött och kastar den i en mjuk båge ut på den orörda snön två famnar vid sidan av stigen. Den väldiga **vitpanterns** breda huvud vrids blixtsnabbt efter doften; med ljudlösa, flytande steg glider den mäktiga, sexbenta kroppen av den smala stenbron för att nosa på gåvan i drivan. Hela bergspassagen ligger öppen framför dina stövlar, och du passerar raskt och tyst medan besten ännu sliter i sitt byte.",
       "val": [
         {
           "text": "Fortsätt vidare längs den östra bergskammen mot Malgurd",
@@ -3019,7 +3057,7 @@
       "plats": "Skarntal · Klipphyllan på östra kammen",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Fingrarna biter fast i den kalla, torra graniten. Fot för fot flyttar du dig högt över den frusna bäcken utan att en enda snöflinga rasar ned över den vilande besten nedanför. När du glider ned på stigen igen bakom kröken står vitpantern ännu stilla och spanar ut över den tomma dalen.",
+      "text": "Dina stela fingrar biter fast i smala, torra sprickor i den lodräta, svarta graniten högt ovanför den frusna bäcken. Fot för fot, med bröstet tätt pressat mot klippväggen och blicken fäst rakt fram, flyttar du dig över stupet utan att en enda snöflinga eller lös sten rasar ned över det vilande rovdjuret nedanför. När du slutligen glider ljudlöst ned på getstigen bakom kröken står den sexbenta vitpantern ännu stilla på bron och spanar ut över den tomma dalen.",
       "val": [
         {
           "text": "Fortsätt raskt längs den smala bergskammen mot Malgurd",
@@ -3034,7 +3072,7 @@
       "plats": "Skarntal · Vitpanterns bro på östra kammen",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Vitpantern känner skakningen i stenen, skjuter rygg i ett tyst, rasande väsande och kastar sig rakt fram över bron med blixtrande klor! Den sexbenta kroppen har skrämmande räckvidd i den trånga bergspassagen.",
+      "text": "Den sexbenta **vitpantern** känner minsta darrning i klippan under dina stövlar! Med ett lågt, strupigt väsande skjuter den väldiga snövita ryggen båge, och i nästa hjärtslag kastar den sig rakt fram över den smala stenbron med sex blixtrande klotassar utspärrade! Dess smidiga kropp har skrämmande räckvidd i den trånga bergsklyftan — du hinner knappt dra vapnet innan första slaget faller!",
       "val": [
         {
           "text": "Värj dig mot den förirrade vitpantern på den smala bergsbron",
@@ -3060,7 +3098,7 @@
       "plats": "Skarntal · Östra bergskammen",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Sargad och fräsande kastar sig vitpantern med ett omöjligt språng rakt uppför den lodräta klippväggen och försvinner bland de övre snödrivorna. I snön vid bäckkanten ligger en liten, sprucken läderväska från en fallen Eryndral-budbärare med två silvermynt och en halv kaka sött klosterbröd som du tar med dig.",
+      "text": "Sargad, flämtande och med mörkt blod fläckande sin tjocka vita päls kastar sig vitpantern med ett omöjligt språng rakt uppför den lodräta, snötäckta klippväggen och försvinner ur sikte bland de övre skifferblocken. När tystnaden åter sänker sig över bäcken upptäcker du en liten, sprucken läderväska halvt nedtrampad i snön vid brofästet — kvar efter en fallen budbärare från Eryndral — med två blanka **silvermynt** och en halv kaka sött, energirikt **klosterbröd** som du tacksamt tar med dig.",
       "effekter": {
         "modifiera": {
           "silver": 2,
@@ -3081,7 +3119,7 @@
       "plats": "Skarntal · Östra bergskammen",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Du kastar dig handlöst förbi den svängande framtassen, rullar tjugo fot ned i en mjuk, djup snödriva på andra sidan kröken och drar dig raskt utom synhåll medan vitpantern nöjer sig med att återta sin bro. Skrapad och andfådd klättrar du upp på kamstigen igen.",
+      "text": "Du kastar dig handlöst förbi den svepande framtassen, tappar fotfästet på brokanten och rullar tjugo fot ned i en djup, dämpande snödriva på andra sidan kröken! Snön tränger in innanför kragen och svider som is mot huden, men du kravlar dig genast upp och smyger utom synhåll medan vitpantern nöjer sig med att morrande återta sin bro. Skrapad och andfådd klättrar du tillbaka upp på kamstigen.",
       "val": [
         {
           "text": "Skynda vidare längs kammen mot Malgurds port",
@@ -3096,7 +3134,7 @@
       "plats": "Skarntal · Norra änden av östra kammen",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Östra getstigen vrider sig slutligen västerut över ett smalt stenkrön — och plötsligt ser du rakt in i Trimfjälls västra vägg, där sju mörka rökpelare stiger ur bergets inre ventiler och ett svagt, rött återsken från Malgurds smältugnar färgar snömolnen underifrån. En smal stengömma vid stigens ände bär märket efter gamla gruvmätare; du kontrollerar om något lämnats kvar.",
+      "text": "Den smala östra getstigen vrider sig äntligen västerut över ett vindpinat, snöblåst stenkrön — och plötsligt öppnar sig hela den hisnande utsikten rakt in mot **Trimfjälls västra vägg**! Ur bergets höga, mörka klippsprickor stiger sju mäktiga rökpelare mot den blygrå skyn, och ett svagt, rödorange återsken från Malgurds djupa smältugnar färgar de låga snömolnen underifrån som en falnande solnedgång. Alldeles vid stigens krön syns en gammal stengömma märkt med gruvmätarnas trekantiga märke — du stannar ett ögonblick för att se om något lämnats kvar.",
       "val": [
         {
           "text": "Känn under stenrösets häll innan du kliver ut på vindkammen",
@@ -3133,7 +3171,7 @@
       "plats": "Skarntal · Norra änden av östra kammen",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Under den lösa granithällen ligger en väl tätad liten tennask som trottsat tio vintrar! Inuti finner du två blanka silvermynt samt en liten glasflaska klar, kryddig bergsvört som omedelbart driver ut morgonkylan ur axlar och knän.",
+      "text": "Under den löst lagda granithällen ligger en tätt förseglad liten **tennask** som trotsat tio hårda fjällvintrar utan en droppe fukt! När du bänder upp locket blänker två tunga **silvermynt** bredvid en liten, kall glasflaska med klar, kryddig **bergsvört**. Drycken rinner varm som sommarsol genom strupen och driver omedelbart bort den värsta morgonkylan ur axlar och knän.",
       "effekter": {
         "modifiera": {
           "silver": 2,
@@ -3154,7 +3192,7 @@
       "plats": "Skarntal · Vindkammen nedanför Malgurd",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Malmvägen och den östra getstigen förenas på en smal, vindpiskad bergskam bara trehundra alnar nedanför **Malgurds väldiga klippport**. Men framför dig har gårdagens skälvningar kluvit den gamla stentrappan i en fem alnar bred, spegelblank **isbrant** där en frusen bäck glänser rakt över avgrunden.",
+      "text": "Den breda malmvägen och den smala östra getstigen löper slutligen samman på en skarp, vindpiskad bergskam bara trehundra alnar nedanför **Malgurds väldiga klippport**. Luften bär redan en svag, ljuvlig doft av stenkol och smält järn från fästningen — men precis framför dig har gårdagens skälvningar kluvit den gamla stentrappan och täckt hela passagen med en fem alnar bred, spegelblank **isbrant** där en frusen bergsbäck glänser rakt över avgrunden.",
       "val": [
         {
           "text": "Ta dig an den glashala isbranten fram till Malgurds yttre port",
@@ -3251,7 +3289,7 @@
       "plats": "Skarntal · Gundskars cisternhall",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Du kastar hela din tyngd mot det grova järnhjulet. Kättingen sträcks med ett sjungande gnissel tills den tunga skivan av svart järn glider ned i sitt spår och stryper vattenmassorna! Svala klättrar darrande men helskinnad i land och trycker tacksamt tre silvermynt samt en liten burk **Verau-kåda** i din hand.",
+      "text": "Du kastar hela din kroppstyngd mot det kalla, isbelagda gjutjärnshjulet. Kättingen sträcks med ett högt, sjungande gnissel som får valvet att skälva, och tum för tum glider den tunga dammluckan av svart järn ned i sitt stenspår tills det vrålande smältvattnet stryps till en stilla rännil!\n\nDen unga vaktkvinnan **Svala** klättrar darrande men oskadd upp på den torra stenavsatsen, griper din hand med båda sina och trycker tacksamt tre **silvermynt** samt en liten burk läkande **Verau-kåda** i din handflata.",
       "effekter": {
         "modifiera": {
           "silver": 3
@@ -3277,7 +3315,7 @@
       "plats": "Skarntal · Gundskars cisternhall",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Svallisen under din fot brister och slungar dig rakt ned i det benisande glaciärvattnet! Kylan kramar luften ur bröstet innan du får tag i en hängande järnlänk och drar dig upp igen medan vaktmän ur Klan Gundskar äntligen hinner fram med långa båtshakar för att fiska upp både dig och Svala.",
+      "text": "Den tunna svallisen under din högra stövel brister med ett skarpt knak och slungar dig huvudstupa ned i det benisande, svarta glaciärvattnet! Kylan kramar all luft ur dina lungor som en järnklämma; händerna domnar inom tre sekunder innan du lyckas haka fingrarna runt en hängande järnlänk vid cisternkanten. Genomblöt och skakande drar du dig upp just som tre vaktmän ur Klan Gundskar hinner fram med långa båtshakar för att fiska upp både dig och Svala ur det iskalla djupet.",
       "effekter": {
         "modifiera": {
           "KP": -2
@@ -3301,7 +3339,7 @@
       "plats": "Skarntal · Gundskars cisternhall",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Vaktmännen bjuder dig på en kopp rykande, saltad buljong som tar udden av den värsta kölden. När vattnet slutligen drar sig tillbaka syns en smal, gnistrande **glaciärspricka** längst in i norra väggen där isblått ljus sipprar ned utifrån Trimfjälls höga isfält.",
+      "text": "Gundskars vaktmän drar dig genast bort till cisternportens glödande kolgryta och räcker fram en ångande bleckmugg med het, hårt saltad benbuljong som sakta tinar bort den värsta blåfrusna kylan ur fingrar och bröst. När vattennivån äntligen sjunker undan i bassängen blottas en smal, egendomligt gnistrande **glaciärspricka** längst in i den norra klippväggen, där kallt isblått dagsljus sipprar ned ända utifrån Trimfjälls övre isfält.",
       "effekter": {
         "modifiera": {
           "KP": 1
@@ -3325,7 +3363,7 @@
       "plats": "Skarntal · Norra väggen i Gundskars isvalv",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Längst inne bakom cisternen har den sextonde sättningen blottat en manshög spricka i ren, årtusendegammal blåis. Djupt inne i den klara isväggen sitter något märkligt infruset: ett **urgammalt bronsrör** från Isvaldrim samt en halv krossad spjutspets av mörkt himmelsjärn — och alldeles intill kanten darrar istapparna oroande högt över ditt huvud.",
+      "text": "Längst inne bakom den stora cisternen har den sextonde sättningen kluvit graniten och blottat en manshög spricka i ren, årtusendegammal blåis. Djupt inne i den glasklara isväggen sitter något märkligt infruset: ett **urgammalt bronsrör** märkt med norrfolkets sigill från **Isvaldrim**, bredvid en bruten spjutspets av mörkt himmelsjärn och en mörk liten flaska. Men rakt över ditt huvud hänger armsgrova istappar som darrar oroande vid varje litet ljud i valvet!",
       "val": [
         {
           "text": "Knacka försiktigt loss bronsröret ur blåisen med varsamma, rytmiska slag",
@@ -3368,7 +3406,7 @@
       "plats": "Skarntal · Gundskars isvalv",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "En armsgrov istapp brister med ett skarpt pistolskott tio fot upp och krossas rakt över din skuldra i ett regn av vassa skärvor! Med ömmande axel drar du dig snabbt tillbaka innan mer is ger vika.",
+      "text": "En armsgrov, spetsig istapp brister med ett ljud som ett piskslag tio fot ovanför ditt huvud och krossas rakt över din skuldra i ett exploderande regn av sylvassa isskärvor! Du svär dovt när smärtan skär genom axeln och kastar dig hastigt bakåt ur sprickan innan ännu större isblock lossnar ur det darrande taket.",
       "effekter": {
         "modifiera": {
           "KP": -2
@@ -3388,7 +3426,7 @@
       "plats": "Skarntal · Gundskars isvalv",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Bronsröret glider ur isen helt oskadat. Inuti rullar du ut en tunn mässingsfolie från **Isvaldrims Rimråd** med vinklar mellan norra glaciären och Trimfjäll — en direkt bekräftelse på att sättningarna började längst uppe i isen redan i fjol. Du ristar in noteringen i kanten av din karta med ny klarhet i blicken.",
+      "text": "Med försiktiga, jämna rörelser lossar du det kalla bronsröret helt oskadat ur blåisen. När du skruvar av det tätt slutande locket rullar en tunn, oförstörbar mässingsfolie från **Isvaldrims Rimråd** ut i din hand, tätt graverad med vinklar mellan polarisen och Trimfjäll — en direkt bekräftelse på att sättningarna började längst uppe i norr redan förra vintern. Du ristar varsamt in bäringen i marginalen på din egen karta med ny klarhet i blicken.",
       "effekter": {
         "modifiera": {
           "nasta_slag_bonus": 2
@@ -3414,7 +3452,7 @@
       "plats": "Skarntal · Gundskars isvalv",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Med kirurgisk precision lossar du både bronsröret och en tjock, vaxförseglad glasflaska ren, iskyld **vyrk** samt två gamla silvermynt som legat infrusna sedan en bortglömd expedition från norr. Ett sällsynt fynd inför djuporternas prövningar!",
+      "text": "Med kirurgisk precision och kalla, stadiga fingrar mejslar du fram både bronsröret, två gamla, nötta **silvermynt** och en tjock, vaxförseglad glasflaska fylld med ren, iskyld **vyrk** som legat orörd sedan en bortglömd expedition från norr förlorade sig i glaciären. Ett sällsynt och ovärderligt fynd inför mörkret som väntar i Malgurds djuporter!",
       "effekter": {
         "modifiera": {
           "vyrk": 1,
@@ -3435,7 +3473,7 @@
       "plats": "Skarntal · Utanför Gundskars isvalv",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "När du kliver ut genom den tunga ekporten från isvalvet möts du åter av klanhallarnas heta, rökiga tryck och klangen av hundra hammare. Kontrasten mellan glaciäris och glödande smältugnar påminner dig om varför Skarntal överlevt i trettio sekel.",
+      "text": "När du skjuter upp den frostklädda ekporten och kliver ut ur Klan Gundskars kalla isvalv slår klanhallarnas heta, rökiga tryck och klangen av hundra släggor genast emot dig som en varm våg. Den tvära kontrasten mellan tusenårig blåis och vitglödande smältugnar påminner dig om varför Skarntal överlevt i trettio sekel under bergets tyngd.",
       "val": [
         {
           "text": "Återvänd till Stora Korsvalvet",
@@ -3450,7 +3488,7 @@
       "plats": "Skarntal · Utanför Gundskars isvalv",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Du stänger den frostklädda porten bakom dig och låter värmen från Korsvalvets fyrfat tina bort kylan ur kappan medan du planerar nästa steg i Malgurd.",
+      "text": "Du drar igen den tunga, rimfrostklädda ekporten bakom dig och stannar ett ögonblick vid de närmaste fyrfaten för att låta värmen tina bort kylan ur kappan medan du lägger upp ditt nästa steg i Malgurds klanhallar.",
       "val": [
         {
           "text": "Återvänd till Stora Korsvalvet",
@@ -3542,7 +3580,7 @@
       "plats": "Skarntal · Jarndreals skuldbörs",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "I skuggan bakom silverhyllorna kastar klanhandlare och gruvförmän sexsidiga blytärningar om både silver och hemligheter. Du lägger dina två mynt på det nötta ekbordet, rullar tärningarna i din ärrade handflata och låter Slumptabellen avgöra kvällens hand.",
+      "text": "I den dunkla skuggan bakom Jarndreals blänkande silverhyllor sitter härdade klanhandlare, växlare och gruvförmän böjda över ett ärrat ekbord där tunga, sexsidiga blytärningar rullar om både silver och hemliga skuldsedlar. Du lägger två blanka mynt på bordet, skakar tärningarna i din ärrade handflata och låter Slumptabellen avgöra kvällens kast.",
       "val": [
         {
           "text": "Kasta tärningarna över ekbordet — låt Slumptabellen avgöra insatsen",
@@ -3581,7 +3619,7 @@
       "plats": "Skarntal · Jarndreals skuldbörs",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Två sexor slår mot eken med ett tungt, rent klack! Förmännen skrattar hest och skjuter fyra goda silvermynt tvärs över bordet till dig. Du skrapar lugnt åt dig vinsten innan någon hinner bjuda in till en ny omgång och reser dig med tjockare börs.",
+      "text": "Två tunga sexor slår mot det nötta ekbordet med ett skarpt, rent klack! Förmännen runt bordet skrattar hest och motvilligt beundrande och skjuter fyra goda **silvermynt** tvärs över bordsskivan till dig. Du skrapar lugnt ned vinsten i din börs innan någon hinner bjuda in till en farligare revansch och reser dig med märkbart tyngre pung.",
       "effekter": {
         "modifiera": {
           "silver": 4
@@ -3601,7 +3639,7 @@
       "plats": "Skarntal · Jarndreals skuldbörs",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Med blixtsnabbt handlag — eller ren tur vid tärningsbordet — hamnar **Jarnkhals violetta fraktbrev** i din innerficka tillsammans med fem blanka silvermynt! När du ögnar igenom det fina, klyftvävarsilkes-vävda bladet ser du att det är utfärdat i Cavrallons eget bankgille och ger bäraren rätt att passera Jarnkhals tunnelvakter och tala fritt i Cavrennis.",
+      "text": "Med blixtsnabbt handlag — eller ren tur vid det mörka tärningsbordet — hamnar **Jarnkhals violetta fraktbrev** i din innerficka tillsammans med fem blanka **silvermynt**! När du snabbt ögnar igenom det fina, klyftvävarsilkes-vävda bladet i lyktskenet ser du att det bär Cavrallons eget bankgilles sigill och ger bäraren rätt att passera Jarnkhals västra tunnelvakter och tala fritt i Cavrennis grotthamn.",
       "effekter": {
         "ge_foremal": "Jarnkhals fraktbrev",
         "modifiera": {
@@ -3629,7 +3667,7 @@
       "plats": "Skarntal · Jarndreals skuldbörs",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "”Tjuv!” väser Vekkar kallt och slår sin silverklocka i disken. I samma ögonblick kliver den grovbyggde indrivaren framför dörren med sin tunga, blyfyllda läderklubba höjd och spärrar flyktvägen!",
+      "text": "\"Tjuv!\" väser bankiren Vekkar kallt utan att höja rösten mer än nödvändigt, och slår sin tunga silverklocka i disken. I samma ögonblick kliver den grovbyggde indrivaren fram framför ekdörren med sin tunga, blyfyllda läderklubba höjd och spärrar hela vägen ut ur skuldbörsen!",
       "val": [
         {
           "text": "Slå dig förbi Skuldbörsens indrivare ut ur salen",
@@ -3655,7 +3693,7 @@
       "plats": "Skarntal · Utanför Jarndreals skuldbörs",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Du fäller indrivaren med ett skarpt slag över handleden, rycker med dig det violetta **fraktbrevet** från hörnet av disken medan Vekkar kastar sig bakom kassakistan och försvinner snabbt ut i Korsvalvets rökiga folkvimmel!",
+      "text": "Med en snabb parering fäller du indrivaren över en pall med ett skarpt slag över handleden så att blyklubban rullar bort över stengolvet! Medan bankiren Vekkar kastar sig i skydd bakom sin tunga kassakista rycker du med dig **Jarnkhals violetta fraktbrev** från hörnet av disken och försvinner snabbt ut i Stora Korsvalvets rökiga folkvimmel.",
       "effekter": {
         "ge_foremal": "Jarnkhals fraktbrev",
         "kronikemarke": "JARNKHAL_FRAKTBREV"
@@ -3674,7 +3712,7 @@
       "plats": "Skarntal · Jarndreals skuldbörs",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Två ettor stirrar hånfullt upp från ekbordet. Bankiren ler tunt och drar till sig dina silvermynt med van hand. Du reser dig utan ett ord innan du förlorar mer — det finns bättre sätt att ta sig genom Malgurd än på tur.",
+      "text": "Två kalla ettor stirrar hånfullt upp mot dig från det ärrade ekbordet. Bankiren ler ett tunt, glädjelöst leende och drar lugnt till sig dina två silvermynt med van hand. Du reser dig utan ett ord mer innan spellyckan kostar dig resten av börsen — det finns tryggare vägar genom Malgurd än blytärningar.",
       "val": [
         {
           "text": "Lämna skuldbörsen och återvänd till Stora Korsvalvet",
@@ -3689,7 +3727,7 @@
       "plats": "Skarntal · Utanför Jarndreals skuldbörs",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Du duckar under blyklubban, välter en tung silverställning i vägen för indrivaren och kastar dig ut genom den smala tjänstedörren tillbaka ut i klanhallarnas myller.",
+      "text": "Du duckar blixtsnabbt under indrivarens vinande blyklubba, välter en hög, klirrande ställning av silverfiligran rakt i vägen för hans tunga stövlar och kastar dig ut genom den smala tjänstedörren innan larmet hinner stänga korridoren. Ute i klanhallarnas rökiga myller tappar förföljarna genast bort din skugga.",
       "val": [
         {
           "text": "Gå tillbaka till Stora Korsvalvet",
@@ -3704,7 +3742,7 @@
       "plats": "Skarntal · Jarndreals sal",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "När du passerar ut förbi filigransmedernas bänkar ser du hur även de lugnaste guldsmederna blickar oroligt upp mot takvalvet vid varje dovt muller från ugnarna — hela Malgurd väntar på att nästa stora skälvning skall bryta ut.",
+      "text": "När du passerar ut förbi filigransmedernas upplysta bänkar ser du hur även de lugnaste och mest erfarna guldsmederna stannar mitt i arbetet och blickar oroligt upp mot takvalvet vid varje dovt muller från smältugnarna — hela Malgurd känner i benmärgen att ännu fler sättningar väntar bakom horisonten.",
       "val": [
         {
           "text": "Återvänd till Stora Korsvalvet",
@@ -3719,7 +3757,7 @@
       "plats": "Skarntal · Utanför Jarndreals sal",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Du stoppar undan ditt byte djupt innanför manteln och ser dig om i Korsvalvet. Jarnkhals patruller rör sig nu allt tätare vid de övre trapporna — snart återstår bara vägen rakt ned i djuporterna.",
+      "text": "Du gömmer undan ditt byte djupt innanför manteln och ser dig försiktigt omkring när du kliver ut i Stora Korsvalvet. Gondryn Jarnkhals rödbandade patruller rör sig nu allt tätare längs de övre granitrapporna — snart återstår bara den gamla vägen rakt ned i Malgurds ljusdöda djuporter.",
       "val": [
         {
           "text": "Återvänd till Stora Korsvalvet",
@@ -3814,7 +3852,7 @@
       "plats": "Skarntal · Ingången till Gamla Basaltgalleriet",
       "tid": "Den nionde kvällen i andra höstmånaden · Kväll",
       "kartpunkt": "skarntal",
-      "text": "Du skjuter ifrån med båda benen i samma ögonblick som det svarta stenvalvet glider förbi. Du landar i en smidig rullning på den dammiga, torra granithällen två steg in i **Gamla Basaltgalleriet** — sekunden senare ekar det mäktiga braket när den tomma hisskorgen krossas hundra alnar längre ned i schaktet!",
+      "text": "Du skjuter ifrån hisskorgens skakande kant med all kraft i benen i exakt samma ögonblick som det svarta stenvalvet glider förbi framför dina ögon! Med en smidig, dammvirvlande rullning landar du oskadd två steg in på den torra granithällen i **Gamla Basaltgalleriet** — bara en sekund senare stiger det öronbedövande braket ur djupet när den tomma träkorgen krossas mot schaktbottnen hundra alnar nedanför!",
       "val": [
         {
           "text": "Res dig upp och gå djupare in mot det svaga, varma skenet i Gamla Basaltgalleriet",
@@ -3829,7 +3867,7 @@
       "plats": "Skarntal · Nedre botten av djuphisschaktet",
       "tid": "Den nionde kvällen i andra höstmånaden · Kväll",
       "kartpunkt": "skarntal",
-      "text": "Träkorgen smäller i de nedre stoppbjälkarna med ett bedövande brak och splittras i flisor runt dina axlar! Du slår huvudet mot järnramen och får smärtsamma blåmärken över rygg och knän innan du kryper hostande ut ur raset. Lädertuben har hållit — och ett svagt, rödaktigt sken lyser från en sidogång tjugo steg bort.",
+      "text": "Träkorgen slår i de nedre stoppbjälkarna med ett bedövande brak som får hela schaktet att regna sot och träflisor omkring dina axlar! Du slår huvudet hårt mot den kalla järnramen och får djupa, smärtsamma blåmärken över rygg och knän innan du hostande kryper ut ur spillrorna. Mirakulöst nog har lädertuben hållit — och tjugo steg bort i mörkret skymtar ett svagt, rödaktigt sken ur en gammal sidogång.",
       "effekter": {
         "modifiera": {
           "KP": -3
@@ -3849,7 +3887,7 @@
       "plats": "Skarntal · Tredje avsatsen i djuphisschaktet",
       "tid": "Den nionde kvällen i andra höstmånaden · Kväll",
       "kartpunkt": "skarntal",
-      "text": "Säkerhetshakarna bromsar in korgen mjukt precis framför en urholkad, glömd nisch i schaktväggen där gamla gruvbyggare lämnat en olåst mässingsask med tre blanka silvermynt och en hel dags torkat kött! Du packar ned fynden och kliver stadigt in i Gamla Basaltgalleriet.",
+      "text": "Säkerhetshakarna hugger tag i styrskenan med ett gnistregn och bromsar in hisskorgen mjukt precis framför en urholkad, bortglömd verktygsnisch i schaktväggen! Därinne har gamla gruvbyggare lämnat en olåst mässingsask med tre blanka **silvermynt** och en väl förseglad ranson **torkat bergskött (1 proviant)**. Du packar tacksamt ned fynden i ränseln och kliver stadigt ut i **Gamla Basaltgalleriet**.",
       "effekter": {
         "modifiera": {
           "silver": 3,
@@ -3942,7 +3980,7 @@
       "plats": "Skarntal · Kormaks varma källa",
       "tid": "Den nionde natten i andra höstmånaden · Sen kväll",
       "kartpunkt": "skarntal",
-      "text": "Du nynnar efter den gamle mannen tills klangen inte längre sitter i strupen utan djupt nere i bröstbenet — tre fallande toner som får vattnet i den varma källan att rita fina, koncentriska ringar i mörkret. Kormak ler stilla och lyfter sin ärrade handflata till farväl. ”Gå nu, bärare av kalvskinnet. Låt stenen bära dig.”",
+      "text": "Du nynnar långsamt efter den blinde mannen tills klangen inte längre sitter i strupen utan djupt nere i bröstbenet — tre rena, fallande toner som får vattnet i den varma källan att rita fina, koncentriska ringar i lyktskenet. Kormak ler stilla i sitt grå skägg och lyfter sin ärrade handflata till ett gammalt djupgångarfarväl.\n\n\"Gå nu, bärare av kalvskinnet,\" viskar han. \"När de ansiktslösa möter dig vid slussen, sjung den sjunde vilostrofen och låt stenen själv tala för dig.\"",
       "val": [
         {
           "text": "Lämna Gamla Basaltgalleriet och fortsätt ned mot tredje kröken och djuporterna",
@@ -3957,7 +3995,7 @@
       "plats": "Skarntal · Kormaks varma källa",
       "tid": "Den nionde natten i andra höstmånaden · Sen kväll",
       "kartpunkt": "skarntal",
-      "text": "Du fäster den kalla, väl förseglade tennflaskan säkert vid bältet och bugar tyst för den blinde mannen vid källan. ”Mina minnen sitter så djupt i berget att glömskan inte når dem längre”, säger Kormak stilla. ”Du behöver drycken bättre än jag.”",
+      "text": "Du fäster den kalla, tätt korkade tennflaskan säkert vid bältet och bugar tyst för den blinde eremiten vid den ångande källan. \"Mina minnen sitter så djupt i bergets märg att glömskan inte når dem längre,\" säger Kormak stilla och lägger händerna åter mot den varma stenen. \"Du behöver den mörka drycken bättre än jag på vägen ned mot Grudvar.\"",
       "val": [
         {
           "text": "Lämna Gamla Basaltgalleriet och fortsätt ned mot tredje kröken",
@@ -4032,7 +4070,7 @@
       "plats": "Skarntal · Nedanför tredje kröken",
       "tid": "Den nionde natten i andra höstmånaden · Natt",
       "kartpunkt": "skarntal",
-      "text": "Du når fram till krökens bortre, stigande slänt där lyktlågan genast flammar upp klar och guldgul igen. Ett kallt, friskt drag från de underjordiska källbäckarna sveper emot ditt ansikte — gasfickan ligger säkert bakom dig.",
+      "text": "Med brännande lungor når du äntligen fram till tredje krökens bortre, stigande slänt där din talglampas låga omedelbart flammar upp klar, hög och guldgul igen. Ett kallt, rent vinddrag från de underjordiska källbäckarna sveper över ditt svettiga ansikte — den tunga, kvävande gasfickan ligger säkert bakom dig.",
       "val": [
         {
           "text": "Fortsätt ned mot korsningen vid den gamla malmslussen",
@@ -4047,7 +4085,7 @@
       "plats": "Skarntal · Nedanför tredje kröken",
       "tid": "Den nionde natten i andra höstmånaden · Natt",
       "kartpunkt": "skarntal",
-      "text": "Lungorna bränner som eld när du faller framstupa ut i den friska, svala luften på krökens norra sida — men i näven håller du den gamla förmansväskan! Inuti ligger tre goda silvermynt, en kaka hårt gruvbröd och en väloljad lapp med djupets gamla slusschema.",
+      "text": "Lungorna bränner som glödande kol när du faller framstupa ut i den friska, iskalla källuften på krökens norra sida — men hårt sluten i din högra näve håller du den gamla **förmansväskan**! När andhämtningen lugnat sig finner du inuti tre goda **silvermynt**, en hård, välsmakande kaka **gruvbröd (1 proviant)** och en väloljad lapp med djupets gamla slusschema.",
       "effekter": {
         "modifiera": {
           "silver": 3,
@@ -4068,7 +4106,7 @@
       "plats": "Skarntal · Nedanför tredje kröken",
       "tid": "Den nionde natten i andra höstmånaden · Natt",
       "kartpunkt": "skarntal",
-      "text": "En våg av den tunga, kvävande gasen når dina lungor precis innan du når upp på den torra slänten! Det svartnar för ögonen och du sjunker hostande och yrselsjuk ned på knä i den rena källuften innan bröstet långsamt återfår sin kraft.",
+      "text": "En tung, kvalmig våg av osynlig gruvgas rullar rakt in i dina lungor precis innan du når upp på den torra, stigande slänten! Det svartnar skarpt för blicken och knäna viker sig; du sjunker hostande och yrselsjuk ned på alla fyra i den friska luften på krökens norra sida och behöver flera tunga minuter innan bröstet återfår sin kraft.",
       "effekter": {
         "modifiera": {
           "KP": -2
@@ -4125,7 +4163,7 @@
       "plats": "Skarntal · Gamla malmslussen",
       "tid": "Den nionde natten i andra höstmånaden · Natt",
       "kartpunkt": "skarntal",
-      "text": "När de tre djupa, fallande tonerna ur Kormaks sjunde vilostrof rullar genom bergsväggarna stelnar krigaren av Timravar och backar långsamt, som dragen baklänges av en gammal skräck för själva bergets röst, in i sidoalkovens svarta mörker. Du vevar ostört upp den rostiga järnslussen och stiger ned mot de ljusdöda schakten.",
+      "text": "När de tre djupa, fallande tonerna ur Kormaks sjunde vilostrof rullar ut längs bergsväggarna stelnar krigaren av **Timravar** mitt i sitt utfall. Som dragen baklänges av en urgammal, bottenlös skräck för bergets egen levande röst backar den namnlöse krigaren sakta steg för steg in i sidoalkovens kolsvarta mörker tills den försvinner helt.\n\nI fullkomlig stillhet vevar du ostört upp den rostiga gjutjärnsslussen och stiger vidare ned mot de ljusdöda schakten.",
       "val": [
         {
           "text": "Kliv igenom slussporten in i de ljusdöda schakten",
@@ -4140,7 +4178,7 @@
       "plats": "Skarntal · Bortom gamla malmslussen",
       "tid": "Den nionde natten i andra höstmånaden · Natt",
       "kartpunkt": "skarntal",
-      "text": "Sprinten släpper med ett skarpt knäpp! Den tunga blymotvikten rusar uppåt i sitt schakt, slussporten glider upp tre alnar och du glider rakt under kanten sekunderna innan du slår ned regeln igen bakom ryggen och lämnar den ansiktslöse krigaren instängd på norra sidan!",
+      "text": "Järnsprinten släpper med ett skarpt, metalliskt knäpp! Den tunga blymotvikten rusar uppåt i sitt stenschakt med ett dovt dån, gjutjärnsporten glider upp tre alnar och du kastar dig rakt under kanten sekunderna innan du slår ned spärregeln på andra sidan! Med en tung smäll stängs slussen bakom din rygg och lämnar den ansiktslöse krigaren hjälplöst instängd på norra sidan.",
       "val": [
         {
           "text": "Fortsätt vidare ned i de ljusdöda schakten",
@@ -4155,7 +4193,7 @@
       "plats": "Skarntal · Gamla malmslussen",
       "tid": "Den nionde natten i andra höstmånaden · Natt",
       "kartpunkt": "skarntal",
-      "text": "Den grå krigaren av **Timravar** vänder sitt blanka, namnlösa ansikte mot din lykta och lyfter sitt tunga, ärgade kortsvärd! I det trånga bergsvalvet ekar varje hugg hårt mot gjutjärnet.",
+      "text": "Den grå krigaren av **Timravar** vänder sitt blanka, namnlösa ansikte mot din flämtande talglampa och lyfter sitt tunga, ärgade kortsvärd utan ett enda ljud! I det trånga, låga bergsvalvet framför den slutna gjutjärnsporten finns ingen plats att vika undan — varje slag ekar kallt mot malm och sten medan du kämpar för vägen ned i djupet.",
       "val": [
         {
           "text": "Besegra Timravars djupväktare vid malmslussen",
@@ -4181,7 +4219,7 @@
       "plats": "Skarntal · Gamla malmslussen",
       "tid": "Den nionde natten i andra höstmånaden · Natt",
       "kartpunkt": "skarntal",
-      "text": "Krigaren sjunker ljudlöst ihop mot slussportens gjutjärn och blir liggande stilla i mörkret. Vid dess bälte hänger en stulen läderpung från en nedrynnisk handelsman innehållande två silvermynt som du tar till dig innan du vevar upp den tunga porten.",
+      "text": "Krigaren av Timravar sjunker ljudlöst ihop mot slussportens svarta gjutjärn och blir liggande helt stilla som en tom, fallen rustning i mörkret. Vid dess bälte hänger en stulen läderpung från en nedrynnisk handelsman med två blanka **silvermynt**, som du tar till dig innan du tar spjärn mot veven och drar upp den tunga porten.",
       "effekter": {
         "modifiera": {
           "silver": 2
@@ -4201,7 +4239,7 @@
       "plats": "Skarntal · Bortom gamla malmslussen",
       "tid": "Den nionde natten i andra höstmånaden · Natt",
       "kartpunkt": "skarntal",
-      "text": "Du kastar dig handlöst förbi det svepande bronssvärdet, ålar dig igenom det smala vattenutloppet bredvid slussporten och drar dig genomblöt och flämtande upp på andra sidan innan krigaren hinner nå dig!",
+      "text": "Du kastar dig handlöst förbi det svepande bronssvärdet, ålar dig rakt igenom det smala, iskalla vattenutloppet bredvid gjutjärnsporten och drar dig genomblöt, skrapad och flämtande upp på andra sidan innan den tyste krigaren hinner nå dig!",
       "val": [
         {
           "text": "Skaka vattnet av kappan och gå vidare in i de ljusdöda schakten",
@@ -4216,7 +4254,7 @@
       "plats": "Skarntal · Nedfarten till djuporterna",
       "tid": "Den nionde natten i andra höstmånaden · Natt",
       "kartpunkt": "skarntal",
-      "text": "Långsamt stillnar pulsen i öronen medan malmslussens tunga järnport försvinner i mörkret bakom dig. Här nere känns inte längre smedjornas vibrationer — bara det tysta, uråldriga urberget.",
+      "text": "Långsamt stillnar den vilda pulsen i dina öron medan den gamla malmslussens tunga järnport försvinner bakom mörkret i ryggen. Här nere känns inte längre ett spår av Malgurds smedjor eller hammarslag — bara det tysta, uråldriga urbergets stilla andetag.",
       "val": [
         {
           "text": "Kliv ut i de ljusdöda schakten under Malgurd",
@@ -4231,7 +4269,7 @@
       "plats": "Skarntal · Gränsen till djuporterna",
       "tid": "Den nionde natten i andra höstmånaden · Natt",
       "kartpunkt": "skarntal",
-      "text": "Bortom gamla malmslussen upphör alla kända gruvmärken och klanband. Framför dig gapar Malgurds djupaste, äldsta gångar — där bara djupgångare, tysta Grudvar och bergets egna slumrande makter hör hemma. Du höjer din lykta, känner kartrullen vila stadigt mot ryggen och tar steget in i mörkret.",
+      "text": "Bortom den gamla malmslussen upphör alla kända gruvmärken, vägvisare och klanband. Framför dig gapar Malgurds djupaste, äldsta orter — de **ljusdöda schakten**, där bara djupgångare, tysta Grudvar och bergets egna slumrande makter hör hemma. Du höjer din lampa, känner Altronds kartrulle vila stadigt mot ryggen och tar steget in i det uråldriga mörkret.",
       "val": [
         {
           "text": "Vandra vidare in i de ljusdöda schakten under Malgurd",
@@ -4705,7 +4743,7 @@
       "plats": "Skarntal · Porten till Klan Malhall",
       "kartpunkt": "skarntal",
       "musik": "assets/musik/Skarnhelm.mp3",
-      "text": "Bruset från Malhalls kylfall tonar sakta bort bakom den tunga järnporten. Du rätar på kartrullens läderfodral över bröstet och träder åter ut under de sju klanernas mäktiga valv i Stora Korsvalvet.",
+      "text": "Bruset från Malhalls iskalla kylfall och det tunga dunket från masugnarna tonar sakta bort bakom de dubbla järnportarna. Du rätar på kartrullens läderfodral över bröstet, borstar askan av kappärmen och träder åter ut under de sju klanernas mäktiga granitvalv i Stora Korsvalvet.",
       "val": [
         {
           "text": "Stig ut i Stora Korsvalvet",
@@ -5447,7 +5485,7 @@
       "plats": "Skarntal → Cavrallon · Svartvattnets sidogång",
       "kartpunkt": "skarntal",
       "musik": "assets/musik/Cavrellon_0.75x_.mp3",
-      "text": "Du kastar en tom oljekanna rakt i sergeantens lykta så att mörkret slår igen kring trappan, och rusar längs det smala dräneringsspåret ned mot slussporten innan vaktlarmet hinner stänga utgången.",
+      "text": "Du kastar en tom oljekanna rakt i rälssergeantens lykta så att mörkret slår igen kring trätrappan i ett kort regn av gnistor. Utan att se dig tillbaka rusar du längs det smala, fuktiga dräneringsspåret ned mot den västra slussporten innan vaktlarmet hinner stänga utgången.",
       "val": [
         {
           "text": "Skynda fram till den västra slussporten",
@@ -5560,7 +5598,7 @@
       "plats": "Skarntal → Cavrallon · Svartvattnets lastkaj",
       "kartpunkt": "skarntal",
       "musik": "assets/musik/Cavrellon_0.75x_.mp3",
-      "text": "Burvakten är tung i stegen av brännvin men svingar sin korta järnstång med rå kraft över de hala kajstenarna. Vatten skvalpar mörkt alldeles vid dina hälar medan du parerar det första slaget!",
+      "text": "Burvakten är tung i stegen av brännvin men svingar sin korta, tjocka järnstång med rå, ursinnig kraft över de glashala kajstenarna. Det svarta kanalvattnet skvalpar kallt och djupt alldeles vid dina hälar medan du kastar upp vapnet och parerar det första tunga slaget!",
       "val": [
         {
           "text": "Kämpa mot den berusade burvakten",
@@ -6142,7 +6180,7 @@
       "plats": "Cavrallon · Nedre glasbrinken",
       "kartpunkt": "cavrallon",
       "musik": "assets/musik/Cavrellon_0.75x_.mp3",
-      "text": "Den ene utkiken får syn på dig och kastar sig fram med dragen kortvärja medan hans kamrat snubblar baklänges på de lösa glasskärvorna. Du måste tysta honom snabbt innan hela kajen får upp spåret!",
+      "text": "Den ene av Jarnkhals utkikar får syn på din mantel i trappkröken och kastar sig fram med dragen, smal kortvärja medan hans kamrat snubblar baklänges i de krossade glasskärvorna. Du måste tysta honom på några få andetag innan hans rop når patrullerna nere på kajen!",
       "val": [
         {
           "text": "Kämpa mot Jarnkhals utkik",
@@ -6307,7 +6345,7 @@
       "plats": "Cavrallon · Skeppsbrottslingarnas eldplats",
       "kartpunkt": "cavrallon",
       "musik": "assets/musik/Cavrellon_0.75x_.mp3",
-      "text": "Britta öppnar sin sjömanskista där saltstänkta verktyg, torkad torsk och knivar ligger prydligt lindade i oljeduk. \"Två silver styck — vi behöver mynt för ny rigg innan vintern slår till på allvar.\"",
+      "text": "Kaj-Britta drar fram sin saltstänkta sjömanskista närmare drivvedselden och lyfter locket. Inuti ligger skarpa skeppsknivar, hampasnören och tjocka buntar av hårdtorkad, saltad torsk prydligt lindade i oljeduk. \"Två blanka silver styck — vi behöver mynt för ny rigg och segelduk innan vinterstormarna låser hela fjorden.\"",
       "val": [
         {
           "text": "Köp en Skeppskniv (+1 skada) för 2 silver",
@@ -6515,7 +6553,7 @@
       "plats": "Cavrallon · Timravars väktarbåt",
       "kartpunkt": "cavrallon",
       "musik": "assets/musik/Cavrellon_0.75x_.mp3",
-      "text": "Vågorna häver däcket under era sulor medan båtväktaren stöter fram sitt treuddade bronsljuster ur dimman. Varje parering skickar gnistor över det svarta, tjärade träet medan fjordvinden sliter i din kappa!",
+      "text": "De mörka fjordvågorna häver bronsbåtens smala däck under era sulor medan den stumme båtväktaren stöter fram sitt treuddade bronsljuster ur grottdimman. Varje hård parering skickar gnistor över det våta, tjärade träet medan den iskalla havsvinden sliter i din mantel och skummet stänker över relingen!",
       "val": [
         {
           "text": "Kämpa mot Timravars båtväktare",
@@ -6625,6 +6663,2060 @@
         {
           "text": "Återvänd till kajerna i Cavrennis",
           "goto": 77
+        }
+      ]
+    },
+    {
+      "id": 261,
+      "titel": "Rimfrostens dal bortom stenporten",
+      "plats": "Skarntal · Trimfjälls södra bergsdal",
+      "tid": "Sent på natten · Snöstorm i passet",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Bortom den naturliga stenporten vidgar sig klyftan till **Rimfrostens dal** — en isig, vindpiskad sänka där vridna fjällgranar klamrar sig fast vid svarta basaltkammar och snön driver vågrätt över fotspåren. Långt upp längs östra bergväggen står en förfallen **vaktkur av staplad skiffer**, halvt begravd under ett överhängande snöfält; från dess sotiga skorsten stiger ingen rök, men en ensam blå-vit stormlykta flämtar svagt bakom en sprucken glimmerplatta.\n\nFramför dig grenar sig den gamla kurirvägen upp mot klippöverhänget och nattlägret. Rakt norrut går **Lavinklyftan**, en smal och brant genväg under det tunga snööverhänget där snömassorna darrar efter nattens skälvningar. Till vänster viker **Isgranarnas stig** ned genom de låga skogskammarna, där spår av tunga vargtassar nyss skurit över drivan mot vaktkurens värme.",
+      "val": [
+        {
+          "text": "Klättra upp mot den gamla skifferkuren där stormlyktan flämtar i snöyran",
+          "notis": "Möte i vaktkuren · Kan ge proviant, vila & ledtråd",
+          "goto": 262
+        },
+        {
+          "text": "Ta genvägen rakt genom Lavinklyftan medan stormen täcker dina spår",
+          "notis": "Snabb men farlig · Klättring, hörsel & bortglömd kurirgömma",
+          "goto": 270
+        },
+        {
+          "text": "Följ Isgranarnas stig genom den täta bergsskogen runt klyftan",
+          "notis": "Vildmarksväg · Risk för fjällvargar, chans till vildmarksfynd",
+          "goto": 276
+        }
+      ]
+    },
+    {
+      "id": 262,
+      "titel": "Den sista vaktkuren i passet",
+      "plats": "Skarntal · Rimfrostens vaktkur",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Du stampar snön av stövlarna och trycker upp den skeva ekdörren. Inne i den trånga skifferkuren råder en oväntad, rökdoftande värme kring en liten torveld. På en låg bänk sitter en senig, äldre bergsherde vid namn **Berd** i tjock fårskinnsfäll, med två långhåriga vallhundar hoprullade vid sina fötter och en sprucken **blå gränslykta** stående på fönsterbrädet.\n\nHundarna morrar först lågt men tystnar på en enda handrörelse från Berd. Han granskar snön på din kappa, din lykta och konturen av lädertuben under din axel. \"Gundir hann inte upp hit i kväll,\" säger han stilla med röst som rasslande grus. \"Så det blev du som bar vidare hans tyngd. Slå dig ned en minut, om inte stormen jagar dig i hälarna.\"",
+      "val": [
+        {
+          "text": "Sitt ned vid Berds torveld, värm händerna och lyssna på hans berättelse om Gränslyktorna i Trimfjäll",
+          "notis": "Jordande vila · +2 KP och −1 Gudabundenhet",
+          "goto": 263
+        },
+        {
+          "text": "Fråga om han har färdkost, ullvantar eller salvor att sälja för silver",
+          "krav": {
+            "silver": 1
+          },
+          "goto": 264
+        },
+        {
+          "text": "Be honom lyssna efter förföljare nere i dalen och visa dig en säker led förbi lavinfaran",
+          "notis": "Övertalnings- & mötesprov (SK) · Bonus från Gruvsång",
+          "strid_slag": {
+            "rubrik": "Vinna bergsherden Berds vägledning",
+            "beskrivning": "Berd har vaktat passet i fyrtio vintrar och känner varje spricka i berget.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "gruvsang",
+            "svarighet": 9,
+            "lyckad_goto": 266,
+            "misslyckad_goto": 267
+          }
+        },
+        {
+          "text": "Tacka för värmen och ge dig genast ut i natten igen mot klippöverhänget",
+          "goto": 281
+        }
+      ]
+    },
+    {
+      "id": 263,
+      "titel": "Torveldens stilla värme",
+      "plats": "Skarntal · Rimfrostens vaktkur",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "KP": 2,
+          "gudabundenhet": -1
+        }
+      },
+      "text": "Berd räcker över en varm tennmugg med kokt getmjölk och en nypa timjan. Medan vallhundarna drar tunga, trygga suckar vid dina stövlar pekar den gamle herden mot sin spruckna lykta i fönstret.\n\n\"Min morfar tände samma lykta den vinter isen slog igen i norr, och jag tänder den när marken börjar gå,\" mumlar han. \"Det finns ingen helighet i det — bara en bonde som minns att man inte stänger dörren i snöstorm.\" Den varma mjölken och hundarnas tunga värme mot dina anklar löser upp frostgreppet kring ditt bröst. När du reser dig känns blodet rent och mänskligt i ådrorna igen.",
+      "val": [
+        {
+          "text": "Fråga om du får handla färdkost av Berd innan du går vidare",
+          "krav": {
+            "silver": 1
+          },
+          "goto": 264
+        },
+        {
+          "text": "Tacka den gamle herden och fortsätt längs hans märkta stig mot klippöverhänget",
+          "goto": 281
+        }
+      ]
+    },
+    {
+      "id": 264,
+      "titel": "Herden Berds förrådskista",
+      "plats": "Skarntal · Rimfrostens vaktkur",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Berd lyfter locket på en enkel furukista vid väggen. Där ligger rökta getostar, lindade ullbindor och en liten järnbeslagen fårsaxslipad jaktkniv. \"Silver är tungt nog att hålla klanknektarna nöjda vid tullbommen,\" säger han. \"Ta vad du orkar bära uppför branten.\"",
+      "val": [
+        {
+          "text": "Köp 2 proviant (rökt getost och tunnbröd) för 2 silver",
+          "krav": {
+            "silver": 2
+          },
+          "effekter_val": {
+            "modifiera": {
+              "silver": -2,
+              "proviant": 2
+            }
+          },
+          "goto": 265
+        },
+        {
+          "text": "Köp en varm Fårskinnsväst (+1 skydd) för 3 silver",
+          "krav": {
+            "silver": 3
+          },
+          "effekter_val": {
+            "modifiera": {
+              "silver": -3
+            },
+            "ge_foremal": "Fårskinnsväst (+1 skydd)"
+          },
+          "goto": 265
+        },
+        {
+          "text": "Stäng kistan och ge dig vidare upp mot klippöverhänget",
+          "goto": 281
+        }
+      ]
+    },
+    {
+      "id": 265,
+      "titel": "Väl rustad för högfjället",
+      "plats": "Skarntal · Rimfrostens vaktkur",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Berd stoppar silvermynten i en liten skinnpung och nickar gillande. \"Passa dig för övre kammen om vinden vänder till ost — där samlas snön som en kniv över klyftan. Håll dig i lä bakom de gamla milstenarna.\"",
+      "val": [
+        {
+          "text": "Handla något mer ur kistan",
+          "krav": {
+            "silver": 2
+          },
+          "goto": 264
+        },
+        {
+          "text": "Ta farväl av Berd och gå vidare mot klippöverhänget",
+          "goto": 281
+        }
+      ]
+    },
+    {
+      "id": 266,
+      "titel": "Herdestigen bakom skifferkuren",
+      "plats": "Skarntal · Rimfrostens övre sluttning",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "ge_ledtrad": {
+          "rubrik": "Jarnkhals patruller i övre passet",
+          "plats": "Rimfrostens vaktkur",
+          "text": "Bergsherden Berd såg män i Gondryn Jarnkhals röda band rida ned från Malgurd i skymningen — de söker efter någon med lädertub och håller övre porten under skärpt bevakning."
+        },
+        "modifiera": {
+          "proviant": 1
+        }
+      },
+      "text": "Berd lyssnar stilla till din låga stämma, nickar med ett snett, varmt leende och knyter en liten läderpåse med saltat torkat kött i din ränsel. \"Du kan bergets gamla ton. Hör då noga: i skymningen red sex knektar i **Jarnkhals** röda hammarband ned från Malgurd och frågade efter en ensam bärare från Slussvar. De vakar kring huvudporten.\"\n\nHan öppnar en smal bakdörr ur skifferkuren och pekar upp längs en vindskyddad, tallris-märkt gettrappa som sneddar högt över både lavinfara och vargspår.",
+      "val": [
+        {
+          "text": "Följ Berds hemliga gettrappa direkt upp till klippöverhänget",
+          "goto": 282
+        }
+      ]
+    },
+    {
+      "id": 267,
+      "titel": "Skall från mörkret utanför dörren",
+      "plats": "Skarntal · Utanför Rimfrostens vaktkur",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Berd drar på svaret — men i samma sekund reser sig båda vallhundarna med resta ragg mot dörren och skäller vilt ut i stormen! Genom glimmerspringan ser du tre magra, gråvita **fjällvargar** smyga runt kurens knut, drivna ned från höjderna av markens skälvningar.\n\n\"De vädrar blodet från gränsbron på dina stövlar,\" muttrar Berd och griper sitt tunga herdespjut. \"Hjälp mig jaga bort ledarvargen, eller smit ut genom bakgluggen medan jag håller dörren!\"",
+      "val": [
+        {
+          "text": "Stig ut sida vid sida med Berd och möt den stora gråvita ledarvargen",
+          "notis": "Närstrid mot Fjällvargens ledare",
+          "goto": 268
+        },
+        {
+          "text": "Kasta en brinnande torvbrand i snön och smit ut genom bakgluggen upp mot stigen",
+          "goto": 281
+        }
+      ]
+    },
+    {
+      "id": 268,
+      "titel": "Ledarvargen i snöyran",
+      "plats": "Skarntal · Utanför Rimfrostens vaktkur",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Den utsvultna **fjällvargen** är stor som en unghingst, med istappar i morrhåren och gula ögon som glöder i lyktskenet. Medan Berd håller de två mindre djuren på avstånd med sin fackla kastar sig ledaren rakt mot din strupe i drivsnön!",
+      "val": [
+        {
+          "text": "Kämpa mot Rimfrostens ledarvarg",
+          "strid": {
+            "aktiv": true,
+            "motstandare_namn": "Rimfrostens ledarvarg",
+            "beskrivning": "En stor, utsvulten fjällvarg driven ur sina lyor av sättningarna.",
+            "motstandare_kampstyrka": 7,
+            "motstandare_kp": 9,
+            "motstandare_skada": 2,
+            "seger_goto": 269,
+            "flykt_goto": 281,
+            "flykt_KP_kostnad": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 269,
+      "titel": "Flocken drar sig tillbaka",
+      "plats": "Skarntal · Utanför Rimfrostens vaktkur",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "proviant": 1,
+          "silver": 2
+        }
+      },
+      "text": "När ledarvargen tumlar sargad ut i drivan och linkar tjutande bort mellan isgranarna viker resten av flocken genast undan i mörkret. Berd flåsar kraftigt med ångan stående som rök kring skägget, slår dig hårt på axeln och sticker både ett stort stycke rökt getkött och två blanka **silvermynt** i din hand. \"En god klinga lönar sig i Trimfjäll. Följ den övre gettrappan bakom kuren — där når ingen varg dig mer i natt.\"",
+      "val": [
+        {
+          "text": "Följ gettrappan upp mot klippöverhänget",
+          "goto": 282
+        }
+      ]
+    },
+    {
+      "id": 270,
+      "titel": "Lavinklyftans darrande tak",
+      "plats": "Skarntal · Lavinklyftan i Trimfjäll",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Du tränger in i den djupa, skuggiga **Lavinklyftan**, där väggarna reser sig som kluvna sköldar och en trettio alnar tjock snödriva hänger ut över kanten som en frusen våg. Halvvägs genom passet ligger en halvt översnöad packsläde med krossade medar — en förlorad malmkurir från förra månaden — och från toppen av snöfältet hörs ett lågt, oroande knakande när vinden byter riktning!",
+      "val": [
+        {
+          "text": "Lyssna på snölagrens spänning och tajma din språngmarsch exakt mellan vindbyarna",
+          "notis": "Lyssnarprov (SK) · Bonus från Malmhörsel",
+          "strid_slag": {
+            "rubrik": "Läsa snöfältet i Lavinklyftan",
+            "beskrivning": "Ett enda tungt steg i fel sekund kan dra ned hela drivan över passet.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "malmhorsel",
+            "svarighet": 9,
+            "lyckad_goto": 271,
+            "misslyckad_goto": 273
+          }
+        },
+        {
+          "text": "Stanna tre sekunder vid den krossade packsläden och slit loss kurirens oljedukspaket innan du rusar vidare",
+          "notis": "Slumptabell · Belöning eller snöras!",
+          "slump": {
+            "rubrik": "Gräva fram packslädens gömma",
+            "beskrivning": "Snön knakar över huvudet medan du gräver i slädens last.",
+            "utfall": [
+              {
+                "min": 1,
+                "max": 2,
+                "text": "En tung snöskredskant slår över dig (−3 KP)",
+                "goto": 273
+              },
+              {
+                "min": 3,
+                "max": 4,
+                "text": "Du kommer undan tomhänt men oskadd ur klyftan",
+                "goto": 272
+              },
+              {
+                "min": 5,
+                "max": 6,
+                "text": "Du bärgar silver, proviant och en flaska vyrk ur släden!",
+                "goto": 274
+              }
+            ]
+          }
+        },
+        {
+          "text": "Guda-åkallan: Be Isuldral låta snödrivan frysa till hård, orörlig is medan du går rakt igenom klyftan",
+          "notis": "Guda-åkallan · +1 Gudabundenhet · Oskadd & fri plundring av släden",
+          "guda_akallan": true,
+          "goto": 275
+        }
+      ]
+    },
+    {
+      "id": 271,
+      "titel": "Steg i tystnaden under snöfältet",
+      "plats": "Skarntal · Norra utgången av Lavinklyftan",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "proviant": 1
+        }
+      },
+      "text": "Du hör det knappt märkbara, sjungande gnisslet i skaren och vet precis var isskorpan bär. Lättfotad som en fjällräv glider du förbi den krossade släden, rycker med dig en hel, välbevarad ranson **proviant** som sticker upp ur snön och når den torra klippkanten på norra sidan innan ett enda snökorn lossnar från krönet.",
+      "val": [
+        {
+          "text": "Fortsätt upp mot det svarta klippöverhänget för att slå läger",
+          "goto": 282
+        }
+      ]
+    },
+    {
+      "id": 272,
+      "titel": "Ut ur klyftans käft",
+      "plats": "Skarntal · Norra utgången av Lavinklyftan",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Slädens kista sitter fastfrusen i ren blåis, och ett nytt knak från höjden varnar dig att inte dröja en sekund till. Du släpper locket och spurtar ut ur klyftans mynning just som en tung slöja av yrande snö sveper ned bakom dina hälar.",
+      "val": [
+        {
+          "text": "Klättra vidare upp mot klippöverhänget",
+          "goto": 281
+        }
+      ]
+    },
+    {
+      "id": 273,
+      "titel": "Snöskredet i natten",
+      "plats": "Skarntal · Lavinklyftan",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "KP": -3
+        }
+      },
+      "text": "Ett dovt, sugande brak rullar från klyftans krön! Innan du hinner nå den norra klippan sveper en vit vägg av tung, packad snö ned över din rygg och slår dig hårt mot en stenklack. Snön packar sig kring dina revben tills du med yttersta kraft arbetar upp ett lufthål, gräver dig loss med blödande knogar och stapplar frostbiten och skakad ut ur skredet. Kartrullen sitter ännu säkert mot ditt bröst.",
+      "val": [
+        {
+          "text": "Släpa dig vidare upp mot klippöverhänget för att få upp en eld",
+          "goto": 281
+        }
+      ]
+    },
+    {
+      "id": 274,
+      "titel": "Kurirens frusna skatt",
+      "plats": "Skarntal · Norra utgången av Lavinklyftan",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "silver": 3,
+          "proviant": 1,
+          "vyrk": 1
+        }
+      },
+      "text": "Locket ger vika med ett enda skarpt ryck! Inuti den oljade kurirväskan ligger tre blanka **silvermynt**, en hård ranson **proviant** och en liten, oskadd glasampull med **1 dos vyrk**! Du kastar väskan över axeln och springer ut ur klyftans norra ände just som de första snöklumparna börjar rulla ned från överhänget bakom dig.",
+      "val": [
+        {
+          "text": "Klättra styrkt vidare upp mot klippöverhänget",
+          "goto": 282
+        }
+      ]
+    },
+    {
+      "id": 275,
+      "titel": "Kylan som lyder ett ord",
+      "plats": "Skarntal · Lavinklyftan",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "silver": 2,
+          "proviant": 1
+        }
+      },
+      "text": "När du nämner Isuldrals namn i blåsten sjunker temperaturen i klyftan med ett skarpt, glaslikt knäpp. Hela den trettio alnar tjocka snödrivan stelnar till klar, orörlig blåis över ditt huvud. Du går i fullkomlig tystnad förbi packsläden, bärgar två **silvermynt** och **1 proviant** och lämnar klyftan utan en skråma — men dina ögonfransar är vita av rimfrost som inte vill smälta.",
+      "val": [
+        {
+          "text": "Fortsätt mot klippöverhänget i klyftans läsida",
+          "goto": 282
+        }
+      ]
+    },
+    {
+      "id": 276,
+      "titel": "Isgranarnas skogsstig",
+      "plats": "Skarntal · Rimfrostens skogskam",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Under de tunga, snötyngda grenarna av urgammal fjällgran råder lä från den värsta vinden, men dunklet är tätt och tyst. Plötsligt knakar en frusen gren tio steg framför dig — tre gulögda **fjällvargar** står låga över en slagen snöhare mitt på stigen och blottar tänderna när din lykta sveper över dem!",
+      "val": [
+        {
+          "text": "Slå en plötslig gnistkaskad eller svinga din lykta lågt för att driva bort flocken utan blodspillan",
+          "notis": "Vildmarksprov (SK) · Bonus från Skuggor & handelslist",
+          "strid_slag": {
+            "rubrik": "Skrämma bort fjällvargarna med eld och röst",
+            "beskrivning": "Vargarna är hungriga men skyggar för oväntad låga i mörkret.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor_handel",
+            "svarighet": 9,
+            "lyckad_goto": 277,
+            "misslyckad_goto": 278
+          }
+        },
+        {
+          "text": "Klättra ljudlöst upp på den låga klippkammen ovanför granarna och ta dig runt flocken",
+          "notis": "Klätterprov (SK) · Bonus från Klipp- & schaktklättring",
+          "strid_slag": {
+            "rubrik": "Klättra runt vargflocken längs klippkammen",
+            "beskrivning": "Grenarna är hala av is men bär högt ovanför vargarnas räckvidd.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "schaktklattring",
+            "svarighet": 9,
+            "lyckad_goto": 279,
+            "misslyckad_goto": 278
+          }
+        },
+        {
+          "text": "Stå fast med draget vapen och ta striden mot ledarvargen på stigen",
+          "goto": 278
+        }
+      ]
+    },
+    {
+      "id": 277,
+      "titel": "Gnistor under mörka grenar",
+      "plats": "Skarntal · Rimfrostens skogskam",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "proviant": 1
+        }
+      },
+      "text": "Du slår upp lyktluckan och kastar en näve torrt hartspulver rakt in i lågan! Ett högt, fräsande eldsken slår ut mellan stammarna. Vargarna ryggar tillbaka med korta gläfs och smälter in i snömörkret — och kvar på stigen ligger deras halvätna men ännu färska byte, en rejäl vit **fjällhare** som ger dig en hel dags färsk **proviant** till nattlägret!",
+      "val": [
+        {
+          "text": "Bind haren vid bältet och fortsätt upp mot klippöverhänget",
+          "goto": 282
+        }
+      ]
+    },
+    {
+      "id": 278,
+      "titel": "Vargtänder under granarna",
+      "plats": "Skarntal · Rimfrostens skogskam",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Den utsvultna vargflocken viker inte undan den här natten! Med ett lågt, strupigt morrande som får snön att rysa på grangrenarna skjuter den största fjällvargen fram över drivan rakt mot dina ben medan två mindre djur cirklar ljudlöst i mörkret bakom din rygg.",
+      "val": [
+        {
+          "text": "Strid mot Fjällvargen bland isgranarna",
+          "strid": {
+            "aktiv": true,
+            "motstandare_namn": "Fjällvarg",
+            "beskrivning": "En utsvulten, gråvit bergsvarg med vassa tänder.",
+            "motstandare_kampstyrka": 7,
+            "motstandare_kp": 8,
+            "motstandare_skada": 2,
+            "seger_goto": 280,
+            "flykt_goto": 281,
+            "flykt_KP_kostnad": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 279,
+      "titel": "Ovanför de gula ögonen",
+      "plats": "Skarntal · Klippkammen över isgranarna",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Du svingar dig tyst upp längs en brant skifferhylla ovanför grantopparna. Under dig ser du vargarna fortsätta sin måltid i snön helt ovetande om din skugga mot stjärnhimlen. Snart öppnar sig stigen igen mot klyftans torra klippöverhäng.",
+      "val": [
+        {
+          "text": "Fortsätt fram till klippöverhänget",
+          "goto": 282
+        }
+      ]
+    },
+    {
+      "id": 280,
+      "titel": "Skogen tystnar efter striden",
+      "plats": "Skarntal · Rimfrostens skogskam",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "proviant": 1
+        }
+      },
+      "text": "Med en ren stöt fäller du ledarvargen i drivan, och de två andra slinker genast bort mellan stammarna utan ett skall. Du torkar klingan mot snön, tar med dig den färska **fjällharen** som flocken lämnat efter sig som extra proviant och fortsätter upp ur skogen mot nattens lägerplats.",
+      "val": [
+        {
+          "text": "Gå vidare upp till det svarta klippöverhänget",
+          "goto": 282
+        }
+      ]
+    },
+    {
+      "id": 281,
+      "titel": "Mot klippöverhängets skydd",
+      "plats": "Skarntal · Trimfjälls klippvägg",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Efter ännu en timmes sträv klättring uppför de isiga stenblocken skymtar äntligen ett brett, kolsvart **klippöverhäng** i klyftans läsida. Under stenen ligger en torr, snöfri grushylla — en gammal nattplats för bergsjägare och malmforor, där man kan resa tältduk och göra eld innan gryningen bryter.",
+      "val": [
+        {
+          "text": "Vik in under det svarta klippöverhänget och slå nattläger",
+          "goto": 8
+        }
+      ]
+    },
+    {
+      "id": 282,
+      "titel": "Vindskydd under svart granit",
+      "plats": "Skarntal · Trimfjälls klippvägg",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Stigen rundar en hög skifferknalle och mynnar rakt ut framför ett djupt, vindskyddat **klippöverhäng** i klyftans läsida. På den torra grushyllan finns rester av gamla eldstäder och några torra, kådiga fjällbjörkgrenar som tidigare vandrare lagt undan. Du sjunker ned på en sten med en djup suck av lättnad — här kan du resa tältplats och samla krafter inför morgondagens klättring upp mot Malgurd.",
+      "val": [
+        {
+          "text": "Slå upp tältplats och tänd lägereld under klippöverhänget",
+          "goto": 8
+        }
+      ]
+    },
+    {
+      "id": 283,
+      "titel": "Klan Jarnkhals övre vakthall",
+      "plats": "Skarntal · Klan Jarnkhals hall i Malgurd",
+      "tid": "Djup natt · I lejonets kula",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Bland Malgurds sju klanhallar märks **Klan Jarnkhals** på håll: här hänger inte sotiga smidesfanor utan tunga, svartröda yllevepor prydda med en järnhammare över tre korslagda mynt, och portarna av polerad svart granit vaktas dygnet runt av **Gondryn Jarnkhals** bäst betalda knektar.\n\nHögt över valvet löper ett smalt **rök- och inspektionsgalleri** som sträcker sig rakt in över Gondryns privata skrivkammare och skattvalv. Vid den nedre sidoporten står samtidigt en tyst, snålögd portvakt och räknar mutor från sena skuldbud, medan ett par malmpojkar drar ut tunga skräpkärror genom källargången. Om du vågar dig in här kan du avslöja exakt vad Gondryn Jarnkhal lovat Mästaren i norr — och kanske ta hans eget järnsigill.",
+      "val": [
+        {
+          "text": "Visa ditt Skarntalska vägpass eller snacka dig rakt in som sen skuldkurir från södra tullen",
+          "notis": "Bluffprov (SK) · Bonus från Skuggor & handelslist",
+          "strid_slag": {
+            "rubrik": "Tala dig förbi Jarnkhals sidoportvakt",
+            "beskrivning": "Portvakten granskar varje ansikte med kalla, misstänksamma ögon.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor_handel",
+            "svarighet": 10,
+            "lyckad_goto": 284,
+            "misslyckad_goto": 287
+          }
+        },
+        {
+          "text": "Klättra upp längs järnkramporna till det höga rökgalleriet över Gondryns skrivkammare",
+          "notis": "Klätterprov (SK) · Bonus från Klipp- & schaktklättring",
+          "strid_slag": {
+            "rubrik": "Klättra in genom Jarnkhals övre rökgalleri",
+            "beskrivning": "Fyrtio fot över stenläggningen sitter kramporna glest i den hala sotväggen.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "schaktklattring",
+            "svarighet": 10,
+            "lyckad_goto": 285,
+            "misslyckad_goto": 286
+          }
+        },
+        {
+          "text": "Stick tre silvermynt i den snålögde sidoportvaktens hand för en kvarts fri lejd i källargången",
+          "krav": {
+            "silver": 3
+          },
+          "effekter_val": {
+            "modifiera": {
+              "silver": -3
+            }
+          },
+          "notis": "Kostar 3 silver · Direkt in i Jarnkhals inre korridor",
+          "goto": 284
+        },
+        {
+          "text": "Det är för våghalsigt att kliva rakt in i Gondryns egen hall — vänd tillbaka till Stora Korsvalvet",
+          "goto": 21
+        }
+      ]
+    },
+    {
+      "id": 284,
+      "titel": "Den mörka tvärgången i Jarnkhals hus",
+      "plats": "Skarntal · Klan Jarnkhals inre korridor",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Du glider in i den matta, rökdoftande korridoren bakom Jarnkhals yttre vakter. Längs väggarna blänker vapentroféer från sju riken — men från slutet av gången silar låga, skarpa röster genom ett halvöppet ventilationsgaller inifrån **Gondryn Jarnkhals egen rådkammare**! Mitt emot rådkammaren står en tungt reglad dörr till **skatt- och sigillvalvet**, och längst ned i en trång skrubb intill vedförrådet hörs ett dämpat kvidande från en fastbunden smedslärling.",
+      "val": [
+        {
+          "text": "Smyg fram till ventilationsgallret och avlyssna samtalet i Gondryns rådkammare",
+          "goto": 288
+        },
+        {
+          "text": "Gå in i skrubben och befria den fastbundne smedslärlingen",
+          "krav": {
+            "ej_besokt": 292
+          },
+          "goto": 292
+        },
+        {
+          "text": "Försök bryta dig in i Gondryns sigillvalv för att komma åt hans järnsigill",
+          "goto": 294
+        },
+        {
+          "text": "Dra dig tyst tillbaka ut till Stora Korsvalvet innan patrullen kommer",
+          "goto": 305
+        }
+      ]
+    },
+    {
+      "id": 285,
+      "titel": "Rökgalleriet ovanför rådkammaren",
+      "plats": "Skarntal · Rökgalleriet över Jarnkhals sal",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Med säkra händer häver du dig upp längs de sotiga järnkramporna och glider in på det smala stengalleriet högt ovanför ljuskronorna. Rakt under dig genom ett galler i takvalvet ligger **Gondryn Jarnkhals privata rådkammare** helt öppen för din blick — och där nere pågår just ett möte som får blodet att isa sig i ådrorna!",
+      "val": [
+        {
+          "text": "Ligg helt stilla och lyssna på samtalet under gallret",
+          "goto": 288
+        }
+      ]
+    },
+    {
+      "id": 286,
+      "titel": "Sotiga fingrar på hög höjd",
+      "plats": "Skarntal · Utanför Jarnkhals rökgalleri",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "KP": -2
+        }
+      },
+      "text": "En av de övre kramporna har lossnat i fogen! Du tappar fotfästet, glider två manslängder längs den skrovliga graniten med sönderskrapade handflator och landar hårt på en låg fönsteravsats bredvid sidoporten — precis i blickfånget på två patrullerande knektar!",
+      "val": [
+        {
+          "text": "Försök slinka förbi dem i fackelröken eller möt deras chef",
+          "goto": 287
+        }
+      ]
+    },
+    {
+      "id": 287,
+      "titel": "Upptäckt i Jarnkhals förgård",
+      "plats": "Skarntal · Klan Jarnkhals yttre gång",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "\"Stanna där — inget bud kommer från södra tullen vid den här tiden på natten!\" ryter en grovvuxen vaktkapten och drar sin tunga järnstridsyxa. Du har sekunder på dig innan hela vakthallen är på benen!",
+      "val": [
+        {
+          "text": "Slå ned vaktkaptenen och kasta dig in i den inre korridoren",
+          "goto": 298
+        },
+        {
+          "text": "Kasta omkull en koltunna i vägen och dra dig raskt tillbaka till Stora Korsvalvet",
+          "goto": 305
+        }
+      ]
+    },
+    {
+      "id": 288,
+      "titel": "Pakten mellan järn och aska",
+      "plats": "Skarntal · Vid Gondryn Jarnkhals rådkammare",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "ge_ledtrad": {
+          "rubrik": "Gondryn Jarnkhals förräderi",
+          "plats": "Jarnkhals rådkammare",
+          "text": "Du hörde med egna öron hur Gondryn Jarnkhal sålde fri passage genom Malgurds västtunnel till ett sändebud från Timravar och Mästaren i norr — i utbyte mot löftet att hans egen klan skall skonas när den trettioandra sättningen faller."
+        }
+      },
+      "text": "Nere vid det tunga ekbordet sitter klansöverhuvudet **Gondryn Jarnkhal** — bred, gråsprängd och klädd i silverkantad svart ull. Mitt emot honom står en hög, orörlig gestalt i våt, askgrå mantel utan synligt ansikte under huvan: ett sändebud från **Timravar** och den namnlöse **Mästaren i norr**, precis som i Umbryt!\n\n\"Min tunnel under Trimfjäll är öppen och Kavelkajen i Cavrennis är redan bevakad,\" säger Gondryn lågt och slår sitt tunga järnsigill mot en förseglad skriftrulle. \"Oros misslyckades i Umbryt och Varen tvekade vid Slussvar — men ingen karta lämnar mitt berg. Håll nu er del av löftet: när den trettioandra sättningen stänger världen skall Klan Jarnkhals namn bestå!\"\n\nSändebudet svarar bara med en lång, kall viskning som får ljusen i rummet att blekna, reser sig och glider ut genom en lönndörr. Sekunden senare lämnar även Gondryn rummet för att ge order åt sina kaptener — och lämnar både den förseglade **förräderiskriften** och sitt **järnsigill** kvar på skrivbordet!",
+      "val": [
+        {
+          "text": "Smyg in i det tomma rummet, ta Gondryns järnsigill och den undertecknade förräderiskriften",
+          "notis": "Smygprov (SK) · Bonus från Skuggor & handelslist",
+          "strid_slag": {
+            "rubrik": "Stjäla Gondryns järnsigill och förräderibrev",
+            "beskrivning": "Livvaktschefen vankar fram och tillbaka precis utanför dörren.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor_handel",
+            "svarighet": 10,
+            "lyckad_goto": 289,
+            "misslyckad_goto": 291
+          }
+        },
+        {
+          "text": "Låt bli att riskera skrivbordet — smyg vidare till skrubben eller sigillvalvet i stället",
+          "goto": 290
+        }
+      ]
+    },
+    {
+      "id": 289,
+      "titel": "Gondryn Jarnkhals järnsigill",
+      "plats": "Skarntal · Gondryn Jarnkhals rådkammare",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "kronikemarke": "JARNKHAL_AVSLOJAD",
+        "ge_foremal": "Gondryns järnsigill",
+        "modifiera": {
+          "silver": 3
+        }
+      },
+      "text": "Ljudlös som en rökstrimma glider du fram till ekbordet, viker ihop det vaxförseglade förräderibrevet och lyfter det tunga, kalla **Gondryns järnsigill** samt tre blanka **silvermynt** som ligger bredvid bläckhornet. Med detta bevis i din hand faller hela Gondryn Jarnkhals mask både nere i hans egen smuggeltunnel och inför Handelsgillet i Cavrennis!\n\nDu glider ut genom tvärdörren just som livvaktschefens stövlar vänder tillbaka mot tröskeln.",
+      "val": [
+        {
+          "text": "Gå snabbt förbi den låsta skrubben för att se vem som kvider där inne",
+          "krav": {
+            "ej_besokt": 292
+          },
+          "goto": 292
+        },
+        {
+          "text": "Försvinn direkt ut ur Jarnkhals hall tillbaka mot Stora Korsvalvet",
+          "goto": 304
+        }
+      ]
+    },
+    {
+      "id": 290,
+      "titel": "Skuggan utanför rådkammaren",
+      "plats": "Skarntal · Klan Jarnkhals inre korridor",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Du drar dig tillbaka in i sidokorridoren med Gondryns ord ringande i öronen. Nu vet du att fienden i Malgurd och de ansiktslösa skuggorna i norr går i samma koppel — men du har ännu chansen att rädda fången i skrubben eller titta in i sigillvalvet.",
+      "val": [
+        {
+          "text": "Öppna skrubben vid vedförrådet där smedslärlingen hålls fången",
+          "krav": {
+            "ej_besokt": 292
+          },
+          "goto": 292
+        },
+        {
+          "text": "Försök ta dig in i skatt- och sigillvalvet",
+          "goto": 294
+        },
+        {
+          "text": "Lämna Jarnkhals hall och återvänd till Stora Korsvalvet",
+          "goto": 305
+        }
+      ]
+    },
+    {
+      "id": 291,
+      "titel": "Knarrande golvtilja vid ekbordet",
+      "plats": "Skarntal · Gondryn Jarnkhals rådkammare",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Dina fingrar sluter sig om det kalla järnsigillet — men just när du vänder om slår dörren upp med ett brak! I dörröppningen står **Jarnkhals livvaktschef**, en ärrad jätte i svart ringbrynja med dragen stridshammare. \"Tjuv i herrns kammare!\" vrålar han och stänger reträtten!",
+      "val": [
+        {
+          "text": "Kämpa mot Jarnkhals livvaktschef för att komma ut med sigillet",
+          "goto": 298
+        }
+      ]
+    },
+    {
+      "id": 292,
+      "titel": "Den fastbundne lärlingen",
+      "plats": "Skarntal · Vedskrubben i Jarnkhals hus",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "gudabundenhet": -1,
+          "KP": 1
+        }
+      },
+      "text": "Du drar bort träregeln och finner en sextonårig pojke ur Klan Kalskar — **Eskil** — med blåmärken över kinderna och rep skurna hårt kring handlederna. Han har blivit slagen och instängd sedan han råkade se de grå främlingarna gå ned mot västra tunneln.\n\nDu skär av hans rep, ger honom en klunk vatten och visar honom ut genom kolschaktets baklucka så att han kan springa hem till sin klan. \"Tack — jag trodde ingen i hela Malgurd vågade trotsa Jarnkhal längre,\" viskar pojken med tårar i ögonen. Den enkla, goda gärningen lättar en kall tyngd från ditt bröst, och pojken viskar innan han försvinner en dold genväg ut genom trofégalleriet.",
+      "val": [
+        {
+          "text": "Undersök skatt- och sigillvalvet innan du lämnar hallen",
+          "krav": {
+            "ej_besokt": 294
+          },
+          "goto": 294
+        },
+        {
+          "text": "Följ pojkens dolda genväg ut tillbaka till Stora Korsvalvet",
+          "goto": 304
+        }
+      ]
+    },
+    {
+      "id": 293,
+      "titel": "Trofégalleriets tysta nisch",
+      "plats": "Skarntal · Jarnkhals trofégalleri",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "proviant": 1,
+          "silver": 2
+        }
+      },
+      "text": "I en smal väggnisch bakom en gammal vapensköld från Taravoss har vakterna gömt sin nattkassa och färdkost: två **silvermynt** och en väl inslagen **proviantkaka**. Du tar med dig fynden innan du glider vidare mot utgången.",
+      "val": [
+        {
+          "text": "Återvänd ut i Stora Korsvalvet",
+          "goto": 304
+        }
+      ]
+    },
+    {
+      "id": 294,
+      "titel": "Gondryns skatt- och sigillvalv",
+      "plats": "Skarntal · Jarnkhals inre valv",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Den tunga, järnskodda ekdörren till Gondryn Jarnkhals privata sidovalv är förstärkt med tre beslag av blankt stål och ett klurigt skarntalskt kombinationslås med sex fint tandade mässingshjul. Bakom dörren förvaras klansöverhuvudets finaste resutrustning, dolda reservmynt och hemliga smuggelkontrakt mot Cavrallon.",
+      "val": [
+        {
+          "text": "Lyssna efter mässingshjulens klick och öppna valvslåset",
+          "notis": "Låsprov (SK) · Bonus från Smide & låsverk",
+          "strid_slag": {
+            "rubrik": "Öppna Jarnkhals sexhjuliga valvlås",
+            "beskrivning": "Minsta felvridning utlöser en liten mässingsklocka på insidan av dörren.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "smide_las",
+            "svarighet": 10,
+            "lyckad_goto": 295,
+            "misslyckad_goto": 297
+          }
+        },
+        {
+          "text": "Pröva lyckan på de sista hjulen i fackelskenet",
+          "notis": "Slumptabell · Öppnar valvet eller väcker vaktchefen",
+          "slump": {
+            "rubrik": "Gissa sista hjulet i valvlåset",
+            "beskrivning": "Dra en ödessiffra för det sista mässingshjulet.",
+            "utfall": [
+              {
+                "min": 1,
+                "max": 2,
+                "text": "Klockan klingar till — vaktchefen rusar hit!",
+                "goto": 297
+              },
+              {
+                "min": 3,
+                "max": 4,
+                "text": "Låset kärvar men du hinner undan mot trofégalleriet",
+                "goto": 293
+              },
+              {
+                "min": 5,
+                "max": 6,
+                "text": "Låset springer upp tyst — skattvalvet ligger öppet!",
+                "goto": 296
+              }
+            ]
+          }
+        },
+        {
+          "text": "Lämna valvet orört och smyg ut genom trofégalleriet",
+          "goto": 293
+        }
+      ]
+    },
+    {
+      "id": 295,
+      "titel": "Skatten bakom sex mässingshjul",
+      "plats": "Skarntal · Jarnkhals skattvalv",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "silver": 4
+        },
+        "ge_foremal": "Verau-kåda (+5 KP)"
+      },
+      "text": "Med örat pressat mot det kalla järnet hör du vartenda litet fall av stiften tills regeln glider tillbaka utan ett ljud. Inuti det smala valvet blänker staplar av obeskattat silver och importerade varor från Cavrallon. Du tar fyra blanka **silvermynt** och en oöppnad burk läkande **Verau-kåda**, stänger försiktigt valvdörren bakom dig och vänder mot utgången.",
+      "val": [
+        {
+          "text": "Smyg ut ur Jarnkhals hall tillbaka till Stora Korsvalvet",
+          "goto": 304
+        }
+      ]
+    },
+    {
+      "id": 296,
+      "titel": "Ödets nyckel till Jarnkhals skatt",
+      "plats": "Skarntal · Jarnkhals skattvalv",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "kronikemarke": "JARNKHAL_AVSLOJAD",
+        "ge_foremal": "Gondryns järnsigill",
+        "modifiera": {
+          "silver": 4
+        }
+      },
+      "text": "Sjätte hjulet klickar mjukt på plats och dörren glider upp! På hyllan rakt framför dig ligger inte bara fyra tunga **silvermynt**, utan också Gondryns dubbla **järnsigill** och en kopia av hans hemliga kontrakt med Timravar! Med detta i fickan håller du hela klansöverhuvudets öde i dina händer.",
+      "val": [
+        {
+          "text": "Stäng valvet och försvinn ut mot Stora Korsvalvet",
+          "goto": 304
+        }
+      ]
+    },
+    {
+      "id": 297,
+      "titel": "Mässingsklockan som ljöd",
+      "plats": "Skarntal · Utanför Jarnkhals skattvalv",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Ett högt, skärande *pling* ljuder innanför valvdörrens järnbeslag och ekar skarpt bort längs hela korridoren! Knappt tre sekunder senare dundrar tunga, järnskodda stövelsteg runt hörnet — och **Jarnkhals livvaktschef** kliver fram i fackelskenet med sin väldiga stridshammare redan lyft över axeln!",
+      "val": [
+        {
+          "text": "Möt livvaktschefen i den trånga korridoren",
+          "goto": 298
+        }
+      ]
+    },
+    {
+      "id": 298,
+      "titel": "Strid mot Jarnkhals livvaktschef",
+      "plats": "Skarntal · Jarnkhals trofégalleri",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Livvaktschefen — **Haldor av Svartstäd** — är känd i alla sju klanhallar som den hårdaste slagskämpen i hela Malgurd. Hans tunga, järnskodda stridshammare viner genom fackelröken med fruktansvärd kraft så att stenskärvor yr ur väggpelarna medan ni drabbar samman mellan klanens gamla vapentroféer!",
+      "val": [
+        {
+          "text": "Kämpa mot Jarnkhals livvaktschef",
+          "strid": {
+            "aktiv": true,
+            "motstandare_namn": "Jarnkhals livvaktschef",
+            "beskrivning": "En storvuxen veteran i svart ringbrynja med tung stridshammare.",
+            "motstandare_kampstyrka": 9,
+            "motstandare_kp": 13,
+            "motstandare_skada": 3,
+            "seger_goto": 299,
+            "flykt_goto": 301,
+            "flykt_KP_kostnad": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": 299,
+      "titel": "Hammaren faller i tystnad",
+      "plats": "Skarntal · Jarnkhals trofégalleri",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "kronikemarke": "JARNKHAL_AVSLOJAD",
+        "ge_foremal": "Gondryns järnsigill",
+        "modifiera": {
+          "silver": 3
+        }
+      },
+      "text": "Med en blixtsnabb fint viker du undan den tunga stridshammaren så att den fastnar djupt i en ekpelare, och fäller livvaktschefen hårt i stengolvet! Innan larmet når yttre vakthallen säkrar du **Gondryns järnsigill**, förräderibrevet och tre **silvermynt** och kastar dig ut genom tjänsteutgången ned mot kolrännan.",
+      "val": [
+        {
+          "text": "Slink ut i Stora Korsvalvets myller",
+          "goto": 304
+        }
+      ]
+    },
+    {
+      "id": 300,
+      "titel": "Viskningar i kolrännan",
+      "plats": "Skarntal · Bakom Jarnkhals mur",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Du vilar en kort sekund i mörkret bakom kolrännan medan röster ropar förgäves inne i Jarnkhals hall. Gondryn vet nu att någon i Malgurd genomskådat hans spel — du får inte stanna i klanhallarna mycket längre.",
+      "val": [
+        {
+          "text": "Återvänd till Stora Korsvalvet",
+          "goto": 305
+        }
+      ]
+    },
+    {
+      "id": 301,
+      "titel": "Flykten genom trofégalleriet",
+      "plats": "Skarntal · Bakom Jarnkhals mur",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Du välter en hög sköldställning rakt i vägen för den tunga stridshammaren, kastar dig genom ett smalt fönster ut på en låg tegelavsats och glider ned längs kolrännan ut i säkerhet innan vaktknektarna hinner spärra gränden.",
+      "val": [
+        {
+          "text": "Hämta andan i skuggan bakom kolrännan",
+          "goto": 300
+        }
+      ]
+    },
+    {
+      "id": 302,
+      "titel": "Blickar vid de röda veporna",
+      "plats": "Skarntal · Utanför Klan Jarnkhals port",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "När du åter passerar ut förbi Klan Jarnkhals svarta och röda yllevepor ser du två knektar stå lutade mot portpelaren och viska hetsigt med knogarna vitnande om sina svärdsfästen. Oron sprider sig redan som rök genom Malgurds sju klanhallar inför det som väntar i djupet.",
+      "val": [
+        {
+          "text": "Fortsätt ut i Stora Korsvalvet",
+          "goto": 21
+        }
+      ]
+    },
+    {
+      "id": 303,
+      "titel": "Järnsigillets tyngd",
+      "plats": "Skarntal · Utanför Klan Jarnkhals port",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "I din innerficka vilar **Gondryns järnsigill** — kallt, tungt och skarpkantat. Med det i handen kan du inte bara beordra undan hans vakter nere vid västra tunnelbommen, utan också visa Handelsgillet i Cavrennis exakt vem som bär skulden för smuggeltunneln.",
+      "val": [
+        {
+          "text": "Återvänd till Stora Korsvalvet",
+          "goto": 21
+        }
+      ]
+    },
+    {
+      "id": 304,
+      "titel": "Ut ur lejonets kula",
+      "plats": "Skarntal · Gränden från Klan Jarnkhal",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Du slår upp kappkragen, lämnar Jarnkhals fackelbelysta hall bakom dig och smälter tyst in bland smeder och malmbärare på väg mot Korsvalvet. Hjärtat slår hårt men jämnt — du gick rakt in i fiendens eget näste och kom ut helskinnad.",
+      "val": [
+        {
+          "text": "Gå vidare in mot Stora Korsvalvet",
+          "goto": 303
+        }
+      ]
+    },
+    {
+      "id": 305,
+      "titel": "Reträtt mot Korsvalvet",
+      "plats": "Skarntal · Gränden från Klan Jarnkhal",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Du vänder tyst bort från Klan Jarnkhals tunga, polerade granitportar och deras misstänksamma vakter. Snart slår den välbekanta hettan från smältugnarna och det varma ljuset från Stora Korsvalvets stora fyrfat åter emot dig medan du avgör ditt nästa steg i staden.",
+      "val": [
+        {
+          "text": "Stig ut i Stora Korsvalvet",
+          "goto": 302
+        }
+      ]
+    },
+    {
+      "id": 306,
+      "titel": "Urbergets kristallbro",
+      "plats": "Skarntal · Kristallklyftan bortom Valdrimyrs sal",
+      "tid": "Djup natt · Efter den sjuttonde sättningen",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Den väldiga bergssprickan som öppnade sig bakom Valdrimyrs pelarsal sluter sig med ett dovt brak tio steg bakom dina hälar — ingen väg leder längre tillbaka mot Malgurd. Framför dig öppnar sig en förunderlig, långsträckt grottsänka där manshöga, sexkantiga **kvartspelare** skimrar blekt i ditt lyktsken och sjunger med en tunn, glaslik efterklang av den sjuttonde sättningen.\n\nTvärs över sänkans svarta sprickbotten leder **Kristallbron** — en smal naturlig rygg av vit kvarts och mörk basalt. På andra sidan syns det svaga, orange ljuset från facklorna i **Gondryn Jarnkhals förbjudna tunnel**, men mitt på bron rör sig en smal, orörlig gestalt i ärgad brons — en efterbliven **Timravar-spejare** som fastnat i sänkan efter skredet. Till vänster, nere i ett trångt sidovalv, syns resterna av ett gammalt kättingspel som en gång förband schaktet med smuggeltunnelns tak.",
+      "val": [
+        {
+          "text": "Låt din Gudabundenhet svara i kvartspelarnas klang så att en dold stenport i sidoväggen glider upp",
+          "krav": {
+            "min_gudabundenhet": 2
+          },
+          "notis": "Tröskelval · Öppnat av Gudabundenhet 2+ · Genväg rakt förbi spejaren",
+          "goto": 307
+        },
+        {
+          "text": "Gå rakt ut på Kristallbron och möt eller överlista Timravar-spejaren i det sjungande ljuset",
+          "notis": "Huvudled över bron · Gruvsång, smyg eller strid",
+          "goto": 308
+        },
+        {
+          "text": "Klättra ned till det gamla kättingspelet i sidovalvet för att ta dig över sänkan på järnvajern",
+          "notis": "Mekanik- och klätterväg · Chans till gömt fynd",
+          "goto": 315
+        }
+      ]
+    },
+    {
+      "id": 307,
+      "titel": "Kvartsen som böjer sig",
+      "plats": "Skarntal · Den dolda kristallgången",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "När du lägger din svala handflata mot den största kvartspelaren svarar kristallen med en ren, iskall ton som får den sjungande efterklangen i hela grottan att tystna. En manshög springa öppnar sig ljudlöst mellan två pelare, och du glider rakt förbi både avgrunden och Timravar-spejaren ut på andra sidan — ända fram till en stilla, varm viloplats före Jarnkhals tunnel.",
+      "val": [
+        {
+          "text": "Fortsätt fram till vilohålan vid Sänkans källa",
+          "goto": 322
+        }
+      ]
+    },
+    {
+      "id": 308,
+      "titel": "Sången på Kristallbron",
+      "plats": "Skarntal · Kristallbron över Sänkan",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Varje steg på den släta kvartsryggen skickar en fin, ringande ton genom berget. Halvvägs över bråddjupet vänder sig **Timravar-spejaren** mot dig; dess blanka ansikte reflekterar kvartspelarnas bleka sken, och i handen håller det ett smalt, krokigt bronssvärd.",
+      "val": [
+        {
+          "text": "Sjung en hög, sprickande ton i Gruvsången så att kvartsen skär rakt igenom spejarens sinnen",
+          "notis": "Sångprov (SK) · Bonus från Gruvsång",
+          "strid_slag": {
+            "rubrik": "Slå kristallklangen mot Timravar-spejaren",
+            "beskrivning": "Rätt ton får de sjungande pelarna att skälva som klingande svärd.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "gruvsang",
+            "svarighet": 10,
+            "lyckad_goto": 309,
+            "misslyckad_goto": 311
+          }
+        },
+        {
+          "text": "Håll dig låg bakom de höga kvartsblocken längs brons kant och glid tyst förbi i skuggan",
+          "notis": "Smygprov (SK) · Bonus från Skuggor & handelslist",
+          "strid_slag": {
+            "rubrik": "Smyga förbi spejaren bakom kvartspelarna",
+            "beskrivning": "Minsta skrap av järn mot kristall ger ett eko som hörs hundra alnar bort.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor_handel",
+            "svarighet": 10,
+            "lyckad_goto": 310,
+            "misslyckad_goto": 311
+          }
+        },
+        {
+          "text": "Gå rakt till anfall innan spejaren hinner blockera den smalaste brokröken",
+          "goto": 311
+        }
+      ]
+    },
+    {
+      "id": 309,
+      "titel": "Kristallernas ekande dom",
+      "plats": "Skarntal · Kristallbrons västra ände",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "silver": 2
+        }
+      },
+      "text": "Du tar ett djupt andetag och släpper ut en enda klar, bärande ton ur Djupgångarnas gamla mörkersång! Hela raden av manshöga kvartspelare tar genast upp ljudet och förstärker det till en knivskarp klangvåg. Timravar-spejaren ryggar baklänges som träffad av en osynlig lans, tappar fotfästet på den hala kvartsryggen och faller ljudlöst ned i sänkans bottenlösa mörker!\n\nVid brons västra fäste ligger en gammal kopparlykta och två **silvermynt** som du tacksamt samlar upp.",
+      "val": [
+        {
+          "text": "Fortsätt fram till vilohålan vid Sänkans källa",
+          "goto": 322
+        }
+      ]
+    },
+    {
+      "id": 310,
+      "titel": "Skugga bakom vit kvarts",
+      "plats": "Skarntal · Kristallbrons västra ände",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Med manteln lindad kring svärdsfäste och spännen glider du från pelare till pelare i den skarpa kristallskuggan. Spejaren vrider långsamt huvudet ut mot avgrunden, anar ingenting och blir stående kvar bakom dig när du kliver in på fast granit på andra sidan sänkan.",
+      "val": [
+        {
+          "text": "Fortsätt fram till vilohålan vid Sänkans källa",
+          "goto": 322
+        }
+      ]
+    },
+    {
+      "id": 311,
+      "titel": "Klingor bland sjungande stenar",
+      "plats": "Skarntal · Kristallbron",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Spejaren av **Timravar** störtar fram utan ett stegs tvekan! Varje hugg av dess ärgade bronsklinga gnistrar mot kvartspelarna och fyller grottan med spröda, skärande toner medan du kämpar för att hålla fotfästet på den smala bron.",
+      "val": [
+        {
+          "text": "Kämpa mot Timravar-spejaren på Kristallbron",
+          "strid": {
+            "aktiv": true,
+            "motstandare_namn": "Timravar-spejare",
+            "beskrivning": "En smidig krigare i gammal bronsrustning med krökt svärd.",
+            "motstandare_kampstyrka": 8,
+            "motstandare_kp": 10,
+            "motstandare_skada": 2,
+            "seger_goto": 312,
+            "flykt_goto": 314,
+            "flykt_KP_kostnad": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 312,
+      "titel": "Tystnad över kristallerna",
+      "plats": "Skarntal · Kristallbrons västra ände",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "silver": 2,
+          "vyrk": 1
+        }
+      },
+      "text": "Med en sista, ren stöt slår du spejarens klinga åt sidan och kastar skuggan över brons kant ned i mörkret. Endast en tunn sky av grå aska svävar kvar mellan pelarna. Vid brons västra fäste finner du en kvarglömd liten ampull med **1 dos vyrk** och två **silvermynt** efter någon tidigare gruvspejare.",
+      "val": [
+        {
+          "text": "Fortsätt in i den torra sidohålan vid Sänkans källa",
+          "goto": 313
+        }
+      ]
+    },
+    {
+      "id": 313,
+      "titel": "Bortom de sjungande pelarna",
+      "plats": "Skarntal · Västra kristallporten",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Klangen från kvartspelarna dör långsamt bort bakom din rygg när du kliver in i den trånga sidogången mot Jarnkhals tunnel. Framför dig sipprar klart, ljummet källvatten ned över grön grottmossa i en skyddad liten vilohåla.",
+      "val": [
+        {
+          "text": "Stanna kort i vilohålan vid Sänkans källa",
+          "goto": 322
+        }
+      ]
+    },
+    {
+      "id": 314,
+      "titel": "Kastet över brofästet",
+      "plats": "Skarntal · Västra kristallporten",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Du parerar det sista hugget, tar ett långt språng förbi den namnlöse krigaren och rullar in mellan de låga stenblocken på västra sidan, där gången smalnar av så skarpt att spejaren tvingas stanna kvar ute på bron.",
+      "val": [
+        {
+          "text": "Skynda vidare till vilohålan vid Sänkans källa",
+          "goto": 322
+        }
+      ]
+    },
+    {
+      "id": 315,
+      "titel": "Det gamla kättingspelet i sidovalvet",
+      "plats": "Skarntal · Sidovalvet vid Sänkan",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "I det fuktiga sidovalvet hänger en tjock järnvajer spänd tvärs över den mörka avgrunden ända bort till en uthuggen lastavsats under Jarnkhals rälstunnel. En liten, rostig järnkorg med talja sitter ännu på vajern, men spärrhjulet har fastnat i kalkavlagringar efter årtionden utan underhåll.",
+      "val": [
+        {
+          "text": "Slå loss kalkskorpan och olja spärrhjulet så att taljan bär dig mjukt tvärs över avgrunden",
+          "notis": "Mekanikprov (SK) · Bonus från Smide & låsverk",
+          "strid_slag": {
+            "rubrik": "Lossa det gamla kättingspelets talja",
+            "beskrivning": "Taljan måste rulla jämnt utan att vajern hugger fast mitt över stupet.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "smide_las",
+            "svarighet": 9,
+            "lyckad_goto": 316,
+            "misslyckad_goto": 318
+          }
+        },
+        {
+          "text": "Haka fast din egen mantel eller dina klätterhakar direkt på vajern och glid över för hand",
+          "notis": "Klätterprov (SK) · Bonus från Klipp- & schaktklättring",
+          "strid_slag": {
+            "rubrik": "Glida längs järnvajern över Sänkan",
+            "beskrivning": "Femtio fot nedanför glimmar vassa kvartsblock i beckmörkret.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "schaktklattring",
+            "svarighet": 10,
+            "lyckad_goto": 317,
+            "misslyckad_goto": 319
+          }
+        },
+        {
+          "text": "Sök snabbt igenom vinschskjulet efter kvarlämnade verktyg och pröva lyckan på spaken",
+          "notis": "Slumptabell · Vad händer när spaken rycks ned?",
+          "slump": {
+            "rubrik": "Rycka loss vinschspaken i sidovalvet",
+            "beskrivning": "Dra en ödessiffra i det rostiga vinschskjulet.",
+            "utfall": [
+              {
+                "min": 1,
+                "max": 2,
+                "text": "Spaken slår bakut och krossar dina knogar (−2 KP)",
+                "goto": 318
+              },
+              {
+                "min": 3,
+                "max": 4,
+                "text": "Korgen gnisslar men bär dig säkert över till andra sidan",
+                "goto": 317
+              },
+              {
+                "min": 5,
+                "max": 6,
+                "text": "Du hittar en dold arbetargömma innan korgen glider över!",
+                "goto": 320
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 316,
+      "titel": "Ljudlös färd på järnvajern",
+      "plats": "Skarntal · Västra lastavsatsen",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "proviant": 1
+        }
+      },
+      "text": "Med några precisa slag av ditt verktyg lossnar kalken, och med ett par droppar talgolja rullar trissan tyst som smör! Du kliver i korgen, skjuter ifrån och glider mjukt genom det kalla mörkret högt över avgrunden ända fram till västra lastavsatsen — där en hel, väl förpackad **proviantpåse** ännu hänger på en torr järnkrok.",
+      "val": [
+        {
+          "text": "Gå vidare in mot vilohålan vid Sänkans källa",
+          "goto": 321
+        }
+      ]
+    },
+    {
+      "id": 317,
+      "titel": "Framme på västra lastavsatsen",
+      "plats": "Skarntal · Västra lastavsatsen",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Med svidande handflator och armarna darrande av ansträngning svingar du dig de sista alnarna längs vajern och slår fötterna stadigt mot den torra stenkanten på andra sidan sänkan. Långt borta på Kristallbron står Timravar-spejaren fortfarande kvar — helt ovetande om din luftfärd.",
+      "val": [
+        {
+          "text": "Fortsätt in mot vilohålan vid Sänkans källa",
+          "goto": 321
+        }
+      ]
+    },
+    {
+      "id": 318,
+      "titel": "Kärvande kugghjul och sargad hand",
+      "plats": "Skarntal · Västra lastavsatsen",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "KP": -2
+        }
+      },
+      "text": "Ett rostigt kugghjul brister med ett skarpt skrik och slår spaken hårt över din handled innan korgen äntligen lossnar och gungar skakigt över till andra sidan! Du kastar dig ut på västra avsatsen med bultande värk i armen medan järnkorgen skramlar fast i stoppbalken bakom dig.",
+      "val": [
+        {
+          "text": "Bind om handen och fortsätt till vilohålan vid Sänkans källa",
+          "goto": 321
+        }
+      ]
+    },
+    {
+      "id": 319,
+      "titel": "Fallet mot stenhyllan",
+      "plats": "Skarntal · Västra lastavsatsen",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "KP": -2
+        }
+      },
+      "text": "Tre alnar från västra kanten brister en gammal kardel i vajern och tvingar dig att släppa taget! Du slår hårt med knäna i den sluttande grushyllan nedanför avsatsen och skrapar upp båda armbågarna innan du lyckas klamra dig fast och häva dig upp på fast mark.",
+      "val": [
+        {
+          "text": "Hämta andan och gå in mot vilohålan vid Sänkans källa",
+          "goto": 321
+        }
+      ]
+    },
+    {
+      "id": 320,
+      "titel": "Gruvbyggarnas gamla kista",
+      "plats": "Skarntal · Västra lastavsatsen",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "silver": 3,
+          "proviant": 1
+        }
+      },
+      "text": "Under vinschspakens fotplatta blottas en torr liten mässingskista från den tid då kättingspelet byggdes: tre blanka **silvermynt** och en välbevarad **proviantkaka**! Med fynden i väskan glider du mjukt i järnkorgen rakt över avgrunden till den västra lastavsatsen.",
+      "val": [
+        {
+          "text": "Fortsätt fram till vilohålan vid Sänkans källa",
+          "goto": 321
+        }
+      ]
+    },
+    {
+      "id": 321,
+      "titel": "Gången från lastavsatsen",
+      "plats": "Skarntal · Trappan upp mot Sänkans källa",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Från den västra lastavsatsen slingrar sig en smal, huggen stentrappa uppåt tills luften åter blir ljummare och en svag doft av tjärfacklor tränger ned genom sprickorna ovanifrån. Alldeles före tröskeln till Jarnkhals smuggeltunnel vidgar sig gången till en stilla, torr liten vilohåla vid en porlande bergskälla.",
+      "val": [
+        {
+          "text": "Gå in i vilohålan vid Sänkans källa",
+          "goto": 322
+        }
+      ]
+    },
+    {
+      "id": 322,
+      "titel": "Vilohålan vid Sänkans källa",
+      "plats": "Skarntal · Källhålan före Jarnkhals tunnel",
+      "tid": "Sent på natten · Inför genombrottet till smuggeltunneln",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Bortom kristallklyftan vilar en låg, torr nisch där en tunn stråle rent, mineralrikt källvatten rinner ned i ett slätt granitkar. Bara trettio steg längre fram skymtar redan det rödorange fackelskenet och hörs det dova klappret av malmvagnar ur **Gondryn Jarnkhals förbjudna tunnel**.\n\nHär har du ett sista stilla ögonblick att skölja bort sotskiktet, lägga om dina skråmor och samla tankarna innan du kliver rakt in i fiendens hårdbevakade rälstunnel.",
+      "val": [
+        {
+          "text": "Tvätta ansiktet i det klara källvattnet, vila tio minuter och samla krafterna i stillhet",
+          "notis": "Jordande vila · +2 KP och −1 Gudabundenhet",
+          "goto": 323
+        },
+        {
+          "text": "Lyssna med örat mot bergväggen för att kartlägga vaktposternas läge i Jarnkhals tunnel",
+          "notis": "Lyssnarprov (SK) · Bonus från Malmhörsel",
+          "strid_slag": {
+            "rubrik": "Avlyssna Jarnkhals tunnel genom bergväggen",
+            "beskrivning": "Graniten bär rösterna och hjulslagen långt innan vakterna ser dig.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "malmhorsel",
+            "svarighet": 9,
+            "lyckad_goto": 324,
+            "misslyckad_goto": 325
+          }
+        },
+        {
+          "text": "Spilla ingen tid — kliv direkt fram mot ljuset ur Jarnkhals förbjudna tunnel",
+          "goto": 327
+        }
+      ]
+    },
+    {
+      "id": 323,
+      "titel": "Klart vatten i mörkret",
+      "plats": "Skarntal · Källhålan före Jarnkhals tunnel",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "KP": 2,
+          "gudabundenhet": -1
+        }
+      },
+      "text": "Det kalla, rena vattnet sköljer bort dammet ur dina ögon och väcker huden till liv igen. Du dricker långsamt ur kupade händer och känner hur den tunga, uråldriga tyngden från Valdrimyrs sal sakta släpper greppet om dina tinningar. Med klar blick och stadigt steg reser du dig för att ta dig an Jarnkhals tunnel.",
+      "val": [
+        {
+          "text": "Kliv fram mot fackelskenet i Gondryn Jarnkhals förbjudna tunnel",
+          "goto": 327
+        }
+      ]
+    },
+    {
+      "id": 324,
+      "titel": "Vaktbytet på spåret",
+      "plats": "Skarntal · Källhålan före Jarnkhals tunnel",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "modifiera": {
+          "nasta_slag_bonus": 2
+        },
+        "ge_ledtrad": {
+          "rubrik": "Bromsspaken på Jarnkhals malmvagn",
+          "plats": "Källhålan före tunneln",
+          "text": "Genom bergväggen hörde du vakterna klaga på att malmvagnens främre bromsspak kärvar åt höger men släpper direkt med en spark åt vänster."
+        }
+      },
+      "text": "Med örat pressat mot den kalla graniten uppfattar du klart vakternas röster bara fyrtio fot bort. De pratar om en tung malmvagn som står färdiglastad på sluttningen och klagar på att bromsspaken bara släpper med en hård spark åt vänster! Med det övertaget (du får en klar fördel på nästa prövning) stiger du ljudlöst fram mot tunnelmynningen.",
+      "val": [
+        {
+          "text": "Kliv fram mot Gondryn Jarnkhals förbjudna tunnel",
+          "goto": 326
+        }
+      ]
+    },
+    {
+      "id": 325,
+      "titel": "Stum granit",
+      "plats": "Skarntal · Källhålan före Jarnkhals tunnel",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Graniten under ditt öra bär bara ett dovt, otydligt muller av strömmande gruvvatten och avlägsna järnhjul på skenor, utan att du kan urskilja några ord eller vaktbyten. Du reser dig ändå från den stilla källkanten — svaret väntar på andra sidan den sista klippkröken.",
+      "val": [
+        {
+          "text": "Fortsätt fram mot Gondryn Jarnkhals förbjudna tunnel",
+          "goto": 327
+        }
+      ]
+    },
+    {
+      "id": 326,
+      "titel": "Förberedd inför rälsspåret",
+      "plats": "Skarntal · Ingången till Jarnkhals tunnel",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Du rundar den sista, trånga klippkröken med den skarpa fackelröken kittlande i näsborrarna och håller dig lågt i den svarta skuggan av en grov stöttningsbjälke. Framför din blick öppnar sig hela Gondryn Jarnkhals olagliga rälstunnel med skenor, malmkistor och rödbandade vakter.",
+      "val": [
+        {
+          "text": "Stig ut vid Gondryn Jarnkhals förbjudna tunnel",
+          "goto": 62
+        }
+      ]
+    },
+    {
+      "id": 327,
+      "titel": "In i fackelskenet",
+      "plats": "Skarntal · Ingången till Jarnkhals tunnel",
+      "kartpunkt": "skarntal",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "text": "Stentrappan mynnar ut bakom en hög stapel järnbeslagna malmkistor, och plötsligt slår en tät våg av brinnande tjära, varmt järn och svettiga män emot dig. Framför dina fötter löper de dubbla järnskenorna spikrakt västerut in i fackelskenet mot Cavrallons klyftor.",
+      "val": [
+        {
+          "text": "Kliv fram till Gondryn Jarnkhals förbjudna tunnel",
+          "goto": 62
+        }
+      ]
+    },
+    {
+      "id": 328,
+      "titel": "Handelsgillets vaktgalleri och Vågklockan",
+      "plats": "Cavrallon · Övre galleriet i Cavrennis grotthamn",
+      "tid": "Gryning · Minuter före den nittonde sättningen",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "text": "Högt ovanför Cavrennis centrala vattenkanal, upphängd under själva det hundra alnar höga klippvalvet på sex grova bronskättingar, svävar **Handelsgillets vaktgalleri** och stadens berömda **Vågklocka** — en grönärgad jätteklocka vars klang styr de väldiga sjökedjorna över **Kavelporten**.\n\nPå den nedre avsatsen håller Gildessenior **Merkavins** vaktkapten **Darian** skarpt öga på hamnbassängen med en mässingskikare och tio hillebardknektar redo. Men uppe på den svindlande kättingbryggan vid själva **Vågklockans vinsch** skymtar du två män i **Gondryn Jarnkhals** röda hammarband som febrilt försöker slå loss spärrhaken för att fälla den tunga hamnkedjan rakt framför *Vindskärs* bog!",
+      "val": [
+        {
+          "text": "Kliv fram till vaktkapten Darian och lägg fram bevisen mot Gondryn Jarnkhal (Järnsigillet eller Furste Skarniles sigill)",
+          "krav": {
+            "kronikemarke": "JARNKHAL_AVSLOJAD"
+          },
+          "notis": "Öppnat av Jarnkhal avslöjad · Cavrennis vaktkår vänder sig mot lönnmördarna!",
+          "goto": 329
+        },
+        {
+          "text": "Visa Furste Skarniles tunga blysigill för vaktkapten Darian och kräv att Handelsgillet håller Kavelporten öppen",
+          "krav": {
+            "kronikemarke": "SKARNILES_SIGILL"
+          },
+          "notis": "Öppnat av Skarniles sigill · Vaktkaptenen säkrar kajen åt dig",
+          "goto": 330
+        },
+        {
+          "text": "Tala direkt med vaktkapten Darian och försök övertyga honom om att Jarnkhals män står i begrepp att sabotera hamnkedjan",
+          "notis": "Övertalningsprov (SK) · Bonus från Skuggor & handelslist",
+          "strid_slag": {
+            "rubrik": "Övertyga Handelsgillets vaktkapten i brådskan",
+            "beskrivning": "Darian litar inte på okända främlingar ur berget utan starka ord.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "skuggor_handel",
+            "svarighet": 10,
+            "lyckad_goto": 331,
+            "misslyckad_goto": 332
+          }
+        },
+        {
+          "text": "Klättra genast upp längs bronskättingarna till Vågklockans vinsch för att stoppa sabotörerna på egen hand",
+          "notis": "Svindlande höjd · Klättring, mekanik eller strid över hamnen",
+          "goto": 333
+        },
+        {
+          "text": "Lämna galleriet och skynda tillbaka ned till kajerna i Cavrennis",
+          "goto": 77
+        }
+      ]
+    },
+    {
+      "id": 329,
+      "titel": "Gondryns fall inför Handelsgillet",
+      "plats": "Cavrallon · Handelsgillets vaktgalleri",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "effekter": {
+        "kronikemarke": "MERKAVINS_VAKT",
+        "modifiera": {
+          "silver": 3
+        }
+      },
+      "text": "Vaktkapten Darian tar emot **Gondryns järnsigill** och ögnar genom de vaxförseglade raderna om pakten med Timravar. Hans annars orörliga ansikte hårdnar som slipad granit. \"Gildessenior Merkavin anade smuggling — men förräderi med de Namnlösa inne i vår egen hamn?\"\n\nPå ett ögonblick blåser han två skarpa stötar i sin silvervissla! Fem hillebardknektar stormar genast uppför kättingtrappan mot Vågklockans sabotörer, medan de övriga fem rycker ned mot **Kavelkajen** med order att kasta ut varje man i rött hammarband. Darian skjuter tre **silvermynt** i din hand som gillets tack och pekar mot piren: \"Kajen kommer att stå i brand av våra vakter om trettio sekunder — spring ombord på *Vindskär*!\"",
+      "val": [
+        {
+          "text": "Kolla in den lilla sjukstugan i vaktgalleriet för en kort andhämtning först",
+          "krav": {
+            "ej_besokt": 343
+          },
+          "goto": 343
+        },
+        {
+          "text": "Skynda direkt ned mot yttersta Kavelkajen där Merkavins vakter bryter upp bakhållet",
+          "goto": 349
+        },
+        {
+          "text": "Återvänd först till Cavrennis torg",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 330,
+      "titel": "Furste Skarniles ord över fjorden",
+      "plats": "Cavrallon · Handelsgillets vaktgalleri",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "effekter": {
+        "kronikemarke": "MERKAVINS_VAKT"
+      },
+      "text": "Darian granskar det tunga blysigillet från Granitsätet i Malgurd och slår genast en kort, disciplinerad honnör. \"Furste Skarniles eget märke har inte setts i Cavrennis på tolv år — då vet jag vems sida som är lagens i natt.\"\n\nHan beordrar genast sina knektar att rycka ned mot Kavelkajen och driva tillbaka Jarnkhals knivmän, samtidigt som två bågskyttar riktar sina pilar upp mot sabotörerna vid Vågklockan. \"Gå ned till piren nu, bärare — Handelsgillet håller din rygg fri fram till landgången!\"",
+      "val": [
+        {
+          "text": "Skynda ned mot yttersta Kavelkajen med vaktkårens stöd",
+          "goto": 349
+        },
+        {
+          "text": "Återvänd först till Cavrennis grotthamn",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 331,
+      "titel": "Kikaren mot takvalvet",
+      "plats": "Cavrallon · Handelsgillets vaktgalleri",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "effekter": {
+        "kronikemarke": "MERKAVINS_VAKT"
+      },
+      "text": "Dina lugna, bestämda ord får Darian att höja mässingskikaren rakt upp mot **Vågklockans vinsch** — och i samma ögonblick ser han rött tyg och en höjd järnslägga mot hamnkedjans spärrhake! \"Jarnkhals hundar försöker låsa vår egen port!\" ryter han och ger genast signal till sina hillebardknektar att rensa Kavelkajen medan hans egna vakter klättrar upp mot klockan. \"Du har räddat Cavrennis från en katastrof, främling — skynda ned till *Vindskär* nu!\"",
+      "val": [
+        {
+          "text": "Skynda direkt mot yttersta Kavelkajen",
+          "goto": 349
+        },
+        {
+          "text": "Gå tillbaka ned till Cavrennis torg",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 332,
+      "titel": "Kalla öron i vaktgalleriet",
+      "plats": "Cavrallon · Handelsgillets vaktgalleri",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "text": "Darian sänker kikaren utan att se upp och höjer hakan kallt. \"Jag tar inte order från sotiga okända utan sigill — lämna galleriet innan jag låser in dig tills skälvningen är över!\" Ska hamnkedjan hindras från att falla framför *Vindskär* får du klättra upp till Vågklockan på egen hand!",
+      "val": [
+        {
+          "text": "Klättra upp längs den bakre bronskättingen till Vågklockans vinsch",
+          "goto": 333
+        },
+        {
+          "text": "Lämna galleriet och gå ned till Cavrennis kajer",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 333,
+      "titel": "Kättingbryggan under klippvalvet",
+      "plats": "Cavrallon · Vågklockans svävande vinsch",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "text": "Sjuttio fot rakt ovanför det svarta, lysmossa-belysta hamnvattnet gungar **Vågklockans plattform** vilt i havsvinden som blåser in genom grottmunnen! Två av Jarnkhals män hänger över det tunga kugghjulsdrevet med en kort slägga: den ene har redan börjat slå loss järnsprinten som håller **Kavelportens tjocka hamnkedja** upphissad. Släpper sprinten faller kedjan ned tvärs över utloppet och stänger in *Vindskär* i fällan!",
+      "val": [
+        {
+          "text": "Kasta dig fram över den gungande kättingbryggan och slå undan släggan ur sabotörens hand",
+          "notis": "Klätter- & smidighetsprov (SK) · Bonus från Klipp- & schaktklättring",
+          "strid_slag": {
+            "rubrik": "Överraska sabotörerna på Vågklockans brygga",
+            "beskrivning": "Plankorna är hala av havsdimma sjuttio fot ovanför kajstenarna.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "schaktklattring",
+            "svarighet": 10,
+            "lyckad_goto": 334,
+            "misslyckad_goto": 336
+          }
+        },
+        {
+          "text": "Smyg fram längs klockans tjocka bronskätting och lås omvända spärrhjulet så att vinschen kilar sig permanent öppen",
+          "notis": "Mekanikprov (SK) · Bonus från Smide & låsverk",
+          "strid_slag": {
+            "rubrik": "Låsa Vågklockans vinsch i öppet läge",
+            "beskrivning": "Du måste slå in låskilen mellan kugghjulen innan släggan träffar sprinten.",
+            "typ": "skicklighet",
+            "fardighet_bonus": "smide_las",
+            "svarighet": 10,
+            "lyckad_goto": 335,
+            "misslyckad_goto": 336
+          }
+        },
+        {
+          "text": "Slå ett enda mäktigt slag rakt på själva Vågklockan så att hela hamnen vaknar och sabotörerna flyr",
+          "notis": "Slumptabell · Klockans dån i grottvalvet",
+          "slump": {
+            "rubrik": "Slå larm på Cavrennis väldiga Vågklocka",
+            "beskrivning": "Dånet under hundra alnar sten skakar både vänner och fiender.",
+            "utfall": [
+              {
+                "min": 1,
+                "max": 2,
+                "text": "Dånet bedövar dig kort och sabotören slår tillbaka!",
+                "goto": 336
+              },
+              {
+                "min": 3,
+                "max": 4,
+                "text": "Sabotörerna flyr i panik — kedjan stannar uppe!",
+                "goto": 335
+              },
+              {
+                "min": 5,
+                "max": 6,
+                "text": "Larmet kallar dit gillets bågskyttar & säkrar hela kajen!",
+                "goto": 339
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": 334,
+      "titel": "Släggan i djupet",
+      "plats": "Cavrallon · Vågklockans svävande vinsch",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "effekter": {
+        "kronikemarke": "KAVELPORTENS_KEDJA"
+      },
+      "text": "Du kastar dig ut över den smala bryggan, griper tag i en hängande tross och sparkar släggan rakt ur sabotörens hand så att den sjunger ned sjuttio fot i det svarta hamnvattnet! Båda männen ryggar skrämda bakåt, tappar balansen mot räcket och flyr huvudstupa uppför den norra repstegen innan du ens hunnit dra klingan helt ur skidan.\n\nMed en rask rörelse kilar du fast en grov järnbult rakt genom vinschhjulet — **Kavelportens kedja** kommer inte att falla i natt! Och här uppifrån hänger en spänd lastlina som löper rakt ned mot yttersta Kavelkajen.",
+      "val": [
+        {
+          "text": "Kasta ett snabbt öga i klockväktarens skåp innan du firar dig ned",
+          "goto": 340
+        },
+        {
+          "text": "Glid längs lastlinan rakt ned mot yttersta Kavelkajen!",
+          "goto": 348
+        },
+        {
+          "text": "Klättra tillbaka ned till Cavrennis kajer",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 335,
+      "titel": "Kugghjulet låst för natten",
+      "plats": "Cavrallon · Vågklockans svävande vinsch",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "effekter": {
+        "kronikemarke": "KAVELPORTENS_KEDJA"
+      },
+      "text": "Med en blixtsnabb rörelse driver du in låskilen tvärs genom vinschdrevet så att kuggarna skriker till och låser hela hamnkedjan bergfast i öppet läge! Sabotörerna svär hest när sprinten vägrar rubba sig, hör vaktvisslorna nedifrån galleriet och kastar sig flyende bort längs sidokättingen. Utloppet ur Cavrennis är säkrat för *Vindskär*!",
+      "val": [
+        {
+          "text": "Undersök klockväktarens lilla förrådsskåp",
+          "goto": 340
+        },
+        {
+          "text": "Fira dig ned längs lastlinan rakt mot Kavelkajen",
+          "goto": 348
+        }
+      ]
+    },
+    {
+      "id": 336,
+      "titel": "Uppgörelsen sjuttio fot över vattnet",
+      "plats": "Cavrallon · Vågklockans kättingbrygga",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "text": "Jarnkhals kedjesabotör vänder sig blixtsnabbt om på den gungande bryggan och svingar en kort, tung bergsyxa mot din tinning! Sjuttio fot rakt under era fötter speglar sig facklorna i den svarta sjökanalen medan bronskättingarna klirrar vilt i stormdraget!",
+      "val": [
+        {
+          "text": "Kämpa mot Jarnkhals kedjesabotör på kättingbryggan",
+          "strid": {
+            "aktiv": true,
+            "motstandare_namn": "Jarnkhals kedjesabotör",
+            "beskrivning": "En smidig klättrare i rött hammarband beväpnad med kort bergsyxa.",
+            "motstandare_kampstyrka": 8,
+            "motstandare_kp": 10,
+            "motstandare_skada": 2,
+            "seger_goto": 337,
+            "flykt_goto": 338,
+            "flykt_KP_kostnad": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": 337,
+      "titel": "Kedjan hålls uppe",
+      "plats": "Cavrallon · Vågklockans svävande vinsch",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "effekter": {
+        "kronikemarke": "KAVELPORTENS_KEDJA",
+        "modifiera": {
+          "silver": 3
+        }
+      },
+      "text": "Med en hård stöt slår du sabotören ned mot klockans bronsfot där han blir liggande omtöcknad medan hans kamrat flyr ut i skuggan. Du driver stadigt in järnbulten i vinschdrevet så att **Kavelportens kedja** hålls öppen, tar tre **silvermynt** ur sabotörens pung och ser *Vindskärs* violetta akterlykta glimma klart långt där nere vid kajen!",
+      "val": [
+        {
+          "text": "Glid ned längs den spända lastlinan rakt mot Kavelkajen",
+          "goto": 348
+        },
+        {
+          "text": "Klättra ned tillbaka till Cavrennis grotthamn",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 338,
+      "titel": "Språnget till sidokättingen",
+      "plats": "Cavrallon · Under Vågklockan",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "text": "Du tar sats från den gungande kanten, kastar dig ut över en hängande tross och firar dig snabbt ned till vaktgalleriets lägre balkong medan sabotörerna fortsätter hamra på vinschen ovanför dig. Du hinner inte stanna längre — *Vindskär* måste ut innan kedjan hinner falla!",
+      "val": [
+        {
+          "text": "Skynda ned till Cavrennis kajer",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 339,
+      "titel": "Klockslaget som skakar berget",
+      "plats": "Cavrallon · Vågklockans svävande vinsch",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "effekter": {
+        "kronikemarke": "KAVELPORTENS_KEDJA",
+        "modifiera": {
+          "KP": 1
+        }
+      },
+      "text": "Ett enda djupt, malmande bronsdån rullar ut från **Vågklockan** och studsar sjufalt mellan Cavrennis granitväggar! Blå lysmossa rasar som stjärnstoft ur taket; nere på kajerna stannar varje vakt i steget, och båda sabotörerna kastar sina släggor och flyr för livet medan Handelsgillets bågskyttar genast siktar ned mot Jarnkhals män på piren!",
+      "val": [
+        {
+          "text": "Fira dig ned längs lastlinan rakt mot yttersta Kavelkajen!",
+          "goto": 348
+        }
+      ]
+    },
+    {
+      "id": 340,
+      "titel": "Klockväktarens mässingsskåp",
+      "plats": "Cavrallon · Vågklockans plattform",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "effekter": {
+        "modifiera": {
+          "proviant": 1,
+          "silver": 2
+        }
+      },
+      "text": "I det lilla, oljade mässingsskåpet som hänger fastbultat bredvid klockans tunga bronskläpp finner du klockväktarens personliga vaktförråd: två blanka **silvermynt**, en välkryddad ranson **rökt fisk (1 proviant)** lindad i oljepapper samt en fin blyertsskiss över fjordutloppet mot Taravoss.",
+      "val": [
+        {
+          "text": "Fira dig ned längs lastlinan rakt mot yttersta Kavelkajen",
+          "goto": 348
+        },
+        {
+          "text": "Klättra ned tillbaka till Cavrennis grotthamn",
+          "goto": 350
+        }
+      ]
+    },
+    {
+      "id": 341,
+      "titel": "Stilla bön vid kättingfästet",
+      "plats": "Cavrallon · Handelsgillets sidogalleri",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "effekter": {
+        "modifiera": {
+          "KP": 2
+        }
+      },
+      "text": "I ett tyst hörn av sidogalleriet står en bägare färskt regnvatten och en stapel rena linnebindor för sårade hamnvakter. Du dricker långsamt, stramar åt förbandet över gamla skråmor och känner pulsen lugna sig inför det sista språnget ut på piren.",
+      "val": [
+        {
+          "text": "Skynda ned mot yttersta Kavelkajen",
+          "goto": 349
+        }
+      ]
+    },
+    {
+      "id": 342,
+      "titel": "Mässingskikaren mot havet",
+      "plats": "Cavrallon · Handelsgillets sidogalleri",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "effekter": {
+        "ge_ledtrad": {
+          "rubrik": "Vindskärs kurs genom Kavelporten",
+          "plats": "Handelsgillets vaktgalleri",
+          "text": "Genom vaktgalleriets kikare såg du att kapten Tarekha redan hissat förseglet på Vindskär och håller sin kurs längs norra sidopiren för att undvika svallvågen."
+        }
+      },
+      "text": "Du lutar ögat en kort sekund mot vaktens fasta mässingskikare och ser **Vindskär** skarpt genom dimman: förseglet fladdrar redan stramt i blåsten och kapten Tarekha står med handen på rorkulten och blicken fäst rakt mot piren. Du vet exakt var du ska hoppa ombord.",
+      "val": [
+        {
+          "text": "Skynda ned mot yttersta Kavelkajen",
+          "goto": 349
+        }
+      ]
+    },
+    {
+      "id": 343,
+      "titel": "Vaktgalleriets tysta fältsjukstuga",
+      "plats": "Cavrallon · Handelsgillets sidogalleri",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "text": "Bakom ett tungt draperi i vaktgalleriets inre sitter en gammal båtsman och lägger om stukade fotleder och köldskador med varma örthanddukar medan en kopparkittel kokar te av torkad ljung. Han bjuder dig genast en rykande mugg när han ser att kapten Darian själv släppt in dig.",
+      "val": [
+        {
+          "text": "Drick en mugg varmt ljungte och låt båtsmannen lägga om dina sår i tystnad",
+          "notis": "Jordande vila · +2 KP och −1 Gudabundenhet",
+          "goto": 344
+        },
+        {
+          "text": "Titta hastigt ut genom mässingskikaren mot Vindskär",
+          "goto": 342
+        },
+        {
+          "text": "Tacka och skynda genast ned till Kavelkajen",
+          "goto": 341
+        }
+      ]
+    },
+    {
+      "id": 344,
+      "titel": "Ljungte ovanför vågorna",
+      "plats": "Cavrallon · Handelsgillets sidogalleri",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "effekter": {
+        "modifiera": {
+          "KP": 2,
+          "gudabundenhet": -1
+        }
+      },
+      "text": "Det varma ljungteet smakar hedmark, regn och enkel sommar — långt bort från bergens mörker och gudarnas kalla andetag. Den gamle båtsmannen binder ditt sår med säkra, rynkiga fingrar och säger bara: \"Håll rullen torr, och hälsa Taravoss att Cavrennis ännu inte sålt sin själ.\"",
+      "val": [
+        {
+          "text": "Skynda ut mot yttersta Kavelkajen",
+          "goto": 349
+        }
+      ]
+    },
+    {
+      "id": 345,
+      "titel": "Vinden i trossarna",
+      "plats": "Cavrallon · Över hamnbassängen",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "text": "Den kalla havsluften viner skarpt kring dina öron medan du glider i en brant, hisnande båge nedför den spända lastlinan tvärs över Cavrennis blåbelysta sjökanaler! Långt under dina stövlar skriker hamnvakterna förvånat upp mot den mörka skuggan som flyger över deras huvuden mot yttre piren.",
+      "val": [
+        {
+          "text": "Landa mjukt på yttersta Kavelkajen",
+          "goto": 86
+        }
+      ]
+    },
+    {
+      "id": 346,
+      "titel": "Handelsgillets märke",
+      "plats": "Cavrallon · Trappan mot Kavelkajen",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "text": "Två av kapten Darians hillebardknektar springer före dig nedför de sista stegen mot yttre piren och ropar ut order om att spärra av sidogränderna mot Gondryn Jarnkhals män. För första gången i natt går du inte helt ensam mot faran.",
+      "val": [
+        {
+          "text": "Kliv ut på yttersta Kavelkajen",
+          "goto": 86
+        }
+      ]
+    },
+    {
+      "id": 347,
+      "titel": "Gryningsklockorna i grotthamnen",
+      "plats": "Cavrallon · Nedre trappgatan",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "text": "Från varenda pir, magasin och fartygsmast i Cavrennis ringer skeppsklockorna gällt och oroligt när tidvattnet sjunker undan en hel aln inför den nittonde sättningen. Du kastar dig utför de sista hala stenstegen tillbaka ned till huvudkajen innan Kavelporten stänger för gott.",
+      "val": [
+        {
+          "text": "Återvänd till Cavrennis grotthamn",
+          "goto": 77
+        }
+      ]
+    },
+    {
+      "id": 348,
+      "titel": "Luftfärden ned mot Kavelkajen",
+      "plats": "Cavrallon · Lastlinan från Vågklockan",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "text": "Du sveper manteln tätt över den oljade lastlinan, tar ett djupt andetag och skjuter ifrån plattformen sjuttio fot upp under grottaket! Med Kavelportens kedja säkert låst bakom dig seglar du som en skugga rakt ned mot den blå dimman över yttre piren.",
+      "val": [
+        {
+          "text": "Följ linan ända ned mot Kavelkajen",
+          "goto": 345
+        }
+      ]
+    },
+    {
+      "id": 349,
+      "titel": "Rakt mot piren i vaktens följe",
+      "plats": "Cavrallon · Trappan från vaktgalleriet",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "text": "Handelsgillets smala, branta stentrappa leder direkt från det svävande vaktgalleriet ned bakom de mörka sjömagasinen — bara femtio steg från **yttersta Kavelkajen**, där katamaranen *Vindskärs* mörka segel redan sväller otåligt i gryningsvinden och väntar på sin sista passagerare.",
+      "val": [
+        {
+          "text": "Fortsätt fram mot yttersta Kavelkajen",
+          "goto": 346
+        }
+      ]
+    },
+    {
+      "id": 350,
+      "titel": "Tillbaka till hamnens brus",
+      "plats": "Cavrallon · Nedfarten från vaktgalleriet",
+      "kartpunkt": "cavrallon",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "text": "Du klättrar snabbt nedför de blöta järnstegen från vaktgalleriets höjd till de fuktiga, blåbelysta kajstenarna vid Cavrennis centrala hamntorg. Det svarta vattnet skvalpar oroligt och häftigt mot skeppssidorna — det återstår bara några få minuter innan *Vindskär* måste löpa ut mot öppet hav.",
+      "val": [
+        {
+          "text": "Återvänd till kajerna i Cavrennis",
+          "goto": 347
         }
       ]
     }

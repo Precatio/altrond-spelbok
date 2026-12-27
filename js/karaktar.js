@@ -83,16 +83,16 @@ const KaraktarManager = (() => {
   const BOK_KONFIG = {
     bok1: {
       id: 'bok1',
-      fardigheterUrl: 'data/fardigheter.json?v=18',
-      paragraferUrl: 'data/paragrafer.json?v=18',
+      fardigheterUrl: 'data/fardigheter.json?v=19',
+      paragraferUrl: 'data/paragrafer.json?v=19',
       storageKey: 'altrond_bok1_karaktar',
       stateKey: 'altrond_bok1_state',
       bookmarksKey: 'altrond_bok1_bokmarken'
     },
     bok2: {
       id: 'bok2',
-      fardigheterUrl: 'data/fardigheter_bok2.json?v=18',
-      paragraferUrl: 'data/paragrafer_bok2.json?v=18',
+      fardigheterUrl: 'data/fardigheter_bok2.json?v=19',
+      paragraferUrl: 'data/paragrafer_bok2.json?v=19',
       storageKey: 'altrond_bok2_karaktar',
       stateKey: 'altrond_bok2_state',
       bookmarksKey: 'altrond_bok2_bokmarken'
@@ -309,7 +309,10 @@ const KaraktarManager = (() => {
     'VAXELSTATIONENS_BRAND':'Du skickade Gondryn Jarnkhals svartkrutsvagn rakt in i hans eget smuggelförråd vid Svartvattnets växelstation.',
     'ORINS_TACK':           'Du befriade glasköpmannen Orin av Cavrennis ur Jarnkhals fångbur vid Svartvattnets vattenkant.',
     'LYSMOSSANS_LINS':      'Under den artonde sättningen räddade du Mäster Olen i Lysmossans glashyttor och fick hans kraftfulla stormlins.',
-    'VRAKGATTETS_BÄRING':   'Du säkrade vrakgattets ström vid Cavrennis grottmun och fann ebbgången bakom Jarnkhals bakhåll på Kavelkajen.'
+    'VRAKGATTETS_BÄRING':   'Du säkrade vrakgattets ström vid Cavrennis grottmun och fann ebbgången bakom Jarnkhals bakhåll på Kavelkajen.',
+    'JARNKHAL_AVSLOJAD':    'Du tog dig in i Klan Jarnkhals övre hall, avslöjade Gondryns pakt med Timravar och säkrade hans eget järnsigill.',
+    'MERKAVINS_VAKT':       'Du övertygade Handelsgillets vaktkapten Darian i Cavrennis att skicka sina hillebardknektar mot Jarnkhals män på Kavelkajen.',
+    'KAVELPORTENS_KEDJA':   'Sjuttio fot ovanför hamnvattnet stoppade du Jarnkhals sabotörer vid Vågklockan och låste Kavelportens hamnkedja öppen för Vindskär.'
   };
 
   // Katalog som anger kategori, regelbeskrivning och eventuell aktiv effekt
@@ -332,6 +335,7 @@ const KaraktarManager = (() => {
     { match: 'lyrias smugglarnyckel',   kategori: 'ransel',   info: 'Tunn mässingsnyckel till skuggbörsens lucka ut mot Vindskär vid Kavelkajen.' },
     { match: 'jarnkhals fraktbrev',     kategori: 'sarskilt', info: 'Violettsigillmärkt fraktbrev från Cavrallons bankgille. Öppnar Jarnkhals smuggeltunnel.' },
     { match: 'lysmossans stormlins',    kategori: 'sarskilt', info: 'Slipat glasprisma från Mäster Olen. Bländar fiender i mörkret och bryter dimman vid Kavelkajen.' },
+    { match: 'gondryns järnsigill',     kategori: 'sarskilt', info: 'Gondryn Jarnkhals eget tunga järnsigill och förräderibrev. Öppnar hans västra tunnel och fäller honom inför Cavrennis råd.' },
     { match: 'orins glasbricka',        kategori: 'sarskilt', info: 'Blåskimrande glastavla från Orin av Cavrennis. Öppnar Mäster Olens glashytta ovanför hamnen.' },
     { match: 'svartvattnets slussnyckel', kategori: 'ransel', info: 'Tung järnnyckel till västra gallerporten ut från Svartvattnets växelstation.' },
     { match: 'klätterhakar',            kategori: 'ransel',   info: 'Smidda järnhakar från Klan Malhall som greppar våt basalt och branta gruvstegar.' },
