@@ -16,16 +16,16 @@ const KaraktarManager = (() => {
   const BOK_KONFIG = {
     bok1: {
       id: 'bok1',
-      fardigheterUrl: 'data/fardigheter.json?v=14',
-      paragraferUrl: 'data/paragrafer.json?v=14',
+      fardigheterUrl: 'data/fardigheter.json?v=15',
+      paragraferUrl: 'data/paragrafer.json?v=15',
       storageKey: 'altrond_bok1_karaktar',
       stateKey: 'altrond_bok1_state',
       bookmarksKey: 'altrond_bok1_bokmarken'
     },
     bok2: {
       id: 'bok2',
-      fardigheterUrl: 'data/fardigheter_bok2.json?v=14',
-      paragraferUrl: 'data/paragrafer_bok2.json?v=14',
+      fardigheterUrl: 'data/fardigheter_bok2.json?v=15',
+      paragraferUrl: 'data/paragrafer_bok2.json?v=15',
       storageKey: 'altrond_bok2_karaktar',
       stateKey: 'altrond_bok2_state',
       bookmarksKey: 'altrond_bok2_bokmarken'
@@ -108,7 +108,12 @@ const KaraktarManager = (() => {
     'TARAVOSS_SKULD':       'Sjömän från Taravoss rodde dig under Kavelkajens pelare i tacksamhet för varningen vid Vatfloden.',
     'JARNKHAL_BRUTEN':      'Du fällde Gondryn Jarnkhals mästermördare på Cavrennis yttersta Kavelkaj.',
     'RULLEN_OVER_HAVET':    'Altronds kartrulle fördes oskadd ut genom Kavelporten ombord på Vindskär mot Taravoss.',
-    'KAVELKAJENS_VAKT':     'Du höll Kavelkajen mot Jarnkhal och Timravar så att Vindskär kunde föra kartrullen ut på fjorden.'
+    'KAVELKAJENS_VAKT':     'Du höll Kavelkajen mot Jarnkhal och Timravar så att Vindskär kunde föra kartrullen ut på fjorden.',
+    'GONDTALS_TACK':        'Du räddade och lagade Klan Gondtals fastkörda malmfora vid vaktstugan i Trimfjälls högpass.',
+    'VITPANTERNS_VÄG':      'Med bergets rena klang stillade du en förirrad sexbent vitpanter på östra bergskammen.',
+    'GUNDSKARS_TACK':       'Du stängde nödluckan i Klan Gundskars isvalv och räddade Malgurds nedre smedjor.',
+    'JARNKHAL_FRAKTBREV':   'Du kom över Gondryn Jarnkhals violettsigillmärkta fraktbrev i Jarndreals skuldbörs.',
+    'KORMAKS_SÅNG':         'Den blinde djupgångaren Kormak i Gamla Basaltgalleriet lärde dig Gruvsångens sjunde vilostrof.'
   };
 
   // Katalog som anger kategori, regelbeskrivning och eventuell aktiv effekt
@@ -129,6 +134,7 @@ const KaraktarManager = (() => {
     { match: 'furste skarniles sigill', kategori: 'sarskilt', info: 'Tungt blysigill från Skarntals furste. Öppnar dörrar i Malgurd och Cavrennis.' },
     { match: 'grudvars fackelsten',     kategori: 'sarskilt', info: 'Självlysande, rökfri djupsten från Grudvar. Skrämmer Jarnkhals vakter i tunneln.' },
     { match: 'lyrias smugglarnyckel',   kategori: 'ransel',   info: 'Tunn mässingsnyckel till skuggbörsens lucka ut mot Vindskär vid Kavelkajen.' },
+    { match: 'jarnkhals fraktbrev',     kategori: 'sarskilt', info: 'Violettsigillmärkt fraktbrev från Cavrallons bankgille. Öppnar Jarnkhals smuggeltunnel.' },
     { match: 'tjugo alnar malmrep',     kategori: 'ransel',   info: 'Starkt gruvrep som säkrar dig över isbranter och djupa schakt.' },
     { match: 'talglampa i mässing',     kategori: 'ransel',   info: 'Djupgångarens pålitliga gruvlampa för de ljusdöda schakten.' },
     { match: 'silverstämgaffel',        kategori: 'ransel',   info: 'Klangläsarens instrument för att läsa sprickor i stål, urberg och mässingsplattor.' },

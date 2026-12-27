@@ -17,6 +17,192 @@ const Spelbok = (() => {
   let importeradeBok1Marken = [];
   let bok1PrologHtmlCache = null;
 
+  const UNLOCK_KEY = 'altrond_avklarade_bocker';
+
+  const SERIE_BOCKER = [
+    {
+      id: 'bok1',
+      nummer: 'Bok I',
+      titel: 'Stjärnan som slocknade',
+      rike: 'Umbryt → Nedrynn',
+      meta: '350 paragrafer · Sättning 14–15',
+      omslag: 'assets/bilder/precatio5592_fantasy_landscape_portray_the_sacred_temple_of_D_206dc1a8-9a09-4582-b1ed-b9fe6f48afb1_0.jpg',
+      kraver: null,
+      spelbar: true
+    },
+    {
+      id: 'bok2',
+      nummer: 'Bok II',
+      titel: 'Under Malgurds sten',
+      rike: 'Skarntal → Cavrallon',
+      meta: '165 paragrafer · Sättning 16–19',
+      omslag: 'assets/bilder/precatio5592_A_majestic_mountain_landscape_with_towering_snow_44e83909-0822-4582-a2e4-d2c8182da17f_0.jpg',
+      kraver: 'bok1',
+      kraverNamn: 'Bok I',
+      spelbar: true
+    },
+    {
+      id: 'bok3',
+      nummer: 'Bok III',
+      titel: 'Där tidvattnet stannar',
+      rike: 'Taravoss → Sundvar',
+      meta: 'Sättning 20–22 · Under skrivning',
+      omslag: 'assets/bilder/precatio5592_A_dramatic_seascape_of_narrow_straits_and_stormy_dde6c8c2-ad8b-41d2-997a-7967f001ed33_2.jpg',
+      kraver: 'bok2',
+      kraverNamn: 'Bok II',
+      spelbar: false
+    },
+    {
+      id: 'bok4',
+      nummer: 'Bok IV',
+      titel: 'De borttagna stigarna',
+      rike: 'Veyrdhal → Dalviren',
+      meta: 'Sättning 23–25 · Kommande del',
+      omslag: 'assets/bilder/precatio5592_A_fantasy_landscape_dark_woods_big_tree_houses_-_764ff26a-d4cc-4778-a6d5-c652d8573a3a_1.jpg',
+      kraver: 'bok3',
+      kraverNamn: 'Bok III',
+      spelbar: false
+    },
+    {
+      id: 'bok5',
+      nummer: 'Bok V',
+      titel: 'Klyftan och runorna',
+      rike: 'Askravel → Altarg & Bragenor',
+      meta: 'Sättning 26–28 · Kommande del',
+      omslag: 'assets/bilder/precatio5592_Fantasy_landscape_a_barren_land_of_burnt_ember_a_94e8a064-b08f-4861-ae81-d5653f370598_0.jpg',
+      kraver: 'bok4',
+      kraverNamn: 'Bok IV',
+      spelbar: false
+    },
+    {
+      id: 'bok6',
+      nummer: 'Bok VI',
+      titel: 'Nollpunkten',
+      rike: 'Isvaldrim → Eryndral → Altrum',
+      meta: 'Sättning 29–32 · Avslutande del',
+      omslag: 'assets/bilder/precatio5592_A_castle_made_of_ice_shimmering_ice_blue_halls_c_41ea5300-2c2d-497a-a943-03ed48a82006_1.jpg',
+      kraver: 'bok5',
+      kraverNamn: 'Bok V',
+      spelbar: false
+    }
+  ];
+
+  function hamtaAvklaradeBocker() {
+    try {
+      const raw = localStorage.getItem(UNLOCK_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr;
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  function markeraBokAvklarad(bokId) {
+    const arr = hamtaAvklaradeBocker();
+    if (!arr.includes(bokId)) {
+      arr.push(bokId);
+      localStorage.setItem(UNLOCK_KEY, JSON.stringify(arr));
+      return true;
+    }
+    return false;
+  }
+
+  function arBokUpplast(bok) {
+    if (!bok.spelbar) return false;
+    if (!bok.kraver) return true;
+    return hamtaAvklaradeBocker().includes(bok.kraver);
+  }
+
+  function hamtaSparadBokInfo(bokId) {
+    try {
+      const kRaw = localStorage.getItem(`altrond_${bokId}_karaktar`);
+      const sRaw = localStorage.getItem(`altrond_${bokId}_state`);
+      if (!kRaw || !sRaw) return null;
+      const k = JSON.parse(kRaw);
+      const s = JSON.parse(sRaw);
+      if (k && s && s.paragrafId) return { namn: k.namn, paragrafId: s.paragrafId };
+    } catch (e) {}
+    return null;
+  }
+
+  function renderaBokhylla() {
+    const grid = document.getElementById('book-shelf-grid');
+    if (!grid) return;
+    const avklarade = hamtaAvklaradeBocker();
+
+    grid.innerHTML = SERIE_BOCKER.map(bok => {
+      const upplast = arBokUpplast(bok);
+      const klar = avklarade.includes(bok.id);
+      const sparad = upplast ? hamtaSparadBokInfo(bok.id) : null;
+
+      let ribbonHtml = '';
+      if (klar) {
+        ribbonHtml = '<span class="cover-status-ribbon done">✦ Fullbordad</span>';
+      } else if (!upplast) {
+        ribbonHtml = `<span class="cover-status-ribbon locked-pill">${bok.spelbar ? 'Låst' : 'Kommande'}</span>`;
+      } else if (sparad) {
+        ribbonHtml = `<span class="cover-status-ribbon">§ ${sparad.paragrafId}</span>`;
+      }
+
+      let bottomHtml = '';
+      if (upplast) {
+        bottomHtml = `
+          <div class="cover-actions">
+            ${sparad
+              ? `<button type="button" class="btn btn-primary" data-cover-continue="${bok.id}">› Fortsätt som ${sparad.namn}</button>
+                 <button type="button" class="btn btn-sm" data-cover-open="${bok.id}">✦ Börja ny läsning</button>`
+              : `<button type="button" class="btn btn-primary" data-cover-open="${bok.id}">✦ Öppna ${bok.nummer}</button>`}
+          </div>
+        `;
+      } else {
+        const orsak = bok.spelbar
+          ? `Låses upp när du slutför ${bok.kraverNamn}`
+          : `Låses upp i kommande utgåva efter ${bok.kraverNamn}`;
+        bottomHtml = `<div class="cover-locked-note">${orsak}</div>`;
+      }
+
+      return `
+        <article class="book-cover-card ${upplast ? 'unlocked' : 'locked'}" data-bok-card="${bok.id}">
+          <div class="cover-top-band">
+            <span class="cover-series">ALTROND</span>
+            <span class="cover-roman">${bok.nummer}</span>
+          </div>
+          <div class="cover-art-frame">
+            <img src="${bok.omslag}" alt="Omslagsbild till ${bok.nummer}: ${bok.titel}" loading="lazy">
+            ${ribbonHtml}
+          </div>
+          <h2 class="cover-title">${bok.titel}</h2>
+          <div class="cover-realm">${bok.rike}</div>
+          <div class="cover-meta">${bok.meta}</div>
+          ${bottomHtml}
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('[data-cover-open]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await valjBok(btn.dataset.coverOpen, false);
+        visaProlog(false);
+      });
+    });
+
+    grid.querySelectorAll('[data-cover-continue]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await valjBok(btn.dataset.coverContinue, false);
+        const k = KaraktarManager.laddaKaraktar();
+        const s = laddaSpelState();
+        if (k && s) {
+          spelState = s;
+          visaSida('spel');
+          gaTillParagraf(s.paragrafId);
+        } else {
+          visaProlog(false);
+        }
+      });
+    });
+  }
+
   // ============================================================
   // INIT & BOKVÄLJARE
   // ============================================================
@@ -29,7 +215,9 @@ const Spelbok = (() => {
     bindaGlobalaKnappar();
 
     const senastValdBok = localStorage.getItem('altrond_aktiv_bok') || 'bok1';
-    await valjBok(senastValdBok === 'bok2' ? 'bok2' : 'bok1', false);
+    const startBok = (senastValdBok === 'bok2' && hamtaAvklaradeBocker().includes('bok1')) ? 'bok2' : 'bok1';
+    await valjBok(startBok, false);
+    renderaBokhylla();
     visaSida('titel');
   }
 
@@ -398,6 +586,14 @@ const Spelbok = (() => {
       return;
     }
 
+    // Lås upp nästa bok automatiskt när man når ett framgångsrikt bokslut!
+    if (para.slut && para.slut_typ !== 'gudabunden' && para.slut_typ !== 'glomska') {
+      const nyUpplasning = markeraBokAvklarad(aktivBokId);
+      if (nyUpplasning && aktivBokId === 'bok1') {
+        visaToast('Bok II · Under Malgurds sten har nu låsts upp på startsidan!', 'gold');
+      }
+    }
+
     renderaParagraf(para);
     uppdateraRegionMusik(para);
     scrollaTillTopp();
@@ -449,7 +645,7 @@ const Spelbok = (() => {
     },
     {
       id: 'altrum', namn: 'Altrum · Valvet (Altrim)', rike: 'Kontinentens mittpunkt', x: 52, y: 31, bok1: false,
-      text: 'Den sömlösa svarta stenbågen i världens hjärta, där De Sex Trimares andetag möts och varifrån de trettiotvå sättningarna utgår.'
+      text: 'Den sömlösa svarta stenbågen i världens hjärta, där De Sex Trimarernas andetag möts och varifrån de trettiotvå sättningarna utgår.'
     },
     {
       id: 'askravel', namn: 'Askravel', rike: 'Vulkanriket i öster', x: 78, y: 61, bok1: false,
@@ -1760,15 +1956,39 @@ const Spelbok = (() => {
       }
     });
 
-    document.querySelectorAll('#book-selector .book-choice-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        valjBok(btn.dataset.bokId, true);
-      });
+    document.getElementById('btn-prolog-hylla')?.addEventListener('click', () => {
+      renderaBokhylla();
+      visaSida('titel');
+    });
+
+    document.getElementById('btn-oppna-las-upp')?.addEventListener('click', () => {
+      document.getElementById('dialog-las-upp')?.showModal();
+    });
+
+    document.getElementById('btn-unlock-med-kort')?.addEventListener('click', () => {
+      const inp = document.getElementById('input-unlock-kort');
+      const txt = (inp?.value || '').trim();
+      if (!txt.toUpperCase().includes('ALTROND BOK I')) {
+        visaToast('Klistra in ett kopierat Krönikekort från Bok I (börjar med ALTROND BOK I).', 'danger');
+        return;
+      }
+      markeraBokAvklarad('bok1');
+      localStorage.setItem('altrond_bok1_inklistrat_kort', txt);
+      document.getElementById('dialog-las-upp')?.close();
+      renderaBokhylla();
+      visaToast('Bok II · Under Malgurds sten är nu upplåst!', 'gold');
+    });
+
+    document.getElementById('btn-unlock-speltest')?.addEventListener('click', () => {
+      markeraBokAvklarad('bok1');
+      document.getElementById('dialog-las-upp')?.close();
+      renderaBokhylla();
+      visaToast('Bok II · Under Malgurds sten är nu upplåst för speltest.', 'gold');
     });
 
     document.getElementById('btn-byt-bok-sid')?.addEventListener('click', () => {
       stangMobilTavla(false);
-      uppdateraFortsattKnapp();
+      renderaBokhylla();
       visaSida('titel');
     });
 

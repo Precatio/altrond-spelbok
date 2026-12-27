@@ -2579,7 +2579,250 @@ body.drawer-scroll-lock {
 .regel-block p:last-child { margin-bottom: 0; }
 
 /* ============================================================
-   BOKVÄLJARE (BOK I / BOK II) & KRÖNIKEKORT-IMPORT
+   FRAMSIDA — SERIEHYLLA MED ALLA SEX BOKOMSLAG
+   ============================================================ */
+#page-titel {
+  justify-content: flex-start;
+  align-items: center;
+  padding: 2.2rem 1.25rem 3rem;
+}
+
+.library-shell {
+  max-width: 1060px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.8rem 2.4rem 2.6rem;
+  background-color: var(--paper-base);
+  border: 1px solid var(--rule-dark);
+  outline: 4px double var(--rule-mid);
+  outline-offset: -11px;
+  box-shadow: var(--shadow-book);
+  background-image:
+    radial-gradient(ellipse at 50% 10%, rgba(255, 252, 244, 0.48), rgba(210, 192, 160, 0.14)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p3'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p3)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+.library-header {
+  text-align: center;
+  margin-bottom: 2.2rem;
+}
+
+.library-intro {
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--ink-muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.book-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.55rem 1.35rem;
+  margin-bottom: 2.2rem;
+}
+
+.book-cover-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: linear-gradient(90deg, rgba(60, 44, 24, 0.14) 0px, rgba(255, 252, 244, 0.16) 7px, transparent 14px), var(--paper-card);
+  border: 1px solid var(--rule-dark);
+  outline: 1px solid var(--rule-mid);
+  outline-offset: -5px;
+  padding: 0.78rem 0.78rem 0.9rem;
+  box-shadow: 0 8px 22px rgba(42, 30, 16, 0.16), inset 3px 0 0 rgba(70, 52, 32, 0.16);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  text-align: center;
+}
+
+.book-cover-card.unlocked:hover {
+  transform: translateY(-4px);
+  border-color: var(--ink-black);
+  box-shadow: 0 14px 30px rgba(42, 30, 16, 0.24), inset 3px 0 0 rgba(125, 41, 32, 0.35);
+}
+
+.book-cover-card.locked {
+  filter: grayscale(100%) contrast(0.88);
+  opacity: 0.56;
+  background: var(--paper-tint);
+  border-color: var(--rule-mid);
+  box-shadow: 0 3px 10px rgba(42, 30, 16, 0.08);
+  cursor: not-allowed;
+}
+
+.cover-top-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.15rem 0.25rem 0.52rem;
+  border-bottom: 1px solid var(--rule-mid);
+  margin-bottom: 0.62rem;
+}
+
+.cover-series {
+  font-family: var(--font-title);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.cover-roman {
+  font-family: var(--font-title);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-red);
+}
+
+.book-cover-card.locked .cover-roman {
+  color: var(--ink-muted);
+}
+
+.cover-art-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid var(--rule-dark);
+  background: #231e18;
+  margin-bottom: 0.72rem;
+}
+
+.cover-art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: sepia(8%) contrast(1.03);
+  transition: transform 0.35s ease;
+}
+
+.book-cover-card.unlocked:hover .cover-art-frame img {
+  transform: scale(1.03);
+}
+
+.cover-status-ribbon {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-family: var(--font-title);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.48rem;
+  background: rgba(244, 236, 220, 0.94);
+  border: 1px solid var(--rule-dark);
+  color: var(--ink-black);
+}
+
+.cover-status-ribbon.done {
+  background: var(--ink-green);
+  border-color: var(--ink-green);
+  color: #faf5ea;
+}
+
+.cover-status-ribbon.locked-pill {
+  background: rgba(31, 27, 22, 0.84);
+  border-color: rgba(244, 236, 220, 0.35);
+  color: #f4ecdc;
+}
+
+.cover-title {
+  font-family: var(--font-title);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink-black);
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  margin-bottom: 0.22rem;
+}
+
+.cover-realm {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.25rem;
+}
+
+.cover-meta {
+  font-family: var(--font-title);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-ochre);
+  margin-bottom: 0.72rem;
+}
+
+.cover-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cover-actions .btn {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+}
+
+.cover-locked-note {
+  margin-top: auto;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  padding: 0.48rem 0.4rem;
+  border-top: 1px dotted var(--rule-mid);
+}
+
+.library-footer {
+  border-top: 2px double var(--rule-mid);
+  padding-top: 1.35rem;
+  text-align: center;
+}
+
+.library-footer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .book-shelf-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
+  }
+  .library-shell {
+    padding: 2rem 1.35rem 2rem;
+    outline-offset: -8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .book-shelf-grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .library-shell {
+    padding: 1.6rem 1rem 1.7rem;
+  }
+}
+
+/* ============================================================
+   KRÖNIKEKORT-IMPORT & SIDOPANEL-KNAPPAR
    ============================================================ */
 .book-selector {
   display: grid;
