@@ -45,7 +45,7 @@ const Spelbok = (() => {
       nummer: 'Bok II',
       titel: 'Under Malgurds sten',
       rike: 'Skarntal → Cavrallon',
-      meta: '165 paragrafer · Sättning 16–19',
+      meta: '260 paragrafer · Sättning 16–19',
       omslag: 'assets/bilder/precatio5592_A_majestic_mountain_landscape_with_towering_snow_44e83909-0822-4582-a2e4-d2c8182da17f_0.jpg',
       kraver: 'bok1',
       kraverNamn: 'Bok I',

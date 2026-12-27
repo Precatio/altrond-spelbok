@@ -83,16 +83,16 @@ const KaraktarManager = (() => {
   const BOK_KONFIG = {
     bok1: {
       id: 'bok1',
-      fardigheterUrl: 'data/fardigheter.json?v=17',
-      paragraferUrl: 'data/paragrafer.json?v=17',
+      fardigheterUrl: 'data/fardigheter.json?v=18',
+      paragraferUrl: 'data/paragrafer.json?v=18',
       storageKey: 'altrond_bok1_karaktar',
       stateKey: 'altrond_bok1_state',
       bookmarksKey: 'altrond_bok1_bokmarken'
     },
     bok2: {
       id: 'bok2',
-      fardigheterUrl: 'data/fardigheter_bok2.json?v=17',
-      paragraferUrl: 'data/paragrafer_bok2.json?v=17',
+      fardigheterUrl: 'data/fardigheter_bok2.json?v=18',
+      paragraferUrl: 'data/paragrafer_bok2.json?v=18',
       storageKey: 'altrond_bok2_karaktar',
       stateKey: 'altrond_bok2_state',
       bookmarksKey: 'altrond_bok2_bokmarken'
@@ -303,7 +303,13 @@ const KaraktarManager = (() => {
     'VITPANTERNS_VÄG':      'Med bergets rena klang stillade du en förirrad sexbent vitpanter på östra bergskammen.',
     'GUNDSKARS_TACK':       'Du stängde nödluckan i Klan Gundskars isvalv och räddade Malgurds nedre smedjor.',
     'JARNKHAL_FRAKTBREV':   'Du kom över Gondryn Jarnkhals violettsigillmärkta fraktbrev i Jarndreals skuldbörs.',
-    'KORMAKS_SÅNG':         'Den blinde djupgångaren Kormak i Gamla Basaltgalleriet lärde dig Gruvsångens sjunde vilostrof.'
+    'KORMAKS_SÅNG':         'Den blinde djupgångaren Kormak i Gamla Basaltgalleriet lärde dig Gruvsångens sjunde vilostrof.',
+    'MALHALLS_TACK':        'Mästersmeden Hilda av Klan Malhall anförtrodde dig Jarnkhals hemliga nattkod till Svartvattnets växelstation.',
+    'SVARTALVENS_ANKARE':   'I De Glömda Smedernas Gravkammare fick du ett uråldrigt stjärnmalmsankare som binder sinnet mot sättningarna.',
+    'VAXELSTATIONENS_BRAND':'Du skickade Gondryn Jarnkhals svartkrutsvagn rakt in i hans eget smuggelförråd vid Svartvattnets växelstation.',
+    'ORINS_TACK':           'Du befriade glasköpmannen Orin av Cavrennis ur Jarnkhals fångbur vid Svartvattnets vattenkant.',
+    'LYSMOSSANS_LINS':      'Under den artonde sättningen räddade du Mäster Olen i Lysmossans glashyttor och fick hans kraftfulla stormlins.',
+    'VRAKGATTETS_BÄRING':   'Du säkrade vrakgattets ström vid Cavrennis grottmun och fann ebbgången bakom Jarnkhals bakhåll på Kavelkajen.'
   };
 
   // Katalog som anger kategori, regelbeskrivning och eventuell aktiv effekt
@@ -325,6 +331,10 @@ const KaraktarManager = (() => {
     { match: 'grudvars fackelsten',     kategori: 'sarskilt', info: 'Självlysande, rökfri djupsten från Grudvar. Skrämmer Jarnkhals vakter i tunneln.' },
     { match: 'lyrias smugglarnyckel',   kategori: 'ransel',   info: 'Tunn mässingsnyckel till skuggbörsens lucka ut mot Vindskär vid Kavelkajen.' },
     { match: 'jarnkhals fraktbrev',     kategori: 'sarskilt', info: 'Violettsigillmärkt fraktbrev från Cavrallons bankgille. Öppnar Jarnkhals smuggeltunnel.' },
+    { match: 'lysmossans stormlins',    kategori: 'sarskilt', info: 'Slipat glasprisma från Mäster Olen. Bländar fiender i mörkret och bryter dimman vid Kavelkajen.' },
+    { match: 'orins glasbricka',        kategori: 'sarskilt', info: 'Blåskimrande glastavla från Orin av Cavrennis. Öppnar Mäster Olens glashytta ovanför hamnen.' },
+    { match: 'svartvattnets slussnyckel', kategori: 'ransel', info: 'Tung järnnyckel till västra gallerporten ut från Svartvattnets växelstation.' },
+    { match: 'klätterhakar',            kategori: 'ransel',   info: 'Smidda järnhakar från Klan Malhall som greppar våt basalt och branta gruvstegar.' },
     { match: 'tjugo alnar malmrep',     kategori: 'ransel',   info: 'Starkt gruvrep som säkrar dig över isbranter och djupa schakt.' },
     { match: 'talglampa i mässing',     kategori: 'ransel',   info: 'Djupgångarens pålitliga gruvlampa för de ljusdöda schakten.' },
     { match: 'silverstämgaffel',        kategori: 'ransel',   info: 'Klangläsarens instrument för att läsa sprickor i stål, urberg och mässingsplattor.' },
