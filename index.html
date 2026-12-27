@@ -2,10 +2,11 @@
 <html lang="sv">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4ecdc">
   <title>ALTROND · Bok I: Stjärnan som slocknade</title>
   <meta name="description" content="En interaktiv spelbok i krönikan ALTROND (sex böcker). Skapa din egen rollperson i stjärnskådarnas stad Umbryt och bär kartrullen vidare innan världen glömmer.">
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
@@ -188,6 +189,21 @@
        SPELSIDAN
        ============================================================ -->
   <div class="page" id="page-spel">
+    <!-- Kompakt mobilrad (visas på skärmar <= 840px) -->
+    <header class="mobile-hud" id="mobile-hud" aria-label="Snabbstatus och bokverktyg">
+      <div class="mobile-hud-stats">
+        <span class="mob-pill mob-para" id="mob-para">§ —</span>
+        <span class="mob-pill mob-kp" id="mob-kp">KP —</span>
+        <span class="mob-pill" id="mob-silver" title="Silvermynt">0 Ag</span>
+        <span class="mob-pill" id="mob-proviant" title="Proviant">0 Pr</span>
+      </div>
+      <div class="mobile-hud-actions">
+        <button type="button" class="mob-hud-btn" id="btn-mob-musik" aria-label="Slå på eller av stämningsmusik" title="Stämningsmusik">♪</button>
+        <button type="button" class="mob-hud-btn" id="btn-mob-karta">Karta</button>
+        <button type="button" class="mob-hud-btn mob-hud-btn-primary" id="btn-mob-tavla" aria-controls="spel-sidebar" aria-expanded="false">Tavla</button>
+      </div>
+    </header>
+
     <div class="spel-layout">
 
       <!-- Vänster: Paragraftext -->
@@ -198,8 +214,16 @@
         </div>
       </main>
 
-      <!-- Höger: Handlingstavla -->
-      <aside class="spel-sidebar" id="spel-sidebar">
+      <!-- Bakgrundsskugga för mobilens utdragbara Handlingstavla -->
+      <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
+      <!-- Höger: Handlingstavla (sidopanel på dator, utdragbar låda på mobil) -->
+      <aside class="spel-sidebar" id="spel-sidebar" aria-label="Handlingstavla">
+
+        <div class="drawer-mobile-header">
+          <span class="drawer-mobile-title">Handlingstavla</span>
+          <button type="button" class="dialog-close-btn drawer-close-btn" id="btn-stang-tavla" aria-label="Stäng handlingstavla">✕</button>
+        </div>
 
         <div class="sidebar-section">
           <div class="sidebar-section-header"><h3>Handlingstavla</h3></div>
@@ -333,13 +357,16 @@
     </form>
   </div>
   <div class="dialog-body">
-    <div class="map-stage" id="map-stage">
-      <img src="assets/kartor/atrium2.jpg" alt="Handritad karta över kontinenten Altrond" class="map-image">
-      <svg class="map-route-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M 68 81 Q 66.5 76 65 72 Q 64 69 63 66 Q 62 63.5 61 61" class="map-route-bok1" />
-        <path d="M 61 61 Q 44 50 24 34 Q 38 30 52 31" class="map-route-vidare" />
-      </svg>
-      <div class="map-pins" id="map-pins"></div>
+    <p class="map-mobile-hint">Svep kartan i sidled och tryck på en plats för mer information.</p>
+    <div class="map-stage-scroll" role="region" aria-label="Karta över kontinenten Altrond" tabindex="0">
+      <div class="map-stage" id="map-stage">
+        <img src="assets/kartor/atrium2.jpg" alt="Handritad karta över kontinenten Altrond" class="map-image">
+        <svg class="map-route-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 68 81 Q 66.5 76 65 72 Q 64 69 63 66 Q 62 63.5 61 61" class="map-route-bok1" />
+          <path d="M 61 61 Q 44 50 24 34 Q 38 30 52 31" class="map-route-vidare" />
+        </svg>
+        <div class="map-pins" id="map-pins"></div>
+      </div>
     </div>
     <div class="map-info-card" id="map-info-card">
       <div class="map-info-eyebrow">Välj en plats på kartan</div>
@@ -497,9 +524,9 @@
 
 <div class="toast" id="toast-global"></div>
 
-<script src="js/karaktar.js?v=12"></script>
-<script src="js/strid.js?v=12"></script>
-<script src="js/spelbok.js?v=12"></script>
+<script src="js/karaktar.js?v=13"></script>
+<script src="js/strid.js?v=13"></script>
+<script src="js/spelbok.js?v=13"></script>
 
 </body>
 </html>

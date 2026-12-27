@@ -91,7 +91,7 @@ const KaraktarManager = (() => {
   async function laddaBokData() {
     if (bokData) return bokData;
     try {
-      const resp = await fetch('data/fardigheter.json?v=12');
+      const resp = await fetch('data/fardigheter.json?v=13');
       bokData = await resp.json();
       return bokData;
     } catch (e) {

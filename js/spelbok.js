@@ -38,7 +38,7 @@ const Spelbok = (() => {
 
   async function laddaParagrafer() {
     try {
-      const resp = await fetch('data/paragrafer.json?v=12');
+      const resp = await fetch('data/paragrafer.json?v=13');
       const data = await resp.json();
       allaParagrafer = data.paragrafer || [];
     } catch (e) {
@@ -54,9 +54,11 @@ const Spelbok = (() => {
   // NAVIGERING
   // ============================================================
   function visaSida(sidId) {
+    stangMobilTavla(false);
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     const sida = document.getElementById(`page-${sidId}`);
     if (sida) sida.classList.add('active');
+    document.body.classList.toggle('is-reading-page', sidId === 'spel');
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -942,6 +944,19 @@ const Spelbok = (() => {
 
     const paraNr = document.getElementById('sid-para');
     if (paraNr && aktuellParagraf) paraNr.textContent = `§ ${aktuellParagraf.id}`;
+
+    // Synka kompakt mobilrad
+    const mobPara = document.getElementById('mob-para');
+    if (mobPara && aktuellParagraf) mobPara.textContent = `§ ${aktuellParagraf.id}`;
+    const mobKp = document.getElementById('mob-kp');
+    if (mobKp) {
+      mobKp.textContent = `KP ${k.stats.KP}/${k.stats.KP_MAX}`;
+      mobKp.className = 'mob-pill mob-kp' + (kpProc < 35 ? ' low' : '') + (kpProc < 18 ? ' critical' : '');
+    }
+    const mobSil = document.getElementById('mob-silver');
+    if (mobSil) mobSil.textContent = `${k.stats.silver !== undefined ? k.stats.silver : 0} Ag`;
+    const mobProv = document.getElementById('mob-proviant');
+    if (mobProv) mobProv.textContent = `${k.stats.proviant !== undefined ? k.stats.proviant : 0} Pr`;
   }
 
   // ============================================================
@@ -1358,15 +1373,134 @@ const Spelbok = (() => {
     visaSida('prolog');
   }
 
+  // ============================================================
+  // MOBIL HANDLINGSTAVLA-LÅDA (SLIDE-OVER DRAWER)
+  // ============================================================
+  const mobilMediaQuery = window.matchMedia('(max-width: 840px)');
+  let mobilTavlaOppen = false;
+
+  function synkaDrawerRoll() {
+    const sidebar = document.getElementById('spel-sidebar');
+    if (!sidebar) return;
+    if (mobilMediaQuery.matches) {
+      sidebar.setAttribute('role', 'dialog');
+    } else {
+      sidebar.removeAttribute('role');
+      sidebar.removeAttribute('aria-modal');
+      if (mobilTavlaOppen) stangMobilTavla(false);
+    }
+  }
+
+  function oppnaMobilTavla() {
+    if (!mobilMediaQuery.matches) return;
+    const sidebar = document.getElementById('spel-sidebar');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const openBtn = document.getElementById('btn-mob-tavla');
+    const closeBtn = document.getElementById('btn-stang-tavla');
+    const mainEl = document.getElementById('spel-main');
+    const hudEl = document.getElementById('mobile-hud');
+    if (!sidebar || !backdrop) return;
+
+    mobilTavlaOppen = true;
+    sidebar.classList.add('drawer-open');
+    sidebar.setAttribute('aria-modal', 'true');
+    backdrop.classList.add('visible');
+    backdrop.setAttribute('aria-hidden', 'false');
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+    if (mainEl) mainEl.inert = true;
+    if (hudEl) hudEl.inert = true;
+    document.body.classList.add('drawer-scroll-lock');
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function stangMobilTavla(aterstallFokus = true) {
+    const sidebar = document.getElementById('spel-sidebar');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const openBtn = document.getElementById('btn-mob-tavla');
+    const mainEl = document.getElementById('spel-main');
+    const hudEl = document.getElementById('mobile-hud');
+    if (!sidebar) return;
+
+    const varOppen = mobilTavlaOppen;
+    mobilTavlaOppen = false;
+    sidebar.classList.remove('drawer-open');
+    sidebar.removeAttribute('aria-modal');
+    if (backdrop) {
+      backdrop.classList.remove('visible');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+    if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+    if (mainEl) mainEl.inert = false;
+    if (hudEl) hudEl.inert = false;
+    document.body.classList.remove('drawer-scroll-lock');
+    if (varOppen && aterstallFokus && openBtn) openBtn.focus({ preventScroll: true });
+  }
+
+  function initMobilDrawer() {
+    synkaDrawerRoll();
+    if (mobilMediaQuery.addEventListener) {
+      mobilMediaQuery.addEventListener('change', synkaDrawerRoll);
+    }
+
+    document.getElementById('btn-mob-tavla')?.addEventListener('click', oppnaMobilTavla);
+    document.getElementById('btn-stang-tavla')?.addEventListener('click', () => stangMobilTavla(true));
+    document.getElementById('drawer-backdrop')?.addEventListener('click', () => stangMobilTavla(true));
+    document.getElementById('btn-mob-karta')?.addEventListener('click', () => {
+      stangMobilTavla(false);
+      visaKartaDialog();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobilTavlaOppen) {
+        e.preventDefault();
+        stangMobilTavla(true);
+      }
+    });
+
+    // Svep åt höger på lådan för att stänga på pekskärm
+    const sidebar = document.getElementById('spel-sidebar');
+    if (sidebar) {
+      let startX = 0;
+      let startY = 0;
+      sidebar.addEventListener('touchstart', (e) => {
+        if (!mobilTavlaOppen || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      sidebar.addEventListener('touchend', (e) => {
+        if (!mobilTavlaOppen || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = Math.abs(e.changedTouches[0].clientY - startY);
+        if (dx > 65 && dx > dy * 1.4) {
+          stangMobilTavla(true);
+        }
+      }, { passive: true });
+    }
+  }
+
   function bindaGlobalaKnappar() {
     initDialogLightDismissFallback();
+    initMobilDrawer();
 
-    document.getElementById('btn-visa-karta')?.addEventListener('click', visaKartaDialog);
-    document.getElementById('btn-visa-anteckningar')?.addEventListener('click', visaAnteckningarDialog);
-    document.getElementById('btn-visa-slump')?.addEventListener('click', () => visaSlumptabellDialog(null));
-    document.getElementById('btn-visa-bokmarken')?.addEventListener('click', visaBokmarkenDialog);
+    document.getElementById('btn-visa-karta')?.addEventListener('click', () => {
+      stangMobilTavla(false);
+      visaKartaDialog();
+    });
+    document.getElementById('btn-visa-anteckningar')?.addEventListener('click', () => {
+      stangMobilTavla(false);
+      visaAnteckningarDialog();
+    });
+    document.getElementById('btn-visa-slump')?.addEventListener('click', () => {
+      stangMobilTavla(false);
+      visaSlumptabellDialog(null);
+    });
+    document.getElementById('btn-visa-bokmarken')?.addEventListener('click', () => {
+      stangMobilTavla(false);
+      visaBokmarkenDialog();
+    });
     document.getElementById('btn-titel-bokmarken')?.addEventListener('click', visaBokmarkenDialog);
     document.getElementById('btn-visa-regler')?.addEventListener('click', () => {
+      stangMobilTavla(false);
       document.getElementById('dialog-regler')?.showModal();
     });
 
@@ -1466,23 +1600,33 @@ const Spelbok = (() => {
       visaKaraktarsSkapande();
     });
 
-    // Stämningsmusik
+    // Stämningsmusik (synkad mellan skrivbordsknapp och mobilrad)
     const musikBtn = document.getElementById('btn-musik');
+    const mobMusikBtn = document.getElementById('btn-mob-musik');
     const audioEl = document.getElementById('bg-music');
-    if (musikBtn && audioEl) {
+    if (audioEl) {
       audioEl.volume = 0.35;
-      musikBtn.addEventListener('click', () => {
+      const synkaMusikUI = (spelar) => {
+        if (musikBtn) {
+          musikBtn.textContent = spelar ? '♪ Musik: På' : '♪ Musik: Av';
+          musikBtn.classList.toggle('playing', spelar);
+        }
+        if (mobMusikBtn) {
+          mobMusikBtn.textContent = spelar ? '♫' : '♪';
+          mobMusikBtn.classList.toggle('playing', spelar);
+          mobMusikBtn.setAttribute('aria-pressed', String(spelar));
+        }
+      };
+      const vaxlaMusik = () => {
         if (audioEl.paused) {
-          audioEl.play().then(() => {
-            musikBtn.textContent = '♪ Musik: På';
-            musikBtn.classList.add('playing');
-          }).catch(() => {});
+          audioEl.play().then(() => synkaMusikUI(true)).catch(() => {});
         } else {
           audioEl.pause();
-          musikBtn.textContent = '♪ Musik: Av';
-          musikBtn.classList.remove('playing');
+          synkaMusikUI(false);
         }
-      });
+      };
+      musikBtn?.addEventListener('click', vaxlaMusik);
+      mobMusikBtn?.addEventListener('click', vaxlaMusik);
     }
   }
 
