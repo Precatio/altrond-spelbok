@@ -1,0 +1,137 @@
+{
+  "bok": {
+    "id": "bok2",
+    "nummer": "Bok II",
+    "titel": "Under Malgurds sten",
+    "undertitel": "Skarntal → Cavrallon",
+    "rike": "Skarntal → Cavrallon",
+    "sattningar": "Sättningarna 16–19",
+    "tagline": "Efter den femtonde sättningen vid Slussvar har Altronds kartrulle nått Trimfjälls västra arm.\nKlättra upp i bergspassen, stig ned i Malgurds sju klanhallar och bär kartan förbi Grudvar, Valdrimyr och Jarnkhals förbjudna tunnel ut till Cavrennis grotthamn.",
+    "nasta_bok": "Bok III: Där tidvattnet stannar (Taravoss → Sundvar)",
+    "slut_guda_id": 99,
+    "slut_glomska_id": 100
+  },
+  "prolog": {
+    "eyebrow": "ALTROND • BOK II • PROLOG",
+    "titel": "Om det som sjunger i urberget",
+    "undertitel": "Ur De Tysta Bibliotekens mässingsplattor — och om den sextonde sättningen i Malgurd",
+    "stycken": [
+      "På Trimfjälls västra arm, där svarta bergssidor stupar ned mot det västra fjordhavet, ligger inte Skarntals städer *på* berget utan *i* det. Fästningsstaden **Malgurd** är uthuggen ur levande granit och sammanfogad med järnkrampor och flytande bly. De sju klanhallarna — *Gondtal, Jarnkhal, Kalskar, Malhall, Jarndreal, Skarntal* och *Gundskar* — bildar ett helt rike i stenens inre, förbundet av svindlande trappor, kedjebroar över bråddjup och smältugnar som aldrig slocknar.",
+      "Här smids **himmelsjärn**, det främsta av Altronds metaller: krossad meteoritsten smält samman med djupets svartmalm, vikt etthundratjugoåtta gånger under en hel månmånad och härdad i bergsister. Tappar smeden räkningen en enda gång spricker klingan. Nere i de hetaste schakten vandrar tunga, ihåliga **Härdbärare** som dricker hettan ur gångarna så att gruvfolket kan andas, medan de tysta **Klangläsarna** i tunna silkeshandskar lyssnar på stålet med silverstämgafflar bland mässingsplattorna i **De Tysta Biblioteken**.",
+      "Längst ned i de äldsta orterna är människorna inte ensamma. Där slumrar **Valdrimyr**, bergets egna vakna lemmar som talar genom långsamma förkastningar över dygn, och i de rökiga, skallprydda gränssalarna verkar ännu **Grudvar** — ett uråldrigt, pälsklätt och nästan blint jordfolk som knäböjer vid glödande golvhärdar och under absolut tystnad byter rå stjärnmalm mot talg och torkat kött.",
+      "Under de senaste dygnen har **femton sättningar** redan gått genom Altronds berggrund. I Umbryt slocknade Solögat i norrhimlen; i Nedrynn vände Vatfloden sitt lopp, och på Slussvars yttersta brygga lämnade en ensam bärare från kusten vidare **Altronds kartrulle** och **silverstiftet** i händerna på kuriren **Gundir av Kalskar**.",
+      "Nu råder vinterstorm över Trimfjälls pass. På Granitsätet i Malgurd sitter den åldrade **Furste Skarnile den Fjärde** och tiger om att klansöverhuvudet **Gondryn Jarnkhal** låtit driva förbjudna gruvgångar rakt in under Cavrallons grotthamn **Cavrennis**. Och i natt — den åttonde natten i andra höstmånaden — darrar mässingsplattorna i Malgurd inför den **sextonde sättningen**, medan en blodig kurir släpar sig uppför den sista snöbron mot bergets port."
+    ]
+  },
+  "namnforslag": ["Torvald", "Brynja", "Kaldor", "Sigrin", "Haldrik", "Runa"],
+  "kall": [
+    {
+      "id": "djupgangare",
+      "namn": "Djupgångare (Klan Kalskar)",
+      "start_paragraf": 1,
+      "ks": 7,
+      "sk": 8,
+      "kp": 21,
+      "start_vyrk": 0,
+      "start_silver": 3,
+      "start_proviant": 2,
+      "beskrivning": "Du vandrar de ljusdöda schakten under Malgurd och bär Djupgångarnas flerstämmiga Gruvsång, som aldrig får sjungas i dagsljus.",
+      "skuld": "Din yngre bror tappade räkningen på den etthundranittonde vikningen av ett khaljärnssvärd. Skulden till smedsrådet vilar på dina axlar.",
+      "start_foremal": [
+        "Gruvhacka (+1 skada)",
+        "Talglampa i mässing",
+        "Tjugo alnar malmrep"
+      ]
+    },
+    {
+      "id": "klanglasare",
+      "namn": "Klangläsare (De Tysta Biblioteken)",
+      "start_paragraf": 2,
+      "ks": 6,
+      "sk": 9,
+      "kp": 19,
+      "start_vyrk": 1,
+      "start_silver": 4,
+      "start_proviant": 2,
+      "beskrivning": "Du läser sprickor i stål, urberg och mässingsplattor i Malgurds bibliotek, där en enda höjd röst straffas hårt.",
+      "skuld": "Du bröt tystnadsbudet i sjunde valvsalen i fjol för att varna en lärling sekunder före ett takras — sedan dess bevakar klanrådet varje steg du tar.",
+      "start_foremal": [
+        "Mejseldolk (+1 skada)",
+        "Silverstämgaffel",
+        "Tunn silkeshandsksats"
+      ]
+    },
+    {
+      "id": "jarnsmed",
+      "namn": "Skuldsatt järnsmed (Klan Malhall)",
+      "start_paragraf": 3,
+      "ks": 8,
+      "sk": 7,
+      "kp": 22,
+      "start_vyrk": 0,
+      "start_silver": 2,
+      "start_proviant": 2,
+      "beskrivning": "Dina ärrade händer har vänt glödande svartmalm i femton år. Starkast i närstrid, men märkt av smedsjukans grå utmattning.",
+      "skuld": "Klansöverhuvudet Gondryn Jarnkhal köpte ditt skuldebrev i våras — och kräver nu att du tiger om de förbjudna schakten mot väster.",
+      "start_foremal": [
+        "Smedshammare (+2 skada)",
+        "Härdat läderförkläde (+1 skydd)",
+        "Eldstål och tinder"
+      ]
+    }
+  ],
+  "fardigheter": [
+    {
+      "id": "malmhorsel",
+      "namn": "Malmhörsel",
+      "beskrivning": "Du känner sättningar, ihåliga bergväggar, gruvgas och dolda fällor genom sulorna och hammarslaget innan stenen brister (+2 vid lyssnar-, spår- och mätprov)."
+    },
+    {
+      "id": "gruvsang",
+      "namn": "Gruvsång",
+      "beskrivning": "Djupgångarnas flerstämmiga, lågmälda mörkersång. Stillar skräck, vägleder i labyrinter och väcker djup vördnad hos både Grudvar och Valdrimyr (+2 vid vilje- och mötesprov i djupet)."
+    },
+    {
+      "id": "schaktklattring",
+      "namn": "Klipp- & schaktklättring",
+      "beskrivning": "Vana vid branta snöpass, lodräta gruvstegar och klyftvävarnas svajande silkeshängbroar (+2 vid klätter-, hopp- och balansprov)."
+    },
+    {
+      "id": "smide_las",
+      "namn": "Smide & låsverk",
+      "beskrivning": "Säkert handlag med himmelsjärn, gruvvagnar, kättingspel, smedjor och mekaniska portlås (+2 vid hantverks- och mekanikprov)."
+    },
+    {
+      "id": "skuggor_handel",
+      "namn": "Skuggor & handelslist",
+      "beskrivning": "Konsten att smyga förbi Jarnkhals vakter, förhandla i klanhallarna och genomskåda Cavrennis skuggbörs (+2 vid smyg-, bluff- och jaktprov)."
+    }
+  ],
+  "minnesankare_forslag": {
+    "namn": [
+      "Min bror Kald, som tappade räkningen vid städet",
+      "Mäster Vilda, som lärde mig höra malmens klang",
+      "Min dotter Alva uppe vid norra ventilationsschaktet"
+    ],
+    "hantverk": [
+      "Att räkna etthundratjugoåtta vikningar av himmelsjärn i sömnen",
+      "Att slå ren grundton med silverstämgaffeln mot kall granit",
+      "Att bära den sjunde versen av Gruvsången utan att tappa andan"
+    ],
+    "hemlighet": [
+      "Den igenmurade luftgången bakom Kalskars gamla smältugn",
+      "Märket på fjärde mässingsplattan i De Tysta Biblioteken",
+      "Var Grudvar lägger sin råa stjärnmalm vid fullmåne"
+    ]
+  },
+  "bok1_import_marken": [
+    { "id": "RULLEN_OFLÄCKAD", "namn": "Rullen ofläckad", "effekt": "Kartan anlände hel och ofläckad (+1 till ditt första mätprov i Bok II)." },
+    { "id": "ELORAS_TRÅD", "namn": "Eloras blå silketråd", "effekt": "Skyddar ett Minnesankare när den sextonde sättningen slår i Malgurd." },
+    { "id": "ARKIVETS_SKÄRVA", "namn": "Arkivets obsidianskärva", "effekt": "Öppnar samtal med Valdrimyr i djupet — men drar till sig spårare." },
+    { "id": "GRUDVARS_ORD", "namn": "Grudvars ord (Skarn-kald)", "effekt": "Grudvar i Malgurds djuporter känner igen tecknet och öppnar en hemlig genväg." },
+    { "id": "GRUDVARS_ANKARE", "namn": "Grudvars järnring", "effekt": "Ragnas kallsmidda ring från Slussvar håller Timravar på avstånd i schakten." },
+    { "id": "SKARNTALS_PASS", "namn": "Skarntalskt vägpass", "effekt": "Öppnar Malgurds inre vaktportar och klanhallar utan muta eller strid." },
+    { "id": "VELORUNS_MÄRKE", "namn": "Veloruns märke", "effekt": "Öppnar en dold skuggväg i Cavrennis lysmossa-belysta grotthamn." },
+    { "id": "TIDVATTNETS_VARNING", "namn": "Tidvattnets varning", "effekt": "Skeppare i Cavrennis känner till din föregångares varning vid Vatfloden." }
+  ]
+}

@@ -6,11 +6,55 @@
 
 const KaraktarManager = (() => {
 
-  const STORAGE_KEY = 'altrond_bok1_karaktar';
-  const STATE_KEY   = 'altrond_bok1_state';
+  let aktivBokId = 'bok1';
+  let STORAGE_KEY = 'altrond_bok1_karaktar';
+  let STATE_KEY   = 'altrond_bok1_state';
   const MAX_SILVER  = 50;
   const MAX_VAPEN   = 2;
   const MAX_RANSEL  = 8;
+
+  const BOK_KONFIG = {
+    bok1: {
+      id: 'bok1',
+      fardigheterUrl: 'data/fardigheter.json?v=14',
+      paragraferUrl: 'data/paragrafer.json?v=14',
+      storageKey: 'altrond_bok1_karaktar',
+      stateKey: 'altrond_bok1_state',
+      bookmarksKey: 'altrond_bok1_bokmarken'
+    },
+    bok2: {
+      id: 'bok2',
+      fardigheterUrl: 'data/fardigheter_bok2.json?v=14',
+      paragraferUrl: 'data/paragrafer_bok2.json?v=14',
+      storageKey: 'altrond_bok2_karaktar',
+      stateKey: 'altrond_bok2_state',
+      bookmarksKey: 'altrond_bok2_bokmarken'
+    }
+  };
+
+  function sattAktivBok(bokId) {
+    const cfg = BOK_KONFIG[bokId] || BOK_KONFIG.bok1;
+    aktivBokId = cfg.id;
+    STORAGE_KEY = cfg.storageKey;
+    STATE_KEY = cfg.stateKey;
+    karaktar = null;
+    bokData = null;
+    return cfg;
+  }
+
+  function hamtaAktivBokKonfig() {
+    return BOK_KONFIG[aktivBokId] || BOK_KONFIG.bok1;
+  }
+
+  function hamtaBok1SparadData() {
+    try {
+      const raw = localStorage.getItem('altrond_bok1_karaktar');
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+  }
 
   const KRONIKEMARKE_BESKRIVNINGAR = {
     'ARKIVETS_SKÄRVA':      'Du bär den isande svarta obsidianskärvan som låg vid gamle Brodes fötter i Umbriatornets källare.',
@@ -52,7 +96,19 @@ const KaraktarManager = (() => {
     'HALVARDS_TACK':        'Du räddade sågmästare Halvards dammvall i Vattunäs och vann fritt tillträde vid Höga Bommen.',
     'MIRENS_LÖFTE':         'Du hjälpte den skadade Verau-spejaren Miren i Vattunäs klippkapell och lärde dig skogsmärkena över skifferbrottet.',
     'GRUDVARS_ANKARE':      'Stenlyssnaren Ragna av Grudvar i Slussvars Malmvalv anförtrodde dig en kallsmidd järnring av Valvets mörka malm.',
-    'FÄLTKAPTENS_BESEGRARE':'Du fällde Timravars förgyllde fältkapten under fyrtornet på Norra Holmen och tog hans spruckna bronsmedaljong.'
+    'FÄLTKAPTENS_BESEGRARE':'Du fällde Timravars förgyllde fältkapten under fyrtornet på Norra Holmen och tog hans spruckna bronsmedaljong.',
+    'MALGURDS_BÄRING':      'Du ristade in Malgurds sanna bergsbäring på Altronds kartrulle ur De Tysta Bibliotekens mässingsplattor.',
+    'KALSKARS_TACK':        'Du hjälpte mästersmeden Borka av Kalskar fullborda den 128:e vikningen av himmelsjärn i Malgurd.',
+    'SKARNILES_SIGILL':     'Furste Skarnile den Fjärde anförtrodde dig sitt tunga blysigill för färden mot Cavrallon.',
+    'JARNKHAL_LOSENORD':    'Du överhörde lösenordet "Bly och bälg" till Gondryn Jarnkhals förbjudna tunnel mot väster.',
+    'GRUDVARS_LEJD':        'De tysta Grudvar vid Malgurds djuporter gav dig sin fackelsten och fri lejd mot väster.',
+    'VALDRIMYRS_STÄMPEL':   'Det vakna bergsväsendet Valdrimyr märkte Altronds kartrulle med urbergets eget ankare.',
+    'SKARNS_MÄRKE':         'Du åkallade Skarn djupt under Trimfjäll och bar bergets tunga stillhet genom tunneln.',
+    'LYRIAS_LEJD':          'Lyria Cavrellindís och Cavrennis skuggbörs öppnade smugglarluckan ut till Vindskär.',
+    'TARAVOSS_SKULD':       'Sjömän från Taravoss rodde dig under Kavelkajens pelare i tacksamhet för varningen vid Vatfloden.',
+    'JARNKHAL_BRUTEN':      'Du fällde Gondryn Jarnkhals mästermördare på Cavrennis yttersta Kavelkaj.',
+    'RULLEN_OVER_HAVET':    'Altronds kartrulle fördes oskadd ut genom Kavelporten ombord på Vindskär mot Taravoss.',
+    'KAVELKAJENS_VAKT':     'Du höll Kavelkajen mot Jarnkhal och Timravar så att Vindskär kunde föra kartrullen ut på fjorden.'
   };
 
   // Katalog som anger kategori, regelbeskrivning och eventuell aktiv effekt
@@ -70,6 +126,14 @@ const KaraktarManager = (() => {
     { match: 'cederbarkstalisman',      kategori: 'sarskilt', info: 'Skymningsvandrarens tecken av rödbrun cederbark. Skymmer dina spår för de Namnlösa i dimman.' },
     { match: 'grudvars järnring',       kategori: 'sarskilt', info: 'Kallsmidd järnring från Ragna av Grudvar. Tvingar Timravars äldsta väktare att rygga tillbaka.' },
     { match: 'timravars bronsmedaljong',kategori: 'sarskilt', info: 'Sprucken medaljong från ett förlorat rike. Vittnesbörd inför Bok II.' },
+    { match: 'furste skarniles sigill', kategori: 'sarskilt', info: 'Tungt blysigill från Skarntals furste. Öppnar dörrar i Malgurd och Cavrennis.' },
+    { match: 'grudvars fackelsten',     kategori: 'sarskilt', info: 'Självlysande, rökfri djupsten från Grudvar. Skrämmer Jarnkhals vakter i tunneln.' },
+    { match: 'lyrias smugglarnyckel',   kategori: 'ransel',   info: 'Tunn mässingsnyckel till skuggbörsens lucka ut mot Vindskär vid Kavelkajen.' },
+    { match: 'tjugo alnar malmrep',     kategori: 'ransel',   info: 'Starkt gruvrep som säkrar dig över isbranter och djupa schakt.' },
+    { match: 'talglampa i mässing',     kategori: 'ransel',   info: 'Djupgångarens pålitliga gruvlampa för de ljusdöda schakten.' },
+    { match: 'silverstämgaffel',        kategori: 'ransel',   info: 'Klangläsarens instrument för att läsa sprickor i stål, urberg och mässingsplattor.' },
+    { match: 'tunn silkeshandsksats',   kategori: 'ransel',   info: 'Skyddar mässingsplattor och sköra klingor i De Tysta Biblioteken.' },
+    { match: 'eldstål och tinder',      kategori: 'ransel',   info: 'Slår gnista för lägereldar och för att driva undan klyftvävare i mörkret.' },
     { match: 'tareks loftnyckel',       kategori: 'ransel',   info: 'Blanksliten järnnyckel till fjärde magasinets dolda loftbro i Slussvar.' },
     { match: 'änterhake och hamparep',  kategori: 'ransel',   info: 'Starkt hamparep med järnhake. Underlättar klättring och smygpassager under broar.' },
     { match: 'fiskarnyckeln',           kategori: 'ransel',   info: 'Mässingsnyckel till båtskjulet vid fjärde piren; ger bultsax vid tullkedjan.' },
@@ -88,10 +152,11 @@ const KaraktarManager = (() => {
   let karaktar = null;
   let bokData = null;
 
-  async function laddaBokData() {
-    if (bokData) return bokData;
+  async function laddaBokData(tvingaLadda = false) {
+    if (bokData && !tvingaLadda) return bokData;
     try {
-      const resp = await fetch('data/fardigheter.json?v=13');
+      const cfg = hamtaAktivBokKonfig();
+      const resp = await fetch(cfg.fardigheterUrl);
       bokData = await resp.json();
       return bokData;
     } catch (e) {
@@ -145,13 +210,14 @@ const KaraktarManager = (() => {
     return k;
   }
 
-  function skapaKaraktar({ namn, kallId, fardighetIds, minnen }) {
+  function skapaKaraktar({ namn, kallId, fardighetIds, minnen, startKronikemarken = [] }) {
     if (!bokData) return null;
     const valtKall = bokData.kall.find(k => k.id === kallId) || bokData.kall[0];
     const valdaFard = bokData.fardigheter.filter(f => fardighetIds.includes(f.id));
+    const renaMarken = Array.from(new Set((startKronikemarken || []).filter(Boolean)));
 
     karaktar = migreraKaraktar({
-      namn: (namn && namn.trim()) ? namn.trim() : 'Sorin',
+      namn: (namn && namn.trim()) ? namn.trim() : (bokData.namnforslag?.[0] || 'Sorin'),
       kall: valtKall,
       fardigheter: valdaFard,
       stats: {
@@ -170,7 +236,7 @@ const KaraktarManager = (() => {
         { typ: 'hemlighet', etikett: 'Hemligheten',text: minnen.hemlighet || bokData.minnesankare_forslag.hemlighet[0], glomt: false }
       ],
       inventarie: [...(valtKall.start_foremal || [])],
-      kronikemarken: [],
+      kronikemarken: renaMarken,
       ledtradar: [],
       egna_anteckningar: '',
       modifieringar: {
@@ -417,6 +483,10 @@ const KaraktarManager = (() => {
     if (effekter.ta_bort_foremal) taBortForemal(effekter.ta_bort_foremal);
     if (effekter.kronikemarke) laggTillKronikemarke(effekter.kronikemarke);
     if (effekter.ge_ledtrad) laggTillLedtrad(effekter.ge_ledtrad);
+    if (effekter.glomska) {
+      const forstaAktiv = aktivaMinnen()[0];
+      if (forstaAktiv) strykMinne(forstaAktiv.typ);
+    }
     sparaKaraktar();
   }
 
@@ -497,7 +567,10 @@ const KaraktarManager = (() => {
   }
 
   return {
-    STORAGE_KEY, STATE_KEY, MAX_SILVER, MAX_VAPEN, MAX_RANSEL,
+    get STORAGE_KEY() { return STORAGE_KEY; },
+    get STATE_KEY() { return STATE_KEY; },
+    MAX_SILVER, MAX_VAPEN, MAX_RANSEL,
+    sattAktivBok, hamtaAktivBokKonfig, hamtaBok1SparadData,
     laddaBokData, skapaKaraktar, hamtaKaraktar,
     klassificeraForemal, hamtaUtrustningUppdelad,
     uppdateraStat, atProviant, drickVyrkForSkarpa, anvandForemal, valjAktivtVapen,

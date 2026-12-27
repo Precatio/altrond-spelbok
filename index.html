@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4ecdc">
   <title>ALTROND · Bok I: Stjärnan som slocknade</title>
   <meta name="description" content="En interaktiv spelbok i krönikan ALTROND (sex böcker). Skapa din egen rollperson i stjärnskådarnas stad Umbryt och bär kartrullen vidare innan världen glömmer.">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
@@ -28,29 +28,42 @@
       <div class="title-subtitle">En krönika i sex böcker &bull; Interaktiv spelbok</div>
 
       <h1 class="title-main">ALTROND</h1>
-      <div class="title-book">Bok I &middot; Stjärnan som slocknade</div>
+      <div class="title-book" id="titel-bok-namn">Bok I &middot; Stjärnan som slocknade</div>
+
+      <div class="book-selector" id="book-selector" role="group" aria-label="Välj bok i krönikan">
+        <button type="button" class="book-choice-btn active" data-bok-id="bok1" aria-pressed="true">
+          <span class="book-choice-num">Bok I &bull; 350 §</span>
+          <span class="book-choice-title">Stjärnan som slocknade</span>
+          <span class="book-choice-sub">Umbryt &rarr; Nedrynn</span>
+        </button>
+        <button type="button" class="book-choice-btn" data-bok-id="bok2" aria-pressed="false">
+          <span class="book-choice-num">Bok II &bull; 100 § (Del 1)</span>
+          <span class="book-choice-title">Under Malgurds sten</span>
+          <span class="book-choice-sub">Skarntal &rarr; Cavrallon</span>
+        </button>
+      </div>
 
       <div class="rule-ornament"><span>✦</span></div>
 
-      <p class="title-tagline">
+      <p class="title-tagline" id="titel-tagline">
         I natt slocknade Solögat i norrhimlen och den fjortonde sättningen gick genom Umbryts berggrund.<br>
         En interaktiv roman i sex böcker — där du styr handlingen, kliver in i en ny människa i varje bok<br>
         och bär världens karta vidare innan glömskan tar vid.
       </p>
 
       <div style="display:flex;flex-direction:column;gap:0.85rem;align-items:center">
-        <button class="btn btn-primary" id="btn-ny-resa">✦ Öppna boken</button>
+        <button class="btn btn-primary" id="btn-ny-resa">✦ Öppna Bok I</button>
         <button class="btn" id="btn-fortsatt" style="display:none">› Fortsätt påbörjad läsning</button>
         <button class="btn btn-sm" id="btn-titel-bokmarken">Bokmärken &amp; sparfil</button>
       </div>
 
       <p class="save-notice-inline">
-        Framsteg sparas lokalt i din webbläsare (<code>localStorage</code>) och <strong>försvinner om du rensar kakor och webbplatsdata</strong>. Använd <em>Bokmärken &amp; sparfil</em> för att ladda ned en säkerhetskopia.
+        Framsteg sparas lokalt i din webbläsare (<code>localStorage</code>) separat för varje bok och <strong>försvinner om du rensar kakor och webbplatsdata</strong>. Använd <em>Bokmärken &amp; sparfil</em> för att ladda ned en säkerhetskopia.
       </p>
 
       <div class="ornament" style="margin-top:1.4rem">· · ·</div>
 
-      <p style="font-size:0.72rem;color:var(--perg-edge);font-family:var(--font-title);letter-spacing:0.15em;text-align:center;margin-top:0.5rem">
+      <p id="titel-fotnot" style="font-size:0.72rem;color:var(--perg-edge);font-family:var(--font-title);letter-spacing:0.15em;text-align:center;margin-top:0.5rem">
         ALTROND &bull; UMBRYT &rarr; NEDRYNN &bull; BOK I AV VI
       </p>
     </div>
@@ -61,12 +74,12 @@
        ============================================================ -->
   <div class="page" id="page-prolog">
     <article class="prolog-sheet">
-      <div class="prolog-eyebrow">ALTROND &bull; BOK I &bull; PROLOG</div>
-      <h1 class="prolog-title">Om det som andades fram världen</h1>
-      <div class="prolog-subtitle">Ur Umbriatornets gamla förord &mdash; och om natten då Solögat slocknade</div>
+      <div class="prolog-eyebrow" id="prolog-eyebrow">ALTROND &bull; BOK I &bull; PROLOG</div>
+      <h1 class="prolog-title" id="prolog-title">Om det som andades fram världen</h1>
+      <div class="prolog-subtitle" id="prolog-subtitle">Ur Umbriatornets gamla förord &mdash; och om natten då Solögat slocknade</div>
       <div class="rule-ornament"><span>✦</span></div>
 
-      <div class="para-text prolog-body">
+      <div class="para-text prolog-body" id="prolog-body">
         <p>Det sägs i Umbryt att världen inte byggdes av händer utan andades fram. Sex urväsen, som arkivets äldsta skrifter kallar <em>Trimare</em>, stod vända mot samma punkt i mörkret före tiden och drog sin första utandning: <strong>Vedrasil</strong>, som minns; <strong>Rauma</strong>, som aldrig stillnar; <strong>Skarn</strong>, som håller emot trycket; <strong>Brakon</strong>, som skapar genom att förtära; <strong>Isuldral</strong>, som fryser tiden i väntan; och <strong>Tarvelon</strong>, som ensam väljer sin riktning. Där deras andetag bröts mot varandra reste sig bergen och öppnade sig haven. Men i själva mittpunkten, där sex krafter tog ut varandra till jämnvikt, blev varken jord eller vatten — bara en tystnad, infattad i en båge av sömlös svart sten. <strong>Altrim</strong>, Valvet i Altrum.</p>
 
         <p>Varje folk i Altrond minns begynnelsen efter färgen på sitt eget ljus, som sex vävare vilka slår in samma mönster med sex olika garn. Skogsfolket i Veyrdhal menar att Vedrasil var först och allt annat blott ett eko av rötterna. Smederna under vulkanen Brakko svär på att elden föregick stenen. Och uppe vid polarisen bär Rimrådet en berättelse som ingen får höra förrän döden redan sitter vid sänggaveln.</p>
@@ -94,7 +107,7 @@
     <div style="padding:2rem 1.5rem;max-width:860px;margin:0 auto;width:100%">
 
       <div class="page-header">
-        <h1>Skapa din rollperson i Umbryt</h1>
+        <h1 id="karaktar-rubrik">Skapa din rollperson i Umbryt</h1>
         <p>I varje bok i krönikan kliver du i en ny människas stövlar — med hennes eget hantverk, hennes egna skulder och tre minnen att vakta.</p>
       </div>
 
@@ -109,7 +122,7 @@
 
       <!-- 2. Kall -->
       <div class="creation-section">
-        <h2>2. Välj ditt kall i Umbryt</h2>
+        <h2 id="karaktar-kall-rubrik">2. Välj ditt kall i Umbryt</h2>
         <div class="folk-grid" id="folk-grid">
           <div style="color:var(--ink-mist);font-style:italic;padding:1rem">Laddar kall...</div>
         </div>
@@ -162,6 +175,20 @@
             <div class="mini-chips" id="chips-mem-hemlighet"></div>
           </div>
         </div>
+      </div>
+
+      <!-- 5. Valfritt Krönikekort från Bok I (visas endast i Bok II) -->
+      <div class="creation-section" id="bok1-import-section" style="display:none">
+        <h2>5. Krönikekort från Bok I (Valfritt)</h2>
+        <p class="section-hint">Dina stora val i Bok I lever vidare i Malgurd och Cavrennis. Hämta dem direkt från din sparade Bok I-resa, klistra in ett kopierat Krönikekort eller markera manuellt.</p>
+        <div class="import-actions-row">
+          <button type="button" class="btn btn-sm" id="btn-auto-import-bok1" style="display:none">✦ Hämta Krönikemärken från Bok I</button>
+        </div>
+        <div class="import-paste-row">
+          <input type="text" id="input-kronikekort-paste" class="text-input" placeholder="Klistra in kopierat Krönikekort från Bok I (valfritt)...">
+          <button type="button" class="btn btn-sm" id="btn-parse-kronikekort">Läs in kort</button>
+        </div>
+        <div class="import-checks-grid" id="bok1-import-checks"></div>
       </div>
 
       <!-- Regelsammanfattning -->
@@ -334,7 +361,10 @@
             <button type="button" class="btn btn-sm" id="btn-visa-regler">Regler</button>
             <button type="button" class="btn btn-sm" id="btn-visa-prolog">Prolog</button>
           </div>
-          <button type="button" class="btn btn-sm" id="btn-ny-karaktar-sid" style="width:100%;margin-top:0.45rem;font-size:0.68rem;opacity:0.85">Ny rollperson</button>
+          <div class="sidebar-bottom-btns">
+            <button type="button" class="btn btn-sm" id="btn-byt-bok-sid">Byt bok (I / II)</button>
+            <button type="button" class="btn btn-sm" id="btn-ny-karaktar-sid" style="opacity:0.85">Ny rollperson</button>
+          </div>
         </div>
 
       </aside>
@@ -524,9 +554,9 @@
 
 <div class="toast" id="toast-global"></div>
 
-<script src="js/karaktar.js?v=13"></script>
-<script src="js/strid.js?v=13"></script>
-<script src="js/spelbok.js?v=13"></script>
+<script src="js/karaktar.js?v=14"></script>
+<script src="js/strid.js?v=14"></script>
+<script src="js/spelbok.js?v=14"></script>
 
 </body>
 </html>

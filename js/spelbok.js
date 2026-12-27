@@ -6,6 +6,7 @@
 
 const Spelbok = (() => {
 
+  let aktivBokId = 'bok1';
   let allaParagrafer = [];
   let bokData = null;
   let aktuellParagraf = null;
@@ -13,37 +14,129 @@ const Spelbok = (() => {
 
   let valtKallId = 'kartritare';
   let valdaFardigheter = ['stjarnlasning', 'kall_skarpa'];
+  let importeradeBok1Marken = [];
+  let bok1PrologHtmlCache = null;
 
   // ============================================================
-  // INIT
+  // INIT & BOKVÄLJARE
   // ============================================================
   async function init() {
-    bokData = await KaraktarManager.laddaBokData();
-    await laddaParagrafer();
-
-    const sparadKaraktar = KaraktarManager.laddaKaraktar();
-    const sparadState = laddaSpelState();
+    const prologBodyEl = document.getElementById('prolog-body');
+    if (prologBodyEl && !bok1PrologHtmlCache) {
+      bok1PrologHtmlCache = prologBodyEl.innerHTML;
+    }
 
     bindaGlobalaKnappar();
 
-    if (sparadKaraktar && sparadState) {
-      const fortBtn = document.getElementById('btn-fortsatt');
-      if (fortBtn) {
-        fortBtn.style.display = 'inline-block';
-        fortBtn.textContent = `› Fortsätt som ${sparadKaraktar.namn} (§ ${sparadState.paragrafId})`;
-      }
-    }
+    const senastValdBok = localStorage.getItem('altrond_aktiv_bok') || 'bok1';
+    await valjBok(senastValdBok === 'bok2' ? 'bok2' : 'bok1', false);
     visaSida('titel');
+  }
+
+  async function valjBok(bokId, visaMeddelande = false) {
+    aktivBokId = bokId === 'bok2' ? 'bok2' : 'bok1';
+    localStorage.setItem('altrond_aktiv_bok', aktivBokId);
+    KaraktarManager.sattAktivBok(aktivBokId);
+
+    bokData = await KaraktarManager.laddaBokData(true);
+    await laddaParagrafer();
+
+    // Uppdatera bokväljarknapparna på titelsidan
+    document.querySelectorAll('#book-selector .book-choice-btn').forEach(btn => {
+      const aktiv = btn.dataset.bokId === aktivBokId;
+      btn.classList.toggle('active', aktiv);
+      btn.setAttribute('aria-pressed', String(aktiv));
+    });
+
+    uppdateraTitelOchPrologUI();
+    uppdateraFortsattKnapp();
+
+    if (visaMeddelande && bokData?.bok) {
+      visaToast(`Valde ${bokData.bok.nummer}: ${bokData.bok.titel}`, 'gold');
+    }
+  }
+
+  function uppdateraTitelOchPrologUI() {
+    if (!bokData?.bok) return;
+    const b = bokData.bok;
+    const bokNamnEl = document.getElementById('titel-bok-namn');
+    const tagEl = document.getElementById('titel-tagline');
+    const nyBtn = document.getElementById('btn-ny-resa');
+    const fotEl = document.getElementById('titel-fotnot');
+
+    if (bokNamnEl) bokNamnEl.innerHTML = `${b.nummer} &middot; ${b.titel}`;
+    if (nyBtn) nyBtn.textContent = `✦ Öppna ${b.nummer}`;
+
+    if (aktivBokId === 'bok2') {
+      document.title = `ALTROND · ${b.nummer}: ${b.titel}`;
+      if (tagEl) {
+        tagEl.innerHTML = (b.tagline || '').replace(/\n/g, '<br>');
+      }
+      if (fotEl) fotEl.innerHTML = `ALTROND &bull; SKARNTAL &rarr; CAVRALLON &bull; BOK II AV VI`;
+    } else {
+      document.title = 'ALTROND · Bok I: Stjärnan som slocknade';
+      if (tagEl) {
+        tagEl.innerHTML = 'I natt slocknade Solögat i norrhimlen och den fjortonde sättningen gick genom Umbryts berggrund.<br>En interaktiv roman i sex böcker — där du styr handlingen, kliver in i en ny människa i varje bok<br>och bär världens karta vidare innan glömskan tar vid.';
+      }
+      if (fotEl) fotEl.innerHTML = `ALTROND &bull; UMBRYT &rarr; NEDRYNN &bull; BOK I AV VI`;
+    }
+
+    // Uppdatera Prolog-sidan för aktiv bok
+    const pEye = document.getElementById('prolog-eyebrow');
+    const pTit = document.getElementById('prolog-title');
+    const pSub = document.getElementById('prolog-subtitle');
+    const pBody = document.getElementById('prolog-body');
+    const pVidare = document.getElementById('btn-prolog-vidare');
+
+    if (bokData.prolog) {
+      if (pEye) pEye.textContent = bokData.prolog.eyebrow;
+      if (pTit) pTit.textContent = bokData.prolog.titel;
+      if (pSub) pSub.textContent = bokData.prolog.undertitel;
+      if (pBody) pBody.innerHTML = bokData.prolog.stycken.map(s => `<p>${formatInline(s)}</p>`).join('');
+      if (pVidare) pVidare.textContent = '✦ Välj vem du är i Skarntal';
+    } else {
+      if (pEye) pEye.innerHTML = 'ALTROND &bull; BOK I &bull; PROLOG';
+      if (pTit) pTit.textContent = 'Om det som andades fram världen';
+      if (pSub) pSub.innerHTML = 'Ur Umbriatornets gamla förord &mdash; och om natten då Solögat slocknade';
+      if (pBody && bok1PrologHtmlCache) pBody.innerHTML = bok1PrologHtmlCache;
+      if (pVidare) pVidare.textContent = '✦ Välj vem du är i Umbryt';
+    }
+  }
+
+  function uppdateraFortsattKnapp() {
+    const sparadKaraktar = KaraktarManager.laddaKaraktar();
+    const sparadState = laddaSpelState();
+    const fortBtn = document.getElementById('btn-fortsatt');
+    if (!fortBtn) return;
+    if (sparadKaraktar && sparadState) {
+      fortBtn.style.display = 'inline-block';
+      fortBtn.textContent = `› Fortsätt som ${sparadKaraktar.namn} (§ ${sparadState.paragrafId})`;
+    } else {
+      fortBtn.style.display = 'none';
+    }
   }
 
   async function laddaParagrafer() {
     try {
-      const resp = await fetch('data/paragrafer.json?v=13');
+      const cfg = KaraktarManager.hamtaAktivBokKonfig();
+      const resp = await fetch(cfg.paragraferUrl);
       const data = await resp.json();
       allaParagrafer = data.paragrafer || [];
     } catch (e) {
       console.error('Kunde inte ladda paragrafer:', e);
     }
+  }
+
+  function hamtaGudaSlutId() {
+    return (bokData && bokData.bok && bokData.bok.slut_guda_id) ? bokData.bok.slut_guda_id : 34;
+  }
+
+  function hamtaGlomskaSlutId() {
+    return (bokData && bokData.bok && bokData.bok.slut_glomska_id) ? bokData.bok.slut_glomska_id : 35;
+  }
+
+  function hamtaBookmarksKey() {
+    return KaraktarManager.hamtaAktivBokKonfig().bookmarksKey;
   }
 
   function hamtaParagraf(id) {
@@ -69,10 +162,19 @@ const Spelbok = (() => {
     if (!bokData) return;
     visaSida('karaktar');
 
+    const arBok2 = aktivBokId === 'bok2';
+    const karRubrik = document.getElementById('karaktar-rubrik');
+    const kallRubrik = document.getElementById('karaktar-kall-rubrik');
+    const startBtn = document.getElementById('btn-starta-spel');
+    if (karRubrik) karRubrik.textContent = arBok2 ? 'Skapa din rollperson i Skarntal' : 'Skapa din rollperson i Umbryt';
+    if (kallRubrik) kallRubrik.textContent = arBok2 ? '2. Välj ditt kall i Skarntal' : '2. Välj ditt kall i Umbryt';
+    if (startBtn) startBtn.textContent = arBok2 ? '✦ Stig ut på gränsbron' : '✦ Kliv in i natten';
+
     // Namnförslag
     const namnChips = document.getElementById('namn-chips');
     const namnInput = document.getElementById('input-namn');
     if (namnChips && namnInput) {
+      namnInput.value = bokData.namnforslag[0] || 'Sorin';
       namnChips.innerHTML = bokData.namnforslag.map(n =>
         `<button type="button" class="chip-btn" data-namn="${n}">${n}</button>`
       ).join('');
@@ -119,6 +221,84 @@ const Spelbok = (() => {
     setupMinnesFalt('mem-namn', 'chips-mem-namn', f.namn);
     setupMinnesFalt('mem-hantverk', 'chips-mem-hantverk', f.hantverk);
     setupMinnesFalt('mem-hemlighet', 'chips-mem-hemlighet', f.hemlighet);
+
+    // Valfritt Krönikekort-import från Bok I (visas i Bok II)
+    renderaBok1ImportPanel();
+  }
+
+  function renderaBok1ImportPanel() {
+    const sec = document.getElementById('bok1-import-section');
+    if (!sec) return;
+    if (aktivBokId !== 'bok2' || !bokData?.bok1_import_marken) {
+      sec.style.display = 'none';
+      importeradeBok1Marken = [];
+      return;
+    }
+    sec.style.display = 'block';
+    importeradeBok1Marken = [];
+
+    const checksEl = document.getElementById('bok1-import-checks');
+    const autoBtn = document.getElementById('btn-auto-import-bok1');
+    const bok1Sparad = KaraktarManager.hamtaBok1SparadData();
+
+    if (autoBtn) {
+      if (bok1Sparad && Array.isArray(bok1Sparad.kronikemarken) && bok1Sparad.kronikemarken.length > 0) {
+        autoBtn.style.display = 'inline-block';
+        autoBtn.textContent = `✦ Hämta ${bok1Sparad.kronikemarken.length} Krönikemärken från ${bok1Sparad.namn} (Bok I)`;
+        autoBtn.onclick = () => {
+          importeradeBok1Marken = [...bok1Sparad.kronikemarken];
+          synkaImportCheckboxar();
+          visaToast(`Hämtade Krönikemärken från ${bok1Sparad.namn} i Bok I!`, 'gold');
+        };
+      } else {
+        autoBtn.style.display = 'none';
+      }
+    }
+
+    if (checksEl) {
+      checksEl.innerHTML = bokData.bok1_import_marken.map(m => `
+        <label class="import-check-card">
+          <input type="checkbox" value="${m.id}">
+          <div>
+            <strong>${m.namn}</strong>
+            <span>${m.effekt}</span>
+          </div>
+        </label>
+      `).join('');
+      checksEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            if (!importeradeBok1Marken.includes(cb.value)) importeradeBok1Marken.push(cb.value);
+          } else {
+            importeradeBok1Marken = importeradeBok1Marken.filter(x => x !== cb.value);
+          }
+        });
+      });
+    }
+
+    const parseBtn = document.getElementById('btn-parse-kronikekort');
+    const pasteIn = document.getElementById('input-kronikekort-paste');
+    if (parseBtn && pasteIn) {
+      pasteIn.value = '';
+      parseBtn.onclick = () => {
+        const txt = (pasteIn.value || '').toUpperCase();
+        const kanda = bokData.bok1_import_marken.map(m => m.id);
+        const funna = kanda.filter(id => txt.includes(id.toUpperCase()));
+        if (funna.length === 0) {
+          visaToast('Hittade inga kända Krönikemärken i texten.', 'danger');
+          return;
+        }
+        importeradeBok1Marken = Array.from(new Set([...importeradeBok1Marken, ...funna]));
+        synkaImportCheckboxar();
+        visaToast(`Läste in ${funna.length} Krönikemärken från Krönikekortet!`, 'gold');
+      };
+    }
+  }
+
+  function synkaImportCheckboxar() {
+    document.querySelectorAll('#bok1-import-checks input[type="checkbox"]').forEach(cb => {
+      cb.checked = importeradeBok1Marken.includes(cb.value);
+    });
   }
 
   function setupMinnesFalt(inputId, chipsId, forslag) {
@@ -179,11 +359,14 @@ const Spelbok = (() => {
     const k = KaraktarManager.hamtaKaraktar();
 
     // Kontrollera mytiskt slut (Gudabundenhet 5) eller total glömska
-    if (k && id !== 34 && id !== 35 && id !== 32 && id !== 33) {
+    const gudaSlut = hamtaGudaSlutId();
+    const glomskaSlut = hamtaGlomskaSlutId();
+    const malPara = hamtaParagraf(id);
+    if (k && malPara && !malPara.slut) {
       if (k.stats.gudabundenhet >= 5) {
-        id = 34;
+        id = gudaSlut;
       } else if (KaraktarManager.aktivaMinnen().length === 0) {
-        id = 35;
+        id = glomskaSlut;
       }
     }
 
@@ -257,8 +440,12 @@ const Spelbok = (() => {
       text: 'Trettiotvå tjärade vattenkvarnar, korgbroar och flodpråmar i dimma. Vid den yttersta gryningsbryggan väntar kuriren från Skarntal.'
     },
     {
-      id: 'skarntal', namn: 'Skarntal (Malgurd)', rike: 'Bok II · Under Malgurds sten', x: 24, y: 34, bok1: false,
-      text: 'De djupa gruvstäderna under Trimfjälls västra bergsarm, dit Gundir av Kalskar bär kartrullen vidare.'
+      id: 'skarntal', namn: 'Skarntal · Malgurd', rike: 'Bok II · Under Malgurds sten', x: 24, y: 34, bok1: false, bok2: true,
+      text: 'De sju klanhallarna uthuggna i Trimfjälls svarta granit, där himmelsjärn smids och Valdrimyr slumrar i djupet.'
+    },
+    {
+      id: 'cavrallon', namn: 'Cavrennis (Cavrallon)', rike: 'Bok II · Mål i grotthamnen', x: 20, y: 50, bok1: false, bok2: true,
+      text: 'Grotthamnen under hundra alnar granit, upplyst av blå lysmossa. Här väntar smuggelkatamaranen Vindskär mot Taravoss.'
     },
     {
       id: 'altrum', namn: 'Altrum · Valvet (Altrim)', rike: 'Kontinentens mittpunkt', x: 52, y: 31, bok1: false,
@@ -409,14 +596,16 @@ const Spelbok = (() => {
         ? k.kronikemarken.map(m => `<span class="relay-mark-pill">${m}</span>`).join('')
         : '<span style="color:var(--ink-mist);font-style:italic">Inga särskilda märken</span>';
       const kvarMinnen = KaraktarManager.aktivaMinnen().length;
+      const nastaBokLabel = bokData?.bok?.nasta_bok || 'Bok II: Under Malgurds sten';
       slutHtml = `
         <div class="relay-card">
-          <div class="relay-card-eyebrow">Krönikekort &bull; För vidare till Bok II: Under Malgurds sten</div>
+          <div class="relay-card-eyebrow">Krönikekort &bull; För vidare till ${nastaBokLabel}</div>
           <h3>${k.namn} &middot; ${k.kall.namn}</h3>
           <p class="relay-meta">Kvarvarande Minnesankare: ${kvarMinnen} av 3 &nbsp;&bull;&nbsp; Gudabundenhet: ${k.stats.gudabundenhet} / 5</p>
           <div class="relay-marks-wrap">${marken}</div>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.25rem">
             <button class="btn btn-primary" id="btn-kopiera-stafett">Kopiera krönikekort</button>
+            ${aktivBokId === 'bok1' ? '<button class="btn" id="btn-ga-till-bok2">✦ Fortsätt till Bok II</button>' : ''}
             <button class="btn" id="btn-spela-igen">Spela med ny rollperson</button>
           </div>
         </div>
@@ -445,11 +634,16 @@ const Spelbok = (() => {
       if (kopBtn) {
         kopBtn.addEventListener('click', () => {
           const k = KaraktarManager.hamtaKaraktar();
-          const kod = `ALTROND BOK I · ${k.namn} (${k.kall.namn}) · Krönikemärken: ${k.kronikemarken.join(', ') || 'INGA'} · Gudabundenhet: ${k.stats.gudabundenhet}/5`;
+          const bokEtikett = aktivBokId === 'bok2' ? 'ALTROND BOK II' : 'ALTROND BOK I';
+          const kod = `${bokEtikett} · ${k.namn} (${k.kall.namn}) · Krönikemärken: ${k.kronikemarken.join(', ') || 'INGA'} · Gudabundenhet: ${k.stats.gudabundenhet}/5`;
           navigator.clipboard?.writeText(kod);
           visaToast('Krönikekortet har kopierats till urklipp.', 'gold');
         });
       }
+      document.getElementById('btn-ga-till-bok2')?.addEventListener('click', async () => {
+        await valjBok('bok2', false);
+        visaProlog(false);
+      });
       if (igenBtn) {
         igenBtn.addEventListener('click', () => {
           KaraktarManager.rensaKaraktar();
@@ -559,7 +753,7 @@ const Spelbok = (() => {
   function visaGlomskeModal(nastaGoto) {
     const aktiva = KaraktarManager.aktivaMinnen();
     if (aktiva.length === 0) {
-      gaTillParagraf(35);
+      gaTillParagraf(hamtaGlomskaSlutId());
       return;
     }
 
@@ -589,7 +783,7 @@ const Spelbok = (() => {
         document.body.removeChild(modal);
         visaToast('Ett Minnesankare har strukits från din handlingstavla.', 'danger');
         if (KaraktarManager.aktivaMinnen().length === 0) {
-          gaTillParagraf(35);
+          gaTillParagraf(hamtaGlomskaSlutId());
         } else {
           gaTillParagraf(nastaGoto);
         }
@@ -995,8 +1189,9 @@ const Spelbok = (() => {
 
     KARTPUNKTER.forEach(punkt => {
       const btn = document.createElement('button');
+      const arAktivBokPunkt = aktivBokId === 'bok2' ? !!punkt.bok2 : !!punkt.bok1;
       btn.type = 'button';
-      btn.className = `map-pin${punkt.bok1 ? ' pin-bok1' : ' pin-varld'}${punkt.id === aktivId ? ' pin-aktiv' : ''}`;
+      btn.className = `map-pin${arAktivBokPunkt ? ' pin-bok1' : ' pin-varld'}${punkt.id === aktivId ? ' pin-aktiv' : ''}`;
       btn.style.left = `${punkt.x}%`;
       btn.style.top = `${punkt.y}%`;
       btn.dataset.punktId = punkt.id;
@@ -1188,7 +1383,7 @@ const Spelbok = (() => {
   // ============================================================
   function laddaBokmarken() {
     try {
-      const raw = localStorage.getItem(BOOKMARKS_KEY);
+      const raw = localStorage.getItem(hamtaBookmarksKey());
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length === 3) return parsed;
@@ -1198,7 +1393,7 @@ const Spelbok = (() => {
   }
 
   function sparaBokmarkenLista(lista) {
-    localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(lista));
+    localStorage.setItem(hamtaBookmarksKey(), JSON.stringify(lista));
   }
 
   function formateraTid(isoStr) {
@@ -1565,6 +1760,18 @@ const Spelbok = (() => {
       }
     });
 
+    document.querySelectorAll('#book-selector .book-choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        valjBok(btn.dataset.bokId, true);
+      });
+    });
+
+    document.getElementById('btn-byt-bok-sid')?.addEventListener('click', () => {
+      stangMobilTavla(false);
+      uppdateraFortsattKnapp();
+      visaSida('titel');
+    });
+
     document.getElementById('btn-starta-spel')?.addEventListener('click', () => {
       if (valdaFardigheter.length !== 2) {
         visaToast('Välj exakt två färdigheter innan du börjar.', 'danger');
@@ -1578,7 +1785,8 @@ const Spelbok = (() => {
           namn: document.getElementById('mem-namn')?.value,
           hantverk: document.getElementById('mem-hantverk')?.value,
           hemlighet: document.getElementById('mem-hemlighet')?.value
-        }
+        },
+        startKronikemarken: aktivBokId === 'bok2' ? importeradeBok1Marken : []
       });
       spelState = { paragrafId: k.kall.start_paragraf, besokta: [] };
       sparaSpelState(spelState);
