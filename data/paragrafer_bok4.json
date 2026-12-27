@@ -443,7 +443,7 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Förmiddag",
       "kartpunkt": "veyrdhal",
       "musik": "assets/musik/Vedmarken.mp3",
-      "text": "En bred, stigande spiral av levande, sammanflätade lindrötter bär dig upp mot **Grenstings** öppna kronsal i det heliga linjeträdet **Rieldhavr**. Under den ljusa, släta barken sträcker sig mäktiga grenar likt välvda takbjälkar över halvringar av grovt tillyxade ekbänkar, där ombud från den västra skogens alla rotlinjer sitter tätt samman med rynkade pannor och dämpade, oroliga samtal. Mellan snidade träpelare hänger flätade näverband som markerar årets högtider och möten — men i år hänger vinterbandet ännu oknutet och slakt i den råa luften.\n\nVid den snidade portbågen vakar två tystlåtna, gråklädda rådsbärare med blanknötta stavar av kärnek, medan upprörda röster redan ekar inifrån ringen om borttagna skogsstigar och fällda gränsekar. Inne vid lindens hjärta sitter Talaren **Lervennia Rieldasas** med den förstenade **Eknöten**, men utan rätt sigill, rotlinje eller tungt skäl släpper rådsbärarna ingen främling över tröskeln.",
+      "text": "En bred, stigande spiral av levande, sammanflätade lindrötter bär dig upp mot **Grenstings** öppna kronsal i det heliga linjeträdet **Rieldhavr**. Under den ljusa, släta barken sträcker sig mäktiga grenar likt välvda takbjälkar över halvringar av grovt tillyxade ekbänkar, där ombud från den västra skogens alla rotlinjer sitter tätt samman med rynkade pannor och dämpade, oroliga samtal. Mellan snidade träpelare hänger flätade näverband som markerar årets högtider och möten — men i år hänger vinterbandet ännu oknutet och slakt i den råa luften.\n\nVid den snidade portbågen vakar två tystlåtna, gråklädda rådsbärare med blanknötta stavar av kärnek, medan upprörda röster redan ekar inifrån ringen om bortglömda skogsstigar och fällda gränsekar. Inne vid lindens hjärta sitter Talaren **Lervennia Rieldasas** med den förstenade **Eknöten**, men utan rätt sigill, rotlinje eller tungt skäl släpper rådsbärarna ingen främling över tröskeln.",
       "val": [
         {
           "text": "Visa fram Överkonsul Tirans förseglade rådsbrev från Taravoss och begär omedelbart företräde hos Lervennia",
@@ -1237,7 +1237,7 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Tidig eftermiddag",
       "kartpunkt": "veyrdhal",
       "musik": "assets/musik/Vedmarken.mp3",
-      "text": "Du kliver ut ur den varma, betryggande tjärdoften tillbaka ut i den svala eftermiddagsluften på den långa, luftiga repbron som löper mellan **kronvävarnas broverkstad** och kronbyns mitt. Under dina sulor sjunger den nyreparerade bärlinan stadigt och rent utan ett enda osäkert knarr, och den svaga brisen från väster bär ännu en aning sälta från **Sundvars** dimmiga sund ända upp mellan de tunga, ofällda ekkronorna. Långt nere mellan stammarna rör sig markdimman i tröga, bleka virvlar.\n\nFramför dig lyser **Mötets plattform** i det varma, rödgyllene skenet från sina hängande bärnstenslyktor, där byns vägar mot den heliga linden, den tysta granlunden och gränslägret möts. Med stadigare utrustning i packningen och klarare, lugnare sinne tar du sikte på dina återstående ärenden i **Rieldhavr** innan du stiger ut på den borttagna östra stigen.",
+      "text": "Du kliver ut ur den varma, betryggande tjärdoften tillbaka ut i den svala eftermiddagsluften på den långa, luftiga repbron som löper mellan **kronvävarnas broverkstad** och kronbyns mitt. Under dina sulor sjunger den nyreparerade bärlinan stadigt och rent utan ett enda osäkert knarr, och den svaga brisen från väster bär ännu en aning sälta från **Sundvars** dimmiga sund ända upp mellan de tunga, ofällda ekkronorna. Långt nere mellan stammarna rör sig markdimman i tröga, bleka virvlar.\n\nFramför dig lyser **Mötets plattform** i det varma, rödgyllene skenet från sina hängande bärnstenslyktor, där byns vägar mot den heliga linden, den tysta granlunden och gränslägret möts. Med stadigare utrustning i packningen och klarare, lugnare sinne tar du sikte på dina återstående ärenden i **Rieldhavr** innan du stiger ut på den bortglömda östra stigen.",
       "val": [
         {
           "text": "Gå över hängbron tillbaka till Rieldhavrs mötesplattform",
@@ -1765,7 +1765,7 @@
     },
     {
       "id": 60,
-      "titel": "Spårning vid den borttagna ravinstigen",
+      "titel": "Spårning vid den bortglömda ravinstigen",
       "plats": "Veyrdhal · Östra ravinens kant utanför Grenmórs läger",
       "tid": "Den tjugoandra dagen i andra höstmånaden · Middag",
       "kartpunkt": "veyrdhal",
@@ -7061,7 +7061,7 @@
           }
         },
         {
-          "text": "Sänk handen i den iskalla källan och sök Dalvirens borttagna brostig genom rötternas eko",
+          "text": "Sänk handen i den iskalla källan och sök Dalvirens bortglömda brostig genom rötternas eko",
           "notis": "Spårprov (SK) · Bonus från Rotlyssning",
           "strid_slag": {
             "rubrik": "Läsa brostigen i skuggkällan",
