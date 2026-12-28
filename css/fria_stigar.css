@@ -1,6 +1,190 @@
 /* ============================================================
    fria_stigar.css — Öppenvärlds-tillägg i samma 80-tals bokpappersstil
+   Fullt anpassad för både desktop och mobil.
    ============================================================ */
+
+#ow-page-spel {
+  padding: 1.4rem 1rem 2.2rem;
+  max-width: 1140px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.ow-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 322px;
+  align-items: start;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.ow-main {
+  min-width: 0;
+  padding: 2.2rem 2.6rem 3rem !important;
+  overflow-x: hidden;
+}
+
+.ow-sidebar {
+  min-width: 0;
+  width: 322px;
+}
+
+/* Mobil-rad & mobil-stängknapp: HELT DOLDA på desktop! */
+.ow-body .mobile-stat-bar {
+  display: none;
+}
+
+.ow-body .mobile-close-tavla {
+  display: none;
+}
+
+/* Planschbild — ramad som 80-tals bokplansch, aldrig utsvämmande */
+.ow-scene-figure {
+  margin: 0 0 1.25rem;
+  padding: 0.45rem;
+  border: 1px solid var(--rule-dark);
+  background: var(--paper-card);
+  box-shadow: 0 4px 14px rgba(30, 20, 10, 0.08);
+  overflow: hidden;
+}
+
+.ow-scene-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 440px;
+  object-fit: cover;
+}
+
+/* Tryckta sidopanel-kort (Handlingstavla) */
+.ow-sidebar .sidebar-card {
+  border: 1px solid var(--rule-dark);
+  background: var(--paper-card);
+  box-shadow: 0 2px 6px rgba(25, 16, 8, 0.06);
+}
+
+.ow-sidebar .sidebar-card-header {
+  padding: 0.45rem 0.75rem;
+  background: #e5d8bc;
+  border-bottom: 1px solid var(--rule-dark);
+  font-family: var(--font-title);
+  font-size: 0.84rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-black);
+  text-transform: uppercase;
+}
+
+.ow-sidebar .sidebar-card-body {
+  padding: 0.75rem 0.85rem;
+}
+
+.ow-sidebar .char-header-name {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: var(--ink-black);
+  line-height: 1.2;
+}
+
+.ow-sidebar .char-header-folk {
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.ow-sidebar .char-header-look {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+  line-height: 1.4;
+}
+
+.ow-sidebar .stat-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.ow-sidebar .stat-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  margin-bottom: 0.2rem;
+  color: var(--ink-black);
+}
+
+.ow-sidebar .bar-track {
+  width: 100%;
+  height: 8px;
+  background: #dfd2b6;
+  border: 1px solid var(--rule-mid);
+  overflow: hidden;
+}
+
+.ow-sidebar .bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6d231c, #9e372c);
+  transition: width 0.25s ease;
+}
+
+.ow-sidebar .badge-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.32rem;
+  margin-left: 0.25rem;
+  border-radius: 999px;
+  background: var(--ink-red);
+  color: #f7f0e2;
+  font-size: 0.72rem;
+  font-family: var(--font-body);
+}
+
+/* Stridsmodal i Fria stigar */
+.ow-body .strid-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(18, 13, 8, 0.72);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.ow-body .strid-kort {
+  width: min(560px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--paper-base);
+  border: 2px solid var(--rule-dark);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  padding: 1.4rem 1.6rem;
+}
+
+.ow-body .strid-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.ow-body .strid-bars .bar-track {
+  width: 100%;
+  height: 9px;
+  background: #dfd2b6;
+  border: 1px solid var(--rule-mid);
+  margin: 0.25rem 0;
+  overflow: hidden;
+}
+
+.ow-body .strid-bars .bar-fill {
+  height: 100%;
+  background: #3a5c37;
+  transition: width 0.2s ease;
+}
 
 .ow-start-shell {
   max-width: 920px;
@@ -737,12 +921,105 @@
   display: block;
 }
 
-/* Mobilanpassning */
+/* Mobil- & surfplattsanpassning */
+@media (max-width: 960px) {
+  #ow-page-spel {
+    padding: 0 0 2rem;
+  }
+
+  .ow-body .mobile-stat-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: var(--paper-tint);
+    border-bottom: 1px solid var(--rule-dark);
+    padding: 0.5rem 0.75rem;
+    box-shadow: 0 2px 10px rgba(20, 14, 6, 0.14);
+  }
+
+  .ow-body .mobile-stat-pills {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .ow-body .mob-pill {
+    font-size: 0.76rem;
+    padding: 0.16rem 0.45rem;
+    background: var(--paper-card);
+    border: 1px solid var(--rule-mid);
+    color: var(--ink-black);
+    white-space: nowrap;
+  }
+
+  .ow-body .mob-pill.mob-kp {
+    border-color: var(--ink-red);
+    color: var(--ink-red);
+    font-weight: 600;
+  }
+
+  .ow-layout {
+    grid-template-columns: 1fr;
+    border-left: none;
+    border-right: none;
+  }
+
+  .ow-main {
+    padding: 1.25rem 1rem 2.2rem !important;
+    border-right: none;
+    box-shadow: none;
+  }
+
+  .ow-sidebar {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(340px, 92vw) !important;
+    max-height: 100dvh !important;
+    z-index: 220;
+    box-shadow: -10px 0 32px rgba(15, 10, 5, 0.42) !important;
+    transform: translateX(105%);
+    transition: transform 0.22s ease;
+    pointer-events: none;
+  }
+
+  .ow-sidebar.mobile-open {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .ow-body .mobile-close-tavla {
+    display: block;
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    background: var(--ink-black);
+    color: var(--paper-base);
+    border: 1px solid var(--ink-black);
+    font-family: var(--font-title);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+
+  .ow-scene-figure img {
+    max-height: 290px;
+  }
+}
+
 @media (max-width: 820px) {
   .ow-tabs {
     grid-template-columns: repeat(2, 1fr);
   }
   .ow-market-grid {
+    grid-template-columns: 1fr;
+  }
+  .ow-body .strid-bars {
     grid-template-columns: 1fr;
   }
 }
