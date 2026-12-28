@@ -983,15 +983,19 @@
     width: min(340px, 92vw) !important;
     max-height: 100dvh !important;
     z-index: 220;
+    padding: 1rem !important;
     box-shadow: -10px 0 32px rgba(15, 10, 5, 0.42) !important;
     transform: translateX(105%);
-    transition: transform 0.22s ease;
+    visibility: hidden;
+    transition: transform 0.22s ease, visibility 0s linear 0.22s;
     pointer-events: none;
   }
 
   .ow-sidebar.mobile-open {
-    transform: translateX(0);
-    pointer-events: auto;
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    transition: transform 0.22s ease, visibility 0s linear 0s !important;
+    pointer-events: auto !important;
   }
 
   .ow-body .mobile-close-tavla {
