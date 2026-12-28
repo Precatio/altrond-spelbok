@@ -1,0 +1,5251 @@
+{
+  "meta": {
+    "titel": "ALTROND · Fria stigar",
+    "undertitel": "En öppen värld i Altronds nya tidsålder",
+    "intro": "Trettiotvå sättningar har stillnat och stjärnan Orunvel lyser åter klart i norrhimlen. Vägarna mellan Altronds riken står åter öppna — fiska vid Vatflodens mynning, handla mellan hamnarna, brygg örter vid din egen lägereld eller vandra långt upp i norr mot okända vidunder."
+  },
+  "bakgrunder": [
+    {
+      "id": "fiskare",
+      "namn": "Kustfiskare från Umbryt",
+      "start_plats": "umbryt",
+      "beskrivning": "Uppvuxen bland tjärade bryggor, silltunnor och sjätte pirens morgondimma. Du läser tidvattnets vändning på skummet mot pålarna, känner hamnköpmännens prutmån och har aldrig gått hungrig så länge en krok kan sänkas i salt eller sött vatten.",
+      "silver": 14,
+      "kp_max": 22,
+      "fardigheter": {
+        "fiske": 3,
+        "jakt": 1,
+        "orter": 1,
+        "hantverk": 2,
+        "handel": 2,
+        "strid": 1,
+        "vildmark": 2
+      },
+      "start_foremal": [
+        {
+          "id": "metspo",
+          "antal": 1
+        },
+        {
+          "id": "batkniv",
+          "antal": 1
+        },
+        {
+          "id": "proviant",
+          "antal": 3
+        }
+      ]
+    },
+    {
+      "id": "ortvandrare",
+      "namn": "Örtvandrare från Bragenor",
+      "start_plats": "bragenor",
+      "beskrivning": "Lärd vid skaldernas bäckar och de solvarma sluttningarna kring Bragi-häll. Du vet vilken mossa som stillar feber, vilken rot som drar gift ur ett hugg och vilka växter som bara öppnar sina kronblad när Orunvel står högt över skogsbrynet.",
+      "silver": 16,
+      "kp_max": 21,
+      "fardigheter": {
+        "fiske": 1,
+        "jakt": 1,
+        "orter": 3,
+        "hantverk": 2,
+        "handel": 2,
+        "strid": 1,
+        "vildmark": 2
+      },
+      "start_foremal": [
+        {
+          "id": "skordekniv",
+          "antal": 1
+        },
+        {
+          "id": "resestav",
+          "antal": 1
+        },
+        {
+          "id": "proviant",
+          "antal": 3
+        },
+        {
+          "id": "skugglavendel",
+          "antal": 1
+        }
+      ]
+    },
+    {
+      "id": "skarsjoman",
+      "namn": "Skärgårdsjägare från Taravoss",
+      "start_plats": "taravoss",
+      "beskrivning": "Härdad av salta kastvindar mellan Taravoss djupa fjordar och skärgårdsöarnas branta fågelberg. Med bågen över ryggen och kniven vid bältet spårar du lika lätt ett djur i regnvåt ljung som en strömvirvel bakom en svart grynna.",
+      "silver": 12,
+      "kp_max": 23,
+      "fardigheter": {
+        "fiske": 2,
+        "jakt": 3,
+        "orter": 1,
+        "hantverk": 1,
+        "handel": 1,
+        "strid": 2,
+        "vildmark": 2
+      },
+      "start_foremal": [
+        {
+          "id": "jaktbage",
+          "antal": 1
+        },
+        {
+          "id": "jaktdolk",
+          "antal": 1
+        },
+        {
+          "id": "tjarad_rock",
+          "antal": 1
+        },
+        {
+          "id": "proviant",
+          "antal": 3
+        }
+      ]
+    },
+    {
+      "id": "smedsgesall",
+      "namn": "Smedsgesäll från Skarntal",
+      "start_plats": "skarntal",
+      "beskrivning": "Fostrad vid glödbäddarna i Malgurds granithallar där hammaren faller i stadig takt från gryning till nattvakt. Dina armar tål både tunga bördor över kalla bergspass och en närkamp när fjällens rovdjur kliver fram ur snöskuggan.",
+      "silver": 15,
+      "kp_max": 24,
+      "fardigheter": {
+        "fiske": 1,
+        "jakt": 1,
+        "orter": 1,
+        "hantverk": 3,
+        "handel": 1,
+        "strid": 3,
+        "vildmark": 2
+      },
+      "start_foremal": [
+        {
+          "id": "glodhammare",
+          "antal": 1
+        },
+        {
+          "id": "smedsforlade",
+          "antal": 1
+        },
+        {
+          "id": "proviant",
+          "antal": 3
+        }
+      ]
+    }
+  ],
+  "platser": [
+    {
+      "id": "umbryt",
+      "namn": "Umbryt",
+      "rike": "Umbryt · Kuststaden",
+      "x": 68,
+      "y": 81,
+      "fara": 1,
+      "typ": "stad",
+      "bild": "assets/bilder/precatio5592_fantasy_landscape_portray_the_sacred_temple_of_D_206dc1a8-9a09-4582-b1ed-b9fe6f48afb1_0.jpg",
+      "musik": "assets/musik/Enter_Atrium_2.mp3",
+      "beskrivning_dag": "Umbryt reser sig i ljusa kalkstenstrappor ovanför Vatflodens mynning, där saltet från Isfjorden möter inlandets söta ström. Längst upp på klippan blänker Umbriatornets kopparkupol i dagsljuset, och nere vid sjätte piren trängs klinkbyggda fiskesnipor, pråmar med linnebalar och väderbitna salteribodar. Efter att de trettiotvå sättningarna stillnat har tidvattnet återfunnit sin lugna rytm och båtbyggarna spikar åter nya skrov längs brinken. Fiskmånglare ropar ut morgonens silvergäddor och färska rävklo-krabbor medan kartritarnoviser korsar torget med bläckfläckade fingrar, mässingsrör och nya sjökort under armen.",
+      "beskrivning_natt": "När mörkret faller över kalkstensgränderna tänds nattväktarnas koboltblå oljelyktor längs kajerna, och Orunvels klara norrsken speglar sig i det svarta hamnvattnet. Från vågbrytaren hörs lugna årtak och skvalp mot tjärade ekpålar medan lotsbåtar glider ut mot Isfjorden. Ute vid Svarta stranden vakar ännu Veloruns två kluvna obsidianpelare i tystnad, och en sval bris för med sig doften av rökta fisknät, salt havstång och torvbrasa in över stadens tystnande tak.",
+      "vardshus": {
+        "namn": "Sjätte Pirens Krog",
+        "rum_pris": 4,
+        "mat_pris": 2,
+        "rykten": [
+          "Pråmskepparna säger att salt och färsk silvergädda ger dubbelt så mycket silver om du fraktar dem upp till Skarntal eller Askravel.",
+          "Nere vid Veloruns svarta strand slår sällsynta obsidianliljor ut om nätterna — men akta dig för kajrövare i dimman.",
+          "En lots från Sundvar viskade i går kväll att Raumas Bölje-orm åter synts ute vid Skärs-grynnorna efter stormen."
+        ]
+      },
+      "hus": {
+        "namn": "Fiskarstugan vid sjätte piren",
+        "pris": 65,
+        "beskrivning": "En vitkalkad sjöbod med tjärat tak, eldstad av gråsten och egen liten brygga där du kan torka nät och vila fritt utan värdshusnota."
+      },
+      "vader_vikter": [
+        "klart",
+        "dimma",
+        "regn",
+        "storm"
+      ],
+      "grannar": [
+        {
+          "till": "nedrynn",
+          "dagar": 1,
+          "vag": "land"
+        },
+        {
+          "till": "sundvar",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 6
+        },
+        {
+          "till": "askravel",
+          "dagar": 2,
+          "vag": "land"
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "silvergadda",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 3,
+          "min_niva": 1
+        },
+        {
+          "foremal": "ambertang",
+          "vikt": 2,
+          "min_niva": 2
+        },
+        {
+          "foremal": "fjordtorsk",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "skogshare",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 2,
+          "min_niva": 2
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "ambertang",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "skugglavendel",
+          "vikt": 3,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "obsidianlilja",
+          "vikt": 1,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "hamnbuse",
+        "dyvaltare",
+        "flodvaltare"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "salt",
+        "silvergadda",
+        "metspo",
+        "fiskenat",
+        "batkniv",
+        "tjarad_rock",
+        "segelsnipa"
+      ],
+      "pris_mod": {
+        "fisk": 0.75,
+        "kott": 1.1,
+        "skinn": 1.2,
+        "orter": 1.05,
+        "malm": 1.45,
+        "lyx": 1.25,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "nedrynn",
+      "namn": "Nedrynn · Slussvar",
+      "rike": "Nedrynn · Flodlandet",
+      "x": 61,
+      "y": 61,
+      "fara": 1,
+      "typ": "stad",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_dark_woods_fortification_wal_fe137fc0-cfaa-4019-bbd5-1a3059a0f124_0.jpg",
+      "musik": "assets/musik/To_Atrium_and_beoynd.mp3",
+      "beskrivning_dag": "Slussvar vilar över Vatflodens breda krök i ett ständigt, djupt brus av trettiotvå tjärade vattenkvarnar och knarrande korgbroar som sträcker sig från holme till holme. Mellan lutande pilträd och tunga slussportar lastar flodkarlarna säckar med korn, nyhugget ekvirke och rökta flodfiskar från inlandets byar. Vattubågens gamla stenakvedukt reser sig söder om staden, lagad med färskt murbruk sedan freden återvände och floden fann sitt rätta lopp mot havet. Över hela staden ligger doften av vått timmer, nymalet mjöl och vida vassängar som gungar i den ljumma flodbrisen.",
+      "beskrivning_natt": "Kvällsdimman stiger vit ur kvarnrännorna och sveper in slussbryggorna och korgbroarna i ett mjukt, pärlgrått flor. De stora skovelhjulen vänder sig långsammare i mörkret med jämna, rogivande plask som bär långt in bland korsvirkeshusen. Hornlyktor hängda på långa slanor markerar inloppet för sena flodpråmar från Umbryt, medan grodor, nattfåglar och vakande slussdrängar svarar varandra genom de djupa vassvikarna.",
+      "vardshus": {
+        "namn": "Kvarnhjulets Härbärge",
+        "rum_pris": 4,
+        "mat_pris": 2,
+        "rykten": [
+          "Möllarna klagar över en gammal flodvältare som åter börjat välta timmerflottar nedanför sjunde slussen.",
+          "Hos mulåsnedrivarna i Nedrynn kan du köpa en egen packåsna — då räcker provianten dubbelt så länge på landvägarna.",
+          "Skogsvandrare från Dalviren har burit med sig skuggsvamp som örthandlarna i Bragenor betalar dyrt för."
+        ]
+      },
+      "hus": null,
+      "vader_vikter": [
+        "dimma",
+        "klart",
+        "regn"
+      ],
+      "grannar": [
+        {
+          "till": "umbryt",
+          "dagar": 1,
+          "vag": "land"
+        },
+        {
+          "till": "bragenor",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "askravel",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "dalviren",
+          "dagar": 2,
+          "vag": "land"
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "silvergadda",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 2,
+          "min_niva": 2
+        },
+        {
+          "foremal": "grottal",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "skogshare",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "rotkrasse",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "skugglavendel",
+          "vikt": 3,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "skuggsvamp",
+          "vikt": 2,
+          "min_niva": 3,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "dyvaltare",
+        "hamnbuse",
+        "flodvaltare"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "rokt_vilt",
+        "salt",
+        "metspo",
+        "skordekniv",
+        "resestav",
+        "packasna"
+      ],
+      "pris_mod": {
+        "fisk": 0.9,
+        "kott": 0.85,
+        "skinn": 1.0,
+        "orter": 0.95,
+        "malm": 1.25,
+        "lyx": 1.15,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "bragenor",
+      "namn": "Bragenor · Bragi-häll",
+      "rike": "Bragenor · Skaldernas korsväg",
+      "x": 58,
+      "y": 39,
+      "fara": 1,
+      "typ": "stad",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_sunny_medieval_city_--sref_h_3930a8e2-2d8a-4e4c-b455-6f3873648970_1.jpg",
+      "musik": "assets/musik/Altharg.mp3",
+      "beskrivning_dag": "Bragi-häll breder ut sig i mjukt, gyllene solljus kring en grönskande flodkrök där fem av Altronds stora färdvägar löper samman. Rödteglade gavelhus, blomsterlådor av ek och doftande bagerier kantar de kullerstensbelagda torgen, medan handelsvagnar från norr, väster och söder gnisslar in genom de vidöppna stadsportarna. Mitt på skaldetorget sitter trubadurer på skulpterade bänkar och prövar nya visor om fredstiden och stjärnan Orunvels återkomst. Överallt möts vandraren av värmen från nybakad honungskaka, klöverängar, torkade örter och öppna gårdar som gärna tar emot resande.",
+      "beskrivning_natt": "Under den ljumma skymningen sjunger Urlutan mjukt från skaldernas öppna pelarhall, och dess klara strängar blandar sig med sorlet från brädspelsbord, skratt och lyktbelysta värdshusgårdar. I bäcken nedanför norra gränsbron glittrar stjärnan Orunvel skarpt mellan alarnas mörka skuggor. Utanför de låga stadsmurarna fladdrar sällsynta ekofjärilar kring ängarnas nattblommor medan handelskaravanernas vakteldar glöder lugnt längs vägkanten mot norr.",
+      "vardshus": {
+        "namn": "Urlutans Gästgivargård",
+        "rum_pris": 5,
+        "mat_pris": 3,
+        "rykten": [
+          "Skalderna i Bragi-häll betalar furstligt för levande ekofjärilar och skimrande klangkristaller från Eryndrals toppar.",
+          "Karavaner från Isvaldrim klagar över att frimspäck är nästan omöjligt att få fram i söder — den som fraktar det hit blir rik.",
+          "Bortom Altargs högland säger stenläsarna att Altrums ruiner åter bär valvmossa som bara spirar vart hundrade år."
+        ]
+      },
+      "hus": {
+        "namn": "Skaldestugan vid bäcken",
+        "pris": 75,
+        "beskrivning": "En timrad hörnstuga med gräsklätt torvtak, kryddträdgård och fönster ut mot bäckens klara forsar."
+      },
+      "vader_vikter": [
+        "klart",
+        "regn",
+        "dimma"
+      ],
+      "grannar": [
+        {
+          "till": "nedrynn",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "altarg",
+          "dagar": 1,
+          "vag": "land"
+        },
+        {
+          "till": "altrum",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "eryndral",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "taravoss",
+          "dagar": 2,
+          "vag": "land"
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "silvergadda",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "isroding",
+          "vikt": 1,
+          "min_niva": 4
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "skogshare",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "skugglavendel",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "rotkrasse",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "dag"
+        },
+        {
+          "foremal": "ekofjaril",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        },
+        {
+          "foremal": "minnesort",
+          "vikt": 1,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "vild_gravarg",
+        "hamnbuse",
+        "vitpanter"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "honungskaka",
+        "skugglavendel",
+        "skordekniv",
+        "resestav",
+        "jaktbage",
+        "vargfallsmantel",
+        "packasna"
+      ],
+      "pris_mod": {
+        "fisk": 1.2,
+        "kott": 0.9,
+        "skinn": 1.15,
+        "orter": 0.8,
+        "malm": 1.35,
+        "lyx": 1.45,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "taravoss",
+      "namn": "Taravoss · Tarahavn",
+      "rike": "Taravoss · Fjordarnas sjörepublik",
+      "x": 38,
+      "y": 56,
+      "fara": 2,
+      "typ": "stad",
+      "bild": "assets/bilder/precatio5592_A_rugged_coastal_landscape_with_deep_fjords_and__4b769fad-a584-44a5-9ba5-10b1e3dd693c_3.jpg",
+      "musik": "assets/musik/Tharavos.mp3",
+      "beskrivning_dag": "Tarahavn klättrar uppför mörka skifferklippor kring en djup, krökt fjord där De Sju Fjordhusens färgstarka vimplar smattrar i den friska havsvinden. Längs de långa ekbryggorna vajar en tät skog av master från snabba tvåmastare, sälfångare och smalbyggda fjordskepp som lastar om mellan kusterna. Nu när tidvattnet åter flödar fritt genom kanalen sjuder fiskauktionerna av höga rop och klirrande mynt, och högt över hamninloppet reser sig Raumas Stora Havstempel i vitspolad kalksten. Saltstänk, rökt torsk och nykokt beck fyller varje vindpust från det mörka djupet.",
+      "beskrivning_natt": "Om natten tänds hundratals vindskyddade tranlyktor längs kajtrapporna och på skeppens rår, så att hela fjorden tycks spegla en andra, gungande stjärnhimmel. Sjöfolkets skratt, sjömansvisor och lågmälda dragspel hörs ur de välvda källarkrogarna medan stora dyningar andas tungt mot vågbrytarens granitblock. Långt ute mot Varghaulfjordens mynning glänser det svarta vattnet under skarpa klippsilhuetter och månens kalla båge.",
+      "vardshus": {
+        "namn": "Sju Fjordars Källare",
+        "rum_pris": 5,
+        "mat_pris": 3,
+        "rykten": [
+          "Skeppsbyggarna i Tarahavn har en färdig klinkbyggd segelsnipa till salu — äger du egen båt slipper du färjeavgifter i alla hamnar!",
+          "Varghaulfjordens dykare bärgar gammalt järn och strömrocksgaddar, men ingen ror ut ensam sedan Bölje-ormen visade sin ryggkam.",
+          "Grotthamnen Cavrallon betalar bra för färsk torsk och krabba, och därifrån kan du köpa blå lysmossa och blindvävarsilke."
+        ]
+      },
+      "hus": {
+        "namn": "Båtshuset vid fjordkajen",
+        "pris": 80,
+        "beskrivning": "Ett rejält timrat båthus med egen båtslip, varm sovloftskammare och utsikt över hela fjordens segeltrafik."
+      },
+      "vader_vikter": [
+        "klart",
+        "storm",
+        "regn",
+        "dimma"
+      ],
+      "grannar": [
+        {
+          "till": "sundvar",
+          "dagar": 1,
+          "vag": "sjo",
+          "farja_pris": 5
+        },
+        {
+          "till": "cavrallon",
+          "dagar": 1,
+          "vag": "sjo",
+          "farja_pris": 6
+        },
+        {
+          "till": "veyrdhal",
+          "dagar": 1,
+          "vag": "sjo",
+          "farja_pris": 5
+        },
+        {
+          "till": "bragenor",
+          "dagar": 2,
+          "vag": "land"
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "fjordtorsk",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "ambertang",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "silvergadda",
+          "vikt": 2,
+          "min_niva": 1
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "skogshare",
+          "vikt": 4,
+          "min_niva": 1
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "ambertang",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "skarnros",
+          "vikt": 3,
+          "min_niva": 2,
+          "tid": "dag"
+        },
+        {
+          "foremal": "obsidianlilja",
+          "vikt": 1,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "tidvattenvarg",
+        "stromrocka",
+        "raumas_boljeorm"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "fjordtorsk",
+        "salt",
+        "fiskenat",
+        "jaktbage",
+        "jaktdolk",
+        "tjarad_rock",
+        "segelsnipa"
+      ],
+      "pris_mod": {
+        "fisk": 0.7,
+        "kott": 1.15,
+        "skinn": 1.1,
+        "orter": 1.15,
+        "malm": 1.5,
+        "lyx": 1.2,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "sundvar",
+      "namn": "Sundvar · Fyrbåksön",
+      "rike": "Sundvar · Basaltsundets fyrar",
+      "x": 49,
+      "y": 72,
+      "fara": 2,
+      "typ": "stad",
+      "bild": "assets/bilder/precatio5592_A_dramatic_seascape_of_narrow_straits_and_stormy_dde6c8c2-ad8b-41d2-997a-7967f001ed33_2.jpg",
+      "musik": "assets/musik/Sunnarith.mp3",
+      "beskrivning_dag": "Mitt i de skummande Skärs-grynnorna reser sig Fyrbåksöns mörka basaltklippa med sina tre väldiga fyrtorn riktade mot väster, söder och öster. Här kokar sundet med vit vågkam även under stilla dagar, och lotsbåtar med smala, snabba skrov skär behändigt mellan bränningarna för att leda handelsskepp genom tullleden. De låga stenhusen kurar tätt i lä bakom den grova vågbrytaren med tjocka skiffertak nedtyngda av svarta stenblock. På kajen torkar fiskare långa rader av torsk och skrubba medan tullskrivarna väger silver och räknar last från alla Altronds kuster.",
+      "beskrivning_natt": "De tre basaltfyrarna kastar långa, gyllene eldsken ut över det mörka sundet så att varje skär och vågkam blixtrar som smält brons genom nattdisen. Vinden viner ständigt kring tornens mässingsgallerier och sliter i vaktmännens tjärade kappor, men nere i hamnkrogarna sprakar stora drivvedsbrasor i öppna härdar. Emellanåt bryter ett djupt, främmande plask tystnaden ute vid de yttre grynnorna och får vaktposterna att spänna blicken mot skummet.",
+      "vardshus": {
+        "namn": "Trefyrens Lotskrog",
+        "rum_pris": 5,
+        "mat_pris": 3,
+        "rykten": [
+          "Fyrvaktarna behöver alltid rent frimspäck från Isvaldrim — betalar bättre här och i söder än nästan någon annanstans.",
+          "Vid lågvatten spolas rikligt med bärnstensgul ambertång upp i klyftorna, och strömrockorna ligger grunt i sandrännorna.",
+          "Två kustskutor fick sina roder knäckta av Raumas Bölje-orm i förra veckan. Den som fäller odjuret får evigt namn i sjöboken."
+        ]
+      },
+      "hus": null,
+      "vader_vikter": [
+        "storm",
+        "dimma",
+        "klart",
+        "regn"
+      ],
+      "grannar": [
+        {
+          "till": "taravoss",
+          "dagar": 1,
+          "vag": "sjo",
+          "farja_pris": 5
+        },
+        {
+          "till": "umbryt",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 6
+        },
+        {
+          "till": "dalviren",
+          "dagar": 2,
+          "vag": "land"
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "fjordtorsk",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "ambertang",
+          "vikt": 3,
+          "min_niva": 2
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "skogshare",
+          "vikt": 3,
+          "min_niva": 1
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "ambertang",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "basaltkrasse",
+          "vikt": 3,
+          "min_niva": 2,
+          "tid": "dag"
+        },
+        {
+          "foremal": "obsidianlilja",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "stromrocka",
+        "tidvattenvarg",
+        "raumas_boljeorm"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "halstrad_fisk",
+        "salt",
+        "ambertangste",
+        "metspo",
+        "jaktdolk",
+        "tjarad_rock"
+      ],
+      "pris_mod": {
+        "fisk": 0.75,
+        "kott": 1.25,
+        "skinn": 1.15,
+        "orter": 1.2,
+        "malm": 1.35,
+        "lyx": 1.3,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "skarntal",
+      "namn": "Skarntal · Malgurd",
+      "rike": "Skarntal · Trimfjälls klanhallar",
+      "x": 24,
+      "y": 34,
+      "fara": 3,
+      "typ": "stad",
+      "bild": "assets/bilder/precatio5592_A_majestic_mountain_landscape_with_towering_snow_44e83909-0822-4582-a2e4-d2c8182da17f_0.jpg",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "beskrivning_dag": "Högt under Trimfjälls snökrönta granitväggar öppnar sig Malgurds sju väldiga klanportar, uthuggna direkt ur den svarta urklippan. Inifrån hallarna stiger en stadig, varm rök av urkol och björkved, och den rytmiska klangen av släggor mot tunga städ ekar klart mellan dalens branter. Fredstiden har fyllt smedjorna med arbete från hela kontinenten — här smids ringbrynjor, glaciärhackor och klingor av blåskimrande himmelsjärn som tål varje frost. På stenramperna nedanför huvudporten byteshandlar bergsfolk gladeligen ren malm mot färsk fisk, kornmjöl och sydliga kryddor.",
+      "beskrivning_natt": "När kvällskylan biter skarpt i Trimfjälls branter lyser ässjornas rödglödgade fönstergluggar som vaksamma ögon över snöfälten och stenramperna. Vinden driver torra snökorn längs klanmurarna medan bergsvakterna står svepta i tjocka fällar med tunga glödhammare vilande mot axeln. Högt ovanför de svarta tinnarna brinner stjärnan Orunvel kall, stilla och silverren i den klara fjälluften medan glöden under berget vilar.",
+      "vardshus": {
+        "namn": "Städets & Gruvans Hall",
+        "rum_pris": 6,
+        "mat_pris": 3,
+        "rykten": [
+          "Här uppe är färsk och torkad fisk en lyx — den som kommer med full last från Taravoss eller Umbryt går härifrån med tung silverpung.",
+          "I de lägre schakten har gruvmännen åter hört det torra rasslet av Skard-masken som tuggar sten under mörka nätter.",
+          "Malgurds mästersmeder letar efter rent himmelsjärn och urkol; själv kan du smida en himmelsjärnsklinga om ditt hantverk når mästarnivå."
+        ]
+      },
+      "hus": {
+        "namn": "Granitkammaren i Malgurd",
+        "pris": 95,
+        "beskrivning": "En dragfri, välvd stenkammare nära tredje klanporten med egen liten ässja, tjocka ulvfällar och ständigt varm murstock."
+      },
+      "vader_vikter": [
+        "klart",
+        "snoyra",
+        "storm",
+        "dimma"
+      ],
+      "grannar": [
+        {
+          "till": "cavrallon",
+          "dagar": 1,
+          "vag": "land"
+        },
+        {
+          "till": "isvaldrim",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "eryndral",
+          "dagar": 2,
+          "vag": "land"
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "isroding",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "silvergadda",
+          "vikt": 2,
+          "min_niva": 1
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "renhorn",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "malmlav",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "skarnros",
+          "vikt": 4,
+          "min_niva": 2,
+          "tid": "dag"
+        },
+        {
+          "foremal": "urkol",
+          "vikt": 2,
+          "min_niva": 3,
+          "tid": "alla"
+        },
+        {
+          "foremal": "himmelsjarn",
+          "vikt": 1,
+          "min_niva": 5,
+          "tid": "alla"
+        }
+      ],
+      "fiender": [
+        "klyftvavare",
+        "vitpanter",
+        "jarnvaktare",
+        "skardmasken"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "urkol",
+        "malmlav",
+        "glodhammare",
+        "smedsforlade",
+        "malgurds_brynja",
+        "glaciarhacka",
+        "himmelsjarn"
+      ],
+      "pris_mod": {
+        "fisk": 1.55,
+        "kott": 1.15,
+        "skinn": 0.95,
+        "orter": 1.25,
+        "malm": 0.7,
+        "lyx": 1.15,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "cavrallon",
+      "namn": "Cavrallon · Cavrennis",
+      "rike": "Cavrallon · Grotthamnen",
+      "x": 20,
+      "y": 50,
+      "fara": 3,
+      "typ": "stad",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_in_the_chasm_of_rocky_stones_b7a44d55-8397-4410-a33c-68daf481b149_3.jpg",
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "beskrivning_dag": "Hundra alnar under kustbergets massiva granittak öppnar sig grotthamnen Cavrennis i ett sällsamt, blåvitt sken från täta sjok av självlysande lysmossa som klär varje valvbåge. En väldig sjöport utskuren i klippan släpper in tidvattnet och smäckra katamaraner från Taravoss, medan smala stentrappor och knarrande hängbroar binder samman kajer, torkskjul och bergskrogar i flera våningar längs klyftans väggar. Här möts vandraren av kylan från djupt saltvatten, droppande kalksten och kryddiga varubalar som handlas i lä för både stormar och nyfikna tullar.",
+      "beskrivning_natt": "Nere i Cavrennis grottvalv märks natten bara på det djupare, dovare bruset utifrån ytterhavet och på hur den blå lysmossan tycks glöda klarare när vakteldarna dras ned till glöd. Långa skuggor av master och rår glider sakta över de våta bergväggarna medan fiskare halar upp silverögda grottålar ur kajbrunnarna och lågmälda affärer avslutas över tennbägare bakom vaxade skärmar.",
+      "vardshus": {
+        "namn": "Blå Valvets Kajkrog",
+        "rum_pris": 6,
+        "mat_pris": 3,
+        "rykten": [
+          "Samlare i Cavrennis betalar topppris för blindvävarsilke ur de djupa sidogångarna — akta bara nätet ovanför huvudet!",
+          "Blå lysmossa växer tjock i våra valv, men bär den till Bragenor eller Eryndral så får du nästan dubbla värdet.",
+          "Katamaranerna mellan Cavrennis och Tarahavn seglar varje dag, och har du en egen segelsnipa tar du sjöporten gratis."
+        ]
+      },
+      "hus": null,
+      "vader_vikter": [
+        "dimma",
+        "klart",
+        "regn"
+      ],
+      "grannar": [
+        {
+          "till": "skarntal",
+          "dagar": 1,
+          "vag": "land"
+        },
+        {
+          "till": "taravoss",
+          "dagar": 1,
+          "vag": "sjo",
+          "farja_pris": 6
+        },
+        {
+          "till": "veyrdhal",
+          "dagar": 1,
+          "vag": "land"
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "grottal",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "fjordtorsk",
+          "vikt": 2,
+          "min_niva": 2
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "skogshare",
+          "vikt": 3,
+          "min_niva": 1
+        },
+        {
+          "foremal": "fjallripa",
+          "vikt": 3,
+          "min_niva": 2
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "lysmossa",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "skuggsvamp",
+          "vikt": 4,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "blindvavarsilke",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "alla"
+        }
+      ],
+      "fiender": [
+        "blindvavare",
+        "klyftvavare",
+        "stromrocka"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "lysmossa",
+        "blindvavarsilke",
+        "stromrocksgift",
+        "jaktdolk",
+        "fiskenat",
+        "vargfallsmantel"
+      ],
+      "pris_mod": {
+        "fisk": 1.15,
+        "kott": 1.35,
+        "skinn": 1.05,
+        "orter": 0.85,
+        "malm": 0.9,
+        "lyx": 0.9,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "veyrdhal",
+      "namn": "Veyrdhal · Rieldhavr",
+      "rike": "Veyrdhal · Vedrasils kronbyar",
+      "x": 25,
+      "y": 61,
+      "fara": 3,
+      "typ": "stad",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_dark_woods_big_tree_houses_-_764ff26a-d4cc-4778-a6d5-c652d8573a3a_1.jpg",
+      "musik": "assets/musik/Vedmarken.mp3",
+      "beskrivning_dag": "Högt bland Vedrasils sekelgamla jätteträd breder kronbyn Rieldhavr ut sig i ett labyrintiskt nät av flätade korgstugor, sviktande hängbroar av askvidjor och breda grenterrasser. Dagsljuset faller som gröngyllene pelare genom det täta lövverket långt ned mot de mossiga jätterötterna på skogsbottnen. Runt det urgamla linjeträdet samlas skogsfolket till lugn bytesmarknad med helande veraukada, finskurna idegransbågar, enrisrökt viltkött och kådluktande trähantverk. Här ovanför skogens skugga är luften alltid sval, fuktig och mättad av barr, björklöv, våt mossa och vild skogstimjan.",
+      "beskrivning_natt": "När skymningen tätnar under det väldiga lövtaket vajar små hornlyktor i linor längs gångbroarna och kastar ett varmt bärnstenssken över de grova stammarna. Rökdoften från lerfodrade eldfat blandas med nattens kalla dagg. Långt under byn vaknar urskogens dunkla röster — knakande grenar, ropande skogsugglor och det djupa, susande vingslaget av något mäktigt som emellanåt skuggar stjärnorna över gläntorna.",
+      "vardshus": {
+        "namn": "Grenstingets Takstuga",
+        "rum_pris": 5,
+        "mat_pris": 3,
+        "rykten": [
+          "Vår heliga barkört veraukada växer ymnigt här i kronornas skugga — men nere vid kusten och uppe i bergen ger den mycket silver.",
+          "Jägarna varnar för att gå ensam österut in i Dalviren utan gift eller god klinga: rotkryparna har blivit djärva efter freden.",
+          "Uppe vid de högsta furorna har Vedrasils Skogs-grip åter byggt bo. Bara den skickligaste jägare överlever dess störtdykning."
+        ]
+      },
+      "hus": {
+        "namn": "Korgstugan i Rieldhavr",
+        "pris": 85,
+        "beskrivning": "En rund, tätflätad trädkronestuga med lindbarkstak och hängmatta av linne, högt ovanför markens faror."
+      },
+      "vader_vikter": [
+        "klart",
+        "dimma",
+        "regn"
+      ],
+      "grannar": [
+        {
+          "till": "cavrallon",
+          "dagar": 1,
+          "vag": "land"
+        },
+        {
+          "till": "taravoss",
+          "dagar": 1,
+          "vag": "sjo",
+          "farja_pris": 5
+        },
+        {
+          "till": "dalviren",
+          "dagar": 1,
+          "vag": "land"
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "silvergadda",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "grottal",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "viltkott",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "skogshare",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 3,
+          "min_niva": 2
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "veraukada",
+          "vikt": 4,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "rotkrasse",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "dag"
+        },
+        {
+          "foremal": "skuggsvamp",
+          "vikt": 2,
+          "min_niva": 3,
+          "tid": "natt"
+        },
+        {
+          "foremal": "ekofjaril",
+          "vikt": 1,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "rotkrypare",
+        "tradslukare",
+        "vedrasils_skogsgrip"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "rokt_vilt",
+        "veraukada",
+        "rotkrypargift",
+        "jaktbage",
+        "skordekniv",
+        "vargfallsmantel"
+      ],
+      "pris_mod": {
+        "fisk": 1.15,
+        "kott": 0.75,
+        "skinn": 0.8,
+        "orter": 0.75,
+        "malm": 1.45,
+        "lyx": 1.25,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "dalviren",
+      "namn": "Dalviren · Myrkveden",
+      "rike": "Dalviren · Skuggdalarna",
+      "x": 39,
+      "y": 64,
+      "fara": 4,
+      "typ": "vildmark",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_dark_woods_big_tree_houses_-_bfcf2b2e-6545-4c4e-88f4-f4967181bc99_0.jpg",
+      "musik": "assets/musik/Myrkvidr.mp3",
+      "beskrivning_dag": "I Dalvirens djupa skuggdalar tränger dagsljuset bara ned som smala, grågröna band genom ett dubbelt valv av urgamla almar, granar och skäggiga lavar. De fuktiga stigarna slingrar sig mellan väldiga rotvalv och svartglänsande skogstjärnar där vattnet ligger tungt och stilla som olja. Här finns inga städer, inga värdshus och inga tullar — bara övergivna skogshuggarkojor, övervuxna stenbroar från forna sekler och sällsynta växter som inte tål öppen sol. Den som trampar varsamt finner stora skatter i mörka sänkor, men skogen förlåter sällan ett oförsiktigt steg.",
+      "beskrivning_natt": "Mörkret i Myrkveden är tätt, vått och sammetsmjukt, brutet enbart av bleka svampkolonier, lysande murket trä och irrande nattfjärilar över djupa mossmattor. Varje knäpp i en torr gren låter obehagligt nära, och nattdimman kryper fram ur underjordiska rottunnlar som en kall, levande andedräkt. Här bränner en klok vandrare torr enved genom hela mörkret och vilar aldrig utan klingan inom räckhåll.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "dimma",
+        "regn",
+        "klart"
+      ],
+      "grannar": [
+        {
+          "till": "veyrdhal",
+          "dagar": 1,
+          "vag": "land"
+        },
+        {
+          "till": "sundvar",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "nedrynn",
+          "dagar": 2,
+          "vag": "land"
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "grottal",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "silvergadda",
+          "vikt": 3,
+          "min_niva": 1
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "viltkott",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "skogshare",
+          "vikt": 3,
+          "min_niva": 1
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "skuggsvamp",
+          "vikt": 5,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "veraukada",
+          "vikt": 3,
+          "min_niva": 3,
+          "tid": "dag"
+        },
+        {
+          "foremal": "minnesort",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        },
+        {
+          "foremal": "ekofjaril",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "rotkrypare",
+        "tradslukare",
+        "minnesatare",
+        "vedrasils_skogsgrip"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 1.1,
+        "kott": 0.9,
+        "skinn": 0.9,
+        "orter": 0.85,
+        "malm": 1.3,
+        "lyx": 1.1,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "askravel",
+      "namn": "Askravel · Glodvar",
+      "rike": "Askravel · Basaltfästningen",
+      "x": 78,
+      "y": 61,
+      "fara": 4,
+      "typ": "stad",
+      "bild": "assets/bilder/precatio5592_Fantasy_landscape_a_barren_land_of_burnt_ember_a_94e8a064-b08f-4861-ae81-d5653f370598_0.jpg",
+      "musik": "assets/musik/Askravel.mp3",
+      "beskrivning_dag": "Under vulkanen Brakkos grå, fårade kägla reser sig smidesfästningen Glodvar i mörka, kantiga basaltmurar som tycks ha vuxit rakt ur stelnad lava. Luften är torr, bränd och ljummen av svavel, sot och vitglödande urkol från Smidesrådets väldiga blästerugnar kring Urstädet. Trots det karga asklandskapet sjuder fästningsgården av ihärdig handel: hit kämpar sig packkaravaner med fisk, kött, spannmål och skinn från kusten, och de vänder hemåt tungt lastade med basaltklingor, urkol och fläckfritt tackjärn som bara smids under Brakkos eviga hetta.",
+      "beskrivning_natt": "I mörkret färgas himlavalvet över Askravel svagt kopparrött av Brakkos djupa glöd och de aldrig slocknande blästerugnarna nere vid Urstädet. Heta gnistor stiger som eldfjärilar över fästningstornen medan tystlåtna väktare i sotiga brynjor patrullerar den tunga basaltporten. Utanför murarna prasslar torr aska i nattvinden mellan svarta lavaryggar där vilda glödbockar och gamla bergsväktare ännu strövar fritt.",
+      "vardshus": {
+        "namn": "Urstädets Smideskrog",
+        "rum_pris": 7,
+        "mat_pris": 4,
+        "rykten": [
+          "Mat och färsk fisk är ständigt dyrbara i Glodvar — ta med full packning från Umbryt så betalar smederna glatt!",
+          "I asksluttningarna runt Brakko blommar eldslilja och basaltkrasse; blandade ger de en salva som läker nästan vilket sår som helst.",
+          "Nere i östra schaktet har urkolsbrytarna stött på färska ras efter Skard-masken. Smidesrådet har satt ett högt pris på dess tand."
+        ]
+      },
+      "hus": {
+        "namn": "Smedkammaren vid basaltporten",
+        "pris": 100,
+        "beskrivning": "En sval, tjockmurad kammare av huggen basalt med egen liten blästerässja och låsbar järndörr."
+      },
+      "vader_vikter": [
+        "askregn",
+        "klart",
+        "storm",
+        "dimma"
+      ],
+      "grannar": [
+        {
+          "till": "umbryt",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "nedrynn",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "altarg",
+          "dagar": 2,
+          "vag": "land"
+        }
+      ],
+      "fiske": [],
+      "jakt": [
+        {
+          "foremal": "viltkott",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "fjallripa",
+          "vikt": 3,
+          "min_niva": 2
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "eldslilja",
+          "vikt": 4,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "basaltkrasse",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "dag"
+        },
+        {
+          "foremal": "urkol",
+          "vikt": 3,
+          "min_niva": 3,
+          "tid": "alla"
+        },
+        {
+          "foremal": "obsidianlilja",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "glodvask_vakt",
+        "glodbock",
+        "jarnvaktare",
+        "skardmasken"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "urkol",
+        "himmelsjarn",
+        "eldsliljasalva",
+        "basaltklinga",
+        "glodhammare",
+        "smedsforlade",
+        "malgurds_brynja"
+      ],
+      "pris_mod": {
+        "fisk": 1.6,
+        "kott": 1.4,
+        "skinn": 1.25,
+        "orter": 1.1,
+        "malm": 0.7,
+        "lyx": 1.15,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "altarg",
+      "namn": "Altarg · Höglandsplatån",
+      "rike": "Altarg · Stenläsarnas högland",
+      "x": 70,
+      "y": 45,
+      "fara": 4,
+      "typ": "vildmark",
+      "bild": "assets/bilder/precatio5592_A_vast_windswept_highland_landscape_with_rolling_a753777a-cf75-4732-bc33-c94a1dd300c9_1.jpg",
+      "musik": "assets/musik/Altharg.mp3",
+      "beskrivning_dag": "Altargs höglandsplatå sträcker sig i väldiga, vågiga ljunghedar och grå skifferryggar under en skyhög himmel där vinden aldrig riktigt lägger sig. Här reser sig trettiotvå urgamla minnesblock täckta av fint huggna tecken som ännu bevarar höglandets stillhet efter de mörka årens skakningar. Mellan krokiga enbuskar och vittrade stenrösen strövar hjordar av skygga fjällrenar, och stenläsare vandrar tysta från block till block med mätstavar av ek och tunga läderböcker. Utsikten når milsvitt mot både Bragenors gröna floddalar och Askravels dunkla rökpelare.",
+      "beskrivning_natt": "Natten över höglandsplatån är vid, knivskarp och genomträngande kylig även under senhösten. De trettiotvå minnesblocken kastar långa, stränga skuggor över ljungen i månskenet, och vinden sjunger lågt genom sprickorna i den gamla skiffern. Långt borta ekar en fjällpanters korta, skrovliga skri mellan ravinerna medan stjärnan Orunvel brinner som en klar och osviklig fyrbåk rakt i norr.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "klart",
+        "storm",
+        "dimma",
+        "snoyra"
+      ],
+      "grannar": [
+        {
+          "till": "askravel",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "bragenor",
+          "dagar": 1,
+          "vag": "land"
+        },
+        {
+          "till": "altrum",
+          "dagar": 2,
+          "vag": "land"
+        }
+      ],
+      "fiske": [],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "renhorn",
+          "vikt": 3,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "skarnros",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "malmlav",
+          "vikt": 3,
+          "min_niva": 2,
+          "tid": "dag"
+        },
+        {
+          "foremal": "minnesort",
+          "vikt": 2,
+          "min_niva": 3,
+          "tid": "natt"
+        },
+        {
+          "foremal": "valvmossa",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "alla"
+        }
+      ],
+      "fiender": [
+        "fjallpanter",
+        "glodbock",
+        "urvaktare_sten"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 1.3,
+        "kott": 0.9,
+        "skinn": 0.85,
+        "orter": 0.9,
+        "malm": 1.0,
+        "lyx": 1.1,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "eryndral",
+      "namn": "Eryndral · Vosstemplet",
+      "rike": "Eryndral · Klockbergen",
+      "x": 42,
+      "y": 23,
+      "fara": 4,
+      "typ": "stad",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_castles_floating_in_the_sky__36f920c2-7d87-4ac0-9ef6-2600f3e4a002_2.jpg",
+      "musik": "assets/musik/Eryndras.mp3",
+      "beskrivning_dag": "Ovanför de långsamt drivande molnbanden i Klockbergen vilar Vosstemplet med sina öppna, taklösa pelargårdar och smala stenbroar spända över svindlande bergsraviner. Här ringer Klockordens bröder och systrar både morgon- och aftonklangen i Storklockan Klár-häll och den ljusa silverklockan Skýr-häll, så att rena, bävanfria toner driver milt ut över det vita molnhavet mot Altrum. Bergspilgrimer, örtsamlare och kristallsökare klättrar varje dag uppför de branta serpentinstigarna för att byta sjungande klangkristaller mot varma ulvfällar, klar lampolja och stadiga livsmedel från låglandet.",
+      "beskrivning_natt": "Här uppe är bergsluften så tunn, frostklar och ren att vinterstjärnorna tycks gå att röra med utsträckt hand. Tunn rimfrost glittrar över marmorgolven i de öppna pelargårdarna medan eldkorgar av hamrad mässing värmer klockgjutarnas och skrivarnas kammare. När nattvinden drar mjukt genom arkaderna sjunger små upphängda klangkristaller svagt i kapp med klockornas långa, silvriga efterklang över avgrunden.",
+      "vardshus": {
+        "namn": "Skýr-hälls Pilgrimshärbärge",
+        "rum_pris": 7,
+        "mat_pris": 4,
+        "rykten": [
+          "Både fisk från kusten och varma fällar från söder betalar sig strålande häruppe — men vägarna hit kräver varma kläder och stadigt sinne.",
+          "I sprickorna ovanför klostergården växer stjärnsvamp under klara nätter. Klockordens läkare kallar den Orunvels egen gåva.",
+          "Från västra utsikten såg noviserna i gryningen en väldig skugga glida ned mot Altrums klyfta — Altrímils Urdrake sover inte längre."
+        ]
+      },
+      "hus": null,
+      "vader_vikter": [
+        "klart",
+        "snoyra",
+        "dimma",
+        "storm"
+      ],
+      "grannar": [
+        {
+          "till": "bragenor",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "skarntal",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "isvaldrim",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "altrum",
+          "dagar": 1,
+          "vag": "land"
+        }
+      ],
+      "fiske": [],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "renhorn",
+          "vikt": 3,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "klangkristall",
+          "vikt": 4,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "valvmossa",
+          "vikt": 3,
+          "min_niva": 3,
+          "tid": "alla"
+        },
+        {
+          "foremal": "stjarnsvamp",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        },
+        {
+          "foremal": "minnesort",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "arkivmal_svarm",
+        "fjallpanter",
+        "urvaktare_sten"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "klangkristall",
+        "minnesortste",
+        "stjarnsvamp",
+        "glaciarhacka",
+        "himmelsjarnsklinga",
+        "vargfallsmantel"
+      ],
+      "pris_mod": {
+        "fisk": 1.6,
+        "kott": 1.45,
+        "skinn": 1.3,
+        "orter": 1.0,
+        "malm": 1.15,
+        "lyx": 0.85,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "isvaldrim",
+      "namn": "Isvaldrim · Frim-hall",
+      "rike": "Isvaldrim · Den sprickande isens kust",
+      "x": 26,
+      "y": 16,
+      "fara": 5,
+      "typ": "stad",
+      "bild": "assets/bilder/precatio5592_A_castle_made_of_ice_shimmering_ice_blue_halls_c_41ea5300-2c2d-497a-a943-03ed48a82006_1.jpg",
+      "musik": "assets/musik/Isvaldrim.mp3",
+      "beskrivning_dag": "Längst upp vid den sprickande isens kust skimrar Frim-hall som en mäktig fästning skuren ur klar blå glaciär och svart skiffer. Runt de väldiga ishällarna ligger säljägarnas långa hundslädar, rykande späckkittlar och vindpinade torkställningar fulla av rödskimrande isröding. Solen står lågt även mitt på dagen och målar snöfälten i kallt guld, rosenrött och djup violett. Rimrådets folk är fåordigt men gästfritt mot varje vandrare som trotsat nordanvinden — här byts dyrbart frimspäck, täta skinn och tunga glaciärharpuner mot söderns läkande örter och varma säd.",
+      "beskrivning_natt": "Under den långa polarnatten välver sig breda, gröna och silverblå norrskensgardiner rakt över Frim-halls skarpa tinnar, och stjärnan Orunvel brinner som ett nålvasst diamantöga högt i zenit. Packisen knakar, suckar och sjunger djupt ute i Nordanvikens råkar. Inne bakom dubbla sälskinnsförhängen lyser späcklamporna milt över rykande köttgrytor medan rimulvarna ylar långt borta på den vita glaciärryggen.",
+      "vardshus": {
+        "namn": "Rimrådets Eldkåta",
+        "rum_pris": 8,
+        "mat_pris": 4,
+        "rykten": [
+          "Frimspäck och vargskinn är billiga här i norr, men för dem ned till Umbryt, Sundvar eller Bragenor så fyller du din kista med silver.",
+          "Den som syr samman rimulvsfäll med blindvävarsilke från Cavrallon får ett pansar som står emot både klöv och frost.",
+          "Ingen har återvänt helskinnad från isravinen mot Altrum sedan Altrímils Urdrake lyfte från sin djupa sömn. Ta med ditt starkaste vapen."
+        ]
+      },
+      "hus": {
+        "namn": "Iskåtan vid Nordanviken",
+        "pris": 110,
+        "beskrivning": "En tätt isolerad sten- och torvkåta fodrad med tjocka renskinn, med egen späckhärd och lä för de värsta nordstormarna."
+      },
+      "vader_vikter": [
+        "snoyra",
+        "klart",
+        "storm",
+        "dimma"
+      ],
+      "grannar": [
+        {
+          "till": "skarntal",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "eryndral",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "altrum",
+          "dagar": 2,
+          "vag": "land"
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "isroding",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "frimspack",
+          "vikt": 3,
+          "min_niva": 3
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "renhorn",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 3,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "stjarnsvamp",
+          "vikt": 3,
+          "min_niva": 3,
+          "tid": "natt"
+        },
+        {
+          "foremal": "skarnros",
+          "vikt": 4,
+          "min_niva": 2,
+          "tid": "dag"
+        },
+        {
+          "foremal": "valvmossa",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "alla"
+        }
+      ],
+      "fiender": [
+        "rimulv",
+        "frimbete_tjur",
+        "altrimils_urdrake"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "isroding",
+        "frimspack",
+        "glaciarhacka",
+        "glaciarharpun",
+        "vargfallsmantel",
+        "rimulvspansar"
+      ],
+      "pris_mod": {
+        "fisk": 0.9,
+        "kott": 1.15,
+        "skinn": 0.7,
+        "orter": 1.55,
+        "malm": 1.25,
+        "lyx": 0.75,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "altrum",
+      "namn": "Altrum & Timravars Ruiner",
+      "rike": "Altrum · Kontinentens hjärta",
+      "x": 52,
+      "y": 31,
+      "fara": 5,
+      "typ": "vildmark",
+      "bild": "assets/bilder/precatio5592_fantasy_landscape_portray_the_sacred_temple_of_D_206dc1a8-9a09-4582-b1ed-b9fe6f48afb1_2.jpg",
+      "musik": "assets/musik/Altum.mp3",
+      "beskrivning_dag": "I hjärtat av kontinenten reser sig Valvet Altrim — den trettio meter höga, sömlösa svarta stenbågen kring vilken Altronds sex gamla vägar möts som ekrar i ett hjul. Runt om breder Timravars spruckna kolonner, sjunkna gårdar och rasade trappor ut sig över en stilla, askgrå dal där de trettiotvå sättningarna till sist gick till ro. Inga byar vågar ännu slå sig ned här, men i skuggan av urstenen växer sällsynt valvmossa, stjärnsvamp och splittrat himmelsjärn — och bortom den norra isravinen dröjer ännu urtidens farligaste väktare.",
+      "beskrivning_natt": "Om natten kastar den kolossala svarta stenbågen en knivskarp skugga över de kluvna stenhällarna medan Orunvel speglas rakt i den orörliga, iskalla källsjön vid valvets fot. Luften är egendomligt stilla och klanglös, som inne i en väldig, tom katedral under bar himmel. Längs ruinernas trasiga pelargångar glider tunna skuggor fram — sista ekon av en gammal tid som aldrig helt lägger sig till ro.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "klart",
+        "dimma",
+        "snoyra",
+        "askregn"
+      ],
+      "grannar": [
+        {
+          "till": "bragenor",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "altarg",
+          "dagar": 2,
+          "vag": "land"
+        },
+        {
+          "till": "eryndral",
+          "dagar": 1,
+          "vag": "land"
+        },
+        {
+          "till": "isvaldrim",
+          "dagar": 2,
+          "vag": "land"
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "isroding",
+          "vikt": 4,
+          "min_niva": 3
+        },
+        {
+          "foremal": "klangkristall",
+          "vikt": 2,
+          "min_niva": 4
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "renhorn",
+          "vikt": 3,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "valvmossa",
+          "vikt": 5,
+          "min_niva": 3,
+          "tid": "alla"
+        },
+        {
+          "foremal": "minnesort",
+          "vikt": 4,
+          "min_niva": 3,
+          "tid": "natt"
+        },
+        {
+          "foremal": "stjarnsvamp",
+          "vikt": 3,
+          "min_niva": 4,
+          "tid": "natt"
+        },
+        {
+          "foremal": "himmelsjarn",
+          "vikt": 2,
+          "min_niva": 5,
+          "tid": "alla"
+        }
+      ],
+      "fiender": [
+        "timravar_skugga",
+        "minnesatare",
+        "urvaktare_sten",
+        "altrimils_urdrake"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 1.3,
+        "kott": 1.3,
+        "skinn": 1.2,
+        "orter": 1.0,
+        "malm": 1.0,
+        "lyx": 1.0,
+        "utrustning": 1.0
+      }
+    }
+  ],
+  "foremal": [
+    {
+      "id": "proviant",
+      "namn": "Reseproviant",
+      "kategori": "mat",
+      "tagg": "kott",
+      "pris": 3,
+      "effekt": {
+        "kp": 4,
+        "mattnad": 35
+      },
+      "info": "Hårt rågbröd, torkat kött och en bit lagrad getost inslaget i vaxat linne."
+    },
+    {
+      "id": "silvergadda",
+      "namn": "Silvergädda",
+      "kategori": "ravara",
+      "tagg": "fisk",
+      "pris": 4,
+      "info": "Slank, blänkande flod- och kustfisk från Vatfloden och södra vikarna. Lätt att halstra över glöd."
+    },
+    {
+      "id": "fjordtorsk",
+      "namn": "Fjordtorsk",
+      "kategori": "ravara",
+      "tagg": "fisk",
+      "pris": 5,
+      "info": "Fast och mjäll djupvattensfisk från Taravoss och Sundvars kalla strömmar."
+    },
+    {
+      "id": "isroding",
+      "namn": "Isröding",
+      "kategori": "ravara",
+      "tagg": "fisk",
+      "pris": 8,
+      "info": "Sällsynt, rödskimrande röding fångad ur glaciärsprickor och klara fjällsjöar i norr."
+    },
+    {
+      "id": "ravklo_krabba",
+      "namn": "Rävklo-krabba",
+      "kategori": "ravara",
+      "tagg": "fisk",
+      "pris": 6,
+      "info": "Stor kustkrabba med rostfärgat skal och sött kött som älskas vid värdshusborden i inlandet."
+    },
+    {
+      "id": "grottal",
+      "namn": "Silverögd grottål",
+      "kategori": "ravara",
+      "tagg": "fisk",
+      "pris": 7,
+      "info": "Fet och näringsrik ål ur Cavrallons underjordiska vattenkanaler. Eftertraktad rökfisk."
+    },
+    {
+      "id": "skogshare",
+      "namn": "Skogshare",
+      "kategori": "ravara",
+      "tagg": "kott",
+      "pris": 4,
+      "info": "Nyskjuten hare från hagar, skogsbryn och ängsmarker. God både i gryta och rökt."
+    },
+    {
+      "id": "viltkott",
+      "namn": "Viltkött",
+      "kategori": "ravara",
+      "tagg": "kott",
+      "pris": 6,
+      "info": "Mör bog av hjort, vildsvin eller höglandsbock — stadig föda för långa dagsmarscher."
+    },
+    {
+      "id": "fjallripa",
+      "namn": "Fjällripa",
+      "kategori": "ravara",
+      "tagg": "kott",
+      "pris": 7,
+      "info": "Vitfläckig bergsfågel med fin smak av ljung och fjällbjörk. Högt skattad i städerna."
+    },
+    {
+      "id": "halstrad_fisk",
+      "namn": "Halstrad fisk",
+      "kategori": "mat",
+      "tagg": "fisk",
+      "pris": 6,
+      "effekt": {
+        "kp": 5,
+        "mattnad": 40
+      },
+      "info": "Nyhalstrad, lätt saltad fisk med knaprigt skinn och varm doft av björkrök."
+    },
+    {
+      "id": "rokt_vilt",
+      "namn": "Rökt viltkött",
+      "kategori": "mat",
+      "tagg": "kott",
+      "pris": 8,
+      "effekt": {
+        "kp": 6,
+        "mattnad": 45
+      },
+      "info": "Enrisrökt kött som håller i veckor i ränseln och ger ny ork i trötta ben."
+    },
+    {
+      "id": "honungskaka",
+      "namn": "Bragenorsk honungskaka",
+      "kategori": "mat",
+      "tagg": "orter",
+      "pris": 5,
+      "effekt": {
+        "kp": 4,
+        "mattnad": 30
+      },
+      "info": "Tät kaka bakad på kornmjöl, ljunghonung och krossade hasselnötter från Bragi-häll."
+    },
+    {
+      "id": "vargskinn",
+      "namn": "Gråvargsskinn",
+      "kategori": "ravara",
+      "tagg": "skinn",
+      "pris": 10,
+      "info": "Tjock, välberedd fäll som skyddar mot snålblåst och säljs lätt hos körsnärer."
+    },
+    {
+      "id": "renhorn",
+      "namn": "Fjällrenshorn",
+      "kategori": "ravara",
+      "tagg": "skinn",
+      "pris": 11,
+      "info": "Tätvuxet horn som knivsmeder och bågmakare betalar gott silver för."
+    },
+    {
+      "id": "skugglavendel",
+      "namn": "Skugglavendel",
+      "kategori": "ort",
+      "tagg": "orter",
+      "pris": 7,
+      "effekt": {
+        "kp": 4,
+        "slag_bonus": 1
+      },
+      "info": "Mörkviolett blomma som doftar svalt av mynta och regnvåt skiffer. Lugnar pulsen och skärper sinnet."
+    },
+    {
+      "id": "obsidianlilja",
+      "namn": "Obsidianlilja",
+      "kategori": "ravara",
+      "tagg": "lyx",
+      "pris": 16,
+      "info": "Sotsvart nattlilja som bara slår ut vid svarta stränder och vulkanisk sten. Dyrbar bland parfymmakare och alkemister."
+    },
+    {
+      "id": "ambertang",
+      "namn": "Ambertång",
+      "kategori": "ravara",
+      "tagg": "orter",
+      "pris": 6,
+      "info": "Bärnstensgul blåstång som spolas upp vid lågvatten. Rik på salt kraft och utmärkt till styrkete."
+    },
+    {
+      "id": "veraukada",
+      "namn": "Veraukada",
+      "kategori": "ort",
+      "tagg": "orter",
+      "pris": 12,
+      "effekt": {
+        "kp": 6
+      },
+      "info": "Veyrdhals heliga barkört med silvergrå ådror. Läker sår snabbt när bladen tuggas eller läggs i omslag."
+    },
+    {
+      "id": "rotkrasse",
+      "namn": "Rotkrasse",
+      "kategori": "ort",
+      "tagg": "orter",
+      "pris": 5,
+      "effekt": {
+        "kp": 2,
+        "mattnad": 20
+      },
+      "info": "Pepprig, saftig skogsört som växer kring gamla bokrötter och bäckkanter."
+    },
+    {
+      "id": "skuggsvamp",
+      "namn": "Skuggsvamp",
+      "kategori": "ravara",
+      "tagg": "orter",
+      "pris": 9,
+      "info": "Blåsvart skivling ur Dalvirens och grottornas djupaste dunkla hörn. Besk för sig själv, kraftfull i dekokter."
+    },
+    {
+      "id": "malmlav",
+      "namn": "Malmlav",
+      "kategori": "ravara",
+      "tagg": "malm",
+      "pris": 10,
+      "info": "Koppargrön skorplav som bara fäster på malmrik granit. Smeder använder askan som flussmedel."
+    },
+    {
+      "id": "skarnros",
+      "namn": "Skarnros",
+      "kategori": "ravara",
+      "tagg": "orter",
+      "pris": 8,
+      "info": "Tålig fjällblomma med tjocka, rödbruna kronblad som värmer blodet i höga pass."
+    },
+    {
+      "id": "lysmossa",
+      "namn": "Blå lysmossa",
+      "kategori": "ravara",
+      "tagg": "orter",
+      "pris": 9,
+      "info": "Självlysande grotmossa från Cavrallons valv som kastar ett milt, blåvitt sken utan värme."
+    },
+    {
+      "id": "eldslilja",
+      "namn": "Eldslilja",
+      "kategori": "ravara",
+      "tagg": "orter",
+      "pris": 11,
+      "info": "Glödorange lilja som spirar i ljummen askjord kring Brakkos fot. Grunden i värmande läkesalvor."
+    },
+    {
+      "id": "basaltkrasse",
+      "namn": "Basaltkrasse",
+      "kategori": "ravara",
+      "tagg": "orter",
+      "pris": 7,
+      "info": "Sträv, järnsmakande växt ur vulkaniska sprickor. Binder salvor så att de inte smälter i hetta."
+    },
+    {
+      "id": "valvmossa",
+      "namn": "Valvmossa",
+      "kategori": "ravara",
+      "tagg": "lyx",
+      "pris": 15,
+      "info": "Sammetstät silvermossa som växer på urgammal sten kring Altrum och Eryndrals höga klippor."
+    },
+    {
+      "id": "minnesort",
+      "namn": "Minnesört",
+      "kategori": "ort",
+      "tagg": "orter",
+      "pris": 16,
+      "effekt": {
+        "kp": 3,
+        "slag_bonus": 2
+      },
+      "info": "Sällsynt, blekblå ört som blommar i skymning och klarnar tanken som kall fjälluft."
+    },
+    {
+      "id": "stjarnsvamp",
+      "namn": "Stjärnsvamp",
+      "kategori": "ort",
+      "tagg": "orter",
+      "pris": 18,
+      "effekt": {
+        "kp": 7,
+        "slag_bonus": 1
+      },
+      "info": "Femuddig, frostvit svamp som bara syns om natten under klar norrhimmel. Kraftigt stärkande."
+    },
+    {
+      "id": "urkol",
+      "namn": "Urkol",
+      "kategori": "ravara",
+      "tagg": "malm",
+      "pris": 14,
+      "info": "Tät, glänsande djupkol ur Askravels och Skarntals djupaste schakt. Brinner vitt och rökfritt i ässjan."
+    },
+    {
+      "id": "frimspack",
+      "namn": "Frimspäck",
+      "kategori": "ravara",
+      "tagg": "lyx",
+      "pris": 15,
+      "info": "Klart, doftfritt späck från nordhavets jättesälar — bränsle till stadens finaste fyrar och oljelampor."
+    },
+    {
+      "id": "blindvavarsilke",
+      "namn": "Blindvävarsilke",
+      "kategori": "ravara",
+      "tagg": "lyx",
+      "pris": 18,
+      "info": "Segt, pärlgrått silke som skär av vanlig kniv men låter sig tvinnas till lätt, huggfast väv."
+    },
+    {
+      "id": "klangkristall",
+      "namn": "Klangkristall",
+      "kategori": "ravara",
+      "tagg": "lyx",
+      "pris": 20,
+      "info": "Klar bergskristall från Eryndrals toppar som sjunger en ren ton när man knäpper mot dess kant."
+    },
+    {
+      "id": "ekofjaril",
+      "namn": "Ekofjäril (i glasrör)",
+      "kategori": "ravara",
+      "tagg": "lyx",
+      "pris": 22,
+      "info": "Skimrande nattfjäril vars vingar fångar och viskar tillbaka ljud i skymningen. Högt betald av skalder och samlare."
+    },
+    {
+      "id": "salt",
+      "namn": "Grovt havssalt",
+      "kategori": "handelsvara",
+      "tagg": "fisk",
+      "pris": 5,
+      "info": "Soltorkat salt från södra kusten. Oumbärligt för rökning, konservering och inlandets marknader."
+    },
+    {
+      "id": "himmelsjarn",
+      "namn": "Himmelsjärn",
+      "kategori": "ravara",
+      "tagg": "malm",
+      "pris": 24,
+      "info": "Blåsvart, stjärnfallet tackjärn som tål varje egg och kyla. Mästersmedernas högsta råvara."
+    },
+    {
+      "id": "ambertangste",
+      "namn": "Ambertångste",
+      "kategori": "ort",
+      "tagg": "orter",
+      "pris": 11,
+      "effekt": {
+        "kp": 6,
+        "mattnad": 15
+      },
+      "info": "Varm, bärnstensfärgad brygd med smak av havssalt och torkad ljung. Jagar bort både frossa och trötthet."
+    },
+    {
+      "id": "eldsliljasalva",
+      "namn": "Eldsliljesalva",
+      "kategori": "ort",
+      "tagg": "orter",
+      "pris": 16,
+      "effekt": {
+        "kp": 6,
+        "slag_bonus": 1
+      },
+      "info": "Gyllenröd läkesalva som hettar milt i såret och ger stadga åt handen inför nästa prövning."
+    },
+    {
+      "id": "stromrocksgift",
+      "namn": "Strömrocksgift",
+      "kategori": "gift",
+      "tagg": "orter",
+      "pris": 18,
+      "effekt": {
+        "vapengift": 2
+      },
+      "info": "Oljegrönt extrakt ur strömrockans gadd. Stryk på eggen för förlamande sveda (+2 skada i nästa strid)."
+    },
+    {
+      "id": "rotkrypargift",
+      "namn": "Rotkrypargift",
+      "kategori": "gift",
+      "tagg": "orter",
+      "pris": 18,
+      "effekt": {
+        "vapengift": 2
+      },
+      "info": "Mörk, trögflytande sav av krossat skal och skuggsvamp. Biter hårt i tjockt skinn (+2 skada i nästa strid)."
+    },
+    {
+      "id": "minnesortste",
+      "namn": "Minnesörtste",
+      "kategori": "ort",
+      "tagg": "lyx",
+      "pris": 22,
+      "effekt": {
+        "kp": 5,
+        "slag_bonus": 2
+      },
+      "info": "Klar, silverdoftande brygd som vässar blick, hörsel och handlag inför svåra prov."
+    },
+    {
+      "id": "stjarnsvamp_brygd",
+      "namn": "Orunvels nattbrygd",
+      "kategori": "ort",
+      "tagg": "lyx",
+      "pris": 26,
+      "effekt": {
+        "kp": 10,
+        "slag_bonus": 2
+      },
+      "info": "Svagt självlysande dekokt av stjärnsvamp och blå lysmossa. En vandrare som dricker den reser sig som ny."
+    },
+    {
+      "id": "metspo",
+      "namn": "Askmetspö & krokask",
+      "kategori": "verktyg",
+      "tagg": "utrustning",
+      "pris": 10,
+      "verktyg_bonus": {
+        "fiske": 1
+      },
+      "info": "Smidigt spö av oljad ask med vaxad lina och smidda krokar (+1 fiske)."
+    },
+    {
+      "id": "fiskenat",
+      "namn": "Tjärat kastnät",
+      "kategori": "verktyg",
+      "tagg": "utrustning",
+      "pris": 28,
+      "verktyg_bonus": {
+        "fiske": 3
+      },
+      "info": "Finknutet hampanät med blysänken längs kanten — bärgar storfångst ur både fjord och älv (+3 fiske)."
+    },
+    {
+      "id": "skordekniv",
+      "namn": "Krökt skördekniv",
+      "kategori": "verktyg",
+      "tagg": "utrustning",
+      "pris": 14,
+      "verktyg_bonus": {
+        "orter": 2
+      },
+      "info": "Halvmånformad brons- och stålkniv som skär rötter och svamp utan att skada saften (+2 örter)."
+    },
+    {
+      "id": "jaktbage",
+      "namn": "Idegransbåge & koger",
+      "kategori": "verktyg",
+      "tagg": "utrustning",
+      "pris": 24,
+      "verktyg_bonus": {
+        "jakt": 2
+      },
+      "info": "Spänstig skogsbåge med tolv gåsfjädrade jaktpilar (+2 jakt)."
+    },
+    {
+      "id": "glaciarhacka",
+      "namn": "Isvaldrims glaciärhacka",
+      "kategori": "verktyg",
+      "tagg": "utrustning",
+      "pris": 32,
+      "verktyg_bonus": {
+        "vildmark": 2,
+        "orter": 1
+      },
+      "info": "Kortskaftad pik i härdat stål som biter i både blankis och hård fjällsten (+2 vildmark, +1 örter)."
+    },
+    {
+      "id": "packasna",
+      "namn": "Tålig packåsna",
+      "kategori": "fardmedel",
+      "tagg": "utrustning",
+      "pris": 55,
+      "info": "Halverar proviantåtgången på landresor och bär tunga handelsvaror."
+    },
+    {
+      "id": "segelsnipa",
+      "namn": "Klinkbyggd segelsnipa",
+      "kategori": "fardmedel",
+      "tagg": "utrustning",
+      "pris": 85,
+      "verktyg_bonus": {
+        "fiske": 2
+      },
+      "info": "Din egen klinkbyggda snipa — fri sjöresa mellan alla hamnar utan färjeavgift och +2 på fiske!"
+    },
+    {
+      "id": "batkniv",
+      "namn": "Båtkniv",
+      "kategori": "vapen",
+      "tagg": "utrustning",
+      "pris": 8,
+      "skada": 1,
+      "info": "Kort, grov fiskekniv med benkaft och snörögla. Duger lika väl till tågvirke som till nödvärn."
+    },
+    {
+      "id": "resestav",
+      "namn": "Järnskodd resestav",
+      "kategori": "vapen",
+      "tagg": "utrustning",
+      "pris": 8,
+      "skada": 1,
+      "info": "Rak vandringsstav i rökt rönn med smidd doppsko. Håller både vargar och rövare på armslängds avstånd."
+    },
+    {
+      "id": "jaktdolk",
+      "namn": "Skärgårdsdolk",
+      "kategori": "vapen",
+      "tagg": "utrustning",
+      "pris": 18,
+      "skada": 2,
+      "info": "Tveeggad, välbalanserad jaktkniv med säljläderskaft som sällan slinter i våta händer."
+    },
+    {
+      "id": "glodhammare",
+      "namn": "Malgurds glödhammare",
+      "kategori": "vapen",
+      "tagg": "utrustning",
+      "pris": 24,
+      "skada": 2,
+      "info": "Tung smides- och stridshammare med askskaft. Knäcker skal, sköldar och stenhårda käftar."
+    },
+    {
+      "id": "basaltklinga",
+      "namn": "Askravels basaltklinga",
+      "kategori": "vapen",
+      "tagg": "utrustning",
+      "pris": 48,
+      "skada": 3,
+      "info": "Mörkhärdat kortsvärd smitt vid Glodvars ässjor, med en kolsvart egg som aldrig blir slö av rost."
+    },
+    {
+      "id": "glaciarharpun",
+      "namn": "Glaciärharpun",
+      "kategori": "vapen",
+      "tagg": "utrustning",
+      "pris": 52,
+      "skada": 3,
+      "info": "Långt spjut med hullingförsedd stålspets från Isvaldrims jägare. Frukta inte stora bestar med detta i hand."
+    },
+    {
+      "id": "himmelsjarnsklinga",
+      "namn": "Himmelsjärnsklinga",
+      "kategori": "vapen",
+      "tagg": "utrustning",
+      "pris": 95,
+      "skada": 4,
+      "info": "Mästersmitt svärd av blåskimrande himmelsjärn och urkol. Klyver både rustning och urväsens skugga."
+    },
+    {
+      "id": "urdrakens_tandklinga",
+      "namn": "Urdrakens tandklinga",
+      "kategori": "vapen",
+      "tagg": "utrustning",
+      "pris": 160,
+      "skada": 5,
+      "info": "Legendariskt klingverk smitt kring Skard-maskens tand och fjäll från Altrímils Urdrake. Eggen bär norrskenets kyla."
+    },
+    {
+      "id": "tjarad_rock",
+      "namn": "Tjärad sjörock",
+      "kategori": "rustning",
+      "tagg": "utrustning",
+      "pris": 18,
+      "skydd": 1,
+      "info": "Tjock, oljedränkt läder- och segelduksrock som står emot både spöregn och slängda hugg."
+    },
+    {
+      "id": "smedsforlade",
+      "namn": "Nitat smedsförkläde",
+      "kategori": "rustning",
+      "tagg": "utrustning",
+      "pris": 20,
+      "skydd": 1,
+      "info": "Tungt oxhuds-förkläde förstärkt med små järnbrickor över bröst och axlar."
+    },
+    {
+      "id": "vargfallsmantel",
+      "namn": "Vargfällsmantel",
+      "kategori": "rustning",
+      "tagg": "utrustning",
+      "pris": 45,
+      "skydd": 2,
+      "info": "Dubbelsydd skinnrustning fodrad med tjock fjällvargsfäll — tyst i skogen och varm i storm."
+    },
+    {
+      "id": "malgurds_brynja",
+      "namn": "Malgurds ringbrynja",
+      "kategori": "rustning",
+      "tagg": "utrustning",
+      "pris": 85,
+      "skydd": 3,
+      "info": "Tätt nitad ringväv ur Skarntals klanhallar, lättare än den ser ut och stark nog för fjällens jättar."
+    },
+    {
+      "id": "rimulvspansar",
+      "namn": "Rimulvspansar",
+      "kategori": "rustning",
+      "tagg": "utrustning",
+      "pris": 140,
+      "skydd": 4,
+      "info": "Mästerligt sytt pansar av frosthärdad rimulvsfäll och blindvävarsilke. Fjäderlätt men nästan ogenomträngligt."
+    },
+    {
+      "id": "flodvaltarfjall",
+      "namn": "Flodvältarfjäll",
+      "kategori": "trofe",
+      "tagg": "lyx",
+      "pris": 26,
+      "info": "Handflatestort, grönskimrande ryggfjäll från en flodvältare. Bärs som lyckoamulett av sjöfolk."
+    },
+    {
+      "id": "vitpanterfall",
+      "namn": "Vitpanterfäll",
+      "kategori": "trofe",
+      "tagg": "skinn",
+      "pris": 30,
+      "info": "Silkeslen, snövit kattdjursfäll utan fläck. Högadel och handelsfurstar tävlar om varje skinn."
+    },
+    {
+      "id": "stromrocksgadd",
+      "namn": "Strömrocksgadd",
+      "kategori": "trofe",
+      "tagg": "lyx",
+      "pris": 24,
+      "info": "Sågtandad giftgadd från sundets bottenrockor. Lika eftersökt av giftblandare som av apotekare."
+    },
+    {
+      "id": "rotkryparskal",
+      "namn": "Rotkryparskal",
+      "kategori": "trofe",
+      "tagg": "skinn",
+      "pris": 28,
+      "info": "Barkspräcklig pansarplatta från Dalvirens rotkrypare. Lätt, hård och full av besk sav."
+    },
+    {
+      "id": "glodbockshorn",
+      "namn": "Glödbockshorn",
+      "kategori": "trofe",
+      "tagg": "malm",
+      "pris": 38,
+      "info": "Tunga, spiralvridna horn med svagt metalliskt skimmer — smeder gör de finaste fästen av dem."
+    },
+    {
+      "id": "rimulvsfall",
+      "namn": "Rimulvsfäll",
+      "kategori": "trofe",
+      "tagg": "skinn",
+      "pris": 42,
+      "info": "Silverblå pälsmantel från en av Isvaldrims stora frostvargar. Isen biter aldrig genom denna ull."
+    },
+    {
+      "id": "skogs_gripsfjader",
+      "namn": "Vedrasils Skogs-gripsfjäder",
+      "kategori": "trofe",
+      "tagg": "lyx",
+      "pris": 65,
+      "info": "Alnslång, mossgrön och guldskiftande vingpenna från skogarnas uråldrige härskare."
+    },
+    {
+      "id": "boljeormsfjall",
+      "namn": "Raumas Bölje-ormsfjäll",
+      "kategori": "trofe",
+      "tagg": "lyx",
+      "pris": 75,
+      "info": "Tungt, havsblått pansarfjäll som ännu glänser vått som stål under månens ljus."
+    },
+    {
+      "id": "skardmaskstand",
+      "namn": "Skard-maskens huggtand",
+      "kategori": "trofe",
+      "tagg": "malm",
+      "pris": 80,
+      "info": "Böjd, obsidianhård tand ur djupens krossare. Låter sig slipas till egg vassare än stål."
+    },
+    {
+      "id": "urdrakefjall",
+      "namn": "Altrímils Urdrakefjäll",
+      "kategori": "trofe",
+      "tagg": "lyx",
+      "pris": 120,
+      "info": "Ett oskadat bröstfjäll från Altronds yttersta fasa — gnistrar svagt av norrsken och urtidens kyla."
+    }
+  ],
+  "recept": [
+    {
+      "id": "r_halstra_gadda",
+      "namn": "Halstra silvergädda",
+      "fardighet": "hantverk",
+      "min_niva": 1,
+      "ingredienser": [
+        {
+          "id": "silvergadda",
+          "antal": 1
+        }
+      ],
+      "resultat": {
+        "id": "halstrad_fisk",
+        "antal": 1
+      },
+      "beskrivning": "Rensa och halstra silvergäddan på en flisa björknäver över glöden."
+    },
+    {
+      "id": "r_halstra_torsk",
+      "namn": "Halstra fjordtorsk",
+      "fardighet": "hantverk",
+      "min_niva": 1,
+      "ingredienser": [
+        {
+          "id": "fjordtorsk",
+          "antal": 1
+        }
+      ],
+      "resultat": {
+        "id": "halstrad_fisk",
+        "antal": 1
+      },
+      "beskrivning": "Stek tjocka bitar fjordtorsk över öppen låga tills skinnet knäpper."
+    },
+    {
+      "id": "r_halstra_isroding",
+      "namn": "Glödhalstra isröding",
+      "fardighet": "hantverk",
+      "min_niva": 2,
+      "ingredienser": [
+        {
+          "id": "isroding",
+          "antal": 1
+        }
+      ],
+      "resultat": {
+        "id": "halstrad_fisk",
+        "antal": 2
+      },
+      "beskrivning": "Den feta isrödingen räcker till två stadiga, mättande mål."
+    },
+    {
+      "id": "r_roka_hare",
+      "namn": "Salta och röka skogshare",
+      "fardighet": "hantverk",
+      "min_niva": 1,
+      "ingredienser": [
+        {
+          "id": "skogshare",
+          "antal": 1
+        },
+        {
+          "id": "salt",
+          "antal": 1
+        }
+      ],
+      "resultat": {
+        "id": "rokt_vilt",
+        "antal": 1
+      },
+      "beskrivning": "Gnid köttet med grovt havssalt och häng det i enrisrök över nattelden."
+    },
+    {
+      "id": "r_roka_vilt",
+      "namn": "Röka viltkött för långfärd",
+      "fardighet": "hantverk",
+      "min_niva": 2,
+      "ingredienser": [
+        {
+          "id": "viltkott",
+          "antal": 1
+        },
+        {
+          "id": "salt",
+          "antal": 1
+        }
+      ],
+      "resultat": {
+        "id": "rokt_vilt",
+        "antal": 2
+      },
+      "beskrivning": "Ger två rejäla stycken hållbart, enrisrökt färdkött."
+    },
+    {
+      "id": "r_roka_ripa",
+      "namn": "Örtröka fjällripa",
+      "fardighet": "hantverk",
+      "min_niva": 2,
+      "ingredienser": [
+        {
+          "id": "fjallripa",
+          "antal": 1
+        },
+        {
+          "id": "rotkrasse",
+          "antal": 1
+        }
+      ],
+      "resultat": {
+        "id": "rokt_vilt",
+        "antal": 2
+      },
+      "beskrivning": "Pepprig rotkrasse ersätter salt och gör ripköttet både mustigt och hållbart."
+    },
+    {
+      "id": "r_ambertangste",
+      "namn": "Brygga ambertångste",
+      "fardighet": "orter",
+      "min_niva": 1,
+      "ingredienser": [
+        {
+          "id": "ambertang",
+          "antal": 2
+        }
+      ],
+      "resultat": {
+        "id": "ambertangste",
+        "antal": 1
+      },
+      "beskrivning": "Sjud torkad ambertång i källvatten till en värmande, läkande kustbrygd."
+    },
+    {
+      "id": "r_eldsliljasalva",
+      "namn": "Röra eldsliljesalva",
+      "fardighet": "orter",
+      "min_niva": 2,
+      "ingredienser": [
+        {
+          "id": "eldslilja",
+          "antal": 1
+        },
+        {
+          "id": "basaltkrasse",
+          "antal": 1
+        }
+      ],
+      "resultat": {
+        "id": "eldsliljasalva",
+        "antal": 1
+      },
+      "beskrivning": "Krossa eldsliljans ståndare med basaltkrasse till en kraftfull sårsalva."
+    },
+    {
+      "id": "r_minnesortste",
+      "namn": "Brygga minnesörtste",
+      "fardighet": "orter",
+      "min_niva": 3,
+      "ingredienser": [
+        {
+          "id": "minnesort",
+          "antal": 1
+        },
+        {
+          "id": "valvmossa",
+          "antal": 1
+        }
+      ],
+      "resultat": {
+        "id": "minnesortste",
+        "antal": 1
+      },
+      "beskrivning": "Låt bladen dra under lock utan kokning så att den silverklara skärpan bevaras."
+    },
+    {
+      "id": "r_stjarnsvamp_brygd",
+      "namn": "Koka Orunvels nattbrygd",
+      "fardighet": "orter",
+      "min_niva": 4,
+      "ingredienser": [
+        {
+          "id": "stjarnsvamp",
+          "antal": 1
+        },
+        {
+          "id": "lysmossa",
+          "antal": 1
+        }
+      ],
+      "resultat": {
+        "id": "stjarnsvamp_brygd",
+        "antal": 1
+      },
+      "beskrivning": "En sällsynt mästardekokt som återger förlorad livskraft och skärper varje slag."
+    },
+    {
+      "id": "r_stromrocksgift",
+      "namn": "Blanda strömrocksgift",
+      "fardighet": "orter",
+      "min_niva": 3,
+      "ingredienser": [
+        {
+          "id": "stromrocksgadd",
+          "antal": 1
+        },
+        {
+          "id": "ambertang",
+          "antal": 1
+        }
+      ],
+      "resultat": {
+        "id": "stromrocksgift",
+        "antal": 1
+      },
+      "beskrivning": "Lös giftet ur gadden med tjock tånggelé så att det biter sig fast vid svärdseggen."
+    },
+    {
+      "id": "r_rotkrypargift",
+      "namn": "Blanda rotkrypargift",
+      "fardighet": "orter",
+      "min_niva": 3,
+      "ingredienser": [
+        {
+          "id": "rotkryparskal",
+          "antal": 1
+        },
+        {
+          "id": "skuggsvamp",
+          "antal": 1
+        }
+      ],
+      "resultat": {
+        "id": "rotkrypargift",
+        "antal": 1
+      },
+      "beskrivning": "Mal det beska skalet med skuggsvamp till en mörk, bedövande vapensmörja."
+    },
+    {
+      "id": "r_himmelsjarnsklinga",
+      "namn": "Smida himmelsjärnsklinga",
+      "fardighet": "hantverk",
+      "min_niva": 4,
+      "ingredienser": [
+        {
+          "id": "himmelsjarn",
+          "antal": 2
+        },
+        {
+          "id": "urkol",
+          "antal": 2
+        }
+      ],
+      "resultat": {
+        "id": "himmelsjarnsklinga",
+        "antal": 1
+      },
+      "beskrivning": "Vik och härda två tackor himmelsjärn i vitglödande urkol till en mästerklinga."
+    },
+    {
+      "id": "r_rimulvspansar",
+      "namn": "Sy rimulvspansar",
+      "fardighet": "hantverk",
+      "min_niva": 4,
+      "ingredienser": [
+        {
+          "id": "rimulvsfall",
+          "antal": 2
+        },
+        {
+          "id": "blindvavarsilke",
+          "antal": 2
+        }
+      ],
+      "resultat": {
+        "id": "rimulvspansar",
+        "antal": 1
+      },
+      "beskrivning": "Sy samman rimulvsfällar med dubbelt blindvävarsilke till ett fjäderlätt mästerpansar."
+    },
+    {
+      "id": "r_urdrakens_tandklinga",
+      "namn": "Smida Urdrakens tandklinga",
+      "fardighet": "hantverk",
+      "min_niva": 5,
+      "ingredienser": [
+        {
+          "id": "urdrakefjall",
+          "antal": 1
+        },
+        {
+          "id": "skardmaskstand",
+          "antal": 1
+        },
+        {
+          "id": "himmelsjarn",
+          "antal": 1
+        }
+      ],
+      "resultat": {
+        "id": "urdrakens_tandklinga",
+        "antal": 1
+      },
+      "beskrivning": "Ett vapen ur sägnerna — smitt av himmelsjärn, skardmaskstand och Altrímils eget fjäll."
+    }
+  ],
+  "varelser": [
+    {
+      "id": "hamnbuse",
+      "namn": "Kajrövare",
+      "rike": "Umbryt & Nedrynn",
+      "fara": 1,
+      "legendarisk": false,
+      "ks": 6,
+      "kp": 10,
+      "skada": 1,
+      "beskrivning": "En ärrad lösdrivare i våt oljerock som lurar mellan saltmagasinen med blytyngd påk och krokig kniv.",
+      "byten": [
+        {
+          "id": "proviant",
+          "chans": 0.65
+        },
+        {
+          "id": "salt",
+          "chans": 0.6
+        }
+      ],
+      "silver": [
+        3,
+        8
+      ]
+    },
+    {
+      "id": "dyvaltare",
+      "namn": "Dyvältare",
+      "rike": "Vatfloden & Nedrynn",
+      "fara": 1,
+      "legendarisk": false,
+      "ks": 6,
+      "kp": 12,
+      "skada": 2,
+      "beskrivning": "Ett lågbent, slemtäckt sumpkräk med bred paddelkäke som kastar sig ur vassruggen när fotsteg närmar sig strandbanken.",
+      "byten": [
+        {
+          "id": "silvergadda",
+          "chans": 0.75
+        },
+        {
+          "id": "rotkrasse",
+          "chans": 0.6
+        }
+      ],
+      "silver": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "vild_gravarg",
+      "namn": "Vild gråvarg",
+      "rike": "Bragenor & inlandet",
+      "fara": 1,
+      "legendarisk": false,
+      "ks": 7,
+      "kp": 11,
+      "skada": 2,
+      "beskrivning": "Mager, gulögd skogsvarg som tyst skuggar vandrare längs hjulspåren när skymningen sänker sig.",
+      "byten": [
+        {
+          "id": "vargskinn",
+          "chans": 0.8
+        },
+        {
+          "id": "viltkott",
+          "chans": 0.7
+        }
+      ],
+      "silver": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "tidvattenvarg",
+      "namn": "Tidvattenvarg",
+      "rike": "Taravoss & Sundvar",
+      "fara": 2,
+      "legendarisk": false,
+      "ks": 8,
+      "kp": 14,
+      "skada": 2,
+      "beskrivning": "Sälpälsad kustbest med simhud mellan klorna som jagar på blottade tångbankar när havet drar sig undan.",
+      "byten": [
+        {
+          "id": "vargskinn",
+          "chans": 0.75
+        },
+        {
+          "id": "ambertang",
+          "chans": 0.7
+        }
+      ],
+      "silver": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": "stromrocka",
+      "namn": "Strömrocka",
+      "rike": "Taravoss & Sundvar",
+      "fara": 2,
+      "legendarisk": false,
+      "ks": 8,
+      "kp": 15,
+      "skada": 2,
+      "beskrivning": "Bredvingad, skiffergrå kustrocka som piskar sin taggiga giftsvans mot vadande fiskare och låga skrov.",
+      "byten": [
+        {
+          "id": "stromrocksgadd",
+          "chans": 0.85
+        },
+        {
+          "id": "fjordtorsk",
+          "chans": 0.65
+        }
+      ],
+      "silver": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "flodvaltare",
+      "namn": "Flodvältare",
+      "rike": "Nedrynn & Umbryt",
+      "fara": 2,
+      "legendarisk": false,
+      "ks": 9,
+      "kp": 17,
+      "skada": 2,
+      "beskrivning": "En pansarfjällig flodödla lång som en roddbåt, ökänd för att tippa pråmar kring Slussvars kvarnrännor.",
+      "byten": [
+        {
+          "id": "flodvaltarfjall",
+          "chans": 0.85
+        },
+        {
+          "id": "silvergadda",
+          "chans": 0.7
+        }
+      ],
+      "silver": [
+        3,
+        9
+      ]
+    },
+    {
+      "id": "klyftvavare",
+      "namn": "Klyftvävare",
+      "rike": "Cavrallon & Skarntal",
+      "fara": 3,
+      "legendarisk": false,
+      "ks": 9,
+      "kp": 18,
+      "skada": 3,
+      "beskrivning": "Långbent bergsspindel stor som en jakthund, som spänner osynliga silkestrådar tvärs över trånga klyftor.",
+      "byten": [
+        {
+          "id": "blindvavarsilke",
+          "chans": 0.8
+        },
+        {
+          "id": "lysmossa",
+          "chans": 0.65
+        }
+      ],
+      "silver": [
+        4,
+        10
+      ]
+    },
+    {
+      "id": "vitpanter",
+      "namn": "Vitpanter",
+      "rike": "Skarntal & Bragenor",
+      "fara": 3,
+      "legendarisk": false,
+      "ks": 10,
+      "kp": 19,
+      "skada": 3,
+      "beskrivning": "Ljudlöst, snövitt kattdjur som glider fram över skifferryggar och fäller sitt byte i ett enda blixtsnabbt språng.",
+      "byten": [
+        {
+          "id": "vitpanterfall",
+          "chans": 0.85
+        },
+        {
+          "id": "viltkott",
+          "chans": 0.7
+        }
+      ],
+      "silver": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": "jarnvaktare",
+      "namn": "Järnväktare",
+      "rike": "Skarntal & Askravel",
+      "fara": 3,
+      "legendarisk": false,
+      "ks": 10,
+      "kp": 22,
+      "skada": 3,
+      "beskrivning": "Ett gnisslande gruvkonstrukt från Grundäldern med nitade bronsleder som ännu vaktar övergivna malmgångar.",
+      "byten": [
+        {
+          "id": "malmlav",
+          "chans": 0.8
+        },
+        {
+          "id": "urkol",
+          "chans": 0.75
+        }
+      ],
+      "silver": [
+        8,
+        16
+      ]
+    },
+    {
+      "id": "blindvavare",
+      "namn": "Blindvävare",
+      "rike": "Cavrallon",
+      "fara": 3,
+      "legendarisk": false,
+      "ks": 10,
+      "kp": 20,
+      "skada": 3,
+      "beskrivning": "Blek, ögonlös grottspindel som jagar efter minsta fotsteg i kalkstensvalven och spinner stålstarka kokonger.",
+      "byten": [
+        {
+          "id": "blindvavarsilke",
+          "chans": 0.9
+        },
+        {
+          "id": "skuggsvamp",
+          "chans": 0.7
+        }
+      ],
+      "silver": [
+        5,
+        11
+      ]
+    },
+    {
+      "id": "rotkrypare",
+      "namn": "Rotkrypare",
+      "rike": "Veyrdhal & Dalviren",
+      "fara": 3,
+      "legendarisk": false,
+      "ks": 10,
+      "kp": 21,
+      "skada": 3,
+      "beskrivning": "Ett mångfotinglikt, barkspräckligt rovdjur som slingrar sig ur mossa och ihåliga rötter när skogen tystnar.",
+      "byten": [
+        {
+          "id": "rotkryparskal",
+          "chans": 0.85
+        },
+        {
+          "id": "skuggsvamp",
+          "chans": 0.7
+        }
+      ],
+      "silver": [
+        4,
+        10
+      ]
+    },
+    {
+      "id": "tradslukare",
+      "namn": "Trädslukare",
+      "rike": "Dalviren & Veyrdhal",
+      "fara": 4,
+      "legendarisk": false,
+      "ks": 11,
+      "kp": 25,
+      "skada": 3,
+      "beskrivning": "En väldig, lavtäckt vildmarksbest med horn som förvridna grenar; den krossar ungbokar som vass när den rusar.",
+      "byten": [
+        {
+          "id": "veraukada",
+          "chans": 0.8
+        },
+        {
+          "id": "rotkryparskal",
+          "chans": 0.7
+        }
+      ],
+      "silver": [
+        6,
+        14
+      ]
+    },
+    {
+      "id": "glodvask_vakt",
+      "namn": "Glödväsk-vakt",
+      "rike": "Askravel",
+      "fara": 4,
+      "legendarisk": false,
+      "ks": 11,
+      "kp": 24,
+      "skada": 3,
+      "beskrivning": "En sotsvart, askklädd väktare kring Brakkos gamla slagghögar som svingar en glödande malmlans utan ett ord.",
+      "byten": [
+        {
+          "id": "urkol",
+          "chans": 0.85
+        },
+        {
+          "id": "eldslilja",
+          "chans": 0.7
+        }
+      ],
+      "silver": [
+        10,
+        18
+      ]
+    },
+    {
+      "id": "glodbock",
+      "namn": "Glödbock",
+      "rike": "Askravel & Altarg",
+      "fara": 4,
+      "legendarisk": false,
+      "ks": 11,
+      "kp": 26,
+      "skada": 4,
+      "beskrivning": "Jättelik stenbock med kolsvart ragg och malmglänsande horn som slår gnistor mot basalten vid varje anlopp.",
+      "byten": [
+        {
+          "id": "glodbockshorn",
+          "chans": 0.85
+        },
+        {
+          "id": "viltkott",
+          "chans": 0.75
+        }
+      ],
+      "silver": [
+        5,
+        12
+      ]
+    },
+    {
+      "id": "fjallpanter",
+      "namn": "Fjällpanter",
+      "rike": "Altarg & Eryndral",
+      "fara": 4,
+      "legendarisk": false,
+      "ks": 11,
+      "kp": 23,
+      "skada": 3,
+      "beskrivning": "Skiffergrått rovdjur från högländernas vindpinade krön, känt för sin outtröttliga uthållighet i tunn bergsluft.",
+      "byten": [
+        {
+          "id": "vitpanterfall",
+          "chans": 0.8
+        },
+        {
+          "id": "skarnros",
+          "chans": 0.65
+        }
+      ],
+      "silver": [
+        4,
+        10
+      ]
+    },
+    {
+      "id": "urvaktare_sten",
+      "namn": "Stenväktare",
+      "rike": "Altarg & Altrum",
+      "fara": 4,
+      "legendarisk": false,
+      "ks": 12,
+      "kp": 27,
+      "skada": 4,
+      "beskrivning": "Ett högt, mossbevuxet block som reser sig på knakande leder kring urgamla minnesrösen när främlingar trampar för nära.",
+      "byten": [
+        {
+          "id": "valvmossa",
+          "chans": 0.8
+        },
+        {
+          "id": "himmelsjarn",
+          "chans": 0.6
+        }
+      ],
+      "silver": [
+        10,
+        20
+      ]
+    },
+    {
+      "id": "arkivmal_svarm",
+      "namn": "Klockmalssvärm",
+      "rike": "Eryndral & Altrum",
+      "fara": 4,
+      "legendarisk": false,
+      "ks": 11,
+      "kp": 22,
+      "skada": 3,
+      "beskrivning": "Hundratals vassa, silvervingade fjällmalar som sveper fram som en sjungande skur av små glasblad mellan pelarna.",
+      "byten": [
+        {
+          "id": "klangkristall",
+          "chans": 0.8
+        },
+        {
+          "id": "ekofjaril",
+          "chans": 0.65
+        }
+      ],
+      "silver": [
+        6,
+        15
+      ]
+    },
+    {
+      "id": "rimulv",
+      "namn": "Rimulv",
+      "rike": "Isvaldrim",
+      "fara": 5,
+      "legendarisk": false,
+      "ks": 12,
+      "kp": 28,
+      "skada": 4,
+      "beskrivning": "En väldig, silverblå polarvarg med isrim i manen vars andedräkt fryser svärdsfästen fast vid handsken.",
+      "byten": [
+        {
+          "id": "rimulvsfall",
+          "chans": 0.85
+        },
+        {
+          "id": "viltkott",
+          "chans": 0.7
+        }
+      ],
+      "silver": [
+        6,
+        14
+      ]
+    },
+    {
+      "id": "frimbete_tjur",
+      "namn": "Frimbete-tjur",
+      "rike": "Isvaldrim",
+      "fara": 5,
+      "legendarisk": false,
+      "ks": 12,
+      "kp": 30,
+      "skada": 4,
+      "beskrivning": "Tunnstjock, raggig istjur med dubbla betar av blåvit elfenben som försvarar packisens råkar med dödlig kraft.",
+      "byten": [
+        {
+          "id": "frimspack",
+          "chans": 0.9
+        },
+        {
+          "id": "renhorn",
+          "chans": 0.75
+        }
+      ],
+      "silver": [
+        8,
+        16
+      ]
+    },
+    {
+      "id": "minnesatare",
+      "namn": "Minnesätare",
+      "rike": "Altrum & Dalviren",
+      "fara": 5,
+      "legendarisk": false,
+      "ks": 12,
+      "kp": 27,
+      "skada": 4,
+      "beskrivning": "En tunn, askgrå vålnad ur de gamla sättningarnas efterskalv som viskar ens eget namn i fel tonart och dränerar kraften.",
+      "byten": [
+        {
+          "id": "minnesort",
+          "chans": 0.85
+        },
+        {
+          "id": "valvmossa",
+          "chans": 0.7
+        }
+      ],
+      "silver": [
+        12,
+        22
+      ]
+    },
+    {
+      "id": "timravar_skugga",
+      "namn": "Timravars skugga",
+      "rike": "Altrum",
+      "fara": 5,
+      "legendarisk": false,
+      "ks": 13,
+      "kp": 30,
+      "skada": 4,
+      "beskrivning": "En kvarbliven skärva av det gamla mörkret — lång, svartmantlad och ljudlös bland Altrums spruckna kolonner.",
+      "byten": [
+        {
+          "id": "himmelsjarn",
+          "chans": 0.8
+        },
+        {
+          "id": "obsidianlilja",
+          "chans": 0.75
+        }
+      ],
+      "silver": [
+        14,
+        26
+      ]
+    },
+    {
+      "id": "raumas_boljeorm",
+      "namn": "Raumas Bölje-orm",
+      "rike": "Taravoss & Sundvars ytterhav",
+      "fara": 5,
+      "legendarisk": true,
+      "ks": 13,
+      "kp": 36,
+      "skada": 4,
+      "beskrivning": "En tjugu alnar lång havsorm klädd i skifferblå pansarfjäll som skapar virvlar vid Skärs-grynnorna. Fjordskepparna svär att den sov i djupet i trehundra år innan tidvattnet vände och väckte dess hunger.",
+      "byten": [
+        {
+          "id": "boljeormsfjall",
+          "chans": 1.0
+        },
+        {
+          "id": "ambertang",
+          "chans": 1.0
+        }
+      ],
+      "silver": [
+        35,
+        55
+      ]
+    },
+    {
+      "id": "vedrasils_skogsgrip",
+      "namn": "Vedrasils Skogs-grip",
+      "rike": "Veyrdhal & Dalviren",
+      "fara": 5,
+      "legendarisk": true,
+      "ks": 13,
+      "kp": 34,
+      "skada": 4,
+      "beskrivning": "Urskogens krönte jägare — en jättelik grip med uggleögon, hornkrans och mossgröna vingpennor som störtar ljudlöst mellan de väldiga kronorna när skymningen lägger sig över Dalvirens klyftor.",
+      "byten": [
+        {
+          "id": "skogs_gripsfjader",
+          "chans": 1.0
+        },
+        {
+          "id": "veraukada",
+          "chans": 1.0
+        }
+      ],
+      "silver": [
+        32,
+        50
+      ]
+    },
+    {
+      "id": "skardmasken",
+      "namn": "Skard-masken",
+      "rike": "Skarntal & Askravels djup",
+      "fara": 5,
+      "legendarisk": true,
+      "ks": 14,
+      "kp": 40,
+      "skada": 5,
+      "beskrivning": "En bepansrad, blind bergsmask tjock som en gruvstolpe som tuggar sig fram genom basalt och malmådror. När gruset börjar dansa på marken vet varje bergsman att Skard-masken stiger mot dagen.",
+      "byten": [
+        {
+          "id": "skardmaskstand",
+          "chans": 1.0
+        },
+        {
+          "id": "himmelsjarn",
+          "chans": 1.0
+        }
+      ],
+      "silver": [
+        40,
+        62
+      ]
+    },
+    {
+      "id": "altrimils_urdrake",
+      "namn": "Altrímils Urdrake",
+      "rike": "Isvaldrim & Altrums djupaste klyfta",
+      "fara": 5,
+      "legendarisk": true,
+      "ks": 15,
+      "kp": 46,
+      "skada": 5,
+      "beskrivning": "Den sista vingade frostdraken från urtiden, vilande i klyftan mellan Isvaldrims blåis och Altrums svarta valv. Dess andedräkt är vit glaciärkyla och varje fjäll på dess bröst bär skenet av Orunvels återvända stjärna.",
+      "byten": [
+        {
+          "id": "urdrakefjall",
+          "chans": 1.0
+        },
+        {
+          "id": "stjarnsvamp",
+          "chans": 1.0
+        }
+      ],
+      "silver": [
+        55,
+        80
+      ]
+    }
+  ],
+  "uppdrag": [
+    {
+      "id": "u_umbryt_gadda",
+      "typ": "samla",
+      "plats": "umbryt",
+      "titel": "Färsk silvergädda till salteriet",
+      "uppdragsgivare": "Salterimästare Hald",
+      "beskrivning": "Gästskeppen från Taravoss har tömt våra isbingar före middagstid. Skaffa tre färska silvergäddor ur Vatfloden eller hamnbassängen och lämna dem vid sjätte piren.",
+      "mal_id": "silvergadda",
+      "mal_antal": 3,
+      "mal_plats": "umbryt",
+      "beloning_silver": 22,
+      "beloning_rykte": 1,
+      "beloning_foremal": null
+    },
+    {
+      "id": "u_nedrynn_lavendel",
+      "typ": "samla",
+      "plats": "nedrynn",
+      "titel": "Skugglavendel mot flodfrossan",
+      "uppdragsgivare": "Apotekerskan Maren",
+      "beskrivning": "Höstdimman kring kvarnrännorna har lagt halva pråmlaget i feber. Plocka två knippen skugglavendel längs brinkarna och för dem till mitt hus i Slussvar.",
+      "mal_id": "skugglavendel",
+      "mal_antal": 2,
+      "mal_plats": "nedrynn",
+      "beloning_silver": 26,
+      "beloning_rykte": 1,
+      "beloning_foremal": "ambertangste"
+    },
+    {
+      "id": "u_bragenor_ekofjaril",
+      "typ": "samla",
+      "plats": "bragenor",
+      "titel": "Ekofjärilar till Urlutans afton",
+      "uppdragsgivare": "Skalden Orvar",
+      "beskrivning": "Inför höstens stora fredskväde söker skaldehuset två ekofjärilar fångade i glasrör under skymningsstunden. Deras vingar bär stämman längre än någon mässingslur.",
+      "mal_id": "ekofjaril",
+      "mal_antal": 2,
+      "mal_plats": "bragenor",
+      "beloning_silver": 64,
+      "beloning_rykte": 2,
+      "beloning_foremal": "minnesortste"
+    },
+    {
+      "id": "u_taravoss_torsk",
+      "typ": "samla",
+      "plats": "taravoss",
+      "titel": "Fjordtorsk åt lotsbåtarna",
+      "uppdragsgivare": "Hamnkapten Signe",
+      "beskrivning": "Tre långfarare ligger inne för reparation och besättningarna väntar på färsk fjordtorsk. Lämna tre hela fiskar vid Tarahavns fiskekaj före veckans slut.",
+      "mal_id": "fjordtorsk",
+      "mal_antal": 3,
+      "mal_plats": "taravoss",
+      "beloning_silver": 28,
+      "beloning_rykte": 1,
+      "beloning_foremal": null
+    },
+    {
+      "id": "u_sundvar_ambertang",
+      "typ": "samla",
+      "plats": "sundvar",
+      "titel": "Ambertång till fyrvaktarnas kittel",
+      "uppdragsgivare": "Fyrvaktare Brund",
+      "beskrivning": "Nattvakten uppe på basaltfyrarna sliter på leder och lungor i stormen. Samla två fång ren ambertång vid grynnorna så vi kan koka styrkete för hela vaktlaget.",
+      "mal_id": "ambertang",
+      "mal_antal": 2,
+      "mal_plats": "sundvar",
+      "beloning_silver": 24,
+      "beloning_rykte": 1,
+      "beloning_foremal": "halstrad_fisk"
+    },
+    {
+      "id": "u_skarntal_malmlav",
+      "typ": "samla",
+      "plats": "skarntal",
+      "titel": "Koppargrön malmlav till ugnarna",
+      "uppdragsgivare": "Mästersmed Torgrim",
+      "beskrivning": "Ska himmelsjärnet bita utan sprickor behöver vi aska av färsk malmlav som flussmedel. Skrapa ihop två satser från Trimfjälls klippor och kom till tredje hallen.",
+      "mal_id": "malmlav",
+      "mal_antal": 2,
+      "mal_plats": "skarntal",
+      "beloning_silver": 36,
+      "beloning_rykte": 1,
+      "beloning_foremal": null
+    },
+    {
+      "id": "u_cavrallon_lysmossa",
+      "typ": "samla",
+      "plats": "cavrallon",
+      "titel": "Ny lysmossa till sjöportens bågar",
+      "uppdragsgivare": "Grottlotsen Nira",
+      "beskrivning": "Saltstormarna har slitit bort mossbågarna vid yttre sjöporten så skutorna riskerar att skrapa skroven. Skaffa två knippen levande blå lysmossa till hamnmästaren.",
+      "mal_id": "lysmossa",
+      "mal_antal": 2,
+      "mal_plats": "cavrallon",
+      "beloning_silver": 34,
+      "beloning_rykte": 1,
+      "beloning_foremal": null
+    },
+    {
+      "id": "u_veyrdhal_veraukada",
+      "typ": "samla",
+      "plats": "veyrdhal",
+      "titel": "Veraukada åt kronbyns läkare",
+      "uppdragsgivare": "Läkaren Ylva i Rieldhavr",
+      "beskrivning": "Våra förråd av veraukada gick åt under den sista sättningen. Leta upp två fina buntar i skogens djupare dalar och för dem upp till Grenstinget.",
+      "mal_id": "veraukada",
+      "mal_antal": 2,
+      "mal_plats": "veyrdhal",
+      "beloning_silver": 42,
+      "beloning_rykte": 2,
+      "beloning_foremal": "eldsliljasalva"
+    },
+    {
+      "id": "u_askravel_urkol",
+      "typ": "samla",
+      "plats": "askravel",
+      "titel": "Rent urkol till Urstädet",
+      "uppdragsgivare": "Smidesfurstinnan Valka",
+      "beskrivning": "De östra brotten drabbades av stenras och blästerugnarna hungrar. Lämna två fulla säckar rent urkol vid Glodvars basaltport — gott silver utlovas.",
+      "mal_id": "urkol",
+      "mal_antal": 2,
+      "mal_plats": "askravel",
+      "beloning_silver": 46,
+      "beloning_rykte": 2,
+      "beloning_foremal": null
+    },
+    {
+      "id": "u_isvaldrim_frimspack",
+      "typ": "samla",
+      "plats": "isvaldrim",
+      "titel": "Frimspäck till Nordanvikens lampor",
+      "uppdragsgivare": "Rimrådets förrådsmästare Eskil",
+      "beskrivning": "Polarnattens stormar står för dörren och kittlarna behöver fyllas. Leverera två krus rent frimspäck till Frim-halls förrådskällare.",
+      "mal_id": "frimspack",
+      "mal_antal": 2,
+      "mal_plats": "isvaldrim",
+      "beloning_silver": 48,
+      "beloning_rykte": 2,
+      "beloning_foremal": "stjarnsvamp"
+    },
+    {
+      "id": "u_lev_umbryt_nedrynn",
+      "typ": "leverera",
+      "plats": "umbryt",
+      "titel": "Stjärntornets nya tidvattentabell",
+      "uppdragsgivare": "Kartritare Rulvin",
+      "beskrivning": "Våra nya beräkningar efter Orunvels återkomst måste nå slussmästaren i Nedrynn så kvarndammarna ställs rätt. Bär denna vaxförseglade rulle upp till Slussvar.",
+      "mal_id": "Förseglad tidvattenrulle",
+      "mal_antal": 1,
+      "mal_plats": "nedrynn",
+      "beloning_silver": 20,
+      "beloning_rykte": 1,
+      "beloning_foremal": null
+    },
+    {
+      "id": "u_lev_nedrynn_bragenor",
+      "typ": "leverera",
+      "plats": "nedrynn",
+      "titel": "Kvarnfolkets mjölprover till Bragenor",
+      "uppdragsgivare": "Möllare Soren",
+      "beskrivning": "Bagargillet i Bragi-häll väntar på årets första sädesprover och fraktsedlar. För skrinet oskatt norrut längs flodvägen till Bragenor.",
+      "mal_id": "Möllarens sigillskrin",
+      "mal_antal": 1,
+      "mal_plats": "bragenor",
+      "beloning_silver": 28,
+      "beloning_rykte": 1,
+      "beloning_foremal": "honungskaka"
+    },
+    {
+      "id": "u_lev_taravoss_sundvar",
+      "typ": "leverera",
+      "plats": "taravoss",
+      "titel": "Tullbrev till Överkonsuln i Sundvar",
+      "uppdragsgivare": "Fjordrådets skrivare Kalin",
+      "beskrivning": "Ett nytt handelsfördrag mellan Tarahavn och Fyrbåksön väntar på underskrift. Överlämna läderväskan personligen vid Sundvars tullkaj.",
+      "mal_id": "Fjordrådets tullbrev",
+      "mal_antal": 1,
+      "mal_plats": "sundvar",
+      "beloning_silver": 26,
+      "beloning_rykte": 1,
+      "beloning_foremal": null
+    },
+    {
+      "id": "u_lev_skarntal_cavrallon",
+      "typ": "leverera",
+      "plats": "skarntal",
+      "titel": "Finverktyg till Cavrennis båtbyggare",
+      "uppdragsgivare": "Klanmästare Durn",
+      "beskrivning": "Grotthamnens katamaransnickare har beställt en kista härdade hyvlar och borr från Malgurd. För den säkert ned genom bergspasset till Cavrallon.",
+      "mal_id": "Kista med bergsverktyg",
+      "mal_antal": 1,
+      "mal_plats": "cavrallon",
+      "beloning_silver": 32,
+      "beloning_rykte": 1,
+      "beloning_foremal": null
+    },
+    {
+      "id": "u_lev_bragenor_eryndral",
+      "typ": "leverera",
+      "plats": "bragenor",
+      "titel": "Strängar och bivax till Vosstemplet",
+      "uppdragsgivare": "Instrumentmakare Alva",
+      "beskrivning": "Klockorden i Eryndral behöver renaste bivax till sina skriftrullar och finspunna strängar till aftonbönen. Bär paketet upp över bergen till Vosstemplet.",
+      "mal_id": "Klockordens vaxpaket",
+      "mal_antal": 1,
+      "mal_plats": "eryndral",
+      "beloning_silver": 44,
+      "beloning_rykte": 2,
+      "beloning_foremal": "klangkristall"
+    },
+    {
+      "id": "u_lev_askravel_umbryt",
+      "typ": "leverera",
+      "plats": "askravel",
+      "titel": "Astrolabieringar till Umbriatornet",
+      "uppdragsgivare": "Finsmed Gorm",
+      "beskrivning": "Jag har smitt tre mässings- och järnringar åt stjärnskådarna i Umbryt. Få dem ned till kusten utan att de blir våta av salt så väntar god lön vid kajen.",
+      "mal_id": "Smidda astrolabieringar",
+      "mal_antal": 1,
+      "mal_plats": "umbryt",
+      "beloning_silver": 42,
+      "beloning_rykte": 2,
+      "beloning_foremal": null
+    },
+    {
+      "id": "u_jaga_flodvaltare",
+      "typ": "jaga_varelse",
+      "plats": "nedrynn",
+      "titel": "Flodvältaren vid sjunde slussen",
+      "uppdragsgivare": "Slussvaktare Tavel",
+      "beskrivning": "En ilsken flodvältare har knäckt årorna på två timmerflottar nedanför slussarna. Fäll odjuret i Vatflodens vassar och kom tillbaka till Slussvar för din skottpeng.",
+      "mal_id": "flodvaltare",
+      "mal_antal": 1,
+      "mal_plats": "nedrynn",
+      "beloning_silver": 34,
+      "beloning_rykte": 2,
+      "beloning_foremal": null
+    },
+    {
+      "id": "u_jaga_rotkrypare",
+      "typ": "jaga_varelse",
+      "plats": "veyrdhal",
+      "titel": "Rensa rotkryparna längs östra stigen",
+      "uppdragsgivare": "Skogsväktare Runa",
+      "beskrivning": "Örtsamlare vågar inte längre gå ned under de väldiga almarna mot Dalviren. Besegra två rotkrypare och återvänd till Rieldhavrs grenmarknad.",
+      "mal_id": "rotkrypare",
+      "mal_antal": 2,
+      "mal_plats": "veyrdhal",
+      "beloning_silver": 52,
+      "beloning_rykte": 2,
+      "beloning_foremal": "rotkrypargift"
+    },
+    {
+      "id": "u_jaga_glodbock",
+      "typ": "jaga_varelse",
+      "plats": "askravel",
+      "titel": "Glödbocken på malmstigen",
+      "uppdragsgivare": "Karavanledare Brok",
+      "beskrivning": "En rasande glödbock med malmhorn stångar varje packåsna som passerar passet mot Altarg. Driv bort eller fäll besten och rapportera i Glodvar.",
+      "mal_id": "glodbock",
+      "mal_antal": 1,
+      "mal_plats": "askravel",
+      "beloning_silver": 56,
+      "beloning_rykte": 2,
+      "beloning_foremal": null
+    },
+    {
+      "id": "u_jaga_rimulv",
+      "typ": "jaga_varelse",
+      "plats": "isvaldrim",
+      "titel": "Rimulven vid Nordanvikens råk",
+      "uppdragsgivare": "Säljägare Halvor",
+      "beskrivning": "En stor silverblå rimulv stryker runt våra fiskeställningar om nätterna och har rivit sönder flera slädar. Fäll besten på glaciären och kom tillbaka till Frim-hall.",
+      "mal_id": "rimulv",
+      "mal_antal": 1,
+      "mal_plats": "isvaldrim",
+      "beloning_silver": 65,
+      "beloning_rykte": 3,
+      "beloning_foremal": null
+    },
+    {
+      "id": "u_leg_boljeorm",
+      "typ": "jaga_varelse",
+      "plats": "taravoss",
+      "titel": "Legendarisk jakt: Raumas Bölje-orm",
+      "uppdragsgivare": "De Sju Fjordhusens Råd",
+      "beskrivning": "Den uråldrige Bölje-ormen har stigit ur djupet mellan Taravoss och Sundvars grynnor och hotar hela sjöfarten. Besegra detta legendariska vidunder och återvänd till Tarahavn som sjörepublikens firade hjälte.",
+      "mal_id": "raumas_boljeorm",
+      "mal_antal": 1,
+      "mal_plats": "taravoss",
+      "beloning_silver": 110,
+      "beloning_rykte": 5,
+      "beloning_foremal": "stromrocksgift"
+    },
+    {
+      "id": "u_leg_skogsgrip",
+      "typ": "jaga_varelse",
+      "plats": "veyrdhal",
+      "titel": "Legendarisk jakt: Vedrasils Skogs-grip",
+      "uppdragsgivare": "Grenstingets äldste",
+      "beskrivning": "Skogarnas krönte grip har gjort jakten i Dalvirens och Veyrdhals djup livsfarlig. Bara en härdad vandrare kan möta dess störtflykt och överleva. Återvänd till Rieldhavr när himlen över kronorna åter är fri.",
+      "mal_id": "vedrasils_skogsgrip",
+      "mal_antal": 1,
+      "mal_plats": "veyrdhal",
+      "beloning_silver": 115,
+      "beloning_rykte": 5,
+      "beloning_foremal": "minnesortste"
+    },
+    {
+      "id": "u_leg_skardmask",
+      "typ": "jaga_varelse",
+      "plats": "skarntal",
+      "titel": "Legendarisk jakt: Skard-masken i djupet",
+      "uppdragsgivare": "Malgurds Klanråd",
+      "beskrivning": "Skard-masken har åter vaknat i bergsgrunden mellan Skarntal och Askravel och krossar våra djupaste stödpelare. Den som fäller urtidens stenslukare erhåller klanernas rikaste skatt i Malgurd.",
+      "mal_id": "skardmasken",
+      "mal_antal": 1,
+      "mal_plats": "skarntal",
+      "beloning_silver": 130,
+      "beloning_rykte": 6,
+      "beloning_foremal": "himmelsjarn"
+    },
+    {
+      "id": "u_leg_urdrake",
+      "typ": "jaga_varelse",
+      "plats": "eryndral",
+      "titel": "Legendarisk jakt: Altrímils Urdrake",
+      "uppdragsgivare": "Klockordens Föreståndare i Vosstemplet",
+      "beskrivning": "I den djupaste isravinen mellan Isvaldrim och Altrums valv har Altrímils Urdrake spänt ut sina frosthöljda vingar. Storklockan Klár-häll kommer att ringa till ära för den vandrare som vågar möta kontinentens mäktigaste vidunder.",
+      "mal_id": "altrimils_urdrake",
+      "mal_antal": 1,
+      "mal_plats": "eryndral",
+      "beloning_silver": 165,
+      "beloning_rykte": 8,
+      "beloning_foremal": "stjarnsvamp_brygd"
+    }
+  ],
+  "handelser": [
+    {
+      "id": "h_umbryt_velorun",
+      "platser": [
+        "umbryt"
+      ],
+      "typ": "utforska",
+      "rubrik": "Lågvatten vid Veloruns pelare",
+      "text": "Vid Svarta stranden utanför Umbryts stadsmur har tidvattnet dragit sig ovanligt långt tillbaka och blottat de våta stenblocken mellan Veloruns två kluvna obsidianpelare. I en grund, spegelblank pöl vid pelarens fot glimmar en utslagen obsidianlilja bredvid ett sjunket mässingsskrin som vågorna skavt fram ur sanden. Men havet börjar redan suga tillbaka mot kanten med dovt sus, och de algtäckta stenarna under dina sulor är hala som våt såpa.",
+      "val": [
+        {
+          "text": "Skörda varsamt obsidianliljan innan vattnet stiger",
+          "fardighet": "orter",
+          "svarighet": 10,
+          "lyckad_text": "Med stadig hand skär du stjälken ren vid roten och räddar den sotsvarta blomman oskadd innan första svallvågen sköljer över dina stövlar.",
+          "lyckad_effekt": {
+            "foremal": "obsidianlilja",
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "En oväntad dyning slår mot vristen så du halkar på den våta tången och skrapar knäet mot obsidianen medan blomman spolas ut till havs.",
+          "misslyckad_effekt": {
+            "kp": -3
+          }
+        },
+        {
+          "text": "Bänd upp mässingsskrinet med kniv och vaksam balans",
+          "fardighet": "hantverk",
+          "svarighet": 10,
+          "lyckad_text": "Låset ger vika med ett mjukt knäpp. Inuti ligger välbevarade gamla silvermynt från Grundäldern, inlindade i vaxat skinn.",
+          "lyckad_effekt": {
+            "silver": 14,
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Låset kärvar och tången nyper tag om din fotled; du får slita dig loss med en tom näve och en skuren tumme.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Stanna på torr strand och samla ren ambertång längs kanten",
+          "resultat_text": "Du lämnar den hala klyftan åt havet och fyller lugnt din påse med frisk, bärnstensgul ambertång som vågorna lagt på land.",
+          "effekt": {
+            "foremal": "ambertang",
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_umbryt_auktion",
+      "platser": [
+        "umbryt"
+      ],
+      "typ": "utforska",
+      "rubrik": "Den skadade pråmen vid sjätte piren",
+      "text": "En gammal kustfiskare står rådlös och blöt om knäna vid en klinkbyggd eka vars akterbord spruckit hårt mot vågbrytarens ekpålar. Hans morgonfångst ligger ännu och glänser i en vidjekorg bredvid honom, medan en skock skränande måsar cirklar allt lägre över bryggan. Gubben muttrar hest att båtsnickaren i övre stan kräver oskäligt betalt och att högvattnet snart kommer att dränka hela ekan om sprickan inte tätas i tid.",
+      "val": [
+        {
+          "text": "Erbjud dig att dreva sprickan med tjära och hampa",
+          "fardighet": "hantverk",
+          "svarighet": 9,
+          "lyckad_text": "Med säkra handgrepp driver du in tjärat drev längs fogen och förseglar bordet. Gubben ler brett och trycker både silver och en nyhalstrad fisk i din hand.",
+          "lyckad_effekt": {
+            "silver": 9,
+            "foremal": "halstrad_fisk",
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Träet är murknare än det ser ut och plankan ger efter lite till. Fiskaren tackar ändå artigt för försöket men behåller sin fångst.",
+          "misslyckad_effekt": {
+            "xp": {
+              "hantverk": 1
+            }
+          }
+        },
+        {
+          "text": "Köp upp hans skadade last till ett skarpt hamnpris",
+          "fardighet": "handel",
+          "svarighet": 9,
+          "lyckad_text": "Ni kommer snabbt överens utan hårda ord; du hjälper honom bära upp näten och går därifrån med en god fångst och gott anseende vid kajen.",
+          "lyckad_effekt": {
+            "foremal": "ravklo_krabba",
+            "silver": 5,
+            "xp": {
+              "handel": 2
+            }
+          },
+          "misslyckad_text": "Gubben fnyser åt ditt bud och vänder ryggen till för att ropa på grannbåten i stället.",
+          "misslyckad_effekt": {
+            "xp": {
+              "handel": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_nedrynn_kvarn",
+      "platser": [
+        "nedrynn"
+      ],
+      "typ": "utforska",
+      "rubrik": "Fastkilat i tredje kvarnrännan",
+      "text": "Mellan de tjärade skovlarna vid Slussvars tredje vattenkvarn har en tung, vattendränkt ekstock kilat fast ett trasigt stycke av en gammal skeppskista som drivit ned från övre Vatfloden. Den gråhårige möllaren vågar inte själv kliva ut på de alghala slussbjälkarna eftersom vattnet skummar stritt under hjulet och något brett, mörkt och slemtäckt nyss vred sig i skuggan alldeles under de tunga skovlarna.",
+      "val": [
+        {
+          "text": "Balansera ut på bjälken och fiska upp kistans innehåll",
+          "fardighet": "vildmark",
+          "svarighet": 10,
+          "lyckad_text": "Du kryper tyst som en utter längs den våta eken, hakar fast din bältesrem om lädersäcken i kistan och drar in både silver och salt innan hjulet rycker loss.",
+          "lyckad_effekt": {
+            "silver": 12,
+            "foremal": "salt",
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Bjälken gungar till — plasket väcker dyvältaren som vilat under skoveln!",
+          "misslyckad_effekt": {
+            "strid_varelse": "dyvaltare"
+          }
+        },
+        {
+          "text": "Sänk ned en kraftig krok från den trygga strandkanten",
+          "fardighet": "fiske",
+          "svarighet": 9,
+          "lyckad_text": "På andra kastet fastnar kroken i en rödskimrande fiskkasse som drev med timret — två fina silvergäddor sprattlar än.",
+          "lyckad_effekt": {
+            "foremal": "silvergadda",
+            "silver": 6,
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "Strömmen sliter av din tafs mot en spik i eken, men du står åtminstone torr på land.",
+          "misslyckad_effekt": {
+            "xp": {
+              "fiske": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_nedrynn_vattubagen",
+      "platser": [
+        "nedrynn"
+      ],
+      "typ": "utforska",
+      "rubrik": "Vattubågens dolda kryddhylla",
+      "text": "På den solvarma sydsidan av Vattubågens gamla stenakvedukt sipprar klart källvatten genom murbrukssprickorna och skapar en frodig, ångande grön matta av vilda växter längs murverket. Högt uppe på den andra pelarbågen, utom räckhåll från vägen, anar du både tjocka stjälkar av rotkrasse och en ovanligt tät tuva skugglavendel som ingen av stadens örtplockare ännu har klättrat upp för att skörda.",
+      "val": [
+        {
+          "text": "Klättra längs den vittrade stenlisten och skörda tuvan",
+          "fardighet": "orter",
+          "svarighet": 10,
+          "lyckad_text": "Du finner stadiga fotfästen i grundstenarna och skär ned ett rikt fång friskt doftande skugglavendel.",
+          "lyckad_effekt": {
+            "foremal": "skugglavendel",
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "En lös kalksten ger vika under stöveln; du glider ned i brännässlorna vid foten med skrapade handflator.",
+          "misslyckad_effekt": {
+            "kp": -3
+          }
+        },
+        {
+          "text": "Nöj dig med den lättåtkomliga rotkrassen vid foten",
+          "resultat_text": "Du plockar en näve pepprig rotkrasse, sköljer den i det kalla vattnet och känner hur hungern stillas direkt.",
+          "effekt": {
+            "foremal": "rotkrasse",
+            "kp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_bragenor_skalder",
+      "platser": [
+        "bragenor"
+      ],
+      "typ": "utforska",
+      "rubrik": "Skymningsjakt efter ekofjärilar",
+      "text": "I den fuktiga ängssänkan bakom Bragi-hälls kvarnbäck samlas gyllenblå ekofjärilar just när Urlutans första, mjuka kvällsackord driver ut över gräset från stadens torg. En lärd samlare i grön mantel har ställt ut rader av tomma glasrör längs den grå gärdesgården, men han klagar lågmält över att de skygga fjärilarna lyfter mot skymningen så snart en enda klumpig fot trampar i klövern.",
+      "val": [
+        {
+          "text": "Rör dig ljudlöst i takt med musiken och fånga en ekofjäril",
+          "fardighet": "orter",
+          "svarighet": 11,
+          "lyckad_text": "Du smyger fram med andan i halsen och sluter glasröret kring en skimrande ekofjäril utan att skada en enda vingspets.",
+          "lyckad_effekt": {
+            "foremal": "ekofjaril",
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "Ett torrt strå knäpper under hälen och hela svärmen lyfter som blå gnistor upp i skymningen.",
+          "misslyckad_effekt": {
+            "xp": {
+              "orter": 1
+            }
+          }
+        },
+        {
+          "text": "Byt nyheter från dina resor med samlaren vid gärdesgården",
+          "fardighet": "handel",
+          "svarighet": 9,
+          "lyckad_text": "Samlaren blir förtjust över dina iakttagelser från rikena och betalar dig varmt för dina berättelser och en nybakad kaka på köpet.",
+          "lyckad_effekt": {
+            "silver": 10,
+            "foremal": "honungskaka",
+            "xp": {
+              "handel": 2
+            }
+          },
+          "misslyckad_text": "Han lyssnar förstrött men har redan hört samma rykten från morgonens kurir.",
+          "misslyckad_effekt": {
+            "kp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_bragenor_marknad",
+      "platser": [
+        "bragenor"
+      ],
+      "typ": "utforska",
+      "rubrik": "Korsvägens bytesbord",
+      "text": "Strax utanför den norra stadsporten i Bragenor har två väderbitna månglare fällt ned lämmarna på sin skrinda och dukat upp udda fynd från hela kontinenten — vaxade örtflaskor, knivar med spruckna hornskaft och en liten järnbeslagen kista märkt med Skarntals klanmärke. Den yngre månglaren svär med ett snett leende att han själv bytte till sig kistan osedd och inte vet vad som skramlar inuti.",
+      "val": [
+        {
+          "text": "Syna kistan skarpt och pruta ned priset för dess innehåll",
+          "fardighet": "handel",
+          "svarighet": 10,
+          "lyckad_text": "Du ser direkt på vikten och lukten att det är obearbetad malmlav och fin olja. Du gör ett fynd som får månglaren att klia sig i nacken.",
+          "lyckad_effekt": {
+            "foremal": "malmlav",
+            "silver": 8,
+            "xp": {
+              "handel": 2
+            }
+          },
+          "misslyckad_text": "Månglaren genomskådar ditt intresse och höjer priset tills du skakar på huvudet och går vidare.",
+          "misslyckad_effekt": {
+            "xp": {
+              "handel": 1
+            }
+          }
+        },
+        {
+          "text": "Hjälp månglarna laga en lös vagnsaxel i utbyte mot lön",
+          "fardighet": "hantverk",
+          "svarighet": 9,
+          "lyckad_text": "På en halvtimme har du slagit in en ny kil av torr ek och smort navet. De betalar dig hederligt i blanka mynt.",
+          "lyckad_effekt": {
+            "silver": 11,
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Sprinten spricker under slaget och du klämmer knogen innan vagnen slutligen står stadigt.",
+          "misslyckad_effekt": {
+            "kp": -2,
+            "silver": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_taravoss_vrak",
+      "platser": [
+        "taravoss"
+      ],
+      "typ": "utforska",
+      "rubrik": "Skeppsvraket i Varghaulfjorden",
+      "text": "En lång, grå skifferudde söder om Tarahavn blottar vid lågvatten revbenen av en gammal tulljakt som gick på grund under den tjugonde sättningen. Mellan de algslema ekborden glänser ännu en förseglad saltkagge samt en samling stora rävklo-krabbor som gjort skrovets skugga till sitt gömställe. Men ett stycke längre ut, just där sandbanken stupar mot djupet, glider en platt, skiffergrå skugga sakta över bottnen.",
+      "val": [
+        {
+          "text": "Vada ut och bärga både kaggen och krabborna snabbt",
+          "fardighet": "fiske",
+          "svarighet": 10,
+          "lyckad_text": "Med snabb hand plockar du upp en präktig rävklo-krabba och rullar i land en torr salttunna full av små mynt mellan saltkornen.",
+          "lyckad_effekt": {
+            "foremal": "ravklo_krabba",
+            "silver": 11,
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "Vattnet piskas till skum bakom dig — en irriterad strömrocka försvarar sitt skugghål!",
+          "misslyckad_effekt": {
+            "strid_varelse": "stromrocka"
+          }
+        },
+        {
+          "text": "Spana lugnt från klipphyllan efter drivved och ambertång",
+          "resultat_text": "Du avstår från det djupa vattnet men samlar fin ambertång och några torra brädbitar som du säljer på kajen.",
+          "effekt": {
+            "foremal": "ambertang",
+            "silver": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_taravoss_fagelberg",
+      "platser": [
+        "taravoss"
+      ],
+      "typ": "utforska",
+      "rubrik": "Fågelklippan ovanför fjorden",
+      "text": "Högt på en vindpinad avsats ovanför Tarahavns yttre skär vilar en tät flock feta fjällripor och sjöfåglar i lä av de mörka skifferblocken. Nedanför dig rullar fjordens långa dyningar mot klipporna med ett stadigt dån som döljer varje försiktigt fotsteg. Mellan de vassa stenarna växer dessutom frodiga, rödskimrande skarnrosor som bara slår rot där havsvinden aldrig riktigt tystnar.",
+      "val": [
+        {
+          "text": "Smyg dig i lä och lossa en säker pil mot flocken",
+          "fardighet": "jakt",
+          "svarighet": 10,
+          "lyckad_text": "Vinden bär bort ljudet av dina steg; pilen träffar rent och du bär ned ett präktigt byte till lägerelden.",
+          "lyckad_effekt": {
+            "foremal": "fjallripa",
+            "xp": {
+              "jakt": 2
+            }
+          },
+          "misslyckad_text": "En kuling vrider skottet åt sidan, och en revirvaktande tidvattenvarg reser sig ur ljungen bakom dig!",
+          "misslyckad_effekt": {
+            "strid_varelse": "tidvattenvarg"
+          }
+        },
+        {
+          "text": "Plocka skarnrosorna varsamt utan att skrämma fåglarna",
+          "fardighet": "orter",
+          "svarighet": 9,
+          "lyckad_text": "Du fyller din skinnpung med starkt doftande skarnrosor som värmer blodet i rå sjöluft.",
+          "lyckad_effekt": {
+            "foremal": "skarnros",
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "Skiffret rullar undan och du rispar underarmen mot en vass kant innan du återfår balansen.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_sundvar_fyr",
+      "platser": [
+        "sundvar"
+      ],
+      "typ": "utforska",
+      "rubrik": "Slocknad lykta på västra fyren",
+      "text": "Hårda stormkast från väster har ryckt upp en tung mässingslucka i det lägre galleriet på Fyrbåksöns västra basaltfyr och släckt späcklågan i ett moln av fet rök. Fyrvaktarens unge dräng har stukat foten i den hala spiraltrappan och ropar hes efter hjälp att stänga luckan och tända skålen igen innan nästa handelsskepp från Umbryt rundar de svarta Skärs-grynnorna i skymningen.",
+      "val": [
+        {
+          "text": "Klättra ut på vindgalleriet och säkra mässingsluckan",
+          "fardighet": "hantverk",
+          "svarighet": 11,
+          "lyckad_text": "Med våta händer och ryggen mot stormen tvingar du sprinten i läge och tänder lågan igen. Fyrvaktaren belönar dig generöst med silver och en varm brygd.",
+          "lyckad_effekt": {
+            "silver": 16,
+            "foremal": "ambertangste",
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "En hård vindby slår luckan mot din axel innan du får igen regeln; du klarar jobbet men blir rejält mörbultad.",
+          "misslyckad_effekt": {
+            "kp": -4,
+            "silver": 8
+          }
+        },
+        {
+          "text": "Hjälp den skadade drängen ned och bär upp ved från kajen",
+          "resultat_text": "Fyrvaktaren tackar dig hjärtligt för omtanken och bjuder på varm fisksoppa och ett par silvermynt ur vaktskålen.",
+          "effekt": {
+            "silver": 6,
+            "kp": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_sundvar_grynna",
+      "platser": [
+        "sundvar"
+      ],
+      "typ": "utforska",
+      "rubrik": "Virveln vid Skärs-grynnorna",
+      "text": "Långt ute på det yttersta skäret bryter tidvattnet i en märklig, oljegrön virvel där en tät skola stora fjordtorskar tycks ha trängts in i en grund klippkittel utan väg ut. Samtidigt glider en lång, skifferblå ryggskugga fram och åter ett stycke längre ut på djupet — antingen en ovanligt stor strömrocka på jakt eller det urgamla sjöodjur som lotsarna ännu talar tyst om i krogen.",
+      "val": [
+        {
+          "text": "Kasta ut din lina och dra upp storfångst ur kitteln",
+          "fardighet": "fiske",
+          "svarighet": 11,
+          "lyckad_text": "Linan sjunger som en bågsträng och du bärgar både en präktig fjordtorsk och en gammal strömrocksgadd som fastnat i sanden.",
+          "lyckad_effekt": {
+            "foremal": "fjordtorsk",
+            "silver": 10,
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "Plasket lockar skuggan in över tröskeln — en ilsken strömrocka piskar fram ur skummet!",
+          "misslyckad_effekt": {
+            "strid_varelse": "stromrocka"
+          }
+        },
+        {
+          "text": "Utmana det stora djupet med spjut och rop om du söker legend",
+          "resultat_text": "Vattnet kokar till vitt skum när Raumas Bölje-orm reser sin tjugu alnar långa kropp över bränningarna!",
+          "strid_varelse": "raumas_boljeorm"
+        },
+        {
+          "text": "Dra dig stilla tillbaka över vågbrytaren till trygg mark",
+          "resultat_text": "Du antecknar strömmens gång i minnet och återvänder torrskodd till hamnen.",
+          "effekt": {
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_skarntal_gruva",
+      "platser": [
+        "skarntal"
+      ],
+      "typ": "utforska",
+      "rubrik": "Det gamla sidoschaktet i Trimfjäll",
+      "text": "Ett smalt, glömt sidogalleri ovanför Malgurds fjärde klanport har frilagts sedan vårens snösmältning sköljt bort lösgruset från mynningen. Inne i den svarta granitväggen blänker både breda ådror av glänsande urkol och en smal, blåsvart metallstrimma som bara kan vara äkta himmelsjärn. Men längst inne i schaktets mörker hörs det torra, rytmiska gnisslet av gamla bronsleder som vankar av och an.",
+      "val": [
+        {
+          "text": "Knacka tyst loss malmådran utan att väcka schaktets väktare",
+          "fardighet": "hantverk",
+          "svarighet": 12,
+          "lyckad_text": "Med dämpade, precisa slag frigör du en tung klimp himmelsjärn och smyger ut innan skuggan i djupet hinner vända sig om.",
+          "lyckad_effekt": {
+            "foremal": "himmelsjarn",
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Ett malmstycke rullar klingande ned i djupet — och ur mörkret kliver en gnisslande järnväktare!",
+          "misslyckad_effekt": {
+            "strid_varelse": "jarnvaktare"
+          }
+        },
+        {
+          "text": "Skrapa loss koppargrön malmlav vid den ljusa mynningen",
+          "resultat_text": "Du stannar nära dagsljuset och fyller en läderpåse med fin malmlav åt stadens smeder.",
+          "effekt": {
+            "foremal": "malmlav",
+            "xp": {
+              "orter": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_skarntal_ravin",
+      "platser": [
+        "skarntal"
+      ],
+      "typ": "utforska",
+      "rubrik": "Spår i snöskuggan",
+      "text": "Utanför Malgurds klanhallar skär en klar, strid isbäck genom en snötäckt klyfta där snön ligger djup och orörd i blå skugga. Längs kanten av drivorna löper mjuka, breda tassavtryck efter en stor vitpanter som nyss förföljt en fjällripa ned mot vattnet. Alldeles nedanför ett litet isfall ligger en lugn, isfri hölja där flera feta, rödskimrande isrödingar står stilla mot strömmen.",
+      "val": [
+        {
+          "text": "Sätt upp ett tyst bakhåll längs vitpanterns spår",
+          "fardighet": "jakt",
+          "svarighet": 12,
+          "lyckad_text": "Du läser vindriktningen perfekt, fäller rovdjuret på rent avstånd och tar tillvara dess praktfulla snövita fäll.",
+          "lyckad_effekt": {
+            "foremal": "vitpanterfall",
+            "xp": {
+              "jakt": 3
+            }
+          },
+          "misslyckad_text": "Vitpantern har redan rundat dig i tystnad och kastar sig ned från en snöklippa!",
+          "misslyckad_effekt": {
+            "strid_varelse": "vitpanter"
+          }
+        },
+        {
+          "text": "Låt rovdjuret gå och fiska varsamt i den klara ishöljan",
+          "fardighet": "fiske",
+          "svarighet": 10,
+          "lyckad_text": "Kroken sjunker i det iskalla vattnet och efter några stilla minuter drar du upp en fet, rödskimrande isröding.",
+          "lyckad_effekt": {
+            "foremal": "isroding",
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "Kylan domnar fingrarna och fisken sliter sig strax under iskanten.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_cavrallon_kokong",
+      "platser": [
+        "cavrallon"
+      ],
+      "typ": "utforska",
+      "rubrik": "Sidogångens pärlgrå trådar",
+      "text": "Bortom Cavrennis yttersta torkskjul leder en smal, fuktig kalkstensgång in mot en stilla grottsal där de välvda taken hänger tunga av pärlgrått blindvävarsilke. I det svaga blå skenet från lysmossan ser du en övergiven, välfylld smugglarväska som fastnat halvvägs uppe i väven, och du hör vattendroppar falla långsamt i mörkret — men minsta skakning i de spända trådarna kan väcka salens blinda ägare.",
+      "val": [
+        {
+          "text": "Skär varsamt loss en hel härva rent blindvävarsilke",
+          "fardighet": "orter",
+          "svarighet": 12,
+          "lyckad_text": "Du snittar endast de döda stödtrådarna med kirurgisk ro och bär med dig en hel härva dyrbart silke.",
+          "lyckad_effekt": {
+            "foremal": "blindvavarsilke",
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "En spänd huvudtråd brister med ett skarpt knäpp — en blek blindvävare rasar ned ur taket!",
+          "misslyckad_effekt": {
+            "strid_varelse": "blindvavare"
+          }
+        },
+        {
+          "text": "Haka försiktigt loss smugglarväskan med en lång stör",
+          "fardighet": "vildmark",
+          "svarighet": 11,
+          "lyckad_text": "Väskan glider ljudlöst ned i din famn — inuti ligger femton silvermynt och en liten flaska strömrocksgift.",
+          "lyckad_effekt": {
+            "silver": 15,
+            "foremal": "stromrocksgift",
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Stören fastnar i klibbigt garn och rycker i hela takväven; en klyftvävare störtar fram!",
+          "misslyckad_effekt": {
+            "strid_varelse": "klyftvavare"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_cavrallon_brunn",
+      "platser": [
+        "cavrallon"
+      ],
+      "typ": "utforska",
+      "rubrik": "Kajbrunnens silverögda ålar",
+      "text": "En gammal grottlots med ärrade händer och blå lykta vinkar dig tyst bort till en djup, rund vattenbrunn bakom det inre stenvalvet där salt sjövatten och en kall bergskälla möts. Nere i det blåskimrande, spegelklara djupet slingrar sig feta silverögda grottålar runt en sjunken ankarkedja — en hemlig fiskeplats som bara hamnens äldsta lotsar känner till och brukar dela med gästfria främlingar.",
+      "val": [
+        {
+          "text": "Sänk ned ett fint agnat spö och pröva din fiskelycka",
+          "fardighet": "fiske",
+          "svarighet": 10,
+          "lyckad_text": "Du halar upp en ovanligt stor, fet grottål som får självaste grottlotsen att vissla av uppskattning.",
+          "lyckad_effekt": {
+            "foremal": "grottal",
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "Ålen slår knut kring ankarkedjan och drar med sig betet ned i mörkret.",
+          "misslyckad_effekt": {
+            "xp": {
+              "fiske": 1
+            }
+          }
+        },
+        {
+          "text": "Köp sjökort och goda råd av grottlotsen för några vänliga ord",
+          "resultat_text": "Lotsen delar med sig av hemliga strömmar och bjuder på torkad fisk från sin ficka.",
+          "effekt": {
+            "kp": 3,
+            "xp": {
+              "handel": 1,
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_veyrdhal_linjetrad",
+      "platser": [
+        "veyrdhal"
+      ],
+      "typ": "utforska",
+      "rubrik": "Saven under linjeträdets bark",
+      "text": "Långt nere vid Rieldhavrs urgamla, mossklädda rötter breder en stilla glänta ut sig där en enda gyllene pelare av solljus faller rakt ned på täta tuvor av silverådrad veraukada. En av kronbyns jägare har ristat en färsk varningssymbol i barken strax intill: tre långa, böjda klor som visar att skogens störste luftjägare nyligen spanat på gläntan uppifrån de högsta furorna.",
+      "val": [
+        {
+          "text": "Skörda veraukadan tyst i skydd av rotvalven",
+          "fardighet": "orter",
+          "svarighet": 11,
+          "lyckad_text": "Du håller dig i skuggan av de mäktiga rötterna och bärgar en rik bunt helande veraukada utan att väcka skogens rovdjur.",
+          "lyckad_effekt": {
+            "foremal": "veraukada",
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "Mossan bredvid dig bryts upp med ett vått kras — en rotkrypare slungar sig fram ur jordhålan!",
+          "misslyckad_effekt": {
+            "strid_varelse": "rotkrypare"
+          }
+        },
+        {
+          "text": "Kliv ut i den öppna gläntan med draget vapen och ropa ut mot kronorna",
+          "resultat_text": "Ett väldigt vingsus får löven att virvla som en höststorm — Vedrasils Skogs-grip dyker rakt ned mot dig!",
+          "strid_varelse": "vedrasils_skogsgrip"
+        },
+        {
+          "text": "Följ hängstegen tillbaka upp till kronbyns trygghet",
+          "resultat_text": "Du antecknar gläntans läge för senare färder och tar med dig en näve färsk rotkrasse från gångbron.",
+          "effekt": {
+            "foremal": "rotkrasse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_dalviren_rottunnel",
+      "platser": [
+        "dalviren"
+      ],
+      "typ": "utforska",
+      "rubrik": "Rottunneln i Myrkveden",
+      "text": "Djupt inne i Dalvirens skuggdalar leder en låg, välvd tunnel under sammanväxta bokrötter ned mot en mörk, underjordisk källa där inget dagsljus någonsin fallit. Kring den kalla vattenkanten lyser stora knippen av blåsvart skuggsvamp och en enda blekblå minnesört med silverklara blad. Men luften där inne är kylig som ur en gammal grav och bär en svag, metallisk viskning som tycks härma din andhämtning.",
+      "val": [
+        {
+          "text": "Smyg in och plocka minnesörten med skärpt sinne",
+          "fardighet": "orter",
+          "svarighet": 13,
+          "lyckad_text": "Du håller tankarna klara och handen stadig; minnesörten lossnar hel och ger ifrån sig en sval, silverklar doft.",
+          "lyckad_effekt": {
+            "foremal": "minnesort",
+            "xp": {
+              "orter": 3
+            }
+          },
+          "misslyckad_text": "En blek vålnad lösgör sig ur skuggan vid källan och viskar ditt namn baklänges!",
+          "misslyckad_effekt": {
+            "strid_varelse": "minnesatare"
+          }
+        },
+        {
+          "text": "Samla skuggsvampen nära öppningen och dra dig snabbt undan",
+          "fardighet": "vildmark",
+          "svarighet": 10,
+          "lyckad_text": "Du fyller snabbt en tygpåse med fina skuggsvampar och backar tyst tillbaka ut bland ormbunkarna.",
+          "lyckad_effekt": {
+            "foremal": "skuggsvamp",
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Marken mullrar under en rot — en ursinnig trädslukare bryter genom snåret!",
+          "misslyckad_effekt": {
+            "strid_varelse": "tradslukare"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_dalviren_koja",
+      "platser": [
+        "dalviren"
+      ],
+      "typ": "utforska",
+      "rubrik": "Den övergivna skogshuggarkojan",
+      "text": "I en undangömd, ormbunksklädd sänka står en gammal mossig timmerkoja vars tunga plankdörr hänger på ett enda rostat järngångjärn. Inuti luktar det torrt av gammal enrök; här finns ännu en välbyggd steneldstad, ett stycke välrökt viltkött upphängt högt under en takbjälke och en sliten läderbok där en sedan länge försvunnen jägare tecknat upp säkra stigar ut ur Myrkveden.",
+      "val": [
+        {
+          "text": "Tänd en låg eld, ät en bit och studera jägarens kartskisser",
+          "resultat_text": "Du vilar i lä för dimman, tar med dig det hållbara köttet och lär dig nya genvägar genom Dalvirens mörker.",
+          "effekt": {
+            "foremal": "rokt_vilt",
+            "kp": 5,
+            "xp": {
+              "vildmark": 2
+            }
+          }
+        },
+        {
+          "text": "Leta igenom golvplankorna efter gömda jaktbyten",
+          "fardighet": "jakt",
+          "svarighet": 11,
+          "lyckad_text": "Under en lös planka ligger ett hoprullat vargskinn, en liten flaska olja och en tung pung med blankt silver.",
+          "lyckad_effekt": {
+            "silver": 14,
+            "foremal": "vargskinn",
+            "xp": {
+              "jakt": 2
+            }
+          },
+          "misslyckad_text": "En murken planka viker sig över en gammal gillerfälla som slår igen över din sko med smärtsam kraft.",
+          "misslyckad_effekt": {
+            "kp": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_askravel_lava",
+      "platser": [
+        "askravel"
+      ],
+      "typ": "utforska",
+      "rubrik": "Eldsliljor vid Brakkos spricka",
+      "text": "Längs en svalnande basalthylla nedanför Glodvars östra mur stiger smala, ljusa slöjor av varm svavelånga ur mörka markspringor. Just där den finmalda askan är ljummen blommar flera glödorange eldsliljor sida vid sida med mörk basaltkrasse, och längre bort glimmar färska klumpar urkol som rasat ned från klyftan. Plötsligt darrar gruset lätt under dina fotsulor som om något stort vänder sig djupt i berget.",
+      "val": [
+        {
+          "text": "Skörda eldsliljorna snabbt innan marken rör sig igen",
+          "fardighet": "orter",
+          "svarighet": 11,
+          "lyckad_text": "Du plockar eldsliljorna med vana fingrar och hinner upp på fast häll innan ångan tätnar.",
+          "lyckad_effekt": {
+            "foremal": "eldslilja",
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "Ett hett ångkast bränner din hand och får en vaktande glödbock att rusa fram ur röken!",
+          "misslyckad_effekt": {
+            "kp": -2,
+            "strid_varelse": "glodbock"
+          }
+        },
+        {
+          "text": "Slå hårt med skaftet mot basalten för att locka fram djupets krossare",
+          "resultat_text": "Hela rasbranten rämnar i ett moln av svart damm — Skard-masken vräker sig upp ur berget!",
+          "strid_varelse": "skardmasken"
+        },
+        {
+          "text": "Plocka bara de kalla kolstyckena vid stigen och återvänd till porten",
+          "resultat_text": "Du fyller din säck med en rejäl bit urkol och lämnar klyftan bakom dig.",
+          "effekt": {
+            "foremal": "urkol"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_askravel_assja",
+      "platser": [
+        "askravel"
+      ],
+      "typ": "utforska",
+      "rubrik": "Mästersmedens provstycke",
+      "text": "Utanför en öppen, het sidosmedja i Glodvar står en svettig smidesgesäll med sotade armar och svär över en lång, vitglödande stålskena som ska bli nytt gångjärn till fästningsporten. Hennes lärling ligger hemma i feber, och hon ropar ut mot gatan och frågar om du har handlag och blick nog att hålla smidestången och vända glöden i exakt takt medan hon slår med storsläggan.",
+      "val": [
+        {
+          "text": "Stig in vid städet och håll takten genom hela härdningen",
+          "fardighet": "hantverk",
+          "svarighet": 12,
+          "lyckad_text": "Stålet sjunger rent och lägger sig felfritt i oljebadet. Smidesgesällen skrattar av lättnad och räcker dig rundligt silver samt en burk eldsliljesalva.",
+          "lyckad_effekt": {
+            "silver": 18,
+            "foremal": "eldsliljasalva",
+            "xp": {
+              "hantverk": 3
+            }
+          },
+          "misslyckad_text": "Glödande slagg skvätter över dina knogar när skenan glider snett, men du får ändå en handfull silver för mödan.",
+          "misslyckad_effekt": {
+            "kp": -3,
+            "silver": 6
+          }
+        },
+        {
+          "text": "Byt en stunds vila och ett par goda handelsråd vid ugnen",
+          "resultat_text": "Värmen från ässjan driver ut tröttheten ur lederna och du snappar upp dagens bästa priser på malm och fisk.",
+          "effekt": {
+            "kp": 4,
+            "xp": {
+              "handel": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_altarg_stenlasare",
+      "platser": [
+        "altarg"
+      ],
+      "typ": "utforska",
+      "rubrik": "De trettiotvå minnesblocken",
+      "text": "Mitt på den vindpinade höglandsplatån möter du en äldre stenläsare i grå vadmalsmantel som står böjd med mätstav och ritkol mellan två höga, lutande runblock. Vinden rycker oavbrutet i hans skägg och i hans vaxade pappersrullar. Runt stenarnas fötter växer tjocka kuddar av silvergrå valvmossa, och på den lägsta hyllan har forna vandrare lämnat små myntoffer för mild väderlycka över hedarna.",
+      "val": [
+        {
+          "text": "Hjälp stenläsaren mäta och rita av de vittrade tecknen",
+          "fardighet": "vildmark",
+          "svarighet": 11,
+          "lyckad_text": "Stenläsaren blir rörd av din noggrannhet och skänker dig ett knippe fin valvmossa samt kunskap om de säkraste stigarna mot Altrum.",
+          "lyckad_effekt": {
+            "foremal": "valvmossa",
+            "xp": {
+              "vildmark": 3
+            }
+          },
+          "misslyckad_text": "En hård kastby sliter pappersrullen ur dina händer; när ni jagar den över ljungen väcker ni ett gammalt stenröse som reser sig i ilska!",
+          "misslyckad_effekt": {
+            "strid_varelse": "urvaktare_sten"
+          }
+        },
+        {
+          "text": "Dela din proviant med stenläsaren i lä av blocket",
+          "resultat_text": "I utbyte mot ditt sällskap sjunger stenläsaren en stilla höglandsvisa och räcker dig en liten näve skarnros och varmt källvatten.",
+          "effekt": {
+            "foremal": "skarnros",
+            "kp": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_eryndral_klockgard",
+      "platser": [
+        "eryndral"
+      ],
+      "typ": "utforska",
+      "rubrik": "Kristallhyllan under Skýr-häll",
+      "text": "På en smal, frostnupen bergslist strax nedanför Vosstemplets taklösa klockgård har vind och is mejslat fram en glittrande klunga klara klangkristaller som sjunger milt varje gång silverklockan slår sitt timslag. En av Klockordens systrar som ser dig blicka ned mot ravinen varnar dig lågmält för att vassa, silvervingade klockmalar ofta vilar i sprickorna alldeles bakom kristallerna.",
+      "val": [
+        {
+          "text": "Lossa den största kristallen i exakt tystnad mellan klockslagen",
+          "fardighet": "hantverk",
+          "svarighet": 12,
+          "lyckad_text": "Du arbetar mjukt och utan skrapljud; en hel, sjungande klangkristall lägger sig i din handske medan svärmen sover vidare.",
+          "lyckad_effekt": {
+            "foremal": "klangkristall",
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Stålet slår en skarp ton mot stenen — och en skur av silvervingade klockmalar virvlar upp ur klyftan!",
+          "misslyckad_effekt": {
+            "strid_varelse": "arkivmal_svarm"
+          }
+        },
+        {
+          "text": "Sitt en stund i stillhet under klockornas aftonklang",
+          "resultat_text": "Den rena tonen från Klár-häll och Skýr-häll sköljer bort både trötthet och oro. Du känner ny kraft i varje lem.",
+          "effekt": {
+            "kp": 7,
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_isvaldrim_rak",
+      "platser": [
+        "isvaldrim"
+      ],
+      "typ": "utforska",
+      "rubrik": "Den djupa isråken i Nordanviken",
+      "text": "Långt ute på packisen framför Frim-hall har havsströmmen skurit upp en klar, mörkblå råk där ovanligt stora isrödingar stiger mot ytan i det låga, bleka solljuset. Några hundra steg längre bort skymtar den raggiga ryggen av en vaksam frimbete-tjur vid ett andningshål, och på en skuggig kant av ren blåis alldeles invid vattnet glänser en frostvit, femuddig stjärnsvamp som fryst hel.",
+      "val": [
+        {
+          "text": "Fiska tyst vid råkens kant med varm ull runt fingrarna",
+          "fardighet": "fiske",
+          "svarighet": 12,
+          "lyckad_text": "På tredje rycket lyfter du upp två feta isrödingar som gnistrar som rött silver på snön.",
+          "lyckad_effekt": {
+            "foremal": "isroding",
+            "silver": 8,
+            "xp": {
+              "fiske": 3
+            }
+          },
+          "misslyckad_text": "Isen knakar högt under din stövel — och den väldiga frimbete-tjuren vänder sina blå betar mot dig!",
+          "misslyckad_effekt": {
+            "strid_varelse": "frimbete_tjur"
+          }
+        },
+        {
+          "text": "Smyg fram och skär loss den frostvita stjärnsvampen",
+          "fardighet": "orter",
+          "svarighet": 13,
+          "lyckad_text": "Du bärgar den ömtåliga stjärnsvampen hel och lindar den i torrt skinn innan kylan hinner bryta stjälken.",
+          "lyckad_effekt": {
+            "foremal": "stjarnsvamp",
+            "xp": {
+              "orter": 3
+            }
+          },
+          "misslyckad_text": "En isskärva brister och du sjunker ned till knäet i iskallt vatten innan du hinner dra dig upp.",
+          "misslyckad_effekt": {
+            "kp": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_altrum_valvet",
+      "platser": [
+        "altrum"
+      ],
+      "typ": "utforska",
+      "rubrik": "Källan vid Valvet Altrims fot",
+      "text": "Under den trettio meter höga, sömlösa svarta stenbågen vilar en rund, spegelstilla källsjö som fångar himlavalvet likt blankpolerat tenn. På den slitna stenbänken intill växer tjock, silvermjuk valvmossa, och på sjöbottnen ett par alnar ut glimmar en kantig klimp blåsvart himmelsjärn från före sättningarna. Men luften kring Timravars fallna kolonner står egendomligt kall och bär skuggor som tycks dröja kvar mellan pelarna.",
+      "val": [
+        {
+          "text": "Fiska upp himmelsjärnet ur källan med lugn hand",
+          "fardighet": "vildmark",
+          "svarighet": 14,
+          "lyckad_text": "Utan att röra upp bottenslammet krokar du den tunga, blåsvarta metallklumpen och lyfter den upp i dagsljuset.",
+          "lyckad_effekt": {
+            "foremal": "himmelsjarn",
+            "xp": {
+              "vildmark": 3
+            }
+          },
+          "misslyckad_text": "Vattnet krusas och en lång, svartmantlad skugga lösgör sig tyst bakom den närmaste kolonnen!",
+          "misslyckad_effekt": {
+            "strid_varelse": "timravar_skugga"
+          }
+        },
+        {
+          "text": "Gå ned mot den norra isravinen där Altrímils Urdrake vilar",
+          "resultat_text": "Kylan slår emot dig som en mur av krossat glas när väldiga, frosthöljda vingar vecklas ut ur klyftans mörker!",
+          "strid_varelse": "altrimils_urdrake"
+        },
+        {
+          "text": "Plocka en handfull valvmossa vid kanten och hedra tystnaden",
+          "resultat_text": "Du skördar försiktigt lite silvermjuk valvmossa och känner hur stillheten under valvet fyller dig med lugn.",
+          "effekt": {
+            "foremal": "valvmossa",
+            "kp": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_altrum_arkivet",
+      "platser": [
+        "altrum"
+      ],
+      "typ": "utforska",
+      "rubrik": "En skrinlagd krönika i ruinerna",
+      "text": "Bland Timravars rasade marmortrappor finner du en tjock, förseglad blytub som motstått både trettiotvå sättningar och långa vintrar av snö och regn. Alldeles bredvid tuben har en sällsynt klunga femuddiga stjärnsvampar skjutit upp ur det svala gruset, men ett svagt, skrapande eko dröjer sig kvar mellan de spruckna pelarna som om någon vakar över den gamla skatten.",
+      "val": [
+        {
+          "text": "Bryt blysigillet och bärga skatterna inuti",
+          "fardighet": "hantverk",
+          "svarighet": 13,
+          "lyckad_text": "Inuti vilar gamla silvermynt från före sättningarna och en flaska välbevarat minnesörtste.",
+          "lyckad_effekt": {
+            "silver": 28,
+            "foremal": "minnesortste",
+            "xp": {
+              "hantverk": 3
+            }
+          },
+          "misslyckad_text": "Locket ger ifrån sig ett högt skräll — en vakande stenväktare reser sig ur rasmassorna!",
+          "misslyckad_effekt": {
+            "strid_varelse": "urvaktare_sten"
+          }
+        },
+        {
+          "text": "Skörda stjärnsvampen tyst och dra dig bort från pelarna",
+          "fardighet": "orter",
+          "svarighet": 12,
+          "lyckad_text": "Du bärgar den lysande svampen helt tyst och lämnar skuggorna åt ruinerna.",
+          "lyckad_effekt": {
+            "foremal": "stjarnsvamp",
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "En lös sten rullar ned i trappan och du skrapar handloven innan du hinner bort.",
+          "misslyckad_effekt": {
+            "kp": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_resa_karavan",
+      "platser": [
+        "alla"
+      ],
+      "typ": "resa",
+      "rubrik": "Handelskaravanen vid vägskälet",
+      "text": "Längs den breda landsvägen hinner du i fatt en munter karavan av tre tunga packvagnar på väg mellan rikena. Kuskarna har stannat för att vattna sina mulåsnor vid en stenlagd bäck och kokar kornvälling över en prasslande rishög. Karavanledaren lyfter sin träsked och ropar att en vandrare alltid får värma sig vid elden mot färska nyheter eller en hjälpande hand med en kärvande lädersele.",
+      "val": [
+        {
+          "text": "Laga selen och gör ett litet byte med karavanledaren",
+          "fardighet": "handel",
+          "svarighet": 9,
+          "lyckad_text": "Karavanledaren blir imponerad av både ditt handlag och ditt öga för priser och ger dig färsk proviant samt en god slant silver.",
+          "lyckad_effekt": {
+            "silver": 10,
+            "foremal": "proviant",
+            "xp": {
+              "handel": 2
+            }
+          },
+          "misslyckad_text": "Ni blir inte ense om något byte, men du får ändå en skål varm soppa innan ni skiljs åt.",
+          "misslyckad_effekt": {
+            "kp": 3
+          }
+        },
+        {
+          "text": "Sätt dig vid elden en stund och vila fötterna",
+          "resultat_text": "Du delar tyst värme och bröd med kuskarna och går vidare med piggare ben.",
+          "effekt": {
+            "kp": 5,
+            "mattnad": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_resa_ovader",
+      "platser": [
+        "alla"
+      ],
+      "typ": "resa",
+      "rubrik": "Hastigt omslag i vädret",
+      "text": "Himlen mörknar från klart grått till blysvart på mindre än en timme, och en tät, piskande regnskur rullar in över stigen med starka vindbyar. Vatten forsar redan brunt i hjulspåren och sikten krymper till knappt trettio steg. En bit upp från vägen skymtar en djup, överhängande klipphäll som ger gott lä, men dit upp leder bara en brant, lerig slänt täckt av vått löv.",
+      "val": [
+        {
+          "text": "Läs terrängen och ta dig torrskodd upp under klipphällen",
+          "fardighet": "vildmark",
+          "svarighet": 10,
+          "lyckad_text": "Du finner torra rötter som fotfäste och sitter skyddad tills skuren drar förbi — i skrevorna hittar du dessutom en näve frisk rotkrasse.",
+          "lyckad_effekt": {
+            "foremal": "rotkrasse",
+            "kp": 2,
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Leran ger vika och du glider ned genom blött ris med kalla, skrapade knän.",
+          "misslyckad_effekt": {
+            "kp": -3
+          }
+        },
+        {
+          "text": "Dra kappan tätare om axlarna och traska stadigt vidare",
+          "resultat_text": "Du blir genomblöt men tappar ingen tid och håller blodet varmt med raska steg.",
+          "effekt": {
+            "kp": -1,
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_resa_ortglanta",
+      "platser": [
+        "alla"
+      ],
+      "typ": "resa",
+      "rubrik": "Örtslänten vid milstenen",
+      "text": "Intill en gammal, mossbelupen milsten från Grundäldern där de inristade milmåtten knappt längre går att tyda sprider sig en stark, klar doft av vilda kryddörter i eftermiddagssolen. På den skyddade sydsluttningen har både mörkviolett skugglavendel och peppardoftande rotkrasse skjutit höga, saftiga skott som ännu stått helt orörda vid vägkanten sedan våren. Humlor surrar tungt mellan kronbladen och stigen ligger tyst och öde åt båda håll.",
+      "val": [
+        {
+          "text": "Skörda bara de finaste topparna med skärpt blick",
+          "fardighet": "orter",
+          "svarighet": 9,
+          "lyckad_text": "Du binder ett rejält, väldoftande knippe skugglavendel som lätt betalar sig på nästa marknad.",
+          "lyckad_effekt": {
+            "foremal": "skugglavendel",
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "Stjälkarna är segare än väntat och smulas sönder i näven, men doften skänker ändå lite svalka.",
+          "misslyckad_effekt": {
+            "kp": 1
+          }
+        },
+        {
+          "text": "Tugga några färska blad rotkrasse i farten och gå vidare",
+          "resultat_text": "Den friska smaken väcker både aptit och ork inför resten av dagsmarschen.",
+          "effekt": {
+            "kp": 2,
+            "mattnad": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_resa_vargflock",
+      "platser": [
+        "umbryt",
+        "nedrynn",
+        "bragenor",
+        "taravoss"
+      ],
+      "typ": "resa",
+      "rubrik": "Gula ögon i skogsbrynet",
+      "text": "När skuggorna växer långa och kalla över landsvägen prasslar det plötsligt i torrgräset nere i diket på vänster sida. En mager, raggig gråvarg kliver ljudlöst ut på hjulspåret med sänkt huvud och resta nackhår, uppenbart lockad av doften från din ränsel. Två andra, vaksamma skuggor rör sig lågt längre in bland alarna och väntar på ledarens tecken.",
+      "val": [
+        {
+          "text": "Slå gnistor och håll blicken stadigt för att driva bort djuret",
+          "fardighet": "vildmark",
+          "svarighet": 10,
+          "lyckad_text": "Vargen ryggar för eldslågan och din lugna röst, vänder tyst och försvinner i skymningen.",
+          "lyckad_effekt": {
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Hungern övervinner rädslan — gråvargen kastar sig fram med blottade tänder!",
+          "misslyckad_effekt": {
+            "strid_varelse": "vild_gravarg"
+          }
+        },
+        {
+          "text": "Möta gråvargen med vapen i hand och ta dess fäll",
+          "resultat_text": "Du ställer dig stadigt i hjulspåret och tar emot anfallet!",
+          "strid_varelse": "vild_gravarg"
+        }
+      ]
+    },
+    {
+      "id": "h_resa_sjostiltje",
+      "platser": [
+        "umbryt",
+        "sundvar",
+        "taravoss",
+        "cavrallon",
+        "veyrdhal"
+      ],
+      "typ": "resa",
+      "rubrik": "Sjöfåglar över drivande vrakgods",
+      "text": "Halvvägs över den öppna fjärden mojnar vinden till en lätt, salt bris och skrovet glider fram med stilla kluckande mot bogen. En skock skränande trutar kretsar lågt kring ett knippe tjärade fiskekorgar som driver med tidvattenströmmen. Rorsmannen lutar sig mot styråran och undrar om det är värt besväret att vända upp och fiska ombord korgarna med båtshaken innan sjödimman rullar in.",
+      "val": [
+        {
+          "text": "Ta båtshaken och bärga korgarna i ett rent grepp",
+          "fardighet": "fiske",
+          "svarighet": 10,
+          "lyckad_text": "Du halar ombord en oskadd korg full av färsk fjordtorsk och en tät liten ask med sju silvermynt i.",
+          "lyckad_effekt": {
+            "foremal": "fjordtorsk",
+            "silver": 7,
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "Korgen brister när du lyfter den, och en rasande krabba klämmer tag om din tumme innan den plaskar tillbaka i sjön.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Låt vrakgodset driva och håll stadig kurs mot hamn",
+          "resultat_text": "Skutan fångar ny vind i seglen och ni glider tryggt vidare över vågorna.",
+          "effekt": {
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_resa_sjostorm",
+      "platser": [
+        "umbryt",
+        "sundvar",
+        "taravoss",
+        "cavrallon",
+        "veyrdhal"
+      ],
+      "typ": "resa",
+      "rubrik": "Byig nordan över sundet",
+      "text": "En plötslig, isande kastby slår ned från kustens höga bergssidor och pressar relingen djupt ned mot det skummande, mörkgröna vattnet. Skotet till storseglet kilar fast i träblocket just när en brant våg rullar in med kallt stänk över bogen. Skepparen spjärnar med båda fötterna mot spanten och ropar desperat genom vindtjutet efter en stadig hand framme vid tågvirket.",
+      "val": [
+        {
+          "text": "Kasta dig fram och slå loss knopen med stadiga sjömansgrepp",
+          "fardighet": "hantverk",
+          "svarighet": 11,
+          "lyckad_text": "Linan löper fritt i sista sekund, skrovet rätar upp sig och skepparen skänker dig tacksamt både silver och en bit saltad fisk.",
+          "lyckad_effekt": {
+            "silver": 12,
+            "foremal": "halstrad_fisk",
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Bommen svingar till och ger dig ett hårt slag över skuldran innan ni tillsammans får kontroll på seglet.",
+          "misslyckad_effekt": {
+            "kp": -4
+          }
+        },
+        {
+          "text": "Håll dig fast vid masten och ös vattnet ur durken",
+          "resultat_text": "Vågen spolar kallt över dina ben men båten flyter högt och stormbyn bedarrar strax igen.",
+          "effekt": {
+            "kp": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_resa_vilthjord",
+      "platser": [
+        "nedrynn",
+        "bragenor",
+        "veyrdhal",
+        "dalviren",
+        "altarg"
+      ],
+      "typ": "resa",
+      "rubrik": "Hjortspår över den dimmiga ängen",
+      "text": "I den svala gryningsdisen korsar en liten flock skogshjortar stigen knappt femtio steg framför dig, med lätta klövar som knappt hörs mot den daggvåta mossan. Den bakersta, bredhornade bocken stannar upp vid ett nyponsnår och vädrar stilla i motvind mot dalen, ännu helt omedveten om att en vandrare stannat orörlig i skuggan av en gammal fura.",
+      "val": [
+        {
+          "text": "Smyg i lä och ta ett lugnt, pricksäkert jaktskott",
+          "fardighet": "jakt",
+          "svarighet": 10,
+          "lyckad_text": "Skottet sitter rent; du tar snabbt tillvara fint viltkött som räcker till många dagar på vägen.",
+          "lyckad_effekt": {
+            "foremal": "viltkott",
+            "xp": {
+              "jakt": 2
+            }
+          },
+          "misslyckad_text": "En gren knäpper under stöveln och hela flocken studsar bort i dimman som grå spöken.",
+          "misslyckad_effekt": {
+            "xp": {
+              "jakt": 1
+            }
+          }
+        },
+        {
+          "text": "Stå stilla och njut av synen i morgonfriden",
+          "resultat_text": "Hjortarna betar lugnt vidare och du vandrar vidare med lätt sinne och nya krafter.",
+          "effekt": {
+            "kp": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_resa_skogsdimma",
+      "platser": [
+        "veyrdhal",
+        "dalviren",
+        "nedrynn"
+      ],
+      "typ": "resa",
+      "rubrik": "Stigen som bytte riktning",
+      "text": "I de täta, fuktiga skogarna kring Dalviren och Veyrdhal växer mossan lika tjock på alla sidor av de väldiga stammarna. Efter en timmes vandring i tät morgondimma inser du att skogsväktarnas yxmärken på ekarna har tagit slut och att marken nu sluttar brant ned mot en svart, stillastående myr där en stor rotkrypare nyligen lämnat färska släpspår i gyttjan.",
+      "val": [
+        {
+          "text": "Läs vinddraget och barkådrorna för att finna huvudstigen igen",
+          "fardighet": "vildmark",
+          "svarighet": 11,
+          "lyckad_text": "Du hittar rätt led utan omväg och finner dessutom en färsk tuva skuggsvamp vid ett fallet träd.",
+          "lyckad_effekt": {
+            "foremal": "skuggsvamp",
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Ett kliv för långt ut i mossan väcker rotkryparen som legat dold under rötterna!",
+          "misslyckad_effekt": {
+            "strid_varelse": "rotkrypare"
+          }
+        },
+        {
+          "text": "Vänd lugnt tillbaka längs dina egna fotspår",
+          "resultat_text": "Omvägen tar lite extra ork men för dig tryggt tillbaka till den trampade stigen.",
+          "effekt": {
+            "mattnad": -10,
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_resa_bergspass",
+      "platser": [
+        "skarntal",
+        "cavrallon",
+        "eryndral",
+        "altarg"
+      ],
+      "typ": "resa",
+      "rubrik": "Stenras i bergspasset",
+      "text": "Ett nattligt frostskred har fyllt det smala bergspasset med vassa skifferblock och krossad grå granit ända ut mot branten. En ensam, trött malmbärare står vid raset med sin tungt lastade åsna och vågar inte leda det skrämda djuret över de lösa stenarna utan hjälp — och bland de nyspruckna blocken blänker dessutom flera breda, koppargröna flagor av färsk malmlav.",
+      "val": [
+        {
+          "text": "Röj en säker gång och led åsnan förbi branten",
+          "fardighet": "vildmark",
+          "svarighet": 11,
+          "lyckad_text": "Med gemensam kraft flyttar ni nyckelblocken och kommer tryggt över. Malmbäraren tackar dig med silver och en bit ren malmlav.",
+          "lyckad_effekt": {
+            "silver": 12,
+            "foremal": "malmlav",
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "En skarp skifferkant skär genom handsken och rullar ned i ravinen, men åsnan tar sig ändå över.",
+          "misslyckad_effekt": {
+            "kp": -3,
+            "silver": 5
+          }
+        },
+        {
+          "text": "Klättra ensam högre upp på bergskammen runt raset",
+          "fardighet": "jakt",
+          "svarighet": 11,
+          "lyckad_text": "Uppe på kammen skrämmer du upp en fet fjällripa som du fäller på rak arm innan du når stigen igen.",
+          "lyckad_effekt": {
+            "foremal": "fjallripa",
+            "xp": {
+              "jakt": 2
+            }
+          },
+          "misslyckad_text": "Stigningen tar på krafterna i den tunna luften och du når stigen flämtande.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_resa_askmoln",
+      "platser": [
+        "askravel",
+        "altarg",
+        "altrum"
+      ],
+      "typ": "resa",
+      "rubrik": "Torrt askregn över basaltvägen",
+      "text": "En het, skarp östanvind lyfter en tät gardin av grå aska från Brakkos sluttningar och driver den rakt över vägen. Fin aska knastrar mellan tänderna och sikten försvinner i ett torrt, svaveldoftande dis. Strax intill vägkanten skymtar en halvt igenblåst vaktkur av mörk basalt där någon lämnat en släckt järnlykta och en järnbeslagen packlåda i lä.",
+      "val": [
+        {
+          "text": "Sök skydd i vaktkuren och undersök packlådan",
+          "fardighet": "hantverk",
+          "svarighet": 11,
+          "lyckad_text": "Lådan har glömts av en karavan — du hittar både gott urkol och åtta silvermynt insvepta i oljeduk.",
+          "lyckad_effekt": {
+            "foremal": "urkol",
+            "silver": 8,
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Kuren har redan en besökare: en sotig glödväsk-vakt kliver fram ur skuggan med höjd lans!",
+          "misslyckad_effekt": {
+            "strid_varelse": "glodvask_vakt"
+          }
+        },
+        {
+          "text": "Bind en våt duk över näsa och mun och gå rakt igenom",
+          "resultat_text": "Askan svider i ögonen men du kommer igenom på andra sidan utan möte med vägens faror.",
+          "effekt": {
+            "kp": -2,
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_resa_snoyra",
+      "platser": [
+        "isvaldrim",
+        "skarntal",
+        "eryndral",
+        "altrum"
+      ],
+      "typ": "resa",
+      "rubrik": "Vitt mörker över glaciärleden",
+      "text": "Nordanvinden reser ett tätt, tjutande driv av torr fjällsnö så att himmel, berg och snöslätt smälter samman till ett enda bländande vitt. De blåmålade vägstolparna försvinner ur sikte på ett ögonblick och kylan kryper genom varje söm i kläderna. Långt borta genom stormens dån bärs det långdragna, iskalla ylet från en hungrig rimulv som fått vittring längs leden.",
+      "val": [
+        {
+          "text": "Gräv en snabb snögrotta och rid ut stormen varm och osedd",
+          "fardighet": "vildmark",
+          "svarighet": 12,
+          "lyckad_text": "I lä av drivsnön bränner du lite torrt bränsle och vaknar utvilad när Orunvel åter lyser klart över en stilla snöslätt.",
+          "lyckad_effekt": {
+            "kp": 5,
+            "xp": {
+              "vildmark": 3
+            }
+          },
+          "misslyckad_text": "Vinden blottar ditt spår — och ur snöröken dyker en silverblå rimulv fram!",
+          "misslyckad_effekt": {
+            "strid_varelse": "rimulv"
+          }
+        },
+        {
+          "text": "Följ vindriktningen framåt utan uppehåll mot närmaste mål",
+          "resultat_text": "Kylan biter skarpt i kinderna men du håller kursen och når fram före mörkret faller helt.",
+          "effekt": {
+            "kp": -3,
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_resa_vandrande_skald",
+      "platser": [
+        "alla"
+      ],
+      "typ": "resa",
+      "rubrik": "En sjungande vandrare vid raststenen",
+      "text": "På en solbelyst, flat raststen vid vägkanten sitter en barhuvad skald från Bragenor med en liten, vackert snidad reseluta vilande över knäet. Hon har vridit av två strängar under den långa färden men gnolar ändå muntert på en ny fredsvisa om hur de trettiotvå sättningarna stillnade och stjärnan åter tändes. Bredvid henne står en läderväska fylld med torkade bär, nybakade kakor och små bytesvaror.",
+      "val": [
+        {
+          "text": "Hjälp henne tvinna nya strängar av stark tråd och harts",
+          "fardighet": "hantverk",
+          "svarighet": 9,
+          "lyckad_text": "Lutan sjunger rent igen! Skalden kvitterar med en sprudlande visa om ditt mod, en påse honungskakor och sju blanka silver.",
+          "lyckad_effekt": {
+            "silver": 7,
+            "foremal": "honungskaka",
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Strängen blir en aning falsk men skalden skrattar gott och bjuder ändå på ett stycke färskt bröd.",
+          "misslyckad_effekt": {
+            "kp": 3
+          }
+        },
+        {
+          "text": "Dela färdväg en stund och lyssna på nya rykten från rikena",
+          "resultat_text": "Hennes berättelser om marknader och sällsynta växter gör milen lättare att gå, och ni skiljs som vänner.",
+          "effekt": {
+            "kp": 4,
+            "xp": {
+              "handel": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

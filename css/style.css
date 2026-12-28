@@ -3287,6 +3287,52 @@ body.drawer-scroll-lock {
   color: var(--ink-muted);
 }
 
+/* Öppenvärlds-banner på startsidan */
+.open-world-banner {
+  margin: 1.8rem 0 0.5rem;
+  padding: 1.35rem 1.6rem;
+  background: linear-gradient(135deg, #f7eedb 0%, #ede0c4 100%);
+  border: 1px solid var(--ink-gold);
+  border-left: 4px solid var(--ink-red);
+  box-shadow: 0 6px 20px rgba(20, 14, 6, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.ow-banner-copy {
+  flex: 1 1 360px;
+}
+
+.ow-banner-eyebrow {
+  font-family: var(--font-title);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-gold);
+  margin-bottom: 0.2rem;
+}
+
+.ow-banner-copy h2 {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  margin: 0 0 0.35rem;
+  color: var(--ink-black);
+}
+
+.ow-banner-copy p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.52;
+  color: var(--ink-muted);
+}
+
+.ow-banner-action a {
+  text-decoration: none;
+  display: inline-block;
+}
+
 @media (max-width: 520px) {
   .book-selector {
     grid-template-columns: 1fr;

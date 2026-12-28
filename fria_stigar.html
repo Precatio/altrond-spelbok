@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4ecdc">
+  <title>ALTROND · Fria stigar — Den öppna världen</title>
+  <meta name="description" content="En öppen sandlådevärld i Altronds nya tidsålder. Vandra fritt mellan fjorton riken, fiska, jaga, skörda örter, handla, bygg eget hem och utmana legendariska vidunder.">
+  <link rel="stylesheet" href="css/style.css?v=28">
+  <link rel="stylesheet" href="css/fria_stigar.css?v=28">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+</head>
+<body class="ow-body">
+
+<audio id="bg-music" loop preload="none">
+  <source src="assets/musik/Enter_Atrium_2.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-toggle" id="btn-musik" title="Slå på eller av stämningsmusik">♪ Musik: Av</button>
+
+<div class="app-shell">
+
+  <!-- ============================================================
+       STARTSIDA / KARAKTÄRSSKAPANDE FÖR FRIA STIGAR
+       ============================================================ -->
+  <div class="page active" id="ow-page-start">
+    <div class="ow-start-shell">
+      <header class="ow-start-header">
+        <div class="title-subtitle">Öppen sandlådevärld &bull; Altronds nya tidsålder</div>
+        <h1 class="title-main">ALTROND</h1>
+        <div class="ow-start-sub">Fria stigar</div>
+        <div class="rule-ornament"><span>✦</span></div>
+        <p class="library-intro" id="ow-intro-text">
+          Trettiotvå sättningar har stillnat och stjärnan Orunvel lyser åter klart i norrhimlen. Vandra fritt över hela kontinenten — från att fiska och sälja din fångst i Umbryt till att jaga säregna varelser långt uppe på Isvaldrims glaciärer.
+        </p>
+        <div class="ow-start-quick-actions" id="ow-continue-bar" style="display:none">
+          <button type="button" class="btn btn-primary" id="ow-btn-fortsatt">› Fortsätt din vandring</button>
+          <button type="button" class="btn btn-sm" id="ow-btn-ny-toggle">Börja ny vandrare</button>
+        </div>
+      </header>
+
+      <section class="ow-creation-card" id="ow-creation-card">
+        <h2>Skapa din vandrare</h2>
+        <div class="ow-form-row">
+          <label for="ow-input-namn">Vandrarens namn</label>
+          <input type="text" id="ow-input-namn" class="text-input" maxlength="28" value="Tova" placeholder="Välj ett eget namn...">
+          <div class="mini-chips" id="ow-namn-chips"></div>
+        </div>
+
+        <div class="ow-form-row">
+          <label for="ow-input-utseende">Utseende &amp; kännetecken (valfritt)</label>
+          <input type="text" id="ow-input-utseende" class="text-input" maxlength="120" placeholder="T.ex. väderbiten oljerock, skårad fiskekniv och ett lugnt leende...">
+        </div>
+
+        <div class="ow-form-row">
+          <label>Välj bakgrund &amp; startstad</label>
+          <div class="ow-bg-grid" id="ow-bg-grid"></div>
+        </div>
+
+        <div class="ow-create-actions">
+          <button type="button" class="btn btn-primary" id="ow-btn-starta">✦ Kliv ut på de fria stigarna</button>
+          <a href="index.html" class="btn btn-sm">‹ Tillbaka till sexboks-krönikan</a>
+        </div>
+      </section>
+
+      <footer class="library-footer">
+        <div class="library-footer-actions">
+          <a href="index.html" class="btn btn-sm">‹ ALTROND · Sex böcker</a>
+          <button type="button" class="btn btn-sm" id="ow-btn-import-start">Importera sparfil</button>
+        </div>
+        <p class="save-notice-inline">
+          Din vandring sparas automatiskt i din webbläsare (<code>localStorage</code>) och försvinner om du rensar webbplatsdata. Du kan när som helst ladda ned en säkerhetskopia inne i spelet.
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HUVUDVY — ÖPPEN VÄRLD
+       ============================================================ -->
+  <div class="page" id="ow-page-spel">
+
+    <!-- Kompakt mobilrad -->
+    <div class="mobile-stat-bar" id="ow-mobile-bar">
+      <div class="mobile-stat-pills">
+        <span class="mob-pill" id="ow-mob-plats">Umbryt</span>
+        <span class="mob-pill mob-kp" id="ow-mob-kp">KP 22/22</span>
+        <span class="mob-pill" id="ow-mob-silver">14 Ag</span>
+        <span class="mob-pill" id="ow-mob-tid">Dag 1</span>
+      </div>
+      <button type="button" class="btn btn-sm mobile-tavla-btn" id="ow-btn-mob-tavla">Tavla</button>
+    </div>
+
+    <div class="spel-layout ow-layout">
+
+      <!-- VÄNSTER: VÄRLDEN, STÄMNING & HANDLINGAR -->
+      <main class="spel-main ow-main">
+        <header class="ow-place-header">
+          <div class="ow-place-meta-top">
+            <span class="ow-rike-tag" id="ow-plats-rike">Umbryt · Kuststaden</span>
+            <span class="ow-fara-badge" id="ow-plats-fara">Fara 1/5</span>
+          </div>
+          <h1 class="para-titel ow-place-title" id="ow-plats-namn">Umbryt</h1>
+          <div class="ow-clock-strip">
+            <span id="ow-klocka-dag">Dag 1 · Första höstmånaden</span>
+            <span>&bull;</span>
+            <span id="ow-klocka-tid">Morgon</span>
+            <span>&bull;</span>
+            <span id="ow-klocka-vader">Klart väder</span>
+          </div>
+          <div class="ow-world-pulse" id="ow-world-pulse"></div>
+        </header>
+
+        <figure class="scene-figure ow-scene-figure" id="ow-bild-wrap">
+          <img id="ow-plats-bild" src="" alt="" loading="lazy">
+        </figure>
+
+        <div class="para-text ow-place-desc" id="ow-plats-beskrivning"></div>
+
+        <!-- Aktiv händelse / resultatlogg mitt på boksidan -->
+        <section class="ow-event-panel" id="ow-event-panel" style="display:none"></section>
+
+        <!-- Handlingsflikar -->
+        <nav class="ow-tabs" id="ow-tabs" role="tablist" aria-label="Platsens handlingar">
+          <button type="button" class="ow-tab-btn active" data-tab="utforska">Vildmark &amp; Sysslor</button>
+          <button type="button" class="ow-tab-btn" data-tab="stad" id="ow-tab-stad">Stad &amp; Marknad</button>
+          <button type="button" class="ow-tab-btn" data-tab="hantverk">Läger &amp; Hantverk</button>
+          <button type="button" class="ow-tab-btn" data-tab="resa">Resa &amp; Karta</button>
+        </nav>
+
+        <!-- FLIK 1: VILDMARK & SYSSLOR -->
+        <section class="ow-tab-pane active" id="ow-pane-utforska">
+          <div class="ow-action-grid" id="ow-sysslor-grid"></div>
+          <div id="ow-landmarken-wrap" style="margin-top:1rem"></div>
+          <div class="ow-subnote" id="ow-sysslor-hint"></div>
+        </section>
+
+        <!-- FLIK 2: STAD, VÄRDSHUS, MARKNAD, ANSLAGSTAVLA & HEM -->
+        <section class="ow-tab-pane" id="ow-pane-stad">
+          <div class="ow-subtabs" id="ow-stad-subtabs">
+            <button type="button" class="btn btn-sm active" data-subtab="vardshus">Värdshus &amp; Rykten</button>
+            <button type="button" class="btn btn-sm" data-subtab="marknad">Marknad &amp; Handel</button>
+            <button type="button" class="btn btn-sm" data-subtab="tavla">Anslagstavla</button>
+            <button type="button" class="btn btn-sm" data-subtab="hem" id="ow-btn-subtab-hem">Eget hem</button>
+          </div>
+          <div id="ow-stad-content"></div>
+        </section>
+
+        <!-- FLIK 3: LÄGER & HANTVERK -->
+        <section class="ow-tab-pane" id="ow-pane-hantverk">
+          <div class="ow-camp-bar">
+            <button type="button" class="btn btn-primary btn-sm" id="ow-btn-lager">✦ Slå vildmarksläger (vilar 1 pass, äter 1 proviant → +8 KP)</button>
+            <button type="button" class="btn btn-sm" id="ow-btn-vanta">Vänta till nästa dygnspass</button>
+          </div>
+          <h3 class="ow-section-sub">Lägereld, kokkonst &amp; hantverk</h3>
+          <div class="ow-recipe-list" id="ow-recept-lista"></div>
+        </section>
+
+        <!-- FLIK 4: RESA & INTERAKTIV KARTA -->
+        <section class="ow-tab-pane" id="ow-pane-resa">
+          <div class="ow-travel-routes" id="ow-resvagar-lista"></div>
+          <div class="map-toolbar" style="margin-top:1rem">
+            <span class="map-toolbar-hint">Klicka på en plats på världskartan för att se avstånd, faronivå och resor.</span>
+            <div class="map-zoom-controls">
+              <button type="button" class="btn btn-sm map-zoom-btn" id="ow-map-out">−</button>
+              <button type="button" class="btn btn-sm map-zoom-reset" id="ow-map-reset">100%</button>
+              <button type="button" class="btn btn-sm map-zoom-btn" id="ow-map-in">+</button>
+            </div>
+          </div>
+          <div class="map-stage-scroll" id="ow-map-scroll">
+            <div class="map-stage" id="ow-map-stage">
+              <img src="assets/kartor/atrium2.jpg" alt="Karta över Altrond" class="map-image">
+              <svg class="map-route-svg" id="ow-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+              <div class="map-pins" id="ow-map-pins"></div>
+            </div>
+          </div>
+          <div class="map-info-card" id="ow-map-info"></div>
+        </section>
+      </main>
+
+      <!-- HÖGER: VANDRARENS HANDLINGSTAVLA -->
+      <aside class="spel-sidebar ow-sidebar" id="ow-sidebar">
+        <button type="button" class="mobile-close-tavla" id="ow-btn-stang-mob">✕ Stäng Handlingstavla</button>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Vandrarens tavla</div>
+          <div class="sidebar-card-body">
+            <div class="char-header-name" id="ow-sid-namn">—</div>
+            <div class="char-header-folk" id="ow-sid-bakgrund">—</div>
+            <div class="char-header-look" id="ow-sid-utseende"></div>
+
+            <div class="stat-bars">
+              <div class="stat-bar-row">
+                <div class="stat-bar-label">
+                  <span>Uthållighet (KP)</span>
+                  <span id="ow-sid-kp">22 / 22</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" id="ow-bar-kp" style="width:100%"></div></div>
+              </div>
+              <div class="stat-bar-row">
+                <div class="stat-bar-label">
+                  <span>Mättnad</span>
+                  <span id="ow-sid-mattnad">100%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill ow-bar-food" id="ow-bar-mattnad" style="width:100%"></div></div>
+              </div>
+            </div>
+
+            <div class="ow-quick-stats">
+              <div class="ow-stat-box"><span>Silver</span><strong id="ow-sid-silver">14 Ag</strong></div>
+              <div class="ow-stat-box"><span>Kamp</span><strong id="ow-sid-ks">KS 6</strong></div>
+              <div class="ow-stat-box"><span>Skydd</span><strong id="ow-sid-skydd">0</strong></div>
+            </div>
+
+            <div class="ow-transport-pills" id="ow-sid-fardmedel"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Färdigheter (växer i spel)</div>
+          <div class="sidebar-card-body">
+            <div class="ow-skills-list" id="ow-sid-fardigheter"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Utrustning &amp; Ränsel <span id="ow-sid-inv-count" style="float:right;opacity:0.75"></span></div>
+          <div class="sidebar-card-body">
+            <div class="ow-equip-line">
+              <span>Vapen:</span> <strong id="ow-sid-vapen">Obeväpnad</strong>
+            </div>
+            <div class="ow-equip-line">
+              <span>Rustning:</span> <strong id="ow-sid-rustning">Ingen</strong>
+            </div>
+            <div class="ow-gift-line" id="ow-sid-gift" style="display:none"></div>
+            <div class="ow-inv-list" id="ow-sid-inv"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-header">Fältbok &amp; Verktyg</div>
+          <div class="sidebar-card-body">
+            <div class="bokverktyg-grid">
+              <button type="button" class="btn btn-sm" id="ow-btn-faltbok">Fältbok <span id="ow-badge-uppdrag" class="badge-pill">0</span></button>
+              <button type="button" class="btn btn-sm" id="ow-btn-sparfil">Sparfil</button>
+            </div>
+            <div class="sidebar-bottom-btns" style="margin-top:0.5rem">
+              <a href="index.html" class="btn btn-sm" style="text-align:center;text-decoration:none">‹ Till sexboks-krönikan</a>
+              <button type="button" class="btn btn-sm" id="ow-btn-ny-vandrare">Ny vandrare</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DIALOG: FÄLTBOK (UPPDRAG, BESTIARIUM, RYKTE, DAGBOK)
+     ============================================================ -->
+<dialog id="ow-dialog-faltbok" class="book-dialog" closedby="any" aria-labelledby="ow-faltbok-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">ALTROND · Fria stigar</div>
+      <h1 id="ow-faltbok-titel">Vandrarens Fältbok</h1>
+    </div>
+    <form method="dialog"><button type="submit" class="dialog-close-btn">✕</button></form>
+  </div>
+  <div class="dialog-body">
+    <div class="ow-subtabs" id="ow-faltbok-tabs">
+      <button type="button" class="btn btn-sm active" data-fbtab="uppdrag">Aktiva uppdrag</button>
+      <button type="button" class="btn btn-sm" data-fbtab="bestiarium">Bestiarium &amp; Fynd</button>
+      <button type="button" class="btn btn-sm" data-fbtab="rykte">Rykte &amp; Hem</button>
+      <button type="button" class="btn btn-sm" data-fbtab="dagbok">Resedagbok</button>
+    </div>
+    <div id="ow-faltbok-content"></div>
+  </div>
+</dialog>
+
+<!-- ============================================================
+     DIALOG: SPARFIL (EXPORT / IMPORT)
+     ============================================================ -->
+<dialog id="ow-dialog-sparfil" class="book-dialog" closedby="any" aria-labelledby="ow-spar-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">Säkerhetskopia &bull; localStorage</div>
+      <h1 id="ow-spar-titel">Spara &amp; Ladda vandring</h1>
+    </div>
+    <form method="dialog"><button type="submit" class="dialog-close-btn">✕</button></form>
+  </div>
+  <div class="dialog-body">
+    <p class="slump-intro">Allt sparas automatiskt i din webbläsare, men försvinner om du rensar kakor och webbplatsdata. Ladda ned en JSON-fil här för att flytta din vandring mellan mobil och dator.</p>
+    <div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:0.85rem">
+      <button type="button" class="btn btn-primary btn-sm" id="ow-btn-export-json">Ladda ned sparfil (.json)</button>
+      <label class="btn btn-sm" style="cursor:pointer">
+        Importera sparfil (.json)
+        <input type="file" id="ow-input-import-file" accept=".json,application/json" style="display:none">
+      </label>
+    </div>
+  </div>
+</dialog>
+
+<!-- STRIDSMODAL -->
+<div class="strid-modal" id="ow-strid-modal" style="display:none"></div>
+
+<div class="toast" id="toast-global"></div>
+
+<script src="js/varldsvavare.js?v=28"></script>
+<script src="js/fria_stigar.js?v=28"></script>
+</body>
+</html>

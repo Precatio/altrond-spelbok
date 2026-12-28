@@ -1,0 +1,548 @@
+/* ============================================================
+   fria_stigar.css — Öppenvärlds-tillägg i samma 80-tals bokpappersstil
+   ============================================================ */
+
+.ow-start-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 3rem;
+}
+
+.ow-start-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.ow-start-sub {
+  font-family: var(--font-title);
+  font-size: 1.45rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-gold);
+  margin-top: -0.25rem;
+}
+
+.ow-start-quick-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.15rem;
+}
+
+.ow-creation-card {
+  background: var(--paper-card);
+  border: 1px solid var(--rule-dark);
+  padding: 1.6rem 1.8rem;
+  box-shadow: 0 8px 24px rgba(20, 14, 6, 0.1);
+}
+
+.ow-creation-card h2 {
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  margin: 0 0 1.1rem;
+  border-bottom: 1px solid var(--rule-faint);
+  padding-bottom: 0.45rem;
+}
+
+.ow-form-row {
+  margin-bottom: 1.15rem;
+}
+
+.ow-form-row label {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.ow-bg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.ow-bg-card {
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-base);
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.ow-bg-card:hover {
+  border-color: var(--ink-gold);
+}
+
+.ow-bg-card.selected {
+  border-color: var(--ink-red);
+  background: #f8f1df;
+  box-shadow: inset 3px 0 0 var(--ink-red);
+}
+
+.ow-bg-card h3 {
+  font-family: var(--font-title);
+  font-size: 1.02rem;
+  margin: 0 0 0.35rem;
+}
+
+.ow-bg-card p {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  margin: 0 0 0.5rem;
+  color: var(--ink-muted);
+}
+
+.ow-bg-meta {
+  font-size: 0.8rem;
+  color: var(--ink-gold);
+  font-style: italic;
+}
+
+.ow-create-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.3rem;
+}
+
+/* HUVUDVY */
+.ow-place-header {
+  border-bottom: 1px solid var(--rule-mid);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.ow-place-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ow-rike-tag {
+  font-family: var(--font-title);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.ow-fara-badge {
+  font-family: var(--font-title);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--rule-dark);
+  background: var(--paper-card);
+}
+
+.ow-fara-badge.fara-hog {
+  color: #7d1d18;
+  border-color: #7d1d18;
+  background: #f8e9e6;
+}
+
+.ow-place-title {
+  margin: 0.2rem 0 0.35rem !important;
+}
+
+.ow-clock-strip {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.ow-world-pulse {
+  margin-top: 0.5rem;
+  padding: 0.42rem 0.7rem;
+  background: #f5ecd4;
+  border-left: 3px solid var(--ink-gold);
+  font-size: 0.86rem;
+  line-height: 1.42;
+  color: var(--ink-black);
+}
+
+.ow-world-pulse strong {
+  font-family: var(--font-title);
+  color: var(--ink-red);
+  letter-spacing: 0.04em;
+}
+
+.ow-landmark-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+}
+
+.ow-landmark-card {
+  border: 1px dashed var(--ink-gold);
+  background: #faf4e6;
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.ow-landmark-card h4 {
+  font-family: var(--font-title);
+  font-size: 0.92rem;
+  margin: 0;
+  color: var(--ink-black);
+}
+
+.ow-landmark-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.38;
+}
+
+.map-pin.pin-landmark .pin-dot {
+  background: #b08b3b;
+  width: 7px;
+  height: 7px;
+}
+
+.ow-scene-figure {
+  margin: 0 0 1.15rem;
+}
+
+.ow-place-desc {
+  margin-bottom: 1.15rem;
+}
+
+/* Händelsepanel */
+.ow-event-panel {
+  margin: 1rem 0 1.35rem;
+  padding: 1.15rem 1.3rem;
+  background: #f8f0dc;
+  border: 1px solid var(--ink-gold);
+  border-left: 4px solid var(--ink-red);
+  box-shadow: 0 4px 14px rgba(25, 16, 8, 0.08);
+}
+
+.ow-event-panel h3 {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+  color: var(--ink-black);
+}
+
+.ow-event-panel p {
+  margin: 0 0 0.75rem;
+  line-height: 1.65;
+}
+
+.ow-event-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.ow-event-result {
+  padding-top: 0.55rem;
+  border-top: 1px dotted var(--rule-mid);
+  font-style: italic;
+}
+
+/* Flikar */
+.ow-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--rule-dark);
+  padding-bottom: 0.45rem;
+}
+
+.ow-tab-btn {
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  padding: 0.55rem 0.4rem;
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-card);
+  color: var(--ink-black);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ow-tab-btn.active {
+  background: var(--ink-black);
+  color: var(--paper-base);
+  border-color: var(--ink-black);
+}
+
+.ow-tab-pane {
+  display: none;
+}
+
+.ow-tab-pane.active {
+  display: block;
+}
+
+.ow-subtabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.ow-subtabs .btn.active {
+  background: var(--ink-black);
+  color: var(--paper-base);
+  border-color: var(--ink-black);
+}
+
+/* Handlingskort */
+.ow-action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+
+.ow-action-card {
+  border: 1px solid var(--rule-dark);
+  background: var(--paper-card);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.ow-action-card h3 {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.ow-action-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.ow-subnote {
+  margin-top: 0.85rem;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+/* Marknad, recept, uppdrag */
+.ow-market-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.ow-list-card {
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-card);
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 0.55rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ow-list-card-info h4 {
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  margin: 0 0 0.2rem;
+}
+
+.ow-list-card-info p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.38;
+}
+
+.ow-price-tag {
+  font-family: var(--font-title);
+  font-size: 0.84rem;
+  color: var(--ink-gold);
+  white-space: nowrap;
+}
+
+.ow-price-high { color: #2f5b2f; font-weight: 700; }
+.ow-price-low { color: #8b3a2b; }
+
+.ow-camp-bar {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.ow-section-sub {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  margin: 0.85rem 0 0.55rem;
+  border-bottom: 1px solid var(--rule-faint);
+  padding-bottom: 0.25rem;
+}
+
+.ow-travel-routes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.65rem;
+}
+
+.ow-route-card {
+  border: 1px solid var(--rule-dark);
+  background: var(--paper-card);
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ow-route-card h4 {
+  font-family: var(--font-title);
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.ow-route-meta {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* Handlingstavla tillägg */
+.ow-bar-food {
+  background: linear-gradient(90deg, #7c5c2b, #b38945) !important;
+}
+
+.ow-quick-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+.ow-stat-box {
+  border: 1px solid var(--rule-faint);
+  background: var(--paper-base);
+  padding: 0.35rem 0.4rem;
+  text-align: center;
+}
+
+.ow-stat-box span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.ow-stat-box strong {
+  font-family: var(--font-title);
+  font-size: 0.86rem;
+}
+
+.ow-transport-pills {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-top: 0.55rem;
+}
+
+.ow-pill-tag {
+  font-size: 0.75rem;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--ink-gold);
+  background: #f7eed6;
+  color: var(--ink-black);
+}
+
+.ow-skills-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.32rem;
+}
+
+.ow-skill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  padding-bottom: 0.22rem;
+  border-bottom: 1px dotted var(--rule-faint);
+}
+
+.ow-skill-lvl {
+  font-family: var(--font-title);
+  color: var(--ink-gold);
+}
+
+.ow-equip-line {
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.ow-gift-line {
+  font-size: 0.8rem;
+  color: #2f5b2f;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.ow-inv-list {
+  margin-top: 0.5rem;
+  max-height: 270px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.ow-inv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  padding: 0.28rem 0.4rem;
+  background: var(--paper-base);
+  border: 1px solid var(--rule-faint);
+}
+
+.ow-inv-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ow-log-entry {
+  border-left: 2px solid var(--rule-mid);
+  padding: 0.3rem 0.7rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.ow-log-entry small {
+  color: var(--ink-muted);
+  display: block;
+}
+
+/* Mobilanpassning */
+@media (max-width: 820px) {
+  .ow-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ow-market-grid {
+    grid-template-columns: 1fr;
+  }
+}

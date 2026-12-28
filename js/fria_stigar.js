@@ -1,0 +1,1833 @@
+/**
+ * fria_stigar.js
+ * Öppenvärldsmotor för ALTROND · Fria stigar
+ * Fria resor över 14 riken, fiske, jakt, skörd, handel, hantverk, bostäder, uppdrag och strid.
+ */
+
+const FriaStigar = (() => {
+  const SAVE_KEY = 'altrond_fria_stigar_v1';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=28';
+
+  const DYGN = ['Morgon', 'Dag', 'Skymning', 'Natt'];
+  const MANADER = ['Första höstmånaden', 'Andra höstmånaden', 'Vintermånaden', 'Vårmånaden', 'Sommarmånaden'];
+  const VADER_NAMN = {
+    klart: 'Klart väder',
+    dimma: 'Tät dimma',
+    regn: 'Höstregn',
+    storm: 'Hård storm',
+    snoyra: 'Snöyra',
+    askregn: 'Lätt askregn'
+  };
+  const FARDIGHET_NAMN = {
+    fiske: 'Fiske & sjöfart',
+    jakt: 'Jakt & spårning',
+    orter: 'Örtkunskap & skörd',
+    hantverk: 'Hantverk & läger',
+    handel: 'Handel & vältalighet',
+    strid: 'Närstrid',
+    vildmark: 'Vildmark & uthållighet'
+  };
+  const NAMN_FORSLAG = ['Tova', 'Eirik', 'Svala', 'Bram', 'Kira', 'Halvor', 'Nira', 'Rulor'];
+
+  let varld = null;
+  let state = null;
+  let valdBgId = null;
+  let aktivTab = 'utforska';
+  let aktivStadSubtab = 'vardshus';
+  let aktivFaltbokTab = 'uppdrag';
+  let kartZoom = 1;
+  let toastTimer = null;
+
+  // ============================================================
+  // HJÄLPFUNKTIONER
+  // ============================================================
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function slumpInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function t6() { return slumpInt(1, 6); }
+
+  function viktatVal(lista) {
+    if (!lista || !lista.length) return null;
+    const sum = lista.reduce((s, x) => s + (x.vikt || 1), 0);
+    let r = Math.random() * sum;
+    for (const item of lista) {
+      r -= (item.vikt || 1);
+      if (r <= 0) return item;
+    }
+    return lista[lista.length - 1];
+  }
+
+  function visaToast(text, typ = 'gold') {
+    const el = document.getElementById('toast-global');
+    if (!el) return;
+    el.textContent = text;
+    el.className = `toast visible ${typ === 'danger' ? 'toast-danger' : 'toast-gold'}`;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('visible'), 3600);
+  }
+
+  function spara() {
+    if (!state) return;
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function laddaSparad() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.namn && parsed.platsId) return parsed;
+    } catch (e) {}
+    return null;
+  }
+
+  function hamtaPlats(id) {
+    return varld.platser.find(p => p.id === id) || varld.platser[0];
+  }
+
+  function hamtaForemalDef(id) {
+    return varld.foremal[id] || null;
+  }
+
+  function antalAv(id) {
+    if (!state) return 0;
+    return state.inv[id] || 0;
+  }
+
+  function geForemal(id, antal = 1) {
+    if (!state || !varld.foremal[id] || antal <= 0) return;
+    state.inv[id] = (state.inv[id] || 0) + antal;
+    if (!state.upptacktForemal.includes(id)) state.upptacktForemal.push(id);
+    const def = varld.foremal[id];
+    // Utrusta automatiskt bättre vapen / rustning
+    if (def.kategori === 'vapen') {
+      const nuv = state.vapen ? varld.foremal[state.vapen] : null;
+      if (!nuv || (def.skada || 0) > (nuv.skada || 0)) state.vapen = id;
+    } else if (def.kategori === 'rustning') {
+      const nuv = state.rustning ? varld.foremal[state.rustning] : null;
+      if (!nuv || (def.skydd || 0) > (nuv.skydd || 0)) state.rustning = id;
+    }
+    spara();
+  }
+
+  function taForemal(id, antal = 1) {
+    if (!state || !state.inv[id]) return false;
+    if (state.inv[id] < antal) return false;
+    state.inv[id] -= antal;
+    if (state.inv[id] <= 0) {
+      delete state.inv[id];
+      if (state.vapen === id) state.vapen = hittaBastaUtrustning('vapen');
+      if (state.rustning === id) state.rustning = hittaBastaUtrustning('rustning');
+    }
+    spara();
+    return true;
+  }
+
+  function hittaBastaUtrustning(kategori) {
+    let bast = null;
+    let bastV = -1;
+    Object.keys(state.inv).forEach(id => {
+      const def = varld.foremal[id];
+      if (!def || def.kategori !== kategori) return;
+      const v = kategori === 'vapen' ? (def.skada || 0) : (def.skydd || 0);
+      if (v > bastV) { bastV = v; bast = id; }
+    });
+    return bast;
+  }
+
+  function laggLogg(text) {
+    if (!state) return;
+    state.dagbok.unshift({ dag: state.dag, tid: DYGN[state.passIdx], plats: hamtaPlats(state.platsId).namn, text });
+    if (state.dagbok.length > 80) state.dagbok.length = 80;
+  }
+
+  function geXP(fardId, mangd = 1) {
+    if (!state || !FARDIGHET_NAMN[fardId]) return;
+    const nuv = state.fardigheter[fardId] || 1;
+    if (nuv >= 10) return;
+    state.xp[fardId] = (state.xp[fardId] || 0) + mangd;
+    const krav = nuv * 4;
+    if (state.xp[fardId] >= krav) {
+      state.xp[fardId] -= krav;
+      state.fardigheter[fardId] = nuv + 1;
+      if (fardId === 'vildmark') {
+        state.kpMax += 2;
+        state.kp = Math.min(state.kpMax, state.kp + 2);
+      }
+      visaToast(`Färdighet ökade! ${FARDIGHET_NAMN[fardId]} nådde nivå ${nuv + 1}.`, 'gold');
+      laggLogg(`Förbättrade ${FARDIGHET_NAMN[fardId]} till nivå ${nuv + 1}.`);
+    }
+  }
+
+  function hamtaFardighetsTotal(fardId) {
+    let total = (state.fardigheter[fardId] || 1);
+    Object.keys(state.inv).forEach(id => {
+      const def = varld.foremal[id];
+      if (def && def.verktyg_bonus && def.verktyg_bonus[fardId]) {
+        total += def.verktyg_bonus[fardId];
+      }
+    });
+    if (fardId === 'fiske' && antalAv('segelsnipa') > 0) total += 2;
+    return total;
+  }
+
+  function hamtaKampstyrka() {
+    const bas = 5 + Math.floor(hamtaFardighetsTotal('strid') * 0.9);
+    return bas;
+  }
+
+  function hamtaVapenSkada() {
+    if (!state.vapen || !varld.foremal[state.vapen]) return 0;
+    return varld.foremal[state.vapen].skada || 0;
+  }
+
+  function hamtaSkydd() {
+    if (!state.rustning || !varld.foremal[state.rustning]) return 0;
+    return varld.foremal[state.rustning].skydd || 0;
+  }
+
+  function framTid(antalPass = 1, mattnadPerPass = 7) {
+    const plats = hamtaPlats(state.platsId);
+    for (let i = 0; i < antalPass; i++) {
+      state.passIdx += 1;
+      if (state.passIdx >= 4) {
+        state.passIdx = 0;
+        state.dag += 1;
+        // Nytt väder vid ny dag
+        const vikter = plats.vader_vikter || ['klart', 'dimma', 'regn'];
+        state.vader = vikter[slumpInt(0, vikter.length - 1)];
+        // Ny världshändelse var 5:e dag (Världspulsen!)
+        if (typeof Varldsvavare !== 'undefined' && state.dag % 5 === 1) {
+          const nyVh = Varldsvavare.slumpaVarldshandelse(state.varldshandelseId);
+          state.varldshandelseId = nyVh.id;
+          laggLogg(`Världsrykte: ${nyVh.rubrik}.`);
+          visaToast(`Nytt rykte över Altrond: ${nyVh.rubrik}`, 'gold');
+        }
+      }
+      state.mattnad = Math.max(0, state.mattnad - mattnadPerPass);
+      if (state.mattnad === 0) {
+        state.kp = Math.max(1, state.kp - 2);
+      }
+    }
+    spara();
+  }
+
+  function aktivVarldshandelse() {
+    if (typeof Varldsvavare === 'undefined') return null;
+    if (!state.varldshandelseId) {
+      state.varldshandelseId = Varldsvavare.VARLDSHANDELSER[0].id;
+    }
+    return Varldsvavare.hamtaVarldshandelse(state.varldshandelseId);
+  }
+
+  function hamtaUppdragById(uid) {
+    const statiskt = (varld.uppdrag || []).find(u => u.id === uid);
+    if (statiskt) return statiskt;
+    return (state.dynamiskaUppdrag || []).find(u => u.id === uid) || null;
+  }
+
+  function beraknaPris(foremalId, plats, saljerSpelaren = false) {
+    const def = varld.foremal[foremalId];
+    if (!def) return 1;
+    let mod = (plats.pris_mod && def.tagg && plats.pris_mod[def.tagg]) ? plats.pris_mod[def.tagg] : 1.0;
+    const vh = aktivVarldshandelse();
+    if (vh && vh.platser.includes(plats.id) && vh.prisMod && def.tagg && vh.prisMod[def.tagg]) {
+      mod *= vh.prisMod[def.tagg];
+    }
+    const handelNiva = hamtaFardighetsTotal('handel');
+    const rykte = state.rykte[plats.id] || 0;
+    let pris = def.pris * mod;
+    if (saljerSpelaren) {
+      const faktor = Math.min(0.95, 0.58 + handelNiva * 0.03 + rykte * 0.01);
+      return Math.max(1, Math.round(pris * faktor));
+    } else {
+      const rabatt = Math.max(0.75, 1.0 - (handelNiva - 1) * 0.02 - rykte * 0.01);
+      return Math.max(1, Math.round(pris * rabatt));
+    }
+  }
+
+  // ============================================================
+  // INIT & KARAKTÄRSSKAPANDE
+  // ============================================================
+  function normaliseraVarld(raw) {
+    // Konvertera foremal/varelser till uppslagsobjekt om de levereras som arrays
+    if (Array.isArray(raw.foremal)) {
+      const m = {};
+      raw.foremal.forEach(f => { if (f && f.id) m[f.id] = f; });
+      raw.foremal = m;
+    }
+    if (Array.isArray(raw.varelser)) {
+      const m = {};
+      raw.varelser.forEach(v => { if (v && v.id) m[v.id] = v; });
+      raw.varelser = m;
+    }
+    (raw.platser || []).forEach(p => {
+      if (p.hus && !p.hus.id) p.hus.id = `hus_${p.id}`;
+      (p.grannar || []).forEach(g => {
+        if (!g.id && g.till) g.id = g.till;
+        if (!g.typ && g.vag) g.typ = g.vag;
+      });
+    });
+    (raw.uppdrag || []).forEach(u => {
+      if (!u.rubrik && u.titel) u.rubrik = u.titel;
+    });
+    return raw;
+  }
+
+  async function init() {
+    try {
+      const resp = await fetch(DATA_URL);
+      varld = normaliseraVarld(await resp.json());
+    } catch (e) {
+      console.error('Kunde inte ladda fria_stigar_varld.json:', e);
+      return;
+    }
+
+    if (varld.meta?.intro) {
+      const introEl = document.getElementById('ow-intro-text');
+      if (introEl) introEl.textContent = varld.meta.intro;
+    }
+
+    initMusik();
+    initStartSkarm();
+    bindaGlobalaHändelser();
+
+    const sparad = laddaSparad();
+    if (sparad) {
+      const bar = document.getElementById('ow-continue-bar');
+      const btn = document.getElementById('ow-btn-fortsatt');
+      const card = document.getElementById('ow-creation-card');
+      if (bar) bar.style.display = 'flex';
+      if (btn) btn.textContent = `› Fortsätt som ${sparad.namn} (${hamtaPlats(sparad.platsId).namn}, Dag ${sparad.dag})`;
+      if (card) card.style.display = 'none';
+    }
+  }
+
+  function initStartSkarm() {
+    const chips = document.getElementById('ow-namn-chips');
+    const inp = document.getElementById('ow-input-namn');
+    if (chips && inp) {
+      chips.innerHTML = NAMN_FORSLAG.map(n => `<button type="button" class="mini-chip" data-n="${n}">${n}</button>`).join('');
+      chips.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.n; }));
+    }
+
+    const grid = document.getElementById('ow-bg-grid');
+    if (grid && varld.bakgrunder) {
+      valdBgId = varld.bakgrunder[0].id;
+      grid.innerHTML = varld.bakgrunder.map((bg, i) => `
+        <div class="ow-bg-card${i === 0 ? ' selected' : ''}" data-bg="${bg.id}">
+          <h3>${esc(bg.namn)}</h3>
+          <p>${esc(bg.beskrivning)}</p>
+          <div class="ow-bg-meta">Start: ${esc(hamtaPlats(bg.start_plats).namn)} &middot; ${bg.silver} Ag &middot; KP ${bg.kp_max}</div>
+        </div>
+      `).join('');
+      grid.querySelectorAll('[data-bg]').forEach(card => {
+        card.addEventListener('click', () => {
+          grid.querySelectorAll('.ow-bg-card').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          valdBgId = card.dataset.bg;
+        });
+      });
+    }
+  }
+
+  function skapaNyVandrare() {
+    const bg = varld.bakgrunder.find(b => b.id === valdBgId) || varld.bakgrunder[0];
+    const namn = (document.getElementById('ow-input-namn')?.value || '').trim() || 'Tova';
+    const utseende = (document.getElementById('ow-input-utseende')?.value || '').trim();
+    const startPlats = hamtaPlats(bg.start_plats);
+
+    state = {
+      namn,
+      utseende,
+      bakgrundNamn: bg.namn,
+      platsId: bg.start_plats,
+      dag: 1,
+      passIdx: 0,
+      vader: (startPlats.vader_vikter || ['klart'])[0],
+      kp: bg.kp_max,
+      kpMax: bg.kp_max,
+      mattnad: 100,
+      silver: bg.silver,
+      fardigheter: { ...bg.fardigheter },
+      xp: {},
+      inv: {},
+      vapen: null,
+      rustning: null,
+      vapengift: 0,
+      slagBonus: 0,
+      hus: [],
+      kista: {},
+      rykte: {},
+      besokta: [bg.start_plats],
+      varldshandelseId: typeof Varldsvavare !== 'undefined' ? Varldsvavare.VARLDSHANDELSER[0].id : null,
+      landmarken: [],
+      dynamiskaUppdrag: [],
+      uppdragAktiva: [],
+      uppdragKlara: [],
+      besegrade: {},
+      upptacktVarelser: [],
+      upptacktForemal: [],
+      dagbok: []
+    };
+
+    (bg.start_foremal || []).forEach(it => geForemal(it.id, it.antal || 1));
+    laggLogg(`Inledde din fria vandring i ${startPlats.namn} som ${bg.namn}.`);
+    spara();
+    oppnaSpelVy();
+  }
+
+  function oppnaSpelVy() {
+    document.getElementById('ow-page-start')?.classList.remove('active');
+    document.getElementById('ow-page-spel')?.classList.add('active');
+    document.body.classList.add('is-reading-page');
+    stangHandelse();
+    renderaAllt();
+    uppdateraMusik();
+  }
+
+  // ============================================================
+  // RENDERING AV HELA HUVUDVYN
+  // ============================================================
+  function renderaAllt() {
+    if (!state || !varld) return;
+    const plats = hamtaPlats(state.platsId);
+    const arNatt = state.passIdx === 3;
+    const manad = MANADER[Math.floor((state.dag - 1) / 30) % MANADER.length];
+
+    // Plats-huvud
+    document.getElementById('ow-plats-rike').textContent = plats.rike || plats.namn;
+    const faraEl = document.getElementById('ow-plats-fara');
+    faraEl.textContent = `Fara ${plats.fara}/5`;
+    faraEl.className = `ow-fara-badge${plats.fara >= 4 ? ' fara-hog' : ''}`;
+    document.getElementById('ow-plats-namn').textContent = plats.namn;
+    document.getElementById('ow-klocka-dag').textContent = `Dag ${state.dag} · ${manad}`;
+    document.getElementById('ow-klocka-tid').textContent = DYGN[state.passIdx];
+    document.getElementById('ow-klocka-vader').textContent = VADER_NAMN[state.vader] || state.vader;
+
+    const pulseEl = document.getElementById('ow-world-pulse');
+    const vh = aktivVarldshandelse();
+    if (pulseEl && vh) {
+      const lokal = vh.platser.includes(plats.id);
+      pulseEl.innerHTML = `<strong>Världspuls${lokal ? ' (känns här!)' : ''}:</strong> ${esc(vh.rubrik)} — ${esc(vh.text)}`;
+    }
+
+    const imgEl = document.getElementById('ow-plats-bild');
+    if (imgEl && plats.bild) {
+      imgEl.src = plats.bild;
+      imgEl.alt = plats.namn;
+    }
+
+    const descEl = document.getElementById('ow-plats-beskrivning');
+    if (descEl) {
+      const txt = arNatt ? (plats.beskrivning_natt || plats.beskrivning_dag) : plats.beskrivning_dag;
+      descEl.innerHTML = txt.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
+    }
+
+    // Dölj/visa Stadsfliken på rena vildmarksplatser
+    const stadTab = document.getElementById('ow-tab-stad');
+    if (stadTab) {
+      const arStad = plats.typ === 'stad';
+      stadTab.style.display = arStad ? '' : 'none';
+      if (!arStad && aktivTab === 'stad') bytTab('utforska');
+    }
+
+    renderaSysslor(plats);
+    if (plats.typ === 'stad') renderaStad(plats);
+    renderaHantverk();
+    renderaResorOchKarta(plats);
+    renderaSidebar();
+    kollaLeveransUppdrag(plats);
+  }
+
+  function bytTab(tab) {
+    aktivTab = tab;
+    document.querySelectorAll('#ow-tabs .ow-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.ow-tab-pane').forEach(p => p.classList.remove('active'));
+    document.getElementById(`ow-pane-${tab}`)?.classList.add('active');
+  }
+
+  // ============================================================
+  // FLIK 1: VILDMARK & SYSSLOR (FISKA, JAGA, SKÖRDA, UTFORSKA)
+  // ============================================================
+  function renderaSysslor(plats) {
+    const grid = document.getElementById('ow-sysslor-grid');
+    if (!grid) return;
+    const kort = [];
+
+    if (plats.fiske && plats.fiske.length > 0) {
+      const bonus = hamtaFardighetsTotal('fiske');
+      kort.push(`
+        <div class="ow-action-card">
+          <div>
+            <h3>Fiska i vattnen</h3>
+            <p>Kasta lina eller lägg nät vid ${esc(plats.namn)}. Nappar bäst i morgon- och skymningsljus (Fiske ${bonus}).</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-syssla="fiska">✦ Fiska (1 pass)</button>
+        </div>
+      `);
+    }
+
+    if (plats.jakt && plats.jakt.length > 0) {
+      const bonus = hamtaFardighetsTotal('jakt');
+      kort.push(`
+        <div class="ow-action-card">
+          <div>
+            <h3>Jaga vilt</h3>
+            <p>Spåra vilt och fågel i omgivningarna kring ${esc(plats.namn)} (Jakt ${bonus}).</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-syssla="jaga">✦ Jaga (1 pass)</button>
+        </div>
+      `);
+    }
+
+    if (plats.skord && plats.skord.length > 0) {
+      const bonus = hamtaFardighetsTotal('orter');
+      kort.push(`
+        <div class="ow-action-card">
+          <div>
+            <h3>Skörda örter &amp; råvaror</h3>
+            <p>Sök efter sällsynta växter, svampar och mineraler. Vissa slår bara ut om natten (Örtkunskap ${bonus}).</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-syssla="skorda">✦ Skörda (1 pass)</button>
+        </div>
+      `);
+    }
+
+    kort.push(`
+      <div class="ow-action-card">
+        <div>
+          <h3>Utforska vildmarken</h3>
+          <p>Ströva bortom allfarvägen — finn gömda ruiner, främlingar, spår eller varelser du aldrig sett förr.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-syssla="utforska">✦ Utforska (1 pass)</button>
+      </div>
+    `);
+
+    // Kontrollera om ett legendariskt vidunder dväljs i denna region
+    const legend = Object.values(varld.varelser).find(v => v.legendarisk && (plats.fiender || []).includes(v.id));
+    if (legend) {
+      const besegrad = (state.besegrade[legend.id] || 0) > 0;
+      kort.push(`
+        <div class="ow-action-card" style="border-color:var(--ink-red)">
+          <div>
+            <h3>Spåra legendariskt vidunder: ${esc(legend.namn)}</h3>
+            <p>${besegrad ? 'Du har redan fällt detta urväsen en gång, men dess spår syns åter i vildmarken.' : 'Rykten viskar om ett mäktigt urväsen i dessa trakter. Endast för välutrustade vandrare!'}</p>
+          </div>
+          <button type="button" class="btn btn-sm" style="border-color:var(--ink-red);color:var(--ink-red)" data-syssla="legend" data-varelse="${legend.id}">⚔ Sök upp ${esc(legend.namn)}</button>
+        </div>
+      `);
+    }
+
+    grid.innerHTML = kort.join('');
+    grid.querySelectorAll('[data-syssla]').forEach(btn => {
+      btn.addEventListener('click', () => utforSyssla(btn.dataset.syssla, btn.dataset.varelse));
+    });
+
+    // Upptäckta, bestående landmärken i denna region!
+    const lmWrap = document.getElementById('ow-landmarken-wrap');
+    if (lmWrap) {
+      const harLm = (state.landmarken || []).filter(l => l.platsId === plats.id);
+      if (harLm.length > 0) {
+        lmWrap.innerHTML = `
+          <h3 class="ow-section-sub">Dina upptäckta landmärken kring ${esc(plats.namn)} (${harLm.length})</h3>
+          <div class="ow-landmark-grid">
+            ${harLm.map(lm => `
+              <div class="ow-landmark-card">
+                <div>
+                  <h4>✦ ${esc(lm.namn)}</h4>
+                  <p>${esc(lm.beskrivning)}</p>
+                </div>
+                <button type="button" class="btn btn-sm" data-besok-lm="${lm.id}">Utforska landmärke (1 pass)</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        lmWrap.querySelectorAll('[data-besok-lm]').forEach(b => {
+          b.addEventListener('click', () => besokLandmarke(b.dataset.besokLm));
+        });
+      } else {
+        lmWrap.innerHTML = '';
+      }
+    }
+
+    const hint = document.getElementById('ow-sysslor-hint');
+    if (hint) {
+      const harNattVaxt = (plats.skord || []).some(s => s.tid === 'natt');
+      hint.textContent = harNattVaxt
+        ? 'Tips: På den här platsen växer sällsynta nattväxter som bara kan skördas under Natt.'
+        : 'Tips: Färdigheter växer automatiskt när du utövar dem. Hög mättnad och bra verktyg ökar fångsten.';
+    }
+  }
+
+  function besokLandmarke(lmId) {
+    const lm = (state.landmarken || []).find(l => l.id === lmId);
+    const plats = hamtaPlats(state.platsId);
+    if (!lm) return;
+    lm.besok = (lm.besok || 0) + 1;
+    state.slagBonus = (state.slagBonus || 0) + 2; // Upptäckta landmärken ger +2 bonus!
+    if (lm.typ === 'fiske' && (plats.fiske || []).length > 0) {
+      utforSyssla('fiska');
+    } else if (lm.typ === 'jakt' && (plats.jakt || []).length > 0) {
+      utforSyssla('jaga');
+    } else if (lm.typ === 'skord' && (plats.skord || []).length > 0) {
+      utforSyssla('skorda');
+    } else {
+      framTid(1, 7);
+      const scen = typeof Varldsvavare !== 'undefined' ? Varldsvavare.genereraScen(plats, state, varld, 'utforska') : null;
+      if (scen) {
+        scen.rubrik = `${lm.namn} · ${scen.rubrik}`;
+        visaInteraktivHandelse(scen);
+      }
+      renderaAllt();
+    }
+  }
+
+  function utforSyssla(typ, extraId = null) {
+    const plats = hamtaPlats(state.platsId);
+    const vh = aktivVarldshandelse();
+    const vhLokal = vh && vh.platser.includes(plats.id);
+
+    if (typ === 'legend' && extraId && varld.varelser[extraId]) {
+      framTid(1, 9);
+      startaStrid(varld.varelser[extraId]);
+      return;
+    }
+
+    if (typ === 'fiska') {
+      const bonus = hamtaFardighetsTotal('fiske') + ((state.passIdx === 0 || state.passIdx === 2) ? 1 : 0) + (vhLokal && vh.fiskeBonus ? vh.fiskeBonus : 0) + (state.slagBonus || 0);
+      state.slagBonus = 0;
+      framTid(1, 7);
+      const slag = t6() + bonus;
+      geXP('fiske', 1);
+      const mojliga = plats.fiske.filter(f => (f.min_niva || 1) <= hamtaFardighetsTotal('fiske') + 1);
+      if (slag >= 7 && mojliga.length > 0) {
+        const vald = viktatVal(mojliga);
+        const antal = slag >= 12 ? 2 : 1;
+        geForemal(vald.foremal, antal);
+        const def = hamtaForemalDef(vald.foremal);
+        geXP('fiske', 1);
+        visaHandelseResultat('Lyckat fiske',
+          `Vattnet ligger svalt och stilla vid ${plats.namn}. Efter ett tålmodigt pass drar du upp <strong>${antal} × ${esc(def.namn)}</strong>! Du kan antingen halstra fångsten över lägereld till hållbar proviant eller sälja den på marknaden.`
+        );
+      } else {
+        visaHandelseResultat('Mager fångst',
+          `Du väntar länge med blicken över vattenytan, men strömmen driver fel och nappen uteblir. Ändå lär du dig något om strömmarna här vid ${plats.namn}.`
+        );
+      }
+      renderaAllt();
+      return;
+    }
+
+    if (typ === 'jaga') {
+      const bonus = hamtaFardighetsTotal('jakt') + (vhLokal && vh.jaktBonus ? vh.jaktBonus : 0) + (state.slagBonus || 0);
+      state.slagBonus = 0;
+      framTid(1, 9);
+      geXP('jakt', 1);
+      // Chans för farligt möte i farliga trakter (fara >= 3)
+      const fiender = (plats.fiender || []).map(id => varld.varelser[id]).filter(v => v && !v.legendarisk);
+      if (plats.fara >= 3 && fiender.length > 0 && Math.random() < 0.25) {
+        const fi = fiender[slumpInt(0, fiender.length - 1)];
+        visaToast(`Spårningen leder dig rakt på: ${fi.namn}!`, 'danger');
+        startaStrid(fi);
+        return;
+      }
+      const slag = t6() + bonus;
+      const mojliga = plats.jakt.filter(j => (j.min_niva || 1) <= hamtaFardighetsTotal('jakt') + 1);
+      if (slag >= 7 && mojliga.length > 0) {
+        const vald = viktatVal(mojliga);
+        const antal = slag >= 12 ? 2 : 1;
+        geForemal(vald.foremal, antal);
+        const def = hamtaForemalDef(vald.foremal);
+        geXP('jakt', 1);
+        visaHandelseResultat('God jaktlycka',
+          `Ljudlöst följer du färska spår genom terrängen kring ${plats.namn} och återvänder med <strong>${antal} × ${esc(def.namn)}</strong> i ränseln.`
+        );
+      } else {
+        visaHandelseResultat('Viltet skrämdes bort',
+          `En kvist knäcks under stöveln eller vinden vänder i fel ögonblick — spåren försvinner in i snåren utan byte den här gången.`
+        );
+      }
+      renderaAllt();
+      return;
+    }
+
+    if (typ === 'skorda') {
+      const bonus = hamtaFardighetsTotal('orter') + (vhLokal && vh.skordBonus ? vh.skordBonus : 0) + (state.slagBonus || 0);
+      state.slagBonus = 0;
+      const arNatt = state.passIdx === 3;
+      framTid(1, 6);
+      geXP('orter', 1);
+      const mojliga = plats.skord.filter(s => {
+        if (s.tid === 'natt' && !arNatt) return false;
+        if (s.tid === 'dag' && arNatt) return false;
+        return (s.min_niva || 1) <= hamtaFardighetsTotal('orter') + 1;
+      });
+      const slag = t6() + bonus;
+      if (slag >= 7 && mojliga.length > 0) {
+        const vald = viktatVal(mojliga);
+        const antal = slag >= 12 ? 2 : 1;
+        geForemal(vald.foremal, antal);
+        const def = hamtaForemalDef(vald.foremal);
+        geXP('orter', 1);
+        visaHandelseResultat('Rik skörd',
+          `Med van blick finner du vad få förbipasserande lägger märke till och bärgar <strong>${antal} × ${esc(def.namn)}</strong> (${esc(def.info)}).`
+        );
+      } else {
+        visaHandelseResultat('Få fynd i marken',
+          `Du söker länge bland skrevor, rötter och stenar kring ${plats.namn}, men finner inga brukbara växter just detta pass.`
+        );
+      }
+      renderaAllt();
+      return;
+    }
+
+    if (typ === 'utforska') {
+      framTid(1, 8);
+      geXP('vildmark', 1);
+      if (!Array.isArray(state.landmarken)) state.landmarken = [];
+      const harAntalLm = state.landmarken.filter(l => l.platsId === plats.id).length;
+
+      // 25% chans att upptäcka ett helt nytt, bestående landmärke på kartan (upp till 4 per region)!
+      if (typeof Varldsvavare !== 'undefined' && harAntalLm < 4 && Math.random() < 0.28) {
+        const nyttLm = Varldsvavare.genereraLandmarke(plats, state.landmarken);
+        if (nyttLm) {
+          state.landmarken.push(nyttLm);
+          laggLogg(`Upptäckte ett nytt landmärke kring ${plats.namn}: ${nyttLm.namn}.`);
+          spara();
+          visaToast(`Nytt landmärke ritat på kartan: ${nyttLm.namn}!`, 'gold');
+          visaHandelseResultat(`Nytt landmärke upptäckt: ${nyttLm.namn}`,
+            `${esc(nyttLm.beskrivning)}<br><br><em>Du ritar noggrant in <strong>${esc(nyttLm.namn)}</strong> på din egen karta. Du kan nu när som helst återvända dit från Vildmark &amp; Sysslor med förbättrade chanser!</em>`
+          );
+          renderaAllt();
+          return;
+        }
+      }
+
+      // 35% handskriven händelse, 40% nyvävd prosedurell scen, 25% varelsemöte
+      const r = Math.random();
+      const handelser = (varld.handelser || []).filter(h => h.typ === 'utforska' && (h.platser.includes(plats.id) || h.platser.includes('alla')));
+      const fiender = (plats.fiender || []).map(id => varld.varelser[id]).filter(v => v && !v.legendarisk);
+
+      if (r < 0.35 && handelser.length > 0) {
+        const h = handelser[slumpInt(0, handelser.length - 1)];
+        visaInteraktivHandelse(h);
+      } else if (r < 0.75 && typeof Varldsvavare !== 'undefined') {
+        const gen = Varldsvavare.genereraScen(plats, state, varld, 'utforska');
+        visaInteraktivHandelse(gen);
+      } else if (fiender.length > 0) {
+        const fi = fiender[slumpInt(0, fiender.length - 1)];
+        startaStrid(fi);
+      } else {
+        const mynt = slumpInt(2, 5 + plats.fara * 3);
+        state.silver += mynt;
+        visaHandelseResultat('Ett oväntat fynd',
+          `Längs en halvt övervuxen sidostig finner du ett väderbitet röse och en kvarlämnad läderpung med <strong>${mynt} silvermynt</strong> samt gamla kartanteckningar om trakten.`
+        );
+      }
+      renderaAllt();
+    }
+  }
+
+  // ============================================================
+  // HÄNDELSEPANEL (HANDSKRIVNA MÖTEN & RESULTAT)
+  // ============================================================
+  function visaHandelseResultat(rubrik, htmlText) {
+    const panel = document.getElementById('ow-event-panel');
+    if (!panel) return;
+    panel.style.display = 'block';
+    panel.innerHTML = `
+      <h3>${esc(rubrik)}</h3>
+      <p>${htmlText}</p>
+      <button type="button" class="btn btn-sm" id="ow-btn-stang-ev">Fortsätt</button>
+    `;
+    panel.querySelector('#ow-btn-stang-ev')?.addEventListener('click', stangHandelse);
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function visaInteraktivHandelse(h) {
+    const panel = document.getElementById('ow-event-panel');
+    if (!panel) return;
+    panel.style.display = 'block';
+    panel.innerHTML = `
+      <h3>${esc(h.rubrik)}</h3>
+      <p>${esc(h.text)}</p>
+      <div class="ow-event-choices">
+        ${h.val.map((v, idx) => {
+          const tagg = v.fardighet ? ` <em>(${FARDIGHET_NAMN[v.fardighet] || v.fardighet} · svårighet ${v.svarighet})</em>` : '';
+          return `<button type="button" class="val-knapp" data-hval="${idx}">${esc(v.text)}${tagg}</button>`;
+        }).join('')}
+      </div>
+    `;
+    panel.querySelectorAll('[data-hval]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = h.val[parseInt(btn.dataset.hval, 10)];
+        utforHandelseVal(h.rubrik, v);
+      });
+    });
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function appliceraHandelseEffekt(eff) {
+    if (!eff) return;
+    if (eff.kp) state.kp = Math.max(1, Math.min(state.kpMax, state.kp + eff.kp));
+    if (eff.silver) state.silver = Math.max(0, state.silver + eff.silver);
+    if (eff.mattnad) state.mattnad = Math.max(0, Math.min(100, state.mattnad + eff.mattnad));
+    if (eff.foremal) geForemal(eff.foremal, eff.antal || 1);
+    if (eff.xp) {
+      Object.entries(eff.xp).forEach(([fid, x]) => geXP(fid, x));
+    }
+    spara();
+  }
+
+  function utforHandelseVal(rubrik, val) {
+    if (val.strid_varelse && varld.varelser[val.strid_varelse]) {
+      stangHandelse();
+      startaStrid(varld.varelser[val.strid_varelse]);
+      return;
+    }
+
+    if (val.fardighet && val.svarighet) {
+      const fTotal = hamtaFardighetsTotal(val.fardighet);
+      const t = t6();
+      const extra = state.slagBonus || 0;
+      state.slagBonus = 0;
+      const tot = t + fTotal + extra;
+      geXP(val.fardighet, 2);
+      if (tot >= val.svarighet) {
+        appliceraHandelseEffekt(val.lyckad_effekt);
+        visaHandelseResultat(`${rubrik} — Lyckat!`,
+          `${esc(val.lyckad_text || 'Det gick vägen!')}<div class="ow-event-result">Slag: ${t} + ${fTotal}${extra ? ` + ${extra}` : ''} = ${tot} (krav ${val.svarighet})</div>`
+        );
+      } else {
+        appliceraHandelseEffekt(val.misslyckad_effekt);
+        if (val.misslyckad_effekt && val.misslyckad_effekt.strid_varelse && varld.varelser[val.misslyckad_effekt.strid_varelse]) {
+          stangHandelse();
+          visaToast(val.misslyckad_text || 'Ett oväntat angrepp!', 'danger');
+          startaStrid(varld.varelser[val.misslyckad_effekt.strid_varelse]);
+          return;
+        }
+        visaHandelseResultat(`${rubrik} — Misslyckat`,
+          `${esc(val.misslyckad_text || 'Det gick snett.')}<div class="ow-event-result">Slag: ${t} + ${fTotal}${extra ? ` + ${extra}` : ''} = ${tot} (krav ${val.svarighet})</div>`
+        );
+      }
+    } else {
+      appliceraHandelseEffekt(val.effekt);
+      visaHandelseResultat(rubrik, esc(val.resultat_text || 'Du fortsätter din färd.'));
+    }
+    renderaAllt();
+  }
+
+  function stangHandelse() {
+    const panel = document.getElementById('ow-event-panel');
+    if (panel) panel.style.display = 'none';
+  }
+
+  // ============================================================
+  // FLIK 2: STAD (VÄRDSHUS, MARKNAD, ANSLAGSTAVLA, EGET HEM)
+  // ============================================================
+  function renderaStad(plats) {
+    const subtabs = document.querySelectorAll('#ow-stad-subtabs [data-subtab]');
+    const hemBtn = document.getElementById('ow-btn-subtab-hem');
+    if (hemBtn) hemBtn.style.display = plats.hus ? '' : 'none';
+    if (!plats.hus && aktivStadSubtab === 'hem') aktivStadSubtab = 'vardshus';
+
+    subtabs.forEach(b => {
+      b.classList.toggle('active', b.dataset.subtab === aktivStadSubtab);
+      b.onclick = () => {
+        aktivStadSubtab = b.dataset.subtab;
+        renderaStad(plats);
+      };
+    });
+
+    const box = document.getElementById('ow-stad-content');
+    if (!box) return;
+
+    if (aktivStadSubtab === 'vardshus' && plats.vardshus) {
+      const v = plats.vardshus;
+      const ryktenHtml = (v.rykten || []).map(r => `<li><em>”${esc(r)}”</em></li>`).join('');
+      box.innerHTML = `
+        <div class="ow-action-card" style="margin-bottom:0.85rem">
+          <h3>${esc(v.namn)}</h3>
+          <p>Härden knastrar, grytan sjuder och resande från hela Altrond byter nyheter över trätallrikarna.</p>
+          <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:0.5rem">
+            <button type="button" class="btn btn-primary btn-sm" id="ow-inn-mat">Ät varm måltid (${v.mat_pris} Ag → +5 KP, full mättnad)</button>
+            <button type="button" class="btn btn-sm" id="ow-inn-sov">Hyr rum till gryningen (${v.rum_pris} Ag → full KP)</button>
+          </div>
+        </div>
+        <h3 class="ow-section-sub">Rykten vid borden i ${esc(v.namn)}</h3>
+        <ul style="padding-left:1.25rem;line-height:1.6">${ryktenHtml}</ul>
+      `;
+      box.querySelector('#ow-inn-mat')?.addEventListener('click', () => {
+        if (state.silver < v.mat_pris) return visaToast('Inte tillräckligt med silver.', 'danger');
+        state.silver -= v.mat_pris;
+        state.kp = Math.min(state.kpMax, state.kp + 5);
+        state.mattnad = 100;
+        spara();
+        visaToast('Varm mat och mjöd gör gott! Full mättnad återställd.', 'gold');
+        renderaAllt();
+      });
+      box.querySelector('#ow-inn-sov')?.addEventListener('click', () => {
+        if (state.silver < v.rum_pris) return visaToast('Inte tillräckligt med silver.', 'danger');
+        state.silver -= v.rum_pris;
+        state.kp = state.kpMax;
+        state.mattnad = Math.max(state.mattnad, 80);
+        state.passIdx = 0;
+        state.dag += 1;
+        const vikter = plats.vader_vikter || ['klart', 'dimma'];
+        state.vader = vikter[slumpInt(0, vikter.length - 1)];
+        spara();
+        visaToast('Du sover djupt till gryningen och vaknar helt utvilad.', 'gold');
+        renderaAllt();
+      });
+      return;
+    }
+
+    if (aktivStadSubtab === 'marknad') {
+      const kopLista = (plats.marknad_saljer || []).map(id => {
+        const def = hamtaForemalDef(id);
+        if (!def) return '';
+        const pris = beraknaPris(id, plats, false);
+        const redanAgdFardmedel = def.kategori === 'fardmedel' && antalAv(id) > 0;
+        return `
+          <div class="ow-list-card">
+            <div class="ow-list-card-info">
+              <h4>${esc(def.namn)}</h4>
+              <p>${esc(def.info)}</p>
+            </div>
+            <div style="text-align:right">
+              <div class="ow-price-tag">${pris} Ag</div>
+              <button type="button" class="btn btn-sm" data-kop="${id}" ${redanAgdFardmedel ? 'disabled' : ''}>${redanAgdFardmedel ? 'Ägs' : 'Köp'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const saljLista = Object.entries(state.inv).map(([id, antal]) => {
+        const def = hamtaForemalDef(id);
+        if (!def || def.kategori === 'fardmedel') return '';
+        const pris = beraknaPris(id, plats, true);
+        const mod = (plats.pris_mod && def.tagg && plats.pris_mod[def.tagg]) ? plats.pris_mod[def.tagg] : 1.0;
+        const prisHint = mod >= 1.25 ? ' <span class="ow-price-high">(Hög efterfrågan!)</span>' : (mod <= 0.85 ? ' <span class="ow-price-low">(Lågt pris här)</span>' : '');
+        return `
+          <div class="ow-list-card">
+            <div class="ow-list-card-info">
+              <h4>${esc(def.namn)} ×${antal}</h4>
+              <p>${esc(def.info)}${prisHint}</p>
+            </div>
+            <div style="text-align:right">
+              <div class="ow-price-tag">${pris} Ag</div>
+              <button type="button" class="btn btn-sm" data-salj="${id}">Sälj 1</button>
+            </div>
+          </div>
+        `;
+      }).join('') || '<p class="notebook-empty">Inget att sälja i din ränsel just nu.</p>';
+
+      box.innerHTML = `
+        <div class="ow-market-grid">
+          <div>
+            <h3 class="ow-section-sub">Köp på torget i ${esc(plats.namn)}</h3>
+            ${kopLista}
+          </div>
+          <div>
+            <h3 class="ow-section-sub">Sälj ur din ränsel</h3>
+            ${saljLista}
+          </div>
+        </div>
+      `;
+
+      box.querySelectorAll('[data-kop]').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.dataset.kop;
+          const pris = beraknaPris(id, plats, false);
+          if (state.silver < pris) return visaToast('Du har inte nog med silver.', 'danger');
+          state.silver -= pris;
+          geForemal(id, 1);
+          geXP('handel', 1);
+          visaToast(`Köpte ${hamtaForemalDef(id).namn} för ${pris} silver.`, 'gold');
+          renderaAllt();
+        });
+      });
+
+      box.querySelectorAll('[data-salj]').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.dataset.salj;
+          const pris = beraknaPris(id, plats, true);
+          if (!taForemal(id, 1)) return;
+          state.silver += pris;
+          geXP('handel', 1);
+          spara();
+          visaToast(`Sålde ${hamtaForemalDef(id).namn} för ${pris} silver.`, 'gold');
+          renderaAllt();
+        });
+      });
+      return;
+    }
+
+    if (aktivStadSubtab === 'tavla') {
+      const vecka = Math.floor((state.dag - 1) / 5) + 1;
+      if (!Array.isArray(state.dynamiskaUppdrag)) state.dynamiskaUppdrag = [];
+      const dynNya = typeof Varldsvavare !== 'undefined' ? Varldsvavare.genereraDynamiskaUppdrag(plats, varld, vecka) : [];
+      dynNya.forEach(du => {
+        if (!state.dynamiskaUppdrag.some(x => x.id === du.id)) state.dynamiskaUppdrag.push(du);
+      });
+
+      const allaPlatsUppdrag = [
+        ...(varld.uppdrag || []).filter(u => u.plats === plats.id),
+        ...dynNya
+      ].filter(u => !state.uppdragKlara.includes(u.id));
+
+      const inlamningsbara = state.uppdragAktiva
+        .map(id => hamtaUppdragById(id))
+        .filter(u => u && u.mal_plats === plats.id);
+
+      let html = '';
+      if (inlamningsbara.length > 0) {
+        html += `<h3 class="ow-section-sub">Redovisning i ${esc(plats.namn)}</h3>`;
+        inlamningsbara.forEach(u => {
+          const redo = arUppdragRedo(u);
+          html += `
+            <div class="ow-list-card" style="border-color:var(--ink-gold)">
+              <div class="ow-list-card-info">
+                <h4>${esc(u.rubrik)}</h4>
+                <p>${esc(u.beskrivning)}</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-lamna="${u.id}" ${redo ? '' : 'disabled'}>
+                ${redo ? `✦ Lämna in (+${u.beloning_silver} Ag)` : 'Ej klart ännu'}
+              </button>
+            </div>
+          `;
+        });
+      }
+
+      html += `<h3 class="ow-section-sub">Anslagstavlan i ${esc(plats.namn)}</h3>`;
+      const lediga = allaPlatsUppdrag.filter(u => !state.uppdragAktiva.includes(u.id));
+      if (lediga.length === 0) {
+        html += '<p class="notebook-empty">Inga nya anslag här just nu. Nya uppdrag sätts upp efter några dagar eller i andra städer.</p>';
+      } else {
+        lediga.forEach(u => {
+          html += `
+            <div class="ow-list-card">
+              <div class="ow-list-card-info">
+                <h4>${esc(u.rubrik)}</h4>
+                <p>${esc(u.beskrivning)} <strong>(Belöning: ${u.beloning_silver} Ag)</strong></p>
+              </div>
+              <button type="button" class="btn btn-sm" data-ta-uppdrag="${u.id}">Åta dig</button>
+            </div>
+          `;
+        });
+      }
+
+      box.innerHTML = html;
+      box.querySelectorAll('[data-ta-uppdrag]').forEach(b => {
+        b.addEventListener('click', () => {
+          const uid = b.dataset.taUppdrag;
+          if (!state.uppdragAktiva.includes(uid)) {
+            state.uppdragAktiva.push(uid);
+            const u = hamtaUppdragById(uid);
+            laggLogg(`Åtog dig uppdraget: ${u ? u.rubrik : uid} (${plats.namn}).`);
+            spara();
+            visaToast(`Nytt uppdrag: ${u ? u.rubrik : uid}`, 'gold');
+            renderaAllt();
+          }
+        });
+      });
+      box.querySelectorAll('[data-lamna]').forEach(b => {
+        b.addEventListener('click', () => slutförUppdrag(b.dataset.lamna));
+      });
+      return;
+    }
+
+    if (aktivStadSubtab === 'hem' && plats.hus) {
+      const ager = state.hus.includes(plats.hus.id);
+      if (!ager) {
+        box.innerHTML = `
+          <div class="ow-action-card">
+            <h3>${esc(plats.hus.namn)}</h3>
+            <p>${esc(plats.hus.beskrivning)}</p>
+            <p><strong>Pris:</strong> ${plats.hus.pris} silvermynt. Ger fri sömn (full KP) i ${esc(plats.namn)} och en säker förvaringskista för dina föremål.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="ow-btn-kop-hus">✦ Köp ${esc(plats.hus.namn)} (${plats.hus.pris} Ag)</button>
+          </div>
+        `;
+        box.querySelector('#ow-btn-kop-hus')?.addEventListener('click', () => {
+          if (state.silver < plats.hus.pris) return visaToast('Du saknar tillräckligt med silver ännu.', 'danger');
+          state.silver -= plats.hus.pris;
+          state.hus.push(plats.hus.id);
+          state.rykte[plats.id] = (state.rykte[plats.id] || 0) + 3;
+          laggLogg(`Köpte eget hem: ${plats.hus.namn} i ${plats.namn}!`);
+          spara();
+          visaToast(`Gratulerar! ${plats.hus.namn} är nu ditt eget hem!`, 'gold');
+          renderaAllt();
+        });
+      } else {
+        const kistaId = plats.hus.id;
+        if (!state.kista[kistaId]) state.kista[kistaId] = {};
+        const kistaInnehall = Object.entries(state.kista[kistaId]).map(([fid, ant]) => `
+          <div class="ow-list-card">
+            <div class="ow-list-card-info"><h4>${esc(hamtaForemalDef(fid)?.namn || fid)} ×${ant}</h4></div>
+            <button type="button" class="btn btn-sm" data-hamta-kista="${fid}">Ta 1</button>
+          </div>
+        `).join('') || '<p class="notebook-empty">Förvaringskistan är tom.</p>';
+
+        const invAttLagga = Object.entries(state.inv).filter(([fid]) => hamtaForemalDef(fid)?.kategori !== 'fardmedel').map(([fid, ant]) => `
+          <div class="ow-list-card">
+            <div class="ow-list-card-info"><h4>${esc(hamtaForemalDef(fid)?.namn || fid)} ×${ant}</h4></div>
+            <button type="button" class="btn btn-sm" data-lagg-kista="${fid}">Lägg in 1</button>
+          </div>
+        `).join('') || '<p class="notebook-empty">Inget att lägga i kistan.</p>';
+
+        box.innerHTML = `
+          <div class="ow-action-card" style="margin-bottom:1rem">
+            <h3>✦ Ditt hem: ${esc(plats.hus.namn)}</h3>
+            <p>${esc(plats.hus.beskrivning)}</p>
+            <button type="button" class="btn btn-primary btn-sm" id="ow-btn-sov-hem">Sov ut hemma till gryningen (Gratis · full KP)</button>
+          </div>
+          <div class="ow-market-grid">
+            <div><h3 class="ow-section-sub">I din förvaringskista</h3>${kistaInnehall}</div>
+            <div><h3 class="ow-section-sub">Lägg in ur ränseln</h3>${invAttLagga}</div>
+          </div>
+        `;
+        box.querySelector('#ow-btn-sov-hem')?.addEventListener('click', () => {
+          state.kp = state.kpMax;
+          state.mattnad = Math.max(state.mattnad, 85);
+          state.passIdx = 0;
+          state.dag += 1;
+          spara();
+          visaToast('Du sover tryggt under eget tak och vaknar helt återhämtad.', 'gold');
+          renderaAllt();
+        });
+        box.querySelectorAll('[data-lagg-kista]').forEach(b => {
+          b.addEventListener('click', () => {
+            const fid = b.dataset.laggKista;
+            if (!taForemal(fid, 1)) return;
+            state.kista[kistaId][fid] = (state.kista[kistaId][fid] || 0) + 1;
+            spara();
+            renderaAllt();
+          });
+        });
+        box.querySelectorAll('[data-hamta-kista]').forEach(b => {
+          b.addEventListener('click', () => {
+            const fid = b.dataset.hamtaKista;
+            if (!state.kista[kistaId][fid]) return;
+            state.kista[kistaId][fid] -= 1;
+            if (state.kista[kistaId][fid] <= 0) delete state.kista[kistaId][fid];
+            geForemal(fid, 1);
+            spara();
+            renderaAllt();
+          });
+        });
+      }
+    }
+  }
+
+  function arUppdragRedo(u) {
+    if (u.typ === 'samla') return antalAv(u.mal_id) >= (u.mal_antal || 1);
+    if (u.typ === 'leverera') return state.platsId === u.mal_plats;
+    if (u.typ === 'jaga_varelse') return (state.besegrade[u.mal_id] || 0) >= (u.mal_antal || 1);
+    return false;
+  }
+
+  function kollaLeveransUppdrag(plats) {
+    const leveranser = state.uppdragAktiva
+      .map(id => hamtaUppdragById(id))
+      .filter(u => u && u.typ === 'leverera' && u.mal_plats === plats.id);
+    if (leveranser.length > 0) {
+      visaToast(`Du har leveransuppdrag att lämna in på anslagstavlan i ${plats.namn}!`, 'gold');
+    }
+  }
+
+  function slutförUppdrag(uid) {
+    const u = hamtaUppdragById(uid);
+    if (!u || !arUppdragRedo(u)) return;
+    if (u.typ === 'samla') taForemal(u.mal_id, u.mal_antal || 1);
+    state.uppdragAktiva = state.uppdragAktiva.filter(id => id !== uid);
+    state.uppdragKlara.push(uid);
+    state.silver += u.beloning_silver;
+    if (u.beloning_foremal && varld.foremal[u.beloning_foremal]) {
+      geForemal(u.beloning_foremal, 1);
+    }
+    state.rykte[u.mal_plats] = (state.rykte[u.mal_plats] || 0) + (u.beloning_rykte || 2);
+    geXP('handel', 2);
+    laggLogg(`Slutförde "${u.rubrik}" och erhöll ${u.beloning_silver} silvermynt.`);
+    spara();
+    visaToast(`Uppdrag slutfört! +${u.beloning_silver} silver och ökat rykte.`, 'gold');
+    renderaAllt();
+  }
+
+  // ============================================================
+  // FLIK 3: LÄGER & HANTVERK
+  // ============================================================
+  function renderaHantverk() {
+    const lista = document.getElementById('ow-recept-lista');
+    if (!lista) return;
+    const hNiva = hamtaFardighetsTotal('hantverk');
+    lista.innerHTML = (varld.recept || []).map(r => {
+      const harAlla = r.ingredienser.every(ing => antalAv(ing.id) >= ing.antal) && hNiva >= (r.min_niva || 1);
+      const ingTxt = r.ingredienser.map(ing => {
+        const def = hamtaForemalDef(ing.id);
+        const har = antalAv(ing.id);
+        return `${def ? def.namn : ing.id} (${har}/${ing.antal})`;
+      }).join(' + ');
+      return `
+        <div class="ow-list-card">
+          <div class="ow-list-card-info">
+            <h4>${esc(r.namn)}</h4>
+            <p>${esc(r.beskrivning)}<br><em>Kräver: ${esc(ingTxt)}${r.min_niva > 1 ? ` · Hantverk ${r.min_niva}` : ''}</em></p>
+          </div>
+          <button type="button" class="btn btn-sm${harAlla ? ' btn-primary' : ''}" data-recept="${r.id}" ${harAlla ? '' : 'disabled'}>Tillverka</button>
+        </div>
+      `;
+    }).join('');
+
+    lista.querySelectorAll('[data-recept]').forEach(b => {
+      b.addEventListener('click', () => {
+        const r = varld.recept.find(x => x.id === b.dataset.recept);
+        if (!r) return;
+        if (!r.ingredienser.every(ing => antalAv(ing.id) >= ing.antal)) return;
+        r.ingredienser.forEach(ing => taForemal(ing.id, ing.antal));
+        geForemal(r.resultat.id, r.resultat.antal || 1);
+        geXP('hantverk', 2);
+        visaToast(`Tillverkade ${r.resultat.antal || 1} × ${hamtaForemalDef(r.resultat.id).namn}!`, 'gold');
+        renderaAllt();
+      });
+    });
+  }
+
+  // ============================================================
+  // FLIK 4: RESA & INTERAKTIV KARTA
+  // ============================================================
+  function renderaResorOchKarta(plats) {
+    const routesEl = document.getElementById('ow-resvagar-lista');
+    const harAsna = antalAv('packasna') > 0;
+    const harSnipa = antalAv('segelsnipa') > 0;
+
+    if (routesEl) {
+      routesEl.innerHTML = (plats.grannar || []).map(g => {
+        const mal = hamtaPlats(g.id);
+        const arSjo = g.typ === 'sjo';
+        const kostnad = (arSjo && !harSnipa) ? (g.farja_pris || 5) : 0;
+        const provKrav = Math.max(1, arSjo ? g.dagar : (harAsna ? Math.ceil(g.dagar / 2) : g.dagar));
+        return `
+          <div class="ow-route-card">
+            <h4>${arSjo ? '⛵' : '🥾'} ${esc(mal.namn)}</h4>
+            <div class="ow-route-meta">
+              Fara ${mal.fara}/5 &bull; ${g.dagar} ${g.dagar === 1 ? 'dag' : 'dagar'} &bull; ${provKrav} proviant${kostnad > 0 ? ` &bull; Färja ${kostnad} Ag` : (arSjo ? ' &bull; Egen snipa (Gratis!)' : '')}
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-resa="${g.id}" data-dagar="${g.dagar}" data-typ="${g.typ}" data-pris="${kostnad}" data-prov="${provKrav}">
+              ✦ Res till ${esc(mal.namn)}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      routesEl.querySelectorAll('[data-resa]').forEach(b => {
+        b.addEventListener('click', () => {
+          resaTill(b.dataset.resa, parseInt(b.dataset.dagar, 10), b.dataset.typ, parseInt(b.dataset.pris, 10), parseInt(b.dataset.prov, 10));
+        });
+      });
+    }
+
+    // Rita kartnålar + linjer
+    const pinsEl = document.getElementById('ow-map-pins');
+    const svgEl = document.getElementById('ow-map-svg');
+    const infoEl = document.getElementById('ow-map-info');
+    if (!pinsEl || !svgEl) return;
+
+    const ritade = new Set();
+    let linesHtml = '';
+    varld.platser.forEach(p => {
+      (p.grannar || []).forEach(g => {
+        const key = [p.id, g.id].sort().join('--');
+        if (ritade.has(key)) return;
+        ritade.add(key);
+        const m = hamtaPlats(g.id);
+        const aktiv = (p.id === plats.id || m.id === plats.id);
+        linesHtml += `<line x1="${p.x}" y1="${p.y}" x2="${m.x}" y2="${m.y}" class="${aktiv ? 'map-route-bok1' : 'map-route-vidare'}" />`;
+      });
+    });
+    svgEl.innerHTML = linesHtml;
+
+    pinsEl.innerHTML = '';
+    function visaKort(p) {
+      if (!infoEl) return;
+      const arHar = p.id === state.platsId;
+      const granne = (plats.grannar || []).find(g => g.id === p.id);
+      infoEl.innerHTML = `
+        <div class="map-info-eyebrow">${esc(p.rike)} &bull; Fara ${p.fara}/5${arHar ? ' &bull; Du är här' : ''}</div>
+        <h3>${esc(p.namn)}</h3>
+        <p>${esc((p.beskrivning_dag || '').slice(0, 220))}...</p>
+        ${granne ? `<p style="margin-top:0.4rem;font-style:italic">Direkt resväg härifrån (${granne.dagar} ${granne.dagar === 1 ? 'dag' : 'dagar'}).</p>` : ''}
+      `;
+    }
+
+    varld.platser.forEach(p => {
+      const btn = document.createElement('button');
+      const arHar = p.id === state.platsId;
+      const arGranne = (plats.grannar || []).some(g => g.id === p.id);
+      btn.type = 'button';
+      btn.className = `map-pin${arGranne || arHar ? ' pin-bok1' : ' pin-varld'}${arHar ? ' pin-aktiv' : ''}`;
+      btn.style.left = `${p.x}%`;
+      btn.style.top = `${p.y}%`;
+      btn.innerHTML = `<span class="pin-dot"></span><span class="pin-label">${esc(p.namn.split(' · ')[0])}</span>`;
+      btn.addEventListener('click', () => visaKort(p));
+      pinsEl.appendChild(btn);
+    });
+
+    // Rita även dina egna upptäckta, bestående landmärken på världskartan!
+    (state.landmarken || []).forEach(lm => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'map-pin pin-landmark';
+      btn.style.left = `${lm.x}%`;
+      btn.style.top = `${lm.y}%`;
+      btn.title = `${lm.namn} (${hamtaPlats(lm.platsId).namn})`;
+      btn.innerHTML = `<span class="pin-dot"></span>`;
+      btn.addEventListener('click', () => {
+        if (!infoEl) return;
+        infoEl.innerHTML = `
+          <div class="map-info-eyebrow">✦ Upptäckt landmärke &bull; ${esc(hamtaPlats(lm.platsId).namn)}</div>
+          <h3>${esc(lm.namn)}</h3>
+          <p>${esc(lm.beskrivning)}</p>
+        `;
+      });
+      pinsEl.appendChild(btn);
+    });
+    visaKort(plats);
+  }
+
+  function resaTill(malId, dagar, typ, pris, provKrav) {
+    if (pris > 0 && state.silver < pris) {
+      return visaToast(`Du behöver ${pris} silvermynt för färjan (eller köp en egen Segelsnipa!).`, 'danger');
+    }
+    if (pris > 0) state.silver -= pris;
+
+    if (antalAv('proviant') >= provKrav) {
+      taForemal('proviant', provKrav);
+    } else {
+      const saknas = provKrav - antalAv('proviant');
+      if (antalAv('proviant') > 0) taForemal('proviant', antalAv('proviant'));
+      state.kp = Math.max(1, state.kp - saknas * 3);
+      state.mattnad = Math.max(0, state.mattnad - saknas * 25);
+      visaToast(`Ont om proviant under resan (−${saknas * 3} KP av hunger).`, 'danger');
+    }
+
+    state.platsId = malId;
+    if (!state.besokta.includes(malId)) state.besokta.push(malId);
+    framTid(dagar * 2, 5);
+    geXP('vildmark', dagar);
+    if (typ === 'sjo') geXP('fiske', 1);
+
+    const mal = hamtaPlats(malId);
+    laggLogg(`Anlände till ${mal.namn} (${typ === 'sjo' ? 'sjövägen' : 'landvägen'}).`);
+    uppdateraMusik();
+    bytTab('utforska');
+
+    // Slumpmässig färdhändelse (handskriven eller nyvävd!) eller bakhåll på vägen
+    const r = Math.random();
+    const resHandelser = (varld.handelser || []).filter(h => h.typ === 'resa' && (h.platser.includes(malId) || h.platser.includes('alla')));
+    const fiender = (mal.fiender || []).map(id => varld.varelser[id]).filter(v => v && !v.legendarisk);
+
+    if (r < 0.22 && resHandelser.length > 0) {
+      visaInteraktivHandelse(resHandelser[slumpInt(0, resHandelser.length - 1)]);
+    } else if (r < 0.45 && typeof Varldsvavare !== 'undefined') {
+      const gen = Varldsvavare.genereraScen(mal, state, varld, 'resa');
+      gen.rubrik = `På vägen mot ${mal.namn} · ${gen.rubrik}`;
+      visaInteraktivHandelse(gen);
+    } else if (r < 0.58 && fiender.length > 0 && mal.fara >= 2) {
+      const fi = fiender[slumpInt(0, fiender.length - 1)];
+      visaToast(`Under färden mot ${mal.namn} korsas din stig av: ${fi.namn}!`, 'danger');
+      startaStrid(fi);
+    } else {
+      visaHandelseResultat(`Ankomst till ${mal.namn}`,
+        `Efter ${dagar} ${dagar === 1 ? 'dags' : 'dagars'} ${typ === 'sjo' ? 'seglats' : 'vandring'} når du fram till <strong>${esc(mal.namn)}</strong> i ${VADER_NAMN[state.vader].toLowerCase()}.`
+      );
+    }
+
+    spara();
+    renderaAllt();
+  }
+
+  // ============================================================
+  // TAKTISK NÄRSTRID
+  // ============================================================
+  function startaStrid(varelse) {
+    if (!state.upptacktVarelser.includes(varelse.id)) {
+      state.upptacktVarelser.push(varelse.id);
+      spara();
+    }
+
+    const modal = document.getElementById('ow-strid-modal');
+    if (!modal) return;
+    let fiKP = varelse.kp;
+    let runda = 1;
+    const spelarKS = hamtaKampstyrka();
+    const vapenSk = hamtaVapenSkada();
+    const skydd = hamtaSkydd();
+
+    modal.style.display = 'flex';
+    modal.innerHTML = `
+      <div class="strid-kort">
+        <div class="dialog-eyebrow">${varelse.legendarisk ? '✦ LEGENDARISKT VIDUNDER' : 'Möte i vildmarken'} &bull; ${esc(varelse.rike)}</div>
+        <h2 style="font-family:var(--font-title);margin:0.2rem 0 0.4rem">${esc(varelse.namn)}</h2>
+        <p style="font-style:italic;margin:0 0 0.9rem;color:var(--ink-muted)">${esc(varelse.beskrivning)}</p>
+        <div class="strid-bars">
+          <div>
+            <strong>${esc(state.namn)}</strong> (KS ${spelarKS}${vapenSk ? `, +${vapenSk} vapen` : ''}${skydd ? `, ${skydd} skydd` : ''})
+            <div class="bar-track"><div class="bar-fill" id="ow-strid-sp-bar" style="width:${Math.round(state.kp/state.kpMax*100)}%"></div></div>
+            <small id="ow-strid-sp-kp">KP ${state.kp} / ${state.kpMax}</small>
+          </div>
+          <div>
+            <strong>${esc(varelse.namn)}</strong> (KS ${varelse.ks}, skada ${varelse.skada})
+            <div class="bar-track"><div class="bar-fill" id="ow-strid-fi-bar" style="width:100%;background:#7d2920"></div></div>
+            <small id="ow-strid-fi-kp">KP ${fiKP} / ${varelse.kp}</small>
+          </div>
+        </div>
+        <div class="strid-log" id="ow-strid-log" style="max-height:180px;overflow-y:auto;margin:0.85rem 0"></div>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap" id="ow-strid-knappar">
+          <button type="button" class="btn btn-primary" id="ow-btn-anfall">⚔ Slå stridsrunda</button>
+          <button type="button" class="btn btn-sm" id="ow-btn-laka">Använd läkeört</button>
+          <button type="button" class="btn btn-sm" id="ow-btn-fly">Fly ur striden</button>
+        </div>
+      </div>
+    `;
+
+    const logEl = modal.querySelector('#ow-strid-log');
+    function logga(txt, cls = '') {
+      const div = document.createElement('div');
+      div.className = `strid-log-rad ${cls}`;
+      div.textContent = txt;
+      logEl.appendChild(div);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function synkaBars() {
+      modal.querySelector('#ow-strid-sp-bar').style.width = `${Math.max(0, Math.round(state.kp / state.kpMax * 100))}%`;
+      modal.querySelector('#ow-strid-sp-kp').textContent = `KP ${state.kp} / ${state.kpMax}`;
+      modal.querySelector('#ow-strid-fi-bar').style.width = `${Math.max(0, Math.round(fiKP / varelse.kp * 100))}%`;
+      modal.querySelector('#ow-strid-fi-kp').textContent = `KP ${Math.max(0, fiKP)} / ${varelse.kp}`;
+    }
+
+    modal.querySelector('#ow-btn-laka').addEventListener('click', () => {
+      const lakande = Object.keys(state.inv).find(id => {
+        const d = hamtaForemalDef(id);
+        return d && d.effekt && d.effekt.kp > 0 && (d.kategori === 'ort' || d.kategori === 'mat');
+      });
+      if (!lakande) return logga('Du har inga läkeörter eller mat kvar i ränseln.');
+      anvandForemal(lakande);
+      logga(`Använde ${hamtaForemalDef(lakande).namn} (KP nu ${state.kp}/${state.kpMax}).`, 'special');
+      synkaBars();
+    });
+
+    modal.querySelector('#ow-btn-fly').addEventListener('click', () => {
+      const sk = Math.max(1, varelse.skada - skydd);
+      state.kp = Math.max(1, state.kp - sk);
+      spara();
+      modal.style.display = 'none';
+      visaToast(`Du drar dig ur striden med −${sk} KP.`, 'danger');
+      renderaAllt();
+    });
+
+    modal.querySelector('#ow-btn-anfall').addEventListener('click', () => {
+      const st = t6();
+      const ft = t6();
+      const extraBonus = state.slagBonus || 0;
+      state.slagBonus = 0;
+      const gift = state.vapengift || 0;
+      state.vapengift = 0;
+
+      const sTot = st + spelarKS + extraBonus;
+      const fTot = ft + varelse.ks;
+      logga(`— Runda ${runda++} (Du ${sTot} mot ${fTot}) —`, 'special');
+
+      if (sTot > fTot) {
+        const sk = Math.max(1, Math.floor((sTot - fTot) / 2) + 1) + vapenSk + gift;
+        fiKP -= sk;
+        logga(`Träff! ${varelse.namn} förlorar ${sk} KP${gift ? ' (inkl. vapengift!)' : ''}.`, 'fiende-skada');
+      } else if (fTot > sTot) {
+        const sk = Math.max(1, varelse.skada + Math.floor((fTot - sTot) / 3) - skydd);
+        state.kp = Math.max(0, state.kp - sk);
+        logga(`${varelse.namn} slår in — du förlorar ${sk} KP.`, 'spelare-skada');
+      } else {
+        const skF = 1 + vapenSk + gift;
+        fiKP -= skF;
+        state.kp = Math.max(0, state.kp - 1);
+        logga(`Jämn drabbning! Du gör ${skF} skada och tar 1 skada.`);
+      }
+
+      synkaBars();
+      spara();
+
+      if (fiKP <= 0) {
+        state.besegrade[varelse.id] = (state.besegrade[varelse.id] || 0) + 1;
+        geXP('strid', varelse.legendarisk ? 6 : 2);
+        const byten = [];
+        (varelse.byten || []).forEach(b => {
+          if (Math.random() <= (b.chans || 1)) {
+            geForemal(b.id, 1);
+            byten.push(hamtaForemalDef(b.id)?.namn || b.id);
+          }
+        });
+        const mynt = varelse.silver ? slumpInt(varelse.silver[0], varelse.silver[1]) : 0;
+        if (mynt > 0) state.silver += mynt;
+        if (varelse.legendarisk) {
+          state.rykte[state.platsId] = (state.rykte[state.platsId] || 0) + 5;
+          laggLogg(`Fällde det legendariska vidundret ${varelse.namn}!`);
+        } else {
+          laggLogg(`Besegrade ${varelse.namn} i trakten av ${hamtaPlats(state.platsId).namn}.`);
+        }
+        spara();
+        setTimeout(() => {
+          modal.style.display = 'none';
+          visaHandelseResultat(`Seger över ${varelse.namn}!`,
+            `Du står segrande kvar över den fallna ${esc(varelse.namn)}.${mynt ? ` Du bärgar <strong>${mynt} silver</strong>.` : ''}${byten.length ? ` Byte: <strong>${esc(byten.join(', '))}</strong>.` : ''}`
+          );
+          renderaAllt();
+        }, 700);
+        return;
+      }
+
+      if (state.kp <= 0) {
+        const forlust = Math.min(state.silver, Math.max(2, Math.floor(state.silver * 0.2)));
+        state.silver -= forlust;
+        state.kp = Math.ceil(state.kpMax * 0.5);
+        state.mattnad = 60;
+        laggLogg(`Föll medvetslös mot ${varelse.namn} men räddades tillbaka (förlorade ${forlust} silver).`);
+        spara();
+        setTimeout(() => {
+          modal.style.display = 'none';
+          visaHandelseResultat('Omplåstrad efter nederlag',
+            `Dina ben vek sig mot ${esc(varelse.namn)}, men förbipasserande vägfarare drog dig i säkerhet. Du vaknar mörbultad i lä (förlorade ${forlust} silver i vårdkostnad).`
+          );
+          renderaAllt();
+        }, 700);
+      }
+    });
+  }
+
+  // ============================================================
+  // HANDLINGSTAVLA & FÖREMÅLSANVÄNDNING
+  // ============================================================
+  function anvandForemal(id) {
+    const def = hamtaForemalDef(id);
+    if (!def || antalAv(id) <= 0) return;
+
+    if (def.kategori === 'vapen') {
+      state.vapen = id;
+      spara();
+      visaToast(`Aktivt vapen: ${def.namn}`, 'gold');
+      renderaSidebar();
+      return;
+    }
+    if (def.kategori === 'rustning') {
+      state.rustning = id;
+      spara();
+      visaToast(`Aktiv rustning: ${def.namn}`, 'gold');
+      renderaSidebar();
+      return;
+    }
+    if (def.effekt) {
+      if (def.effekt.vapengift) {
+        state.vapengift = def.effekt.vapengift;
+        taForemal(id, 1);
+        visaToast(`${def.namn} struket på ditt vapen (+${state.vapengift} extra skada i nästa stridsrunda).`, 'gold');
+      } else {
+        if (def.effekt.kp) state.kp = Math.min(state.kpMax, state.kp + def.effekt.kp);
+        if (def.effekt.mattnad) state.mattnad = Math.min(100, state.mattnad + def.effekt.mattnad);
+        if (def.effekt.slag_bonus) state.slagBonus = (state.slagBonus || 0) + def.effekt.slag_bonus;
+        taForemal(id, 1);
+        visaToast(`Använde ${def.namn}.`, 'gold');
+      }
+      spara();
+      renderaSidebar();
+    }
+  }
+
+  function renderaSidebar() {
+    if (!state) return;
+    const plats = hamtaPlats(state.platsId);
+
+    document.getElementById('ow-sid-namn').textContent = state.namn;
+    document.getElementById('ow-sid-bakgrund').textContent = state.bakgrundNamn;
+    const utsEl = document.getElementById('ow-sid-utseende');
+    if (utsEl) {
+      utsEl.textContent = state.utseende || '';
+      utsEl.style.display = state.utseende ? 'block' : 'none';
+    }
+
+    document.getElementById('ow-sid-kp').textContent = `${state.kp} / ${state.kpMax}`;
+    document.getElementById('ow-bar-kp').style.width = `${Math.round(state.kp / state.kpMax * 100)}%`;
+    document.getElementById('ow-sid-mattnad').textContent = `${state.mattnad}%`;
+    document.getElementById('ow-bar-mattnad').style.width = `${state.mattnad}%`;
+
+    document.getElementById('ow-sid-silver').textContent = `${state.silver} Ag`;
+    document.getElementById('ow-sid-ks').textContent = `KS ${hamtaKampstyrka()}`;
+    document.getElementById('ow-sid-skydd').textContent = String(hamtaSkydd());
+
+    // Färdmedel & hem-brickor
+    const pills = [];
+    if (antalAv('packasna') > 0) pills.push('<span class="ow-pill-tag">🫏 Packåsna</span>');
+    if (antalAv('segelsnipa') > 0) pills.push('<span class="ow-pill-tag">⛵ Segelsnipa</span>');
+    if (state.hus.length > 0) pills.push(`<span class="ow-pill-tag">⌂ ${state.hus.length} eget hem</span>`);
+    document.getElementById('ow-sid-fardmedel').innerHTML = pills.join('');
+
+    // Färdigheter
+    document.getElementById('ow-sid-fardigheter').innerHTML = Object.entries(FARDIGHET_NAMN).map(([id, namn]) => {
+      const bas = state.fardigheter[id] || 1;
+      const tot = hamtaFardighetsTotal(id);
+      const extra = tot > bas ? ` (+${tot - bas})` : '';
+      return `<div class="ow-skill-row"><span>${namn}</span><span class="ow-skill-lvl">Nivå ${bas}${extra}</span></div>`;
+    }).join('');
+
+    // Utrustning & ränsel
+    const vDef = state.vapen ? hamtaForemalDef(state.vapen) : null;
+    const rDef = state.rustning ? hamtaForemalDef(state.rustning) : null;
+    document.getElementById('ow-sid-vapen').textContent = vDef ? `${vDef.namn} (+${vDef.skada})` : 'Obeväpnad';
+    document.getElementById('ow-sid-rustning').textContent = rDef ? `${rDef.namn} (+${rDef.skydd})` : 'Ingen';
+
+    const giftEl = document.getElementById('ow-sid-gift');
+    if (giftEl) {
+      if (state.vapengift > 0) {
+        giftEl.style.display = 'block';
+        giftEl.textContent = `☠ Vapengift aktivt (+${state.vapengift} extra skada)`;
+      } else {
+        giftEl.style.display = 'none';
+      }
+    }
+
+    const entries = Object.entries(state.inv);
+    document.getElementById('ow-sid-inv-count').textContent = `${entries.length} slag`;
+    const invEl = document.getElementById('ow-sid-inv');
+    invEl.innerHTML = entries.map(([id, ant]) => {
+      const def = hamtaForemalDef(id);
+      if (!def) return '';
+      const kanAnv = !!(def.effekt || def.kategori === 'vapen' || def.kategori === 'rustning');
+      const etikett = def.kategori === 'vapen' || def.kategori === 'rustning' ? 'Utrusta' : 'Använd';
+      return `
+        <div class="ow-inv-row" title="${esc(def.info)}">
+          <span class="ow-inv-name">${esc(def.namn)}${ant > 1 ? ` ×${ant}` : ''}</span>
+          ${kanAnv ? `<button type="button" class="mini-use-btn" data-use="${id}">${etikett}</button>` : ''}
+        </div>
+      `;
+    }).join('') || '<div class="equip-empty">Tom ränsel</div>';
+
+    invEl.querySelectorAll('[data-use]').forEach(b => b.addEventListener('click', () => anvandForemal(b.dataset.use)));
+
+    document.getElementById('ow-badge-uppdrag').textContent = String(state.uppdragAktiva.length);
+
+    // Mobilrad
+    document.getElementById('ow-mob-plats').textContent = plats.namn.split(' · ')[0];
+    document.getElementById('ow-mob-kp').textContent = `KP ${state.kp}/${state.kpMax}`;
+    document.getElementById('ow-mob-silver').textContent = `${state.silver} Ag`;
+    document.getElementById('ow-mob-tid').textContent = `Dag ${state.dag}`;
+  }
+
+  // ============================================================
+  // FÄLTBOK (UPPDRAG, BESTIARIUM, RYKTE, DAGBOK)
+  // ============================================================
+  function oppnaFaltbok() {
+    const dlg = document.getElementById('ow-dialog-faltbok');
+    if (!dlg) return;
+    renderaFaltbokInnehall();
+    dlg.showModal();
+  }
+
+  function renderaFaltbokInnehall() {
+    const box = document.getElementById('ow-faltbok-content');
+    if (!box) return;
+    document.querySelectorAll('#ow-faltbok-tabs [data-fbtab]').forEach(b => {
+      b.classList.toggle('active', b.dataset.fbtab === aktivFaltbokTab);
+      b.onclick = () => { aktivFaltbokTab = b.dataset.fbtab; renderaFaltbokInnehall(); };
+    });
+
+    if (aktivFaltbokTab === 'uppdrag') {
+      const aktiva = state.uppdragAktiva.map(id => hamtaUppdragById(id)).filter(Boolean);
+      box.innerHTML = aktiva.length > 0
+        ? aktiva.map(u => `
+            <div class="ledtrad-kort">
+              <div class="ledtrad-meta">Lämnas i ${esc(hamtaPlats(u.mal_plats).namn)} &bull; ${u.beloning_silver} Ag</div>
+              <h3>${esc(u.rubrik)} ${arUppdragRedo(u) ? '✦ (Redo!)' : ''}</h3>
+              <p>${esc(u.beskrivning)}</p>
+            </div>
+          `).join('')
+        : '<p class="notebook-empty">Inga aktiva uppdrag just nu. Besök anslagstavlan i en stad för att hitta arbete och äventyr!</p>';
+      return;
+    }
+
+    if (aktivFaltbokTab === 'bestiarium') {
+      const allaV = Object.values(varld.varelser);
+      const sedda = allaV.filter(v => state.upptacktVarelser.includes(v.id));
+      const legKlara = allaV.filter(v => v.legendarisk && (state.besegrade[v.id] || 0) > 0).length;
+      box.innerHTML = `
+        <p class="notebook-hint">Upptäckta varelser: <strong>${sedda.length} / ${allaV.length}</strong> &bull; Fällda legendariska vidunder: <strong>${legKlara} / 4</strong> &bull; Upptäckta föremål/växter: <strong>${state.upptacktForemal.length} / ${Object.keys(varld.foremal).length}</strong></p>
+        ${sedda.map(v => `
+          <div class="ledtrad-kort natur-kort natur-fauna">
+            <div class="ledtrad-meta">${v.legendarisk ? '✦ LEGENDARISKT' : 'Varelse'} &bull; ${esc(v.rike)} &bull; Fällda: ${state.besegrade[v.id] || 0}</div>
+            <h3>${esc(v.namn)}</h3>
+            <p>${esc(v.beskrivning)}</p>
+          </div>
+        `).join('') || '<p class="notebook-empty">Du har inte mött några säregna varelser ännu.</p>'}
+      `;
+      return;
+    }
+
+    if (aktivFaltbokTab === 'rykte') {
+      const rader = varld.platser.map(p => {
+        const r = state.rykte[p.id] || 0;
+        const besokt = state.besokta.includes(p.id);
+        const agerHem = p.hus && state.hus.includes(p.hus.id);
+        return `
+          <div class="ow-list-card">
+            <div class="ow-list-card-info">
+              <h4>${esc(p.namn)} ${agerHem ? '⌂ (Eget hem)' : ''}</h4>
+              <p>${besokt ? 'Besökt' : 'Ännu outforskad'}</p>
+            </div>
+            <div class="ow-price-tag">Rykte ${r}</div>
+          </div>
+        `;
+      }).join('');
+      box.innerHTML = rader;
+      return;
+    }
+
+    if (aktivFaltbokTab === 'dagbok') {
+      box.innerHTML = (state.dagbok || []).map(d => `
+        <div class="ow-log-entry">
+          <small>Dag ${d.dag} · ${esc(d.tid)} · ${esc(d.plats)}</small>
+          ${esc(d.text)}
+        </div>
+      `).join('') || '<p class="notebook-empty">Din resedagbok är ännu tom.</p>';
+    }
+  }
+
+  // ============================================================
+  // MUSIK & GLOBALA KNAPPAR
+  // ============================================================
+  function initMusik() {
+    const btn = document.getElementById('btn-musik');
+    const audio = document.getElementById('bg-music');
+    if (!btn || !audio) return;
+    btn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => { btn.textContent = '♪ Musik: På'; }).catch(() => {});
+      } else {
+        audio.pause();
+        btn.textContent = '♪ Musik: Av';
+      }
+    });
+  }
+
+  function uppdateraMusik() {
+    if (!state) return;
+    const plats = hamtaPlats(state.platsId);
+    const audio = document.getElementById('bg-music');
+    if (!audio || !plats.musik) return;
+    if (audio.dataset.track === plats.musik) return;
+    const spelar = !audio.paused;
+    audio.src = plats.musik;
+    audio.dataset.track = plats.musik;
+    if (spelar) audio.play().catch(() => {});
+  }
+
+  function bindaGlobalaHändelser() {
+    document.getElementById('ow-btn-starta')?.addEventListener('click', skapaNyVandrare);
+    document.getElementById('ow-btn-fortsatt')?.addEventListener('click', () => {
+      state = laddaSparad();
+      if (state) oppnaSpelVy();
+    });
+    document.getElementById('ow-btn-ny-toggle')?.addEventListener('click', () => {
+      document.getElementById('ow-creation-card').style.display = 'block';
+    });
+
+    document.querySelectorAll('#ow-tabs .ow-tab-btn').forEach(b => {
+      b.addEventListener('click', () => bytTab(b.dataset.tab));
+    });
+
+    document.getElementById('ow-btn-lager')?.addEventListener('click', () => {
+      if (antalAv('proviant') < 1) return visaToast('Du behöver 1 proviant för att slå vildmarksläger (eller jaga/fiska först!).', 'danger');
+      taForemal('proviant', 1);
+      state.kp = Math.min(state.kpMax, state.kp + 8);
+      state.mattnad = Math.min(100, state.mattnad + 40);
+      framTid(1, 0);
+      geXP('hantverk', 1);
+      visaToast('Varm lägereld och vila (+8 KP, +40% mättnad).', 'gold');
+      renderaAllt();
+    });
+
+    document.getElementById('ow-btn-vanta')?.addEventListener('click', () => {
+      framTid(1, 5);
+      visaToast(`Tiden glider framåt — nu är det ${DYGN[state.passIdx].toLowerCase()}.`, 'gold');
+      renderaAllt();
+    });
+
+    // Karta zoom
+    const sattZoom = (z) => {
+      kartZoom = Math.max(1, Math.min(2.6, Math.round(z * 100) / 100));
+      document.getElementById('ow-map-stage')?.style.setProperty('--map-zoom', String(kartZoom));
+      const rBtn = document.getElementById('ow-map-reset');
+      if (rBtn) rBtn.textContent = `${Math.round(kartZoom * 100)}%`;
+    };
+    document.getElementById('ow-map-in')?.addEventListener('click', () => sattZoom(kartZoom + 0.35));
+    document.getElementById('ow-map-out')?.addEventListener('click', () => sattZoom(kartZoom - 0.35));
+    document.getElementById('ow-map-reset')?.addEventListener('click', () => sattZoom(1));
+
+    // Mobil-tavla
+    document.getElementById('ow-btn-mob-tavla')?.addEventListener('click', () => {
+      document.getElementById('ow-sidebar')?.classList.add('mobile-open');
+    });
+    document.getElementById('ow-btn-stang-mob')?.addEventListener('click', () => {
+      document.getElementById('ow-sidebar')?.classList.remove('mobile-open');
+    });
+
+    document.getElementById('ow-btn-faltbok')?.addEventListener('click', oppnaFaltbok);
+    document.getElementById('ow-btn-sparfil')?.addEventListener('click', () => document.getElementById('ow-dialog-sparfil')?.showModal());
+    document.getElementById('ow-btn-import-start')?.addEventListener('click', () => document.getElementById('ow-dialog-sparfil')?.showModal());
+
+    document.getElementById('ow-btn-ny-vandrare')?.addEventListener('click', () => {
+      if (!confirm('Börja en ny vandrare? Din nuvarande sparas över först när du skapar den nya.')) return;
+      document.getElementById('ow-page-spel')?.classList.remove('active');
+      document.getElementById('ow-page-start')?.classList.add('active');
+      document.getElementById('ow-creation-card').style.display = 'block';
+    });
+
+    // Export / Import JSON
+    document.getElementById('ow-btn-export-json')?.addEventListener('click', () => {
+      if (!state) return visaToast('Ingen aktiv vandring att exportera.', 'danger');
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `altrond-fria-stigar-${state.namn.toLowerCase()}.json`;
+      a.click();
+      visaToast('Sparfil nedladdad!', 'gold');
+    });
+
+    document.getElementById('ow-input-import-file')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !parsed.namn || !parsed.platsId) throw new Error('Ogiltig fil');
+          state = parsed;
+          spara();
+          document.getElementById('ow-dialog-sparfil')?.close();
+          oppnaSpelVy();
+          visaToast(`Importerade ${state.namn} (Dag ${state.dag})!`, 'gold');
+        } catch (err) {
+          visaToast('Kunde inte läsa sparfilen.', 'danger');
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+  return { hamtaState: () => state };
+})();
