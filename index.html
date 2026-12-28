@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4ecdc">
   <title>ALTROND · Bok I: En slocknad stjärna</title>
   <meta name="description" content="En interaktiv spelbok i krönikan ALTROND (sex böcker). Skapa din egen rollperson i stjärnskådarnas stad Umbryt och bär kartrullen vidare innan världen glömmer.">
-  <link rel="stylesheet" href="css/style.css?v=28">
+  <link rel="stylesheet" href="css/style.css?v=29">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -38,15 +38,43 @@
 
       <section class="book-shelf-grid" id="book-shelf-grid" aria-label="ALTROND — Alla sex böcker i krönikan"></section>
 
-      <section class="open-world-banner" aria-label="ALTROND · Fria stigar — Öppen värld">
-        <div class="ow-banner-copy">
-          <div class="ow-banner-eyebrow">Fristående öppen värld &bull; Altronds nya tidsålder</div>
-          <h2>ALTROND &middot; Fria stigar</h2>
-          <p>Lämna den fasta kampanjen och vandra helt fritt över alla fjorton riken. Fiska vid Vatfloden, sälj din fångst på torget, brygg örter, köp egen stuga och segelsnipa — eller ge dig norrut mot Isvaldrims glaciärer för att jaga legendariska vidunder.</p>
+      <!-- EGEN SEKTION: FRISTÅENDE ÖPPEN VÄRLD -->
+      <section class="open-world-section" aria-label="ALTROND · Fria stigar — Öppen värld">
+        <div class="ow-section-divider">
+          <div class="rule-ornament"><span>✦</span></div>
+          <div class="title-subtitle">Fristående verk utanför kampanjen &bull; Öppen sandlådevärld</div>
+          <h2 class="ow-section-heading">Vandra fritt i Altrond</h2>
         </div>
-        <div class="ow-banner-action">
-          <a href="fria_stigar.html" class="btn btn-primary">✦ Öppna den öppna världen</a>
-        </div>
+
+        <article class="ow-feature-card">
+          <div class="ow-feature-cover">
+            <img src="assets/bilder/precatio5592_A_vast_windswept_tundra_landscape_with_scattered_f274e87d-2912-4d83-838d-c9ed570314b0_0.jpg" alt="ALTROND · Fria stigar — Den öppna världen" loading="lazy">
+            <span class="cover-status-ribbon done" id="ow-shelf-ribbon">✦ Öppen värld</span>
+            <div class="ow-feature-cover-caption">
+              <div class="cover-book-num">Fristående</div>
+              <div class="cover-book-title">Fria stigar</div>
+            </div>
+          </div>
+
+          <div class="ow-feature-body">
+            <div class="ow-banner-eyebrow">Altronds nya tidsålder &bull; 14 riken &bull; Prosedurell Världsvävare</div>
+            <h3>ALTROND &middot; Fria stigar</h3>
+            <p>
+              Skapa en helt egen vandrare med valfritt ursprungsrike, fria färdighetspoäng, karaktärsdrag och eget livsmål — utan fast tidsgräns eller linjär kampanj. Fiska vid Vatfloden och sälj din fångst på torget, brygg örter och vapengifter vid lägerelden, köp egen stuga och segelsnipa, upptäck nya bestående landmärken på kartan och jaga okända, legendariska vidunder längst upp i norr.
+            </p>
+            <div class="ow-feature-tags">
+              <span>14 fria riken</span>
+              <span>Upptäckbara landmärken</span>
+              <span>Fiske, jakt &amp; handel</span>
+              <span>Egna stugor &amp; båt</span>
+              <span>4 legendariska vidunder</span>
+            </div>
+            <div class="ow-feature-actions">
+              <a href="fria_stigar.html" class="btn btn-primary" id="ow-shelf-primary-btn">✦ Öppna Fria stigar</a>
+              <span class="ow-shelf-save-hint" id="ow-shelf-save-hint">Alltid upplåst &middot; kräver ej Bok I–VI</span>
+            </div>
+          </div>
+        </article>
       </section>
 
       <footer class="library-footer">
@@ -637,9 +665,9 @@
 
 <div class="toast" id="toast-global"></div>
 
-<script src="js/karaktar.js?v=28"></script>
-<script src="js/strid.js?v=28"></script>
-<script src="js/spelbok.js?v=28"></script>
+<script src="js/karaktar.js?v=29"></script>
+<script src="js/strid.js?v=29"></script>
+<script src="js/spelbok.js?v=29"></script>
 
 </body>
 </html>

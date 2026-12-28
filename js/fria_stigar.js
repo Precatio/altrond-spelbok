@@ -28,10 +28,58 @@ const FriaStigar = (() => {
     vildmark: 'Vildmark & uthållighet'
   };
   const NAMN_FORSLAG = ['Tova', 'Eirik', 'Svala', 'Bram', 'Kira', 'Halvor', 'Nira', 'Rulor'];
+  const EPITET_FORSLAG = ['från sjätte piren', 'den tystlåtna', 'Vägfararen', 'Kustvandraren', 'Skogslöparen', 'av norra vinden'];
+  const UTSEENDE_FORSLAG = [
+    'Väderbiten oljerock, skårad fiskekniv och ett lugnt leende',
+    'Ärr över vänstra ögonbrynet, grå vadmalskappa och skarpa ögon',
+    'Sotiga knogar, grov ylletröja och flätat mörkt hår',
+    'Högrest i sälskinnsmantel med en liten silverring vid tinningen'
+  ];
+  const MAL_FORSLAG = [
+    'Köpa egen segelsnipa och stuga vid havet',
+    'Fälla ett av de fyra legendariska vidundren i norr',
+    'Kartlägga alla fjorton riken och upptäcka tolv landmärken',
+    'Samla en förmögenhet på 300 silver genom fri handel'
+  ];
+
+  const URSPRUNG = [
+    { id: 'umbryt', namn: 'Umbryt', bonusText: '+1 Örtkunskap, +1 Handel', bonus: { orter: 1, handel: 1 }, kp: 0 },
+    { id: 'nedrynn', namn: 'Nedrynn', bonusText: '+1 Fiske, +1 Hantverk', bonus: { fiske: 1, hantverk: 1 }, kp: 0 },
+    { id: 'taravoss', namn: 'Taravoss', bonusText: '+1 Fiske, +1 Handel', bonus: { fiske: 1, handel: 1 }, kp: 0 },
+    { id: 'skarntal', namn: 'Skarntal', bonusText: '+1 Hantverk, +2 max KP', bonus: { hantverk: 1 }, kp: 2 },
+    { id: 'veyrdhal', namn: 'Veyrdhal', bonusText: '+1 Örtkunskap, +1 Jakt', bonus: { orter: 1, jakt: 1 }, kp: 0 },
+    { id: 'askravel', namn: 'Askravel', bonusText: '+1 Närstrid, +1 Hantverk', bonus: { strid: 1, hantverk: 1 }, kp: 0 },
+    { id: 'bragenor', namn: 'Bragenor', bonusText: '+1 Handel, +1 Vildmark', bonus: { handel: 1, vildmark: 1 }, kp: 0 },
+    { id: 'isvaldrim', namn: 'Isvaldrim', bonusText: '+1 Jakt, +1 Vildmark, +1 KP', bonus: { jakt: 1, vildmark: 1 }, kp: 1 }
+  ];
+
+  const POS_DRAG = [
+    { id: 'vaderbiten', namn: 'Väderbiten', effekt: '+3 max KP', kp: 3, bonus: {} },
+    { id: 'skarp_handel', namn: 'Skarp köpslåare', effekt: '+2 Handel & vältalighet', kp: 0, bonus: { handel: 2 } },
+    { id: 'talamodig_fiskare', namn: 'Tålmodig fiskare', effekt: '+2 Fiske & sjöfart', kp: 0, bonus: { fiske: 2 } },
+    { id: 'ortkannare', namn: 'Född örtkännare', effekt: '+2 Örtkunskap & skörd', kp: 0, bonus: { orter: 2 } },
+    { id: 'krigsvan', namn: 'Krigsvan', effekt: '+2 Närstrid', kp: 0, bonus: { strid: 2 } },
+    { id: 'stiglosa', namn: 'Stiglös spårare', effekt: '+1 Jakt, +1 Vildmark', kp: 0, bonus: { jakt: 1, vildmark: 1 } }
+  ];
+
+  const NEG_DRAG = [
+    { id: 'klen_fysik', namn: 'Gammal skada', effekt: '−3 max KP', kp: -3, bonus: {} },
+    { id: 'otalig_affarer', namn: 'Otålig i affärer', effekt: '−1 Handel & vältalighet', kp: 0, bonus: { handel: -1 } },
+    { id: 'landkrabba', namn: 'Ovan vid sjön', effekt: '−1 Fiske & sjöfart', kp: 0, bonus: { fiske: -1 } },
+    { id: 'hetsig', namn: 'Hetsigt humör', effekt: '−1 Örtkunskap, −1 Jakt', kp: 0, bonus: { orter: -1, jakt: -1 } },
+    { id: 'fredlig', namn: 'Ovan vid blankt stål', effekt: '−1 Närstrid', kp: 0, bonus: { strid: -1 } },
+    { id: 'frusen', namn: 'Frusen själ', effekt: '−1 Vildmark (tappar mättnad fortare)', kp: 0, bonus: { vildmark: -1 } }
+  ];
+
+  const FRI_POANG_MAX = 4;
 
   let varld = null;
   let state = null;
   let valdBgId = null;
+  let valtUrsprungId = 'umbryt';
+  let friaPoang = { fiske: 0, jakt: 0, orter: 0, hantverk: 0, handel: 0, strid: 0, vildmark: 0 };
+  let valtPosDrag = null;
+  let valtNegDrag = null;
   let aktivTab = 'utforska';
   let aktivStadSubtab = 'vardshus';
   let aktivFaltbokTab = 'uppdrag';
@@ -211,7 +259,8 @@ const FriaStigar = (() => {
           visaToast(`Nytt rykte över Altrond: ${nyVh.rubrik}`, 'gold');
         }
       }
-      state.mattnad = Math.max(0, state.mattnad - mattnadPerPass);
+      const extraFrost = (state.frusenSjal && (state.vader === 'snoyra' || state.vader === 'storm')) ? 3 : 0;
+      state.mattnad = Math.max(0, state.mattnad - (mattnadPerPass + extraFrost));
       if (state.mattnad === 0) {
         state.kp = Math.max(1, state.kp - 2);
       }
@@ -310,22 +359,95 @@ const FriaStigar = (() => {
     }
   }
 
+  function hamtaAllaBakgrunder() {
+    const lista = [...(varld.bakgrunder || [])];
+    if (!lista.some(b => b.id === 'fri_vandrare')) {
+      lista.push({
+        id: 'fri_vandrare',
+        namn: 'Fri vandrare (eget spår)',
+        start_plats: 'umbryt',
+        beskrivning: 'Inga gamla skråband — du ger dig av med jämn grund, lite extra silver och friheten att bli exakt den du vill i Altrond.',
+        silver: 18,
+        kp_max: 22,
+        fardigheter: { fiske: 2, jakt: 2, orter: 2, hantverk: 1, handel: 2, strid: 1, vildmark: 2 },
+        start_foremal: [{ id: 'resestav', antal: 1 }, { id: 'proviant', antal: 4 }]
+      });
+    }
+    return lista;
+  }
+
+  function beraknaSkapandeStats() {
+    const bgs = hamtaAllaBakgrunder();
+    const bg = bgs.find(b => b.id === valdBgId) || bgs[0];
+    const urs = URSPRUNG.find(u => u.id === valtUrsprungId) || URSPRUNG[0];
+    const pos = POS_DRAG.find(d => d.id === valtPosDrag) || null;
+    const neg = NEG_DRAG.find(d => d.id === valtNegDrag) || null;
+
+    const fard = {};
+    Object.keys(FARDIGHET_NAMN).forEach(fid => {
+      let v = (bg.fardigheter[fid] || 1)
+        + ((urs.bonus && urs.bonus[fid]) || 0)
+        + (friaPoang[fid] || 0)
+        + ((pos && pos.bonus[fid]) || 0)
+        + ((neg && neg.bonus[fid]) || 0);
+      fard[fid] = Math.max(1, Math.min(8, v));
+    });
+    const kpMax = Math.max(14, (bg.kp_max || 22) + (urs.kp || 0) + (pos ? pos.kp : 0) + (neg ? neg.kp : 0));
+    const ks = 5 + Math.floor(fard.strid * 0.9);
+    return { bg, urs, pos, neg, fard, kpMax, ks };
+  }
+
   function initStartSkarm() {
-    const chips = document.getElementById('ow-namn-chips');
-    const inp = document.getElementById('ow-input-namn');
-    if (chips && inp) {
-      chips.innerHTML = NAMN_FORSLAG.map(n => `<button type="button" class="mini-chip" data-n="${n}">${n}</button>`).join('');
-      chips.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.n; }));
+    const setupChips = (inpId, chipsId, lista) => {
+      const inp = document.getElementById(inpId);
+      const chips = document.getElementById(chipsId);
+      if (!inp || !chips) return;
+      chips.innerHTML = lista.map(t => `<button type="button" class="mini-chip">${esc(t)}</button>`).join('');
+      chips.querySelectorAll('.mini-chip').forEach(b => b.addEventListener('click', () => { inp.value = b.textContent; }));
+    };
+    setupChips('ow-input-namn', 'ow-namn-chips', NAMN_FORSLAG);
+    setupChips('ow-input-epitet', 'ow-epitet-chips', EPITET_FORSLAG);
+    setupChips('ow-input-utseende', 'ow-utseende-chips', UTSEENDE_FORSLAG);
+    setupChips('ow-input-mal', 'ow-mal-chips', MAL_FORSLAG);
+
+    // Ursprungsriken
+    const origGrid = document.getElementById('ow-origin-grid');
+    if (origGrid) {
+      origGrid.innerHTML = URSPRUNG.map((u, i) => `
+        <div class="ow-origin-card${u.id === valtUrsprungId ? ' selected' : ''}" data-orig="${u.id}">
+          <strong>${esc(u.namn)}</strong>
+          <span>${esc(u.bonusText)}</span>
+        </div>
+      `).join('');
+      origGrid.querySelectorAll('[data-orig]').forEach(c => {
+        c.addEventListener('click', () => {
+          valtUrsprungId = c.dataset.orig;
+          origGrid.querySelectorAll('.ow-origin-card').forEach(x => x.classList.toggle('selected', x === c));
+          renderaSkapandePoangOchPreview();
+        });
+      });
     }
 
+    // Startstads-väljare (alla städer)
+    const startSel = document.getElementById('ow-select-startplats');
+    if (startSel) {
+      const stader = varld.platser.filter(p => p.typ === 'stad').sort((a, b) => a.fara - b.fara);
+      startSel.innerHTML = stader.map(p =>
+        `<option value="${p.id}">${esc(p.namn)} (Fara ${p.fara}/5 · ${esc(p.rike)})</option>`
+      ).join('');
+    }
+
+    // Bakgrunder
+    const bgs = hamtaAllaBakgrunder();
     const grid = document.getElementById('ow-bg-grid');
-    if (grid && varld.bakgrunder) {
-      valdBgId = varld.bakgrunder[0].id;
-      grid.innerHTML = varld.bakgrunder.map((bg, i) => `
+    if (grid) {
+      valdBgId = bgs[0].id;
+      if (startSel) startSel.value = bgs[0].start_plats;
+      grid.innerHTML = bgs.map((bg, i) => `
         <div class="ow-bg-card${i === 0 ? ' selected' : ''}" data-bg="${bg.id}">
           <h3>${esc(bg.namn)}</h3>
           <p>${esc(bg.beskrivning)}</p>
-          <div class="ow-bg-meta">Start: ${esc(hamtaPlats(bg.start_plats).namn)} &middot; ${bg.silver} Ag &middot; KP ${bg.kp_max}</div>
+          <div class="ow-bg-meta">Rek. start: ${esc(hamtaPlats(bg.start_plats).namn)} &middot; ${bg.silver} Ag &middot; KP ${bg.kp_max}</div>
         </div>
       `).join('');
       grid.querySelectorAll('[data-bg]').forEach(card => {
@@ -333,30 +455,117 @@ const FriaStigar = (() => {
           grid.querySelectorAll('.ow-bg-card').forEach(c => c.classList.remove('selected'));
           card.classList.add('selected');
           valdBgId = card.dataset.bg;
+          const bObj = bgs.find(x => x.id === valdBgId);
+          if (bObj && startSel) startSel.value = bObj.start_plats;
+          renderaSkapandePoangOchPreview();
         });
       });
+    }
+
+    // Karaktärsdrag (positiva & negativa)
+    const renderaDrag = (elId, lista, arPos) => {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const valt = arPos ? valtPosDrag : valtNegDrag;
+      el.innerHTML = lista.map(d => `
+        <div class="ow-drag-card${valt === d.id ? ` selected ${arPos ? 'pos' : 'neg'}` : ''}" data-drag="${d.id}">
+          <strong>${esc(d.namn)}</strong>
+          <span>${esc(d.effekt)}</span>
+        </div>
+      `).join('');
+      el.querySelectorAll('[data-drag]').forEach(c => {
+        c.addEventListener('click', () => {
+          const id = c.dataset.drag;
+          if (arPos) valtPosDrag = (valtPosDrag === id) ? null : id;
+          else valtNegDrag = (valtNegDrag === id) ? null : id;
+          renderaDrag('ow-pos-drag-list', POS_DRAG, true);
+          renderaDrag('ow-neg-drag-list', NEG_DRAG, false);
+          renderaSkapandePoangOchPreview();
+        });
+      });
+    };
+    renderaDrag('ow-pos-drag-list', POS_DRAG, true);
+    renderaDrag('ow-neg-drag-list', NEG_DRAG, false);
+
+    renderaSkapandePoangOchPreview();
+  }
+
+  function renderaSkapandePoangOchPreview() {
+    const anvanda = Object.values(friaPoang).reduce((s, n) => s + n, 0);
+    const kvar = FRI_POANG_MAX - anvanda;
+    const pill = document.getElementById('ow-points-kvar');
+    if (pill) pill.textContent = kvar > 0 ? `${kvar} poäng kvar att fördela` : 'Alla 4 poäng fördelade ✦';
+
+    const calc = beraknaSkapandeStats();
+    const grid = document.getElementById('ow-alloc-grid');
+    if (grid) {
+      grid.innerHTML = Object.entries(FARDIGHET_NAMN).map(([fid, namn]) => {
+        const extra = friaPoang[fid] || 0;
+        const tot = calc.fard[fid];
+        return `
+          <div class="ow-alloc-row">
+            <span>${esc(namn)}</span>
+            <div class="ow-alloc-btns">
+              <button type="button" data-dec="${fid}" ${extra <= 0 ? 'disabled' : ''}>−</button>
+              <span class="ow-alloc-val">${tot}</span>
+              <button type="button" data-inc="${fid}" ${kvar <= 0 ? 'disabled' : ''}>+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      grid.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => {
+        if (FRI_POANG_MAX - Object.values(friaPoang).reduce((s, n) => s + n, 0) <= 0) return;
+        friaPoang[b.dataset.inc] = (friaPoang[b.dataset.inc] || 0) + 1;
+        renderaSkapandePoangOchPreview();
+      }));
+      grid.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => {
+        if ((friaPoang[b.dataset.dec] || 0) <= 0) return;
+        friaPoang[b.dataset.dec] -= 1;
+        renderaSkapandePoangOchPreview();
+      }));
+    }
+
+    const prev = document.getElementById('ow-stat-preview');
+    if (prev) {
+      prev.innerHTML = `
+        <span><strong>Uthållighet:</strong> ${calc.kpMax} KP</span>
+        <span><strong>Kampstyrka:</strong> KS ${calc.ks}</span>
+        <span><strong>Startsilver:</strong> ${calc.bg.silver} Ag</span>
+        <span><strong>Härkomst:</strong> ${esc(calc.urs.namn)}</span>
+      `;
     }
   }
 
   function skapaNyVandrare() {
-    const bg = varld.bakgrunder.find(b => b.id === valdBgId) || varld.bakgrunder[0];
+    if ((valtPosDrag && !valtNegDrag) || (!valtPosDrag && valtNegDrag)) {
+      return visaToast('Välj både 1 positivt och 1 negativt karaktärsdrag — eller avmarkera båda.', 'danger');
+    }
+    const calc = beraknaSkapandeStats();
+    const bg = calc.bg;
     const namn = (document.getElementById('ow-input-namn')?.value || '').trim() || 'Tova';
+    const epitet = (document.getElementById('ow-input-epitet')?.value || '').trim();
     const utseende = (document.getElementById('ow-input-utseende')?.value || '').trim();
-    const startPlats = hamtaPlats(bg.start_plats);
+    const livsmal = (document.getElementById('ow-input-mal')?.value || '').trim();
+    const valdPlatsId = document.getElementById('ow-select-startplats')?.value || bg.start_plats;
+    const startPlats = hamtaPlats(valdPlatsId);
 
     state = {
-      namn,
+      namn: epitet ? `${namn} ${epitet}` : namn,
       utseende,
-      bakgrundNamn: bg.namn,
-      platsId: bg.start_plats,
+      ursprung: calc.urs.namn,
+      livsmal,
+      drag: [calc.pos?.namn, calc.neg?.namn].filter(Boolean),
+      frusenSjal: valtNegDrag === 'frusen',
+      bakgrundNamn: `${bg.namn} · från ${calc.urs.namn}`,
+      platsId: startPlats.id,
       dag: 1,
       passIdx: 0,
       vader: (startPlats.vader_vikter || ['klart'])[0],
-      kp: bg.kp_max,
-      kpMax: bg.kp_max,
+      kp: calc.kpMax,
+      kpMax: calc.kpMax,
       mattnad: 100,
       silver: bg.silver,
-      fardigheter: { ...bg.fardigheter },
+      fardigheter: { ...calc.fard },
       xp: {},
       inv: {},
       vapen: null,
@@ -366,7 +575,7 @@ const FriaStigar = (() => {
       hus: [],
       kista: {},
       rykte: {},
-      besokta: [bg.start_plats],
+      besokta: [startPlats.id],
       varldshandelseId: typeof Varldsvavare !== 'undefined' ? Varldsvavare.VARLDSHANDELSER[0].id : null,
       landmarken: [],
       dynamiskaUppdrag: [],
@@ -379,7 +588,7 @@ const FriaStigar = (() => {
     };
 
     (bg.start_foremal || []).forEach(it => geForemal(it.id, it.antal || 1));
-    laggLogg(`Inledde din fria vandring i ${startPlats.namn} som ${bg.namn}.`);
+    laggLogg(`Inledde din fria vandring i ${startPlats.namn} som ${state.bakgrundNamn}.${livsmal ? ` Livsmål: "${livsmal}"` : ''}`);
     spara();
     oppnaSpelVy();
   }
@@ -1559,6 +1768,15 @@ const FriaStigar = (() => {
     if (utsEl) {
       utsEl.textContent = state.utseende || '';
       utsEl.style.display = state.utseende ? 'block' : 'none';
+    }
+    const malEl = document.getElementById('ow-sid-mal');
+    if (malEl) {
+      malEl.textContent = state.livsmal ? `Livsmål: ${state.livsmal}` : '';
+      malEl.style.display = state.livsmal ? 'block' : 'none';
+    }
+    const dragEl = document.getElementById('ow-sid-drag');
+    if (dragEl) {
+      dragEl.innerHTML = (state.drag || []).map(d => `<span>${esc(d)}</span>`).join('');
     }
 
     document.getElementById('ow-sid-kp').textContent = `${state.kp} / ${state.kpMax}`;

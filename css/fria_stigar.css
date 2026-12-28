@@ -107,6 +107,206 @@
   margin-top: 1.3rem;
 }
 
+/* Utökad karaktärsskapare i Fria stigar */
+.ow-create-step {
+  margin-bottom: 1.4rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px dotted var(--rule-mid);
+}
+
+.ow-create-step h3 {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  margin: 0 0 0.65rem;
+  color: var(--ink-black);
+}
+
+.ow-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.ow-origin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.55rem;
+}
+
+.ow-origin-card {
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-base);
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.ow-origin-card.selected {
+  border-color: var(--ink-red);
+  background: #f8f1df;
+  box-shadow: inset 3px 0 0 var(--ink-red);
+}
+
+.ow-origin-card strong {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 0.92rem;
+}
+
+.ow-origin-card span {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.ow-step-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ow-points-pill {
+  font-family: var(--font-title);
+  font-size: 0.82rem;
+  padding: 0.18rem 0.65rem;
+  border: 1px solid var(--ink-gold);
+  background: #f7eed6;
+  color: var(--ink-black);
+}
+
+.ow-step-hint {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  margin: 0 0 0.65rem;
+}
+
+.ow-alloc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.5rem;
+}
+
+.ow-alloc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--paper-base);
+  border: 1px solid var(--rule-faint);
+}
+
+.ow-alloc-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ow-alloc-btns button {
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid var(--rule-dark);
+  background: var(--paper-card);
+  color: var(--ink-black);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.ow-alloc-btns button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ow-alloc-val {
+  min-width: 1.5rem;
+  text-align: center;
+  font-family: var(--font-title);
+  color: var(--ink-gold);
+}
+
+.ow-preview-strip {
+  margin-top: 0.7rem;
+  padding: 0.5rem 0.75rem;
+  background: #f5ecd4;
+  border: 1px solid var(--rule-mid);
+  font-size: 0.88rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ow-drag-col-label {
+  font-family: var(--font-title);
+  font-size: 0.82rem;
+  margin-bottom: 0.4rem;
+}
+.ow-drag-col-label.pos { color: #2f5b2f; }
+.ow-drag-col-label.neg { color: #7d1d18; }
+
+.ow-drag-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ow-drag-card {
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-base);
+  padding: 0.5rem 0.65rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.ow-drag-card strong {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 0.88rem;
+}
+
+.ow-drag-card.selected.pos {
+  border-color: #2f5b2f;
+  background: #edf5ea;
+  box-shadow: inset 3px 0 0 #2f5b2f;
+}
+
+.ow-drag-card.selected.neg {
+  border-color: #7d1d18;
+  background: #f9ecea;
+  box-shadow: inset 3px 0 0 #7d1d18;
+}
+
+.ow-sid-mal {
+  margin-top: 0.45rem;
+  padding: 0.35rem 0.5rem;
+  background: #f6eed9;
+  border-left: 2px solid var(--ink-gold);
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--ink-black);
+}
+
+.ow-sid-drag {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+.ow-sid-drag span {
+  font-size: 0.72rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-base);
+}
+
+@media (max-width: 680px) {
+  .ow-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* HUVUDVY */
 .ow-place-header {
   border-bottom: 1px solid var(--rule-mid);

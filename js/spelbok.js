@@ -318,6 +318,22 @@ const Spelbok = (() => {
         }
       });
     });
+
+    // Synka eventuell sparad vandrare i Fria stigar-sektionen på startsidan
+    try {
+      const owRaw = localStorage.getItem('altrond_fria_stigar_v1');
+      const owBtn = document.getElementById('ow-shelf-primary-btn');
+      const owHint = document.getElementById('ow-shelf-save-hint');
+      const owRib = document.getElementById('ow-shelf-ribbon');
+      if (owRaw && owBtn) {
+        const ow = JSON.parse(owRaw);
+        if (ow && ow.namn) {
+          owBtn.textContent = `› Fortsätt som ${ow.namn} (Dag ${ow.dag || 1})`;
+          if (owHint) owHint.textContent = `Pågående vandring · ${ow.silver || 0} silver · ${ow.besokta ? ow.besokta.length : 1}/14 riken besökta`;
+          if (owRib) owRib.textContent = `✦ Dag ${ow.dag || 1}`;
+        }
+      }
+    } catch (e) {}
   }
 
   // ============================================================
