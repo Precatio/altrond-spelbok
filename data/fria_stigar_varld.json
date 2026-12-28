@@ -136,6 +136,196 @@
           "antal": 3
         }
       ]
+    },
+    {
+      "id": "pramhandlare",
+      "namn": "Pråmhandlare från Nedrynn",
+      "start_plats": "nedrynn",
+      "beskrivning": "Du har fraktat salt, spannmål och torkad fisk längs Vatflodens slussar och vet på ett silvermynt när vad varje hamn och torg är villigt att betala.",
+      "silver": 24,
+      "kp_max": 21,
+      "fardigheter": {
+        "fiske": 2,
+        "jakt": 1,
+        "orter": 1,
+        "hantverk": 2,
+        "handel": 3,
+        "strid": 1,
+        "vildmark": 2
+      },
+      "start_foremal": [
+        {
+          "id": "batkniv",
+          "antal": 1
+        },
+        {
+          "id": "salt",
+          "antal": 2
+        },
+        {
+          "id": "proviant",
+          "antal": 3
+        }
+      ]
+    },
+    {
+      "id": "kronvavare",
+      "namn": "Kronvävare & skogslöpare från Veyrdhal",
+      "start_plats": "veyrdhal",
+      "beskrivning": "Uppvuxen högt över markdimman bland Veyrdhals ekar känner du skogens kåda, rötter och dolda stigar bättre än någon stadsbo.",
+      "silver": 13,
+      "kp_max": 22,
+      "fardigheter": {
+        "fiske": 1,
+        "jakt": 2,
+        "orter": 3,
+        "hantverk": 2,
+        "handel": 1,
+        "strid": 1,
+        "vildmark": 3
+      },
+      "start_foremal": [
+        {
+          "id": "skordekniv",
+          "antal": 1
+        },
+        {
+          "id": "jaktdolk",
+          "antal": 1
+        },
+        {
+          "id": "veraukada",
+          "antal": 1
+        },
+        {
+          "id": "proviant",
+          "antal": 3
+        }
+      ]
+    },
+    {
+      "id": "skald",
+      "namn": "Skald & vägfarare från Bragenor",
+      "start_plats": "bragenor",
+      "beskrivning": "Du försörjer dig på visor, rykten och sällsynta fynd längs mellanlandets vägskäl — alltid välkommen vid härden och skicklig på att köpslå.",
+      "silver": 20,
+      "kp_max": 20,
+      "fardigheter": {
+        "fiske": 1,
+        "jakt": 1,
+        "orter": 2,
+        "hantverk": 1,
+        "handel": 3,
+        "strid": 1,
+        "vildmark": 3
+      },
+      "start_foremal": [
+        {
+          "id": "resestav",
+          "antal": 1
+        },
+        {
+          "id": "ekofjaril",
+          "antal": 1
+        },
+        {
+          "id": "proviant",
+          "antal": 3
+        }
+      ]
+    },
+    {
+      "id": "klyftspejare",
+      "namn": "Klyftspejare från Askravel",
+      "start_plats": "askravel",
+      "beskrivning": "Härdad av vulkanen Brakkos svavelvindar och basaltklyftor bär du tung klinga, säker fot och vana vid hetare trakter än de flesta vågar beträda.",
+      "silver": 14,
+      "kp_max": 24,
+      "fardigheter": {
+        "fiske": 1,
+        "jakt": 2,
+        "orter": 1,
+        "hantverk": 2,
+        "handel": 1,
+        "strid": 3,
+        "vildmark": 3
+      },
+      "start_foremal": [
+        {
+          "id": "basaltklinga",
+          "antal": 1
+        },
+        {
+          "id": "eldsliljasalva",
+          "antal": 1
+        },
+        {
+          "id": "proviant",
+          "antal": 3
+        }
+      ]
+    },
+    {
+      "id": "isjagare",
+      "namn": "Djupisens jägare från Isvaldrim",
+      "start_plats": "isvaldrim",
+      "beskrivning": "Fostrad vid Nordanhavets packis och snöstormar fruktar du varken isvakar eller vargar — men du har valt en karg och farlig start längst uppe i norr.",
+      "silver": 12,
+      "kp_max": 24,
+      "fardigheter": {
+        "fiske": 3,
+        "jakt": 3,
+        "orter": 1,
+        "hantverk": 1,
+        "handel": 1,
+        "strid": 2,
+        "vildmark": 3
+      },
+      "start_foremal": [
+        {
+          "id": "glaciarhacka",
+          "antal": 1
+        },
+        {
+          "id": "jaktdolk",
+          "antal": 1
+        },
+        {
+          "id": "vargfallsmantel",
+          "antal": 1
+        },
+        {
+          "id": "proviant",
+          "antal": 2
+        }
+      ]
+    },
+    {
+      "id": "fri_vandrare",
+      "namn": "Fri vandrare (eget spår)",
+      "start_plats": "umbryt",
+      "beskrivning": "Inga gamla skråband och inga skulder — du ger dig ut med en jämn grund, lite extra silver i börsen och full frihet att forma din egen väg genom Altrond.",
+      "silver": 20,
+      "kp_max": 22,
+      "fardigheter": {
+        "fiske": 2,
+        "jakt": 2,
+        "orter": 2,
+        "hantverk": 1,
+        "handel": 2,
+        "strid": 1,
+        "vildmark": 2
+      },
+      "start_foremal": [
+        {
+          "id": "resestav",
+          "antal": 1
+        },
+        {
+          "id": "proviant",
+          "antal": 4
+        }
+      ]
     }
   ],
   "platser": [

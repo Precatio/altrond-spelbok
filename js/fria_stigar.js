@@ -6,7 +6,7 @@
 
 const FriaStigar = (() => {
   const SAVE_KEY = 'altrond_fria_stigar_v1';
-  const DATA_URL = 'data/fria_stigar_varld.json?v=28';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=31';
 
   const DYGN = ['Morgon', 'Dag', 'Skymning', 'Natt'];
   const MANADER = ['Första höstmånaden', 'Andra höstmånaden', 'Vintermånaden', 'Vårmånaden', 'Sommarmånaden'];
