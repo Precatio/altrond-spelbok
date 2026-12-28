@@ -3226,6 +3226,67 @@ body.drawer-scroll-lock {
   transform: translateY(0);
 }
 
+/* Bestiarium, Herbarium & giftstrukna vapen */
+.gift-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f4ecdc;
+  background: #3d5a35;
+  border: 1px solid #24381f;
+  vertical-align: middle;
+}
+
+.natur-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.natur-count-pill {
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-gold);
+}
+
+.natur-filter-row {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0.85rem;
+  flex-wrap: wrap;
+}
+
+.natur-filter-btn {
+  padding: 0.25rem 0.65rem !important;
+  font-size: 0.7rem !important;
+}
+
+.natur-filter-btn.active {
+  background: var(--ink-black) !important;
+  color: var(--paper-base) !important;
+  border-color: var(--ink-black) !important;
+}
+
+.natur-kort.natur-flora {
+  border-left-color: #3a5c37;
+}
+
+.natur-kort.natur-fauna {
+  border-left-color: #7d3625;
+}
+
+.natur-nytta {
+  margin-top: 0.4rem !important;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
 @media (max-width: 520px) {
   .book-selector {
     grid-template-columns: 1fr;

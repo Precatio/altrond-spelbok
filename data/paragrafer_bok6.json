@@ -416,7 +416,7 @@
       "musik": "assets/musik/Isvaldrim.mp3",
       "bild": "assets/bilder/precatio5592_A_vast_windswept_tundra_landscape_with_scattered_f274e87d-2912-4d83-838d-c9ed570314b0_0.jpg",
       "bildtext": "Nev-ättens valbenskåtor på den vindpinade kusttundran, där flyttblock och snötunga moln vakar över vägen norrut.",
-      "text": "Framför dig breder sig **Nev-ättens** gamla kustläger ut över den vindpinade tundran: ett tiotal runda kåtor byggda över böjda, vitnade valrevben och täckta med dubbla lager mörka sälhudar som smäller tungt i polarblåsten. Runt torkställningar av drivved hänger strängar av frusen torsk och harpunlinor, och genom de små, utspända fönstren av sälblåsa glöder sältranslamporna likt bärnstensdroppar under de låga snömolnen. Men stämningen i lägret är spänd och tung — fiskare sänker rösterna när du passerar, och vid det yttersta flyttblocket står två bistra harpunerare med blicken fäst på stigen mot **Frim-hall**.\n\nBortom rökhuset hörs en skrällande, myndig stämma från skepparen **Nev-kors** stora hamnkåta, medan sältranshandlaren **Kora-Nev** vinkar förstulet från sin låga bod intill ett ställ med vargskinn. Vid ett mossfruset, vindslipat flyttblock i lägrets norra utkant sitter dessutom en ensam gammal man med **Rul-ättens** snidade isdubbar hängande vid sitt slitna skinnbälte.",
+      "text": "Framför dig breder sig **Nev-ättens** gamla kustläger ut över den vindpinade tundran: ett tiotal runda kåtor byggda över böjda, vitnade valrevben och täckta med dubbla lager mörka sälhudar som smäller tungt i polarblåsten. Vid torkställningar av drivved hänger harpunlinor och väldiga, krökta betar från en **Frimbete** — drivisens enorma, sexbetade polarvidunder vars späck kokas till klar olja i låga stenkar för att brinna med en kall, blå och helt rökfri låga inne i **Frim-halls** isvalv. Ändå är stämningen i lägret spänd och tung: fiskare sänker rösterna när du passerar, och vid det yttersta flyttblocket står två bistra harpunerare med blicken fäst på stigen mot norr.\n\nBortom rökhuset hörs en skrällande, myndig stämma från skepparen **Nev-kors** stora hamnkåta, medan handelskvinnan **Kora-Nev** vinkar förstulet från sin låga bod intill ett ställ med vargskinn. Vid ett frostbitet, vindslipat flyttblock i lägrets norra utkant sitter dessutom en ensam gammal man med **Rul-ättens** snidade isdubbar hängande vid sitt slitna skinnbälte.",
       "val": [
         {
           "text": "Följ Bragenors bäring ut längs den yttre snökammen för att syna slädspåren kring lägret först",
@@ -1074,7 +1074,7 @@
       "musik": "assets/musik/Isvaldrim.mp3",
       "bild": "assets/bilder/precatio5592_A_castle_made_of_ice_shimmering_ice_blue_halls_c_41ea5300-2c2d-497a-a943-03ed48a82006_1.jpg",
       "bildtext": "Ispalatset Frim-hall i glaciärklyftan — blåis, hängande istappar och Rimrådets smala stenbro över den frusna ravinen.",
-      "text": "Synen som öppnar sig när du träder ut på den smala, istappsklädda stenbron får andedräkten att stanna i strupen. Inhugget direkt ur den tusenåriga blå glaciärisen inne i själva klyftan reser sig **Ispalatset Frim-hall**: höga, spetsiga valv, spegelblanka pelare och genomskinliga tinnar som fångar polargryningens ljus och bryter det i svala strålar av safir, silver och dimblått. Under brons smala båge gapar ravinen svart och djup, medan tunna strimmor av vit kölddimma stiger långsamt upp ur avgrunden.\n\nInnanför det öppna isportvalvet väntar en stor, tyst pelarsal där hundratals sältranslampor i benskålar kastar ett stilla gyllene sken mot blåisen. Längst bort skymtar **Glaciärsätet** och **Rimrådets** tolv samlade äldsta; till höger leder en låg, frostrimmad båge in mot isarkivariernas tysta sidogalleri, medan en gammal, djupt huggen stenpelare vid norra väggen drar din blick till sig.",
+      "text": "Synen som öppnar sig när du träder ut på den smala, istappsklädda stenbron får andedräkten att stanna i strupen. Inhugget direkt ur den tusenåriga blå glaciärisen inne i själva klyftan reser sig **Ispalatset Frim-hall**: höga, spetsiga valv, spegelblanka pelare och genomskinliga tinnar som fångar polargryningens ljus och bryter det i svala strålar av safir, silver och dimblått. Under brons smala båge gapar ravinen svart och djup, medan tunna strimmor av vit kölddimma stiger långsamt upp ur avgrunden.\n\nInnanför det öppna isportvalvet väntar en stor, tyst pelarsal där hundratals benskålar fyllda med späck från drivisens sexbetade **Frimbetar** brinner med kalla, blå och helt rökfria lågor — det enda ljus som lyser upp **Frim-halls** isvalv utan att smälta den urgamla isen eller fylla salen med kvävande sot. Längst bort skymtar **Glaciärsätet** och **Rimrådets** tolv samlade äldsta; till höger leder en låg, frostrimmad båge in mot isarkivariernas tysta sidogalleri, medan en gammal, djupt huggen stenpelare vid norra väggen drar din blick till sig.",
       "val": [
         {
           "text": "Syna de fina obsidianmejslade märkena på den norra grundpelaren som påminner om Altargs stenhuggare",
@@ -1541,13 +1541,16 @@
       "tid": "Den tjugoåttonde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "isvaldrim",
       "musik": "assets/musik/Isvaldrim.mp3",
-      "text": "**Talaren Frimvel Isuldrimras** lutar huvudet kort och ger ett tyst tecken till två av salens väktare. *”Du har mätt vår himmel och burit **Altronds kartrulle** hel genom vår kust,”* säger han med låg, stoisk stämma. *”**Rimrådet** nekar dig inte vägen över inlandsisen. Gå förbi **Nordanuddens** isbåktorn och sök upp eremiten **Rul-eim IV** vid de varma källorna under isen — bara han kan visa dig leden vidare mot **Eryndrals** klockberg utan att **Isulvar** slukar dig.”*\n\nI förrådsvalvet invid den inre, rimfrostklädda gången lägger en tyst tjänare en tung, **fodrad björnskinnsmantel** över dina axlar för att hålla inlandsisens vassa stormar borta från både kropp och klingor. Längre in i en skyddad sidosal brinner en liten, rökfri sältranshärd där du hinner värma dina stela, frostbitna fingrar ett kort och välbehövligt ögonblick före den hårda avmarschen mot norr.",
+      "text": "**Talaren Frimvel Isuldrimras** lutar huvudet kort och ger ett tyst tecken till två av salens väktare. *”Du har mätt vår himmel och burit **Altronds kartrulle** hel genom vår kust,”* säger han med låg, stoisk stämma. *”**Rimrådet** nekar dig inte vägen över inlandsisen. Gå förbi **Nordanuddens** isbåktorn och sök upp eremiten **Rul-eim IV** vid de varma källorna under isen — bara han kan visa dig leden vidare mot **Eryndrals** klockberg utan att **Isulvar** slukar dig.”*\n\nI förrådsvalvet invid den inre, rimfrostklädda gången lägger en tyst tjänare en tung, **fodrad björnskinnsmantel** över dina axlar och trycker en tätad **Frimspäck i benburk** i din hand — högrenat späck från en sexbetad **Frimbete**, vars kalla, blå och helt rökfria låga lyser upp både isvalv och trånga snögrottor utan att smälta väggarna. Längre in i sidosalen flammar en låg, rökfri härd av samma blå späck, där du hinner värma dina frostbitna fingrar ett kort ögonblick före avmarschen.",
       "effekter": {
-        "ge_foremal": "Fodrad björnskinnsmantel (+1 skydd)"
+        "ge_foremal": [
+          "Fodrad björnskinnsmantel (+1 skydd)",
+          "Frimspäck i benburk"
+        ]
       },
       "val": [
         {
-          "text": "Stanna en kort stund vid Frim-halls inre sältranshärd för att samla ny kraft innan du ger dig av",
+          "text": "Stanna en kort stund vid Frim-halls inre härd för att samla ny kraft innan du ger dig av",
           "goto": 52
         }
       ]
@@ -2833,20 +2836,20 @@
     },
     {
       "id": 97,
-      "titel": "Vargen vid isälvens kant",
+      "titel": "Rimulven vid isälvens kant",
       "plats": "Isvaldrim · Snödrivan vid Isälvens Vak",
       "tid": "Natten efter den tjugonionde sättningen · Sen polarnatt",
       "kartpunkt": "isvaldrim",
       "musik": "assets/musik/Isvaldrim.mp3",
-      "text": "Ur de virvlande, spöklika ångslöjorna vid vaken kliver plötsligt en väldig skepnad lika vit som drivsnön själv. Det är en stor, utsvulten inlandsisvarg med tjock, rimfrostig manke, blottade, vassa hörntänder och två blekgula ögon som blänker kyligt och hungrigt i stjärnljuset. Doften av värme och mat har lockat djuret ända fram till din snögrotta, och de svaga, olycksbådande skälvningarna i isen under tassarna har gjort henne lika rastlös som desperat.\n\nVargen sänker sitt tunga huvud med ett lågt, skorrande morrande som vibrerar i nattluften och cirklar långsamt runt grottans smala mynning så att hon helt spärrar vägen ut mot älvens sydkant. De seniga musklerna under hennes täta vinterfäll spänns redan till språng; om du inte snabbt avleder hennes svält tvingas du möta hennes käftar mitt i den djupa, hårda snön.",
+      "text": "Ur de virvlande, spöklika ångslöjorna vid vaken kliver plötsligt en skepnad som tycks skuren ur själva polarnattens kärnis: en fullvuxen **Rimulv**, en glasklar isvarg vars täta päls prasslar av tusentals stelnade istappar medan två genomträngande, lilavita ögon brinner kyligt mot dig i stjärnljuset. När hon lyfter nosen mot himlen och släpper fram ett långt, gällande ylande skjuter nålfina iskristaller i samma ögonblick ut över det öppna svarta vattnet i **Isälvens Vak**, tills ytan smäller till och fryser i en glasklar hinna.\n\nDoften av värme och mat har lockat **Rimulven** ända fram till din snögrotta, och de dova skälvningarna under isen har gjort henne lika rastlös som desperat. Hon sänker sitt tunga huvud med ett sprött, klirrande morrande och cirklar långsamt framför grottans mynning med senorna spända till språng; om du inte snabbt avleder hennes hunger tvingas du möta hennes iskalla käftar i den djupa snön.",
       "val": [
         {
-          "text": "Håll vapnet lågt, kliv ut på den fasta skaren och möt den stora snövargen",
-          "notis": "Närstrid mot inlandsisens stora snövarg",
+          "text": "Håll vapnet lågt, kliv ut på den fasta skaren och möt den glasklara Rimulven",
+          "notis": "Närstrid mot inlandsisens Rimulv",
           "strid": {
             "aktiv": true,
-            "motstandare_namn": "Snövarg från inlandsisen",
-            "beskrivning": "En väldig, köldhärdad vit polarvarg driven till vanvett av svält och skälvningarna under isen.",
+            "motstandare_namn": "Rimulv från inlandsisen",
+            "beskrivning": "En glasklar isvarg med päls av stelnade istappar och lilavita ögon vars ylande får stillastående vatten att frysa.",
             "motstandare_kampstyrka": 8,
             "motstandare_kp": 12,
             "motstandare_skada": 2,
@@ -2856,7 +2859,7 @@
           }
         },
         {
-          "text": "Kasta en hel portion av din färdkost långt ut i snön så att vargen släpper dig och drar sig bort",
+          "text": "Kasta en hel portion av din färdkost långt ut i snön så att Rimulven släpper dig och drar sig bort",
           "notis": "Kräver: 1 proviant · Undviker strid genom att mätta rovdjuret",
           "krav": {
             "proviant": 1
@@ -2895,12 +2898,12 @@
     },
     {
       "id": 99,
-      "titel": "Vargens mörka vinterfäll",
+      "titel": "Rimulvens mörka vinterfäll",
       "plats": "Isvaldrim · Vid Isälvens Vak",
       "tid": "Natten efter den tjugonionde sättningen · Gryningsdunkel",
       "kartpunkt": "isvaldrim",
       "musik": "assets/musik/Isvaldrim.mp3",
-      "text": "Kampen i den djupa, knastrande snön är kort, vild och skoningslös mot den kyliga gryningshimlen. När den väldiga snövargen äntligen sjunker ned i de rödfärgade drivorna med en sista, skälvande utandning står du tungt flämtande i morgonfrosten med varm ånga stigande från händer och panna. Du känner ingen triumf över det utsvultna rovdjuret — bara vildmarkens tysta, hårda tacksamhet för att du själv ännu andas och kan föra kartrullen vidare. Innan den bitande kylan hinner binda djuret helt tar du omsorgsfullt tillvara den tjocka, mörkgrå ryggfällen som länge burit henne genom polarstormarna.\n\nSvept tätt över dina axlar ger vargfällen ett välsignat, vindtätt skydd mot inlandsisens skärande drag. I öster klarnar nu en blek, kopparfärgad strimma över snövidderna, och rakt framför dig stiger en smal pelare av vit, varm ånga upp ur själva isfältet.",
+      "text": "Kampen i den djupa, knastrande snön är kort, vild och skoningslös mot den kyliga gryningshimlen. När den glasklara **Rimulven** äntligen sjunker ned i de rödfärgade drivorna med en sista, spröd utandning slocknar det bleka ljuset i hennes lilavita ögon, och de yttersta istapparna längs hennes manke lossnar med ett fint, klingande rassel mot skaren. Du står tungt flämtande i morgonfrosten utan någon triumf över det utsvultna polarvidundret — bara vildmarkens tysta, hårda tacksamhet för att du själv ännu andas och kan föra kartrullen vidare. Innan kylan binder djuret helt tar du omsorgsfullt tillvara den täta, mörka underfällen som burit henne oskadd genom de djupaste polarstormarna.\n\nSvept tätt över dina axlar ger vargfällen ett välsignat, vindtätt skydd mot inlandsisens skärande drag. I öster klarnar nu en blek, kopparfärgad strimma över snövidderna, och rakt framför dig stiger en smal pelare av vit, varm ånga upp ur själva isfältet.",
       "effekter": {
         "ge_foremal": [
           "Vargfäll i mörkt skinn"
@@ -4796,11 +4799,12 @@
       "tid": "Första vintermånaden · Förmiddag",
       "kartpunkt": "eryndral",
       "musik": "assets/musik/Eryndras.mp3",
-      "text": "De båda unga noviserna bugar djupt i stilla vördnad och träder genast åt sidan för att släppa dig förbi den välvda vindbron. Den yngre lyfter fram en varm, tjockväggig lerkruka som han burit gömd i sin vida ylleärm och häller upp en ångande kopp saltat bergste av torkad fjälljung, renmossa och kryddig bark. Den heta drycken sprider en omedelbar, välkommen värme genom din stelfrusna kropp, löser krampen i fingrarna och lättar den tunna höjdluftens tryck över dina tinningar.\n\nMedan ni tillsammans fortsätter uppför de sista hundra trappstegen genom den glesnande molndimman talar den äldre novisen med lågmäld, bekymrad stämma. Han berättar att Storklockan Klár-häll natten igenom har sjungit i tre hela timmar av sig själv — helt utan att vind eller människa vidrört dess kläpp. Uppe på templet har den gamla spänningen mellan Klaviron-skolans glädjeringare och Himdar-skolans varningsringare flammat upp på nytt, och bara Högpräst Skyrdrel II håller ordningen samman.",
+      "text": "Knappt har du lämnat vindbron bakom dig förrän dimman över klippavsatsen klyvs av en ljudlös, snövit skugga: en ståtlig, sexbent **Fjällpanter** som ställer sig mitt i trappan med spända skuldror och blicken fäst vid dina steg. Innan du hinner gripa om ditt vapen stiger den äldre av två unga klocknoviser lugnt fram och knackar en slipad **Klangkristall** mot graniten. Den helt döva snöpantern hör varken vind eller rop, men när den fina markvibrationen löper genom stenblocken mjuknar genast alla sex lemmarna — djuret sänker huvudet i tyst vördnad och glider åt sidan i töcknet.\n\nNoviserna bugar djupt och räcker dig en ångande kopp saltat bergste av fjälljung och bark som genast värmer dina stelfrusna fingrar, samtidigt som den äldre trycker en liten **Klangkristallskärva** i din hand så att klostrets tysta väktardjur ska känna igen dig på höjden. Medan ni stiger uppför de sista trappstegen viskar han bekymrat att **Storklockan Klár-häll** natten igenom sjungit tre hela timmar av sig själv och väckt den gamla spänningen mellan Klaviron-skolan och Himdar-skolan.",
       "effekter": {
         "modifiera": {
           "KP": 2
-        }
+        },
+        "ge_foremal": "Klangkristallskärva"
       },
       "val": [
         {
@@ -4841,7 +4845,7 @@
       "tid": "Första vintermånaden · Middagstid",
       "kartpunkt": "eryndral",
       "musik": "assets/musik/Eryndras.mp3",
-      "text": "Vid foten av centralportalen, rakt under Storklockan Klár-hälls väldiga grönärgade skugga, sitter en åttioårig man på en låg bänk av bländande vit granit. Hans kropp är så avmagrad, skör och sällsamt stilla i sin tjocka vita yllekåpa att Klockorden sedan årtionden kallar honom Den Genomskinlige: Högpräst Skyrdrel II Eryndaril, Skýrgals Resonanstydare, Klár-hälls Väktare och Den Öppna Höjdens Röst. Över hans smala knän vilar en stämgaffelformad stav i rent, blankpolerat silver, och hans ögon är ljusa, genomträngande och klara som nyfrusen fjällis.\n\nNär du närmar dig höjer han inte sin röst utan lägger ett långt, senigt finger mot läpparna. I den djupa, vördnadsfulla tystnad som följer uppfattar du den svaga men obrutna grundton som redan stiger ur storklockan ovanför hans vita huvud — en levande klang helt utan slag och utan vind. Först därefter nickar han stilla åt dig att stiga fram och tala.",
+      "text": "Vid foten av centralportalen, rakt under Storklockan Klár-hälls väldiga grönärgade skugga, sitter en åttioårig man på en låg bänk av bländande vit granit. Hans kropp är så avmagrad, skör och sällsamt stilla i sin tjocka vita yllekåpa att Klockorden sedan årtionden kallar honom Den Genomskinlige: Högpräst Skyrdrel II Eryndaril, Skýrgals Resonanstydare, Klár-hälls Väktare och Den Öppna Höjdens Röst. Vid hans fötter vilar en väldig, snövit och helt döv sexbent **Fjällpanter**, vars sex breda trampdynor tycks läsa storklockans djupa, obrutna dallring direkt ur den vita graniten.\n\nÖver Skyrdrels smala knän ligger en stämgaffelformad stav i rent silver, och när du närmar dig lägger han ett långt, senigt finger mot läpparna. Med en knappt synlig rörelse rör han en klar **Klangkristall** vid bänkens kant; en späd markvibration löper genom stenen, fjällpantern blinkar lugnt och drar undan sin vita skuldra, och först då nickar Högprästen stilla åt dig att stiga fram och tala.",
       "val": [
         {
           "text": "Knäböj i tyst vördnad, nämn din botgöring i norr och återge den sjunde Himdar-strofen",
@@ -5514,7 +5518,7 @@
       "tid": "Första vintermånaden · Den trettionde sättningen",
       "kartpunkt": "eryndral",
       "musik": "assets/musik/Eryndras.mp3",
-      "text": "Din fasta vilja — buren av ren klockklang, en levande sång från söder eller den gudomliga kraft du redan vunnit — skär som ett glödande silverblad rakt igenom Timravars grå dimma! Det kvävande, livlösa diset spricker omedelbart upp i tusentals fallande iskristaller som glittrar klart i det koboltblå skymningsljuset. Runt hela granitcirkeln reser sig nu både Klaviron-skolans och Himdar-skolans munkar i samfälld, obrytbar tystnadsbön och driver de tvekande klockkrossarna steg för steg bakåt mot de yttre bronsportalerna med sina långa bärstakar.\n\nEn svag, läkande värme återvänder till dina trötta lemmar, men den största faran står ännu kvar. Ur den vikande skaran kliver deras reslige anförare fram helt ensam, oberörd av tumultet, och lägger sin blytunga järnslägga över axeln med kall blick fäst rakt på Klár-hälls sjungande kant.",
+      "text": "Din fasta vilja — buren av ren klockklang, en levande sång från söder eller den gudomliga kraft du redan vunnit — skär som ett glödande silverblad rakt igenom Timravars grå dimma! Det kvävande, livlösa diset spricker omedelbart upp i tusentals fallande iskristaller som glittrar klart i det koboltblå skymningsljuset. Runt hela granitcirkeln reser sig nu både Klaviron-skolans och Himdar-skolans munkar; två av tempelväktarna stöter sina sjungande **Klangkristaller** hårt mot de vita hällarna, och sekunderna senare kastar sig en ståtlig, helt döv sexbent **Fjällpanter** med sin like tätt i hälarna ljudlöst in över cirkeln — kallade genom markvibrationerna i stenen — och driver de tvekande klockkrossarna steg för steg bakåt mot de yttre bronsportalerna.\n\nEn svag, läkande värme återvänder till dina trötta lemmar, men den största faran står ännu kvar. Ur den vikande skaran kliver deras reslige anförare fram helt ensam, oberörd av tumultet, och lägger sin blytunga järnslägga över axeln med kall blick fäst rakt på Klár-hälls sjungande kant.",
       "effekter": {
         "modifiera": {
           "KP": 1
@@ -6229,7 +6233,7 @@
       "tid": "Den elfte kvällen i första vintermånaden · Kväll",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "Framför dig reser sig **Altrums** urgamla gränssten — en tre manshöjder hög monolit av blekgrå granit, klädd i vit mossa och djupa, uråldriga fredsristningar som inte tillhör något enskilt rike på kontinenten. Så snart din stövel korsar den låga raden av lagda stenar vid dess fot tycks bruset och oron från yttervärlden sjunka undan, ersatt av en klar, djupt svävande stillhet som får pulsen att sakta ned.\n\nMjölkvita dimstråk driver långsamt över den flacka dalbottnen framför dig, där låga stenrösen märker ut den uråldriga vägen in mot **Stora Valvtinget** och det ännu osynliga **Valvet Altrim**. På monolitens södra sida anar du djupt slitna stjärnlinjer inhuggna under **Trimäldern**, som en gång visade pilgrimer sanna bäringar när natthimlen låg sluten. Under din hand känns **Altronds kartrulle** märkligt varm och levande, som om det oljade skinnet självt igenkände platsen det en gång skapades för att nå.",
+      "text": "Framför dig reser sig **Altrums** urgamla gränssten — en tre manshöjder hög monolit av blekgrå granit, rikligt klädd i silvrigt glimmande **Valvmossa** över djupa, uråldriga fredsristningar som inte tillhör något enskilt rike på kontinenten. Så snart din stövel korsar den låga raden av lagda stenar vid dess fot dämpar de mjuka mosskuddarna varje fotsteg till viskande tystnad, medan en mild, sällsam doft av sommarregn och gamla pergament stiger i den svala daldimman och får din puls att sakta ned. Du lösgör försiktigt en handfull av den silvriga **Valvmossan** och lägger den i din ränsel för de tysta stråk som väntar.\n\nMjölkvita dimstråk driver långsamt över dalbottnen in mot **Stora Valvtinget** och det ännu osynliga **Valvet Altrim**. På monolitens södra sida anar du djupt slitna stjärnlinjer inhuggna under **Trimäldern**, och under din hand känns **Altronds kartrulle** märkligt varm och levande, som om det oljade skinnet självt igenkände målet.",
       "val": [
         {
           "text": "Lägg silverstiftet mot gränsstenens stjärnristning och pröva kartrullens sanna bäring",
@@ -6257,7 +6261,10 @@
           "notis": "Vidare in i Altrums dimhöljda dal",
           "goto": 224
         }
-      ]
+      ],
+      "effekter": {
+        "ge_foremal": "Valvmossa"
+      }
     },
     {
       "id": 223,
@@ -6429,7 +6436,7 @@
       "tid": "Den elfte natten i första vintermånaden · Midnatt",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "Det hårda brödet, det torkade köttet och flera djupa klunkar av det iskalla, mineralrika källvattnet återger långsamt värme och liv åt dina frusna lemmar. Du bäddar ned dig i en torr svacka mellan två tätt stående bautastenar som skärmar av draget från fjällen, sveper manteln tätt kring axlarna och låter högra handen vila tryggt över fodralet med **Altronds kartrulle**.\n\nFör första gången på många dygn får kroppen vila utan febrig jakt eller skakande jord under ryggen. Källbäcken sjunger en stadig, låg vaggvisa genom mörkret medan daldimman sakta driver fram och tillbaka mellan de resta stenarna. Men strax efter midnatt väcks du tvärt av något främmande som bryter nattens stillhet: ett knappt hörbart knastrande av vått grus nere vid bäckens vadställe, följt av ett kallt, skärmat ljusskimmer mellan albuskarna.",
+      "text": "Det hårda brödet, det torkade köttet och flera djupa klunkar av det iskalla, mineralrika källvattnet återger långsamt värme och liv åt dina frusna lemmar. När du bäddar ned dig i en torr, överhängande svacka mellan två lutande bautastenar fångar din blick ett svagt, gyllene skimmer längst inne i den svala klippskrevan: en orörd liten klunga **Stjärnsvamp**, den sällsynta underjordssvampen i **Valvet Altrims** närhet som sprider en mild, söt doft av bittermandel i nattkylan. Du skördar försiktigt de fasta gyllene hattarna och förvarar dem i en torr linneduk i ränseln.\n\nFör första gången på många dygn får kroppen vila utan febrig jakt eller skakande jord under ryggen, medan källbäcken sjunger en låg vaggvisa genom daldimman. Men strax efter midnatt väcks du tvärt av ett knappt hörbart knastrande av vått grus nere vid bäckens vadställe, följt av ett kallt, skärmat ljusskimmer mellan albuskarna.",
       "val": [
         {
           "text": "Smyg fram mot vadstället för att ta reda på vem som rör sig i natten",
@@ -6441,7 +6448,10 @@
           "notis": "Undvik nattlig strid och bevara dina krafter inför tinget",
           "goto": 234
         }
-      ]
+      ],
+      "effekter": {
+        "ge_foremal": "Stjärnsvamp"
+      }
     },
     {
       "id": 229,
@@ -6450,12 +6460,13 @@
       "tid": "Den elfte natten i första vintermånaden · Midnatt",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "Din stilla tålmodighet vid vattnet ger en fångst riklig bortom all förväntan. Du rensar den tunga, silverblanka källöringen i den klara strömmen, gnider in det fasta köttet med späda, peppriga blad av vintergrön vattenkrasse och halstrar den omsorgsfullt över en liten, helt rökfri bädd av glödande björkkol inne i en djup stenrämna där intet sken kan förråda ditt läger.\n\nDoften av nyhalstrad fisk och vilda örter värmer både kropp och mod i den kalla dalnatten. Du äter dig ordentligt mätt, känner hur nya krafter flödar ut i stela muskler, och sveper sedan in den överblivna, hårt rökta ryggfilén i rent, svalt näver till morgondagens färdkost. Just när du täcker över den sista glöden med fuktig jord skymtar du ett blekt, blåaktigt ljus som glimtar till längre ned längs bäckstranden, där dimman ligger tätast.",
+      "text": "Din stilla tålmodighet vid vattnet ger en fångst riklig bortom all förväntan. Du rensar den tunga, silverblanka källöringen i den klara strömmen och halstrar den omsorgsfullt över en liten, helt rökfri bädd av glödande björkkol inne i en djup stenrämna där intet sken kan förråda ditt läger. Alldeles vid det ofrusna källsprångets våta kant finner du dessutom en späd, finbladig tuva av djupblå **Minnesört**, vars mörka blad darrar knappt märkbart i nattluften som inför en avlägsen sättning. Du plockar varsamt bladen och binder dem i en torr näverstrut — väl medveten om att Altrums gamla väktare tuggar örten för att bevara skarpt sinne och stå emot glömskan.\n\nMätt och värmd sveper du in resten av fisken i svalt näver till morgondagen. Just när du täcker glöden med fuktig jord glimtar ett blekt, blåaktigt ljus till längre ned längs bäckstranden, där dimman ligger tätast.",
       "effekter": {
         "modifiera": {
           "KP": 2,
           "proviant": 1
-        }
+        },
+        "ge_foremal": "Minnesört"
       },
       "val": [
         {
@@ -6979,7 +6990,7 @@
       "tid": "Den tolfte dagen i första vintermånaden · Förmiddag",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "Bakom en manshög, grönärgad bronsport i tingsbyggnadens tunga sockel störtar en bred spiraltrappa djupt ned i självt urberget under dalgången. Här nere i **Djuparkivet** slår en orörlig, källarsval luft emot dig, tungt mättad av doften från åldrigt bivax, torrt kalvskinn, gammalt järngallbläck och fuktig ursten. Längs väggarnas djupa, uthuggna nischer vilar hundratals mörknade bronscylindrar i tysta rader — krönikor och kartor äldre än både **Umbryts** stenpirar och **Skarntals** djupaste malmgruvor.\n\nMedan **Överväktare Altros** går några tysta steg före med sin stadiga, varma oljelampa fångar ljuset en smal, djupt igensatt sidonisch till vänster bakom en pelare. Dess tunga, ärgade bronslås pryds av en sprucken krona och årtalet fyrahundrafemtiofem före Valvets slutande — **Tedroskar I:s** förseglade krönikekammare, stängd för alla utomstående blickar ända sedan **Valvkrigens** sista, bittra dygn då ett helt rike försvann.",
+      "text": "Bakom en manshög, grönärgad bronsport i tingsbyggnadens tunga sockel störtar en bred spiraltrappa djupt ned i självt urberget under dalgången. Här nere i **Djuparkivet** slår en orörlig, källarsval luft emot dig, mättad av åldrigt bivax, järngallbläck och kalla, mörka blyplattor som klär varje djupare lagvalv. Just utanför **Överväktare Altros** oljelampa rasslar plötsligt en handfull svärmande, metallglänsande **Arkivmal** förbi i skuggan innan de tvärt väjer undan för blyets giftiga yta — de fruktade parasiter som på några minuter kan förtära både pergament, bläck och tunn mässing om en enda tätning brister.\n\nMedan Altros går några tysta steg före fångar lampskenet en smal, blyfodrad och djupt igensatt sidonisch bakom en pelare. Dess ärgade bronslås pryds av en sprucken krona och årtalet fyrahundrafemtiofem före Valvets slutande — **Tedroskar I:s** förseglade krönikekammare, stängd ända sedan **Valvkrigens** sista dygn då ett helt rike försvann.",
       "val": [
         {
           "text": "Använd Stenvisman Gorms kunskap om urstenens fogar för att öppna sidonischen ljudlöst",
@@ -7281,7 +7292,7 @@
       "tid": "Den tolfte dagen i första vintermånaden · Eftermiddag",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "Ute i **Djuparkivets** övre gång har den månghundraåriga stillheten redan krossats i tusen skärvor. Tunga, grönärgade bronscylindrar störtar ur sina nischer och rullar skramlande nedför de branta trappstegen medan täta, kvävande skyar av vitt kalkdamm väller ned ur bristande stenfogar. Halvvägs upp mot bronsporten har en ung arkivskrivare i vit kåpa snavat över en fallen fackelhållare och slagit pannan hårt mot trappstenen — och rakt ovanför hans halvt medvetslösa, hjälplösa kropp har en väldig valvsten börjat glida ur den spräckta takbågen!\n\nI samma isande andetag slår en främmande, onaturlig tystnad ned genom portöppningen högst upp i trappan, så tät, kall och förlamande att själva bullret från de fallande bronscylindrarna tycks sjunka ned i bottenlös bomull. Du har bara en bråkdel av ett ögonblick att välja din handling.",
+      "text": "Ute i **Djuparkivets** övre gång har den månghundraåriga stillheten redan krossats i tusen skärvor. Tunga bronscylindrar störtar ur sina spräckta, blyklädda nischer och rullar skramlande nedför trappan i täta skyar av vitt kalkdamm. Ur en kluven skrubb bakom en raserad blyplatta virvlar en tät, metalliskt glittrande svärm av **Arkivmal** rakt ut i gången med ett fint, isande knastrande — hungriga efter de utspridda pergamentsrullarna som rasat över trappstegen! Halvvägs upp mot bronsporten har en ung arkivskrivare i vit kåpa snavat och slagit pannan hårt mot stenen medan svärmen piskar över hans mantel — och rakt ovanför honom börjar en väldig valvsten glida ur takbågen!\n\nI samma isande andetag slår en främmande, förlamande tystnad ned genom portöppningen högst upp i trappan, så tät att till och med de fallande cylindrarnas dån sjunker ned i bottenlös bomull. Du har bara en bråkdel av ett ögonblick att välja din handling.",
       "val": [
         {
           "text": "Kasta dig framåt i ett vilt språng för att slita undan skrivaren innan valvstenen faller",
@@ -8641,7 +8652,7 @@
       "tid": "Sista natten i Altrum · Inför trettioandra sättningens första dån",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "Inne under det tjocka, skyddande valvet av sammanknutna urrötter råder en märklig, mild stillhet som känns som ett eko från en helt annan årstid. Mitt i den lilla jordhålan porlar en klar, ofrusen källbassäng av mörk sten — en av de urgamla tvagningskällor där forna kartritare, sändebud och klockringare sköljde resdammet och bläcket av sina fingrar innan de närmade sig **Valvet Altrim**. Vattnet smakar rent av bergskalk och stilla sommarregn, och med några djupa, giriga klunkar rinner ny styrka ut i dina frusna lemmar.\n\nPå en låg, torr stenhylla intill den porlande källkanten står en orörd liten läkemedelsask i grönärgad brons med **Valvets Rinds** gamla sigill ännu helt och obrutet. Inuti finner du en väl förseglad lerkruka med frisk, skarpt hartsdoftande **Verau-kåda** — en dyrbar gåva från dalens forna väktare inför de sista stegen mot den lysande bågen.",
+      "text": "Inne under det tjocka, skyddande valvet av sammanknutna urrötter råder en märklig, mild stillhet som känns som ett eko från en helt annan årstid. Mitt i den lilla jordhålan porlar en klar, ofrusen källbassäng av mörk sten — en av de urgamla tvagningskällor där forna kartritare och sändebud sköljde resdammet av sina fingrar innan de närmade sig **Valvet Altrim**. Runt källans våta brädd växer en tät krans av djupblå **Minnesört** vars fina blad sakta skälver inför den trettioandra sättningen; du skördar en frisk knippa av örten, som ger skarpt sinne och skydd mot glömskan på den sista sträckan.\n\nMed några djupa klunkar av det rena källvattnet rinner ny styrka ut i dina frusna lemmar. På en låg, torr stenhylla intill kanten står dessutom en grönärgad bronsask med **Valvets Rinds** obrutna sigill och en förseglad lerkruka med hartsdoftande **Verau-kåda** inför de sista stegen mot den lysande bågen.",
       "val": [
         {
           "text": "Lämna källhålan och träd ut vid den inre ringmurens krossade port",
@@ -8649,7 +8660,10 @@
         }
       ],
       "effekter": {
-        "ge_foremal": "Verau-kåda (+5 KP)",
+        "ge_foremal": [
+          "Verau-kåda (+5 KP)",
+          "Minnesört"
+        ],
         "modifiera": {
           "KP": 2
         }

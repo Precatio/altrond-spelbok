@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4ecdc">
   <title>ALTROND · Bok I: En slocknad stjärna</title>
   <meta name="description" content="En interaktiv spelbok i krönikan ALTROND (sex böcker). Skapa din egen rollperson i stjärnskådarnas stad Umbryt och bär kartrullen vidare innan världen glömmer.">
-  <link rel="stylesheet" href="css/style.css?v=26">
+  <link rel="stylesheet" href="css/style.css?v=27">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -441,13 +441,24 @@
     <section class="notebook-panel">
       <h2>Upptäckta ledtrådar &amp; möten</h2>
       <div id="ledtrad-lista" class="ledtrad-lista"></div>
-      <h2 style="margin-top:1.5rem">Krönikemärken vidare till Bok II</h2>
+      <h2 id="kronike-detalj-rubrik" style="margin-top:1.5rem">Krönikemärken</h2>
       <div id="kronike-detalj-lista" class="ledtrad-lista"></div>
     </section>
     <section class="notebook-panel">
+      <div class="natur-header-row">
+        <h2>Bestiarium &amp; Herbarium</h2>
+        <span id="bestiarium-count" class="natur-count-pill">0 / 32 upptäckta</span>
+      </div>
+      <div class="natur-filter-row" role="group" aria-label="Filtrera flora och fauna">
+        <button type="button" class="btn btn-sm natur-filter-btn active" data-natur-filter="alla">Alla</button>
+        <button type="button" class="btn btn-sm natur-filter-btn" data-natur-filter="fauna">Varelser</button>
+        <button type="button" class="btn btn-sm natur-filter-btn" data-natur-filter="flora">Växter</button>
+      </div>
+      <div id="bestiarium-lista" class="ledtrad-lista" style="margin-bottom:1.5rem"></div>
+
       <h2>Egna marginalanteckningar</h2>
       <p class="notebook-hint">Skriv ned namn, lösenord, misstankar eller vägar du vill minnas. Allt sparas automatiskt i din webbläsare.</p>
-      <textarea id="egna-anteckningar-input" class="notebook-textarea" rows="12" placeholder="Anteckna spår, namn eller vägar i Umbryt och Nedrynn..."></textarea>
+      <textarea id="egna-anteckningar-input" class="notebook-textarea" rows="8" placeholder="Anteckna spår, namn, växter eller vägar på din färd..."></textarea>
     </section>
   </div>
 </dialog>
@@ -615,9 +626,9 @@
 
 <div class="toast" id="toast-global"></div>
 
-<script src="js/karaktar.js?v=26"></script>
-<script src="js/strid.js?v=26"></script>
-<script src="js/spelbok.js?v=26"></script>
+<script src="js/karaktar.js?v=27"></script>
+<script src="js/strid.js?v=27"></script>
+<script src="js/spelbok.js?v=27"></script>
 
 </body>
 </html>

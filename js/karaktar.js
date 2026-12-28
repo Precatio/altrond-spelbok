@@ -71,7 +71,7 @@ const KaraktarManager = (() => {
   function hamtaGudabundenhetStridBonus(fiendeNamn = '') {
     const n = karaktar ? (karaktar.stats.gudabundenhet || 0) : 0;
     const low = (fiendeNamn || '').toLowerCase();
-    const arOvernaturlig = /timravar|väktare|spejare|fältkapten|dyvältare|klyftvävare|vitpanter|skugga|namnlös|askfurste|runbrytare|askjägare|askväktare|sjöfältherre|skogshärförare|isjägare|klockkrossare|mästare|voran|grå garde/.test(low);
+    const arOvernaturlig = /timravar|väktare|spejare|fältkapten|dyvältare|klyftvävare|vitpanter|skugga|namnlös|askfurste|runbrytare|askjägare|askväktare|sjöfältherre|skogshärförare|isjägare|klockkrossare|mästare|voran|grå garde|glödbock|rimulv|minnesätare|järnväktare|blindvävare|strömrocka|rotkrypare|glodvask|fjällpanter|flodvältare/.test(low);
     return {
       niva: n,
       ksBonus: n >= 4 ? 1 : 0,
@@ -87,48 +87,48 @@ const KaraktarManager = (() => {
   const BOK_KONFIG = {
     bok1: {
       id: 'bok1',
-      fardigheterUrl: 'data/fardigheter.json?v=21',
-      paragraferUrl: 'data/paragrafer.json?v=21',
+      fardigheterUrl: 'data/fardigheter.json?v=27',
+      paragraferUrl: 'data/paragrafer.json?v=27',
       storageKey: 'altrond_bok1_karaktar',
       stateKey: 'altrond_bok1_state',
       bookmarksKey: 'altrond_bok1_bokmarken'
     },
     bok2: {
       id: 'bok2',
-      fardigheterUrl: 'data/fardigheter_bok2.json?v=21',
-      paragraferUrl: 'data/paragrafer_bok2.json?v=21',
+      fardigheterUrl: 'data/fardigheter_bok2.json?v=27',
+      paragraferUrl: 'data/paragrafer_bok2.json?v=27',
       storageKey: 'altrond_bok2_karaktar',
       stateKey: 'altrond_bok2_state',
       bookmarksKey: 'altrond_bok2_bokmarken'
     },
     bok3: {
       id: 'bok3',
-      fardigheterUrl: 'data/fardigheter_bok3.json?v=24',
-      paragraferUrl: 'data/paragrafer_bok3.json?v=24',
+      fardigheterUrl: 'data/fardigheter_bok3.json?v=27',
+      paragraferUrl: 'data/paragrafer_bok3.json?v=27',
       storageKey: 'altrond_bok3_karaktar',
       stateKey: 'altrond_bok3_state',
       bookmarksKey: 'altrond_bok3_bokmarken'
     },
     bok4: {
       id: 'bok4',
-      fardigheterUrl: 'data/fardigheter_bok4.json?v=25',
-      paragraferUrl: 'data/paragrafer_bok4.json?v=25',
+      fardigheterUrl: 'data/fardigheter_bok4.json?v=27',
+      paragraferUrl: 'data/paragrafer_bok4.json?v=27',
       storageKey: 'altrond_bok4_karaktar',
       stateKey: 'altrond_bok4_state',
       bookmarksKey: 'altrond_bok4_bokmarken'
     },
     bok5: {
       id: 'bok5',
-      fardigheterUrl: 'data/fardigheter_bok5.json?v=26',
-      paragraferUrl: 'data/paragrafer_bok5.json?v=26',
+      fardigheterUrl: 'data/fardigheter_bok5.json?v=27',
+      paragraferUrl: 'data/paragrafer_bok5.json?v=27',
       storageKey: 'altrond_bok5_karaktar',
       stateKey: 'altrond_bok5_state',
       bookmarksKey: 'altrond_bok5_bokmarken'
     },
     bok6: {
       id: 'bok6',
-      fardigheterUrl: 'data/fardigheter_bok6.json?v=26',
-      paragraferUrl: 'data/paragrafer_bok6.json?v=26',
+      fardigheterUrl: 'data/fardigheter_bok6.json?v=27',
+      paragraferUrl: 'data/paragrafer_bok6.json?v=27',
       storageKey: 'altrond_bok6_karaktar',
       stateKey: 'altrond_bok6_state',
       bookmarksKey: 'altrond_bok6_bokmarken'
@@ -510,6 +510,25 @@ const KaraktarManager = (() => {
     { match: 'änterhake och hamparep',  kategori: 'ransel',   info: 'Starkt hamparep med järnhake. Underlättar klättring och smygpassager under broar.' },
     { match: 'fiskarnyckeln',           kategori: 'ransel',   info: 'Mässingsnyckel till båtskjulet vid fjärde piren; ger bultsax vid tullkedjan.' },
     { match: 'verau-kåda',              kategori: 'ransel',   info: 'Läkande skogssalva. Använd för att återfå +5 KP eller bota skadade.', anvand: 'verau_kada' },
+    { match: 'skugglavendel',           kategori: 'ransel',   info: 'Djuplila kustört från Umbryt. Använd för +4 KP och +1 på ditt nästa slag.', anvand: 'skugglavendel' },
+    { match: 'ambertångste',            kategori: 'ransel',   info: 'Gyllene tångavkok från Taravoss skärgård. Använd för +4 KP och kraft mot sjökyla.', anvand: 'ambertang' },
+    { match: 'eldsliljasalva',          kategori: 'ransel',   info: 'Värmande salva från Brakkos glödsluttningar. Använd för +4 KP och +1 på nästa slag.', anvand: 'eldslilja' },
+    { match: 'minnesört',               kategori: 'ransel',   info: 'Blåbladig ört från Altrums källsprång. Använd för +2 på nästa slag och skydd mot glömska.', anvand: 'minnesort' },
+    { match: 'stjärnsvamp',             kategori: 'ransel',   info: 'Sällsynt gyllene underjordssvamp. Använd för +5 KP och +1 på ditt nästa slag.', anvand: 'stjarnsvamp' },
+    { match: 'strömrocksgift',          kategori: 'ransel',   info: 'Självlysande gift ur Sundvars strömrockor. Använd för att stryka på ditt vapen (+2 skada i nästa stridsrunda).', anvand: 'vapengift' },
+    { match: 'rotkrypargift',           kategori: 'ransel',   info: 'Skarpt skogsgift mjölkat ur Myrkvedens rotkrypare. Använd för att stryka på ditt vapen (+2 skada i nästa stridsrunda).', anvand: 'vapengift' },
+    { match: 'blindvävarsilke',         kategori: 'ransel',   info: 'Stålstarkt, klibbigt grottspindelsilke från Cavrallon. Färgar förfalskat bläck blodrött och håller som ankarlina.' },
+    { match: 'urkol i järndosa',        kategori: 'ransel',   info: 'Brännhett kol skrapat från en sovande Glodvasks ryggsköld. Brinner tre gånger hetare än vanligt kol.' },
+    { match: 'eko-fjäril i glaslykta',  kategori: 'sarskilt', info: 'Bragenors sällsamma nattfjäril i varm glaslykta. Vingmembranen spelar upp de sista orden den hörde.' },
+    { match: 'frimspäck i benburk',     kategori: 'ransel',   info: 'Späck från Isvaldrims sexbetade Frimbetar. Brinner med kall, blå, helt rökfri låga i trånga isvalv.' },
+    { match: 'klangkristallskärva',     kategori: 'ransel',   info: 'Sjungande bergkristall från Eryndral. Sänder vibrationer genom urberget som kan stilla eller kalla på fjällpantrar.' },
+    { match: 'glödbockshorn',           kategori: 'sarskilt', info: 'Skärva av rutilrött horn från Askravels basaltbock. Fruktas av skuggväsen och öppnar smidesdörrar.' },
+    { match: 'obsidianlilja',           kategori: 'ransel',   info: 'Svart nattblomma från Umbryts klippor som bara slår ut under klar stjärnhimmel.' },
+    { match: 'malmlav',                 kategori: 'ransel',   info: 'Rödgul höglandslav som växer över rika ådror av himmelsjärn och vägleder bergsmän i mörker.' },
+    { match: 'rotkrasse',               kategori: 'ransel',   info: 'Seg, näringsrik underjordisk rot från Myrkvedens tunnlar.' },
+    { match: 'skuggsvamp',              kategori: 'ransel',   info: 'Lila urskogssvamp vars sporer söver förföljare om den krossas i vinden.' },
+    { match: 'valvmossa',               kategori: 'ransel',   info: 'Silvrigt lysande mossa från Altrum som dämpar fotsteg och doftar av regn och gamla pergament.' },
+    { match: 'basaltkrasse',            kategori: 'ransel',   info: 'Rödbladig, metallsmakande klyftväxt från Askravel som lindrar rökhosta och utmattning i svaveldiset.' },
     { match: 'sielvars saltkristall',   kategori: 'ransel',   info: 'Lyser upp mörka gångar och skymmer din skugga för de Namnlösa.' },
     { match: 'veyras bärnstensflaska',  kategori: 'ransel',   info: 'Varm tempellåga som lyser i beckmörker och hejdar vilsekomna skuggor.' },
     { match: 'nedrynniskt tullbrev',    kategori: 'ransel',   info: 'Grönvaxat slusspapper som öppnar norra sidoporten och Vatrynns sluss.' },
@@ -520,6 +539,145 @@ const KaraktarManager = (() => {
     { match: 'skifferkarta',            kategori: 'ransel',   info: 'Inristad karta över Umbryts bakgator och utlopp.' },
     { match: 'vyrkflaska',              kategori: 'ransel',   info: 'Svart tinktur (spåras under Vyrkdoser). Dövar skräck och glömska.' }
   ];
+
+  // ============================================================
+  // BESTIARIUM & HERBARIUM — ALTRONDS SÄREGNA FAUNA & FLORA
+  // ============================================================
+  const NATUR_KATALOG = [
+    // FAUNA (16)
+    { id: 'klippuv', typ: 'fauna', namn: 'Fyrögd klippuv', rike: 'Umbryt', nyckelord: /klippuv/i,
+      beskrivning: 'Stor nattrovfågel med fyra ögon som häckar under Umbriatornets kopparkupol. Det undre ögonparet ser värme rakt genom dimma och snö.',
+      nytta: 'Gillets optiker slipar linser ur gamla fåglars ögon för att se slocknade eller varma himlakroppar.' },
+    { id: 'flodvaltare', typ: 'fauna', namn: 'Flodvältare', rike: 'Nedrynn', nyckelord: /flodvältar/i,
+      beskrivning: 'Husstor, bepansrad flodbest som plöjer genom Vatflodens och Nedrynns djupa strömmar och tvingar pråmstäderna att vinschas upp på land.',
+      nytta: 'Dess ömsade, benhårda ryggfjäll rostar aldrig och snidas till kugghjul i Slussvars vattenkvarnar.' },
+    { id: 'dyvaltare', typ: 'fauna', namn: 'Dyvältare', rike: 'Vatlandet & Sundvar', nyckelord: /dyvältar/i,
+      beskrivning: 'Trög, pansarhudat träsk- och grunda-vatten-rovdjur som ruvar i slam och vrakfält och reagerar häftigt när sättningarna rubbar bottnen.',
+      nytta: 'Dess tjocka bukskinn ger vattenavvisande sulor och båtklädsel.' },
+    { id: 'vitpanter', typ: 'fauna', namn: 'Sexbent vitpanter', rike: 'Skarntal', nyckelord: /vitpanter/i,
+      beskrivning: 'Ljudlös, kritvit bergspredator med sex seniga ben som jagar längs Trimfjälls snöskrevor och känner gruvornas klang genom trampdynorna.',
+      nytta: 'Kan stillas av en ren, orädd gruvsång i urbergets ton.' },
+    { id: 'klyftvavare', typ: 'fauna', namn: 'Klyftvävare', rike: 'Malgurd', nyckelord: /klyftvävar/i,
+      beskrivning: 'Mörkerälskande klipp- och schaktvarelse som dras till fackelrök och rå metall i Trimfjälls övergivna gångar.',
+      nytta: 'Skyr skarpt blått lysmossesken och klara gnistor från eldstål.' },
+    { id: 'jarnvaktare', typ: 'fauna', namn: 'Glödparasit & Järnväktare', rike: 'Skarntal · Malgurd', nyckelord: /glödparasit|järnväktar/i,
+      beskrivning: 'Värmeätande djuplevande organism som Skarntals smeder lockar in i ihåliga järnrustningar. Där kyler den heta gruvschakt och lyfter klippblock.',
+      nytta: 'Utan sina värmematningar blir en Järnväktare trög — men väckt i strid är den nästan okrossbar.' },
+    { id: 'blindvavare', typ: 'fauna', namn: 'Blindvävare', rike: 'Cavrallon', nyckelord: /blindvävar/i,
+      beskrivning: 'Oxstor, blek grottspindel tämjd av Cavrallons bankgille för att spinna svajande hängbroar över schakt där stenen rör sig.',
+      nytta: 'Tunna trådar av dess klibbiga silke vävs in i skuldebrev och färgar förfalskat bläck blodrött.' },
+    { id: 'tidvattenvarg', typ: 'fauna', namn: 'Tidvattenvarg', rike: 'Taravoss', nyckelord: /tidvattenvarg/i,
+      beskrivning: 'Amfibiskt, sälliknande rovdjur som jagar i tysta flockar genom Taravoss fjordlabyrinter när strömmen vänder.',
+      nytta: 'Dess torkade stämband hummar vid minsta lufttrycksfall och varnar sjömän långt före en storm.' },
+    { id: 'stromrocka', typ: 'fauna', namn: 'Strömrocka', rike: 'Sundvar', nyckelord: /strömrock/i,
+      beskrivning: 'Platt, segelstor och dödligt giftig havsrocka som Sundvars garnison kedjar fast i bottnen under tullkedjorna mot dykande smugglare.',
+      nytta: 'Dess självlysande giftslem används både till tullstämplar och som fruktat vapengift.' },
+    { id: 'rotkrypare', typ: 'fauna', namn: 'Rotkrypare', rike: 'Veyrdhal & Myrkveden', nyckelord: /rotkrypar/i,
+      beskrivning: 'Metertjock, kolsvart jättetusenfoting som krälar i Myrkvedens fuktiga undervegetation där solen aldrig når marken.',
+      nytta: 'Skogsjägare mjölkar dess giftkörtlar för att blanda ett kolsvart lack som hindrar trä från att ruttna.' },
+    { id: 'tradslukare', typ: 'fauna', namn: 'Trädslukare', rike: 'Veyrdhal', nyckelord: /trädslukar/i,
+      beskrivning: 'Massiv, pansarvingad savdrickare vars bett får Veyrdhals tusenåriga urekar att långsamt vrida sina grenar och ändra hela kronbyars balans.',
+      nytta: 'Kronvävarna måste ständigt flytta korg-husens repfästen efter deras vandring genom lövverket.' },
+    { id: 'glodvask', typ: 'fauna', namn: 'Glodvask', rike: 'Askravel', nyckelord: /glodvask/i,
+      beskrivning: 'Kolossal, trög best täckt av svalnande lavasten som dricker magma ur Brakkos klyftor och filtrerar bort slagget i sin buk.',
+      nytta: 'När den sover svettas den ut Urkol genom ryggskölden — smidesbränsle tre gånger hetare än vanligt kol.' },
+    { id: 'glodbock', typ: 'fauna', namn: 'Glödbock', rike: 'Askravel', nyckelord: /glödbock/i,
+      beskrivning: 'Mäktig basaltbock med horn av rutilrött himmelsjärn och man av sprakande aska som vaktar ugnshusens heliga bergspass.',
+      nytta: 'Lämnar smälta obsidianspår i stenen; respekterar endast den som visar vördnad inför elden.' },
+    { id: 'ekofjaril', typ: 'fauna', namn: 'Eko-fjäril', rike: 'Bragenor', nyckelord: /eko-fjäril|ekofjäril/i,
+      beskrivning: 'Sällsam nattfjäril från Bragenors dalar vars tunna vingmembran fångar ljudvågor i luften och lagrar dem i tystnad.',
+      nytta: 'Infångad i en varm glaslykta slår den med vingarna och spelar upp de sista orden eller sångerna den hörde.' },
+    { id: 'frimbete', typ: 'fauna', namn: 'Frimbete', rike: 'Isvaldrim', nyckelord: /frimbet/i,
+      beskrivning: 'Enormt, sexbetat polarvidunder i Nordanhavets drivisbälten, jagat av Nev-ättens harpunerare i polarnattens kyla.',
+      nytta: 'Dess späck brinner med en kall, blå, helt rökfri låga som lyser upp Frim-halls isvalv utan att smälta isen.' },
+    { id: 'rimulv', typ: 'fauna', namn: 'Rimulv', rike: 'Isvaldrim', nyckelord: /rimulv/i,
+      beskrivning: 'Glasklar polarvarg med päls av stelnade istappar och lilavita ögon vars ylande får stillastående vatten att frysa till is.',
+      nytta: 'Fällen skyddar bäraren mot den djupaste polarkylan.' },
+    { id: 'fjallpanter', typ: 'fauna', namn: 'Klangstyrd fjällpanter', rike: 'Eryndral', nyckelord: /fjällpanter|snöpanter/i,
+      beskrivning: 'Ståtlig, helt döv sexbent snöpanter tämjd av Eryndrals Klockorden. Den orienterar sig enbart via markvibrationer från Klangkristaller.',
+      nytta: 'Ett rent anslag mot en klangkristall kan både kalla på den miltals bort och stilla dess anfall.' },
+    { id: 'arkivmal', typ: 'fauna', namn: 'Arkivmal', rike: 'Altrum', nyckelord: /arkivmal/i,
+      beskrivning: 'Svärmande, metallglänsande parasit i Altrums Djuparkiv som på minuter kan förtära pergament, bläck och tunn mässing.',
+      nytta: 'Avskyr giftigt bly och stjärnmalm; därför kläs Altrums äldsta lagvalv i blyplattor.' },
+
+    // FLORA (12)
+    { id: 'obsidianlilja', typ: 'flora', namn: 'Obsidianlilja', rike: 'Umbryt', nyckelord: /obsidianlilj/i,
+      beskrivning: 'Gåtfull klippblomma med kolsvarta kronblad som endast slår ut när natthimlen är klar och kastar tillbaka stjärnljuset likt slipat glas.',
+      nytta: 'Stjärnskådarna läser väderomslag och himlens stillhet i hennes kronblad.' },
+    { id: 'skugglavendel', typ: 'flora', namn: 'Skugglavendel', rike: 'Umbryt & Nedrynn', nyckelord: /skugglavendel/i,
+      beskrivning: 'Djuplila, starkt doftande kustört som växer i kalkstenssprickorna kring Umbryt och Dimmossen.',
+      nytta: 'Tuggad eller bryggd ger den lugn, läker +4 KP och skärper nästa prov (+1).' },
+    { id: 'malmlav', typ: 'flora', namn: 'Malmlav', rike: 'Skarntal', nyckelord: /malmlav/i,
+      beskrivning: 'Rödgul, skör bergslav som enbart fäster på granit där järn- och himmelsmalmådror löper nära ytan.',
+      nytta: 'Vägleder djupgångare genom rasbranter mot dolda malmgångar.' },
+    { id: 'skarnros', typ: 'flora', namn: 'Skarnros', rike: 'Skarntal', nyckelord: /skarnros/i,
+      beskrivning: 'Hård, mörkröd bergsblomma som slår rot direkt i torr granit utan en handfull jord.',
+      nytta: 'Klanerna ser henne som Skarns eget märke på uthållighet i karg sten.' },
+    { id: 'lysmossa', typ: 'flora', namn: 'Lysmossa', rike: 'Cavrallon & Veyrdhal', nyckelord: /lysmoss/i,
+      beskrivning: 'Mjuk, fuktälskande grott- och barkmossa som lyser med ett jämnt blågrönt sken utan eld eller rök.',
+      nytta: 'Lyser upp Cavrennis grotthamn och Veyrdhals hängande korglyktor och håller skuggväsen på avstånd.' },
+    { id: 'ambertang', typ: 'flora', namn: 'Ambertång', rike: 'Taravoss & Sundvar', nyckelord: /ambertång/i,
+      beskrivning: 'Gyllene, kryddoftande skärgårdstång som spolas upp på skären efter hårda tidvattenvändningar.',
+      nytta: 'Bryggs till stärkande Ambertångste som driver ut havskyla och återställer +4 KP.' },
+    { id: 'veraukada', typ: 'flora', namn: 'Verau-kåda', rike: 'Veyrdhal & Verau', nyckelord: /verau-kåda/i,
+      beskrivning: 'Bärnstensfärgad, bittert doftande kåda tappad ur urskogens äldsta stammar under nymåne.',
+      nytta: 'Kontinentens främsta sårsalva; sluter snabbt djupa hugg (+5 KP).' },
+    { id: 'rotkrasse', typ: 'flora', namn: 'Rotkrasse', rike: 'Veyrdhal & Myrkveden', nyckelord: /rotkrass/i,
+      beskrivning: 'Seg, pepprig knölrot som slingrar sig längs väggarna i Myrkvedens underjordiska rottunnlar.',
+      nytta: 'Håller skogsfolket mätta under långa vandringar långt från dagsljuset.' },
+    { id: 'skuggsvamp', typ: 'flora', namn: 'Skuggsvamp', rike: 'Myrkveden & Dalviren', nyckelord: /skuggsvamp/i,
+      beskrivning: 'Stor urskogssvamp med sammetslila hatt vars täta spormoln gör oskyddade vandrare tunga i ögonlocken.',
+      nytta: 'Kokad är den näringsrik, men krossad i medvind söver dess sporer förföljande vakter.' },
+    { id: 'eldslilja', typ: 'flora', namn: 'Eldslilja', rike: 'Askravel', nyckelord: /eldslilj/i,
+      beskrivning: 'Glödande orange blomma som bara slår ut när vulkanvinden från Brakko sveper het över basaltklyftorna.',
+      nytta: 'Pressas till Eldsliljasalva som värmer genomfrusna lemmar (+4 KP och +1 på nästa slag).' },
+    { id: 'basaltkrasse', typ: 'flora', namn: 'Basaltkrasse', rike: 'Askravel & Altarg', nyckelord: /basaltkrass/i,
+      beskrivning: 'Rödbladig, metallsmakande klyftväxt som suger upp järn och svavel ur svalnad lavasten.',
+      nytta: 'Tuggas av klyftspejare för att motverka rökhosta och utmattning i svaveldiset.' },
+    { id: 'valvmossa', typ: 'flora', namn: 'Valvmossa', rike: 'Altrum', nyckelord: /valvmoss/i,
+      beskrivning: 'Silvrigt glimmande mossa över Altrums gamla stenblock som doftar av regn och torra pergamentrullar.',
+      nytta: 'Dämpar ljudet av steg och skänker en sällsam ro när sättningarna närmar sig.' },
+    { id: 'minnesort', typ: 'flora', namn: 'Minnesört', rike: 'Altrum', nyckelord: /minnesört/i,
+      beskrivning: 'Finbladig, djupblå ört kring Altrums källsprång vars blad darrar tyst inför varje sättning.',
+      nytta: 'Tuggad ger den +2 på nästa slag och ett värn mot sättningarnas glömska.' },
+    { id: 'stjarnsvamp', typ: 'flora', namn: 'Stjärnsvamp', rike: 'Altrum & Eryndral', nyckelord: /stjärnsvamp/i,
+      beskrivning: 'Sällsynt, mandeldoftande underjordisk svamp som skimrar svagt i guld i närheten av Valvet Altrim.',
+      nytta: 'Återställer kraft och skärpa (+5 KP och +1 på nästa slag).' }
+  ];
+
+  function skannaOchUpptackNatur(para) {
+    if (!karaktar || !para) return [];
+    if (!Array.isArray(karaktar.upptackt_natur)) karaktar.upptackt_natur = [];
+    const samladText = `${para.titel || ''} ${para.text || ''} ${para.bildtext || ''} ${JSON.stringify(para.val || '')}`;
+    const explicita = Array.isArray(para.bestiarium) ? para.bestiarium : [];
+    const nya = [];
+    NATUR_KATALOG.forEach(post => {
+      if (karaktar.upptackt_natur.includes(post.id)) return;
+      if (explicita.includes(post.id) || (post.nyckelord && post.nyckelord.test(samladText))) {
+        karaktar.upptackt_natur.push(post.id);
+        nya.push(post);
+      }
+    });
+    if (nya.length > 0) sparaKaraktar();
+    return nya;
+  }
+
+  function hamtaUpptacktNatur() {
+    if (!karaktar || !Array.isArray(karaktar.upptackt_natur)) return [];
+    return NATUR_KATALOG.filter(p => karaktar.upptackt_natur.includes(p.id));
+  }
+
+  function harVapengift() {
+    return !!(karaktar && karaktar.modifieringar && karaktar.modifieringar.vapengift_skada > 0);
+  }
+
+  function konsumeraVapengiftSkada() {
+    if (!karaktar || !karaktar.modifieringar || !karaktar.modifieringar.vapengift_skada) return 0;
+    const bonus = karaktar.modifieringar.vapengift_skada;
+    delete karaktar.modifieringar.vapengift_skada;
+    sparaKaraktar();
+    return bonus;
+  }
 
   let karaktar = null;
   let bokData = null;
@@ -572,6 +730,7 @@ const KaraktarManager = (() => {
     if (!Array.isArray(k.inventarie)) k.inventarie = [];
     if (!Array.isArray(k.kronikemarken)) k.kronikemarken = [];
     if (!Array.isArray(k.ledtradar)) k.ledtradar = [];
+    if (!Array.isArray(k.upptackt_natur)) k.upptackt_natur = [];
     if (!Array.isArray(k.karaktarsdrag)) k.karaktarsdrag = [];
     if (typeof k.utseende !== 'string') k.utseende = '';
     if (typeof k.egna_anteckningar !== 'string') k.egna_anteckningar = '';
@@ -620,6 +779,7 @@ const KaraktarManager = (() => {
       inventarie: [...(valtKall.start_foremal || [])],
       kronikemarken: renaMarken,
       ledtradar: [],
+      upptackt_natur: [],
       egna_anteckningar: '',
       modifieringar: {
         skymningsbon_anvand: false
@@ -696,6 +856,53 @@ const KaraktarManager = (() => {
       karaktar.stats.KP = Math.min(karaktar.stats.KP_MAX, karaktar.stats.KP + 5);
       taBortForemal(namn);
       return { ok: true, meddelande: `Verau-kådan sluter dina sår (+${karaktar.stats.KP - fore} KP).` };
+    }
+    if (info.anvand === 'skugglavendel') {
+      const fore = karaktar.stats.KP;
+      karaktar.stats.KP = Math.min(karaktar.stats.KP_MAX, karaktar.stats.KP + 4);
+      karaktar.modifieringar.nasta_slag_bonus = (karaktar.modifieringar.nasta_slag_bonus || 0) + 1;
+      taBortForemal(namn);
+      const lakt = karaktar.stats.KP - fore;
+      return { ok: true, meddelande: `Skugglavendeln lugnar pulsen (${lakt > 0 ? `+${lakt} KP, ` : ''}+1 på ditt nästa slag).` };
+    }
+    if (info.anvand === 'ambertang') {
+      if (karaktar.stats.KP >= karaktar.stats.KP_MAX) {
+        return { ok: false, meddelande: 'Du har full uthållighet — spara Ambertångsteet tills kylan biter.' };
+      }
+      const fore = karaktar.stats.KP;
+      karaktar.stats.KP = Math.min(karaktar.stats.KP_MAX, karaktar.stats.KP + 4);
+      taBortForemal(namn);
+      return { ok: true, meddelande: `Det varma Ambertångsteet återger dig kraft (+${karaktar.stats.KP - fore} KP).` };
+    }
+    if (info.anvand === 'eldslilja') {
+      const fore = karaktar.stats.KP;
+      karaktar.stats.KP = Math.min(karaktar.stats.KP_MAX, karaktar.stats.KP + 4);
+      karaktar.modifieringar.nasta_slag_bonus = (karaktar.modifieringar.nasta_slag_bonus || 0) + 1;
+      taBortForemal(namn);
+      const lakt = karaktar.stats.KP - fore;
+      return { ok: true, meddelande: `Eldsliljasalvan sprider klar hetta i lederna (${lakt > 0 ? `+${lakt} KP, ` : ''}+1 på nästa slag).` };
+    }
+    if (info.anvand === 'minnesort') {
+      karaktar.modifieringar.nasta_slag_bonus = (karaktar.modifieringar.nasta_slag_bonus || 0) + 2;
+      karaktar.modifieringar.minnesskydd = true;
+      taBortForemal(namn);
+      return { ok: true, meddelande: 'Minnesörten klarnar varje tanke (+2 på ditt nästa slag och skydd mot glömska).' };
+    }
+    if (info.anvand === 'stjarnsvamp') {
+      const fore = karaktar.stats.KP;
+      karaktar.stats.KP = Math.min(karaktar.stats.KP_MAX, karaktar.stats.KP + 5);
+      karaktar.modifieringar.nasta_slag_bonus = (karaktar.modifieringar.nasta_slag_bonus || 0) + 1;
+      taBortForemal(namn);
+      const lakt = karaktar.stats.KP - fore;
+      return { ok: true, meddelande: `Stjärnsvampens milda mandelsmak gjuter ny styrka i dig (${lakt > 0 ? `+${lakt} KP, ` : ''}+1 på nästa slag).` };
+    }
+    if (info.anvand === 'vapengift') {
+      if (arObevapnad()) {
+        return { ok: false, meddelande: 'Du bär inget aktivt vapen att stryka giftet på.' };
+      }
+      karaktar.modifieringar.vapengift_skada = 2;
+      taBortForemal(namn);
+      return { ok: true, meddelande: `Du stryker ${namn} längs eggen på ${karaktar.aktivt_vapen} (+2 extra skada i nästa stridsrunda).` };
     }
     return { ok: false, meddelande: info.info };
   }
@@ -974,6 +1181,7 @@ const KaraktarManager = (() => {
     sattAktivBok, hamtaAktivBokKonfig, hamtaBok1SparadData, hamtaSparadBokData,
     GUDABUNDENHET_STEG, hamtaGudabundenhetSteg, hamtaProviantLaking, hamtaGudabundenhetStridBonus,
     POSITIVA_DRAG, NEGATIVA_DRAG, UTSEENDE_FORSLAG, hamtaDragObjekt,
+    NATUR_KATALOG, skannaOchUpptackNatur, hamtaUpptacktNatur, harVapengift, konsumeraVapengiftSkada,
     laddaBokData, skapaKaraktar, hamtaKaraktar,
     klassificeraForemal, hamtaUtrustningUppdelad,
     uppdateraStat, atProviant, drickVyrkForSkarpa, anvandForemal, valjAktivtVapen,

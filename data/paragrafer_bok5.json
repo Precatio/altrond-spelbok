@@ -365,7 +365,7 @@
       "tid": "Den tredje dagen i tredje höstmånaden · Förmiddag",
       "kartpunkt": "askravel",
       "musik": "assets/musik/Askravel.mp3",
-      "text": "Bred och kolsvart slingrar sig den urgamla trappan uppför bergssidan — sju hundra nötta steg av hård basalt som blankpolerats av otaliga släktled av kolbärare, malmforor och sotiga smedslärlingar. På båda sidor glöder tröga rännilar av röd slagg genom spruckna stenrännor, och ovanför dig dånar redan **Glodvars** stora bälgar likt en jättes tunga, rytmiska andetag. Ur den tunga himlen faller fina flingor av **lila aska** som smälter till mörka, oljiga fläckar på de heta trappstegen och lägger en besk hinna av svavel över dina läppar.\n\nHögst uppe vid **Södra Malmporten** har väktare i **Glódkíms** rökgrå förkläden ställt upp tunga järnbockar och granskar varje resande med bister, hård min. En rad gnisslande kolkärror från södra dalarna väntar tålmodigt på genomsläpp, medan en smal, halvskymd sidoport för ugnshusens egna arbetare står på glänt vid murens östra pelare.",
+      "text": "Bred och kolsvart slingrar sig den urgamla trappan uppför bergssidan — sju hundra nötta steg av hård basalt som blankpolerats av otaliga släktled av kolbärare, malmforor och sotiga smedslärlingar. Nere i den breda, glödande lavarännan invid murfoten vilar en kolossal, trög **Glodvask** med ryggsköld av sprickig, svalnande lavasten; den sänker sakta sitt tunga huvud för att dricka magma medan ett helt följe av **Askravels** smeder slagit läger längs avsatsen med **mobila smedjor** på järnhjul i väntan på att den sovande jätten skall svettas ut sitt heta *Urkol* genom skalet. Ovanför dig dånar redan **Glodvars** stora bälgar likt en jättes rytmiska andetag, och ur skyn faller fina flingor av **lila aska** som smälter till mörka fläckar på de varma trappstegen.\n\nHögst uppe vid **Södra Malmporten** har väktare i **Glódkíms** rökgrå förkläden ställt upp tunga järnbockar och granskar varje resande med bister, hård min. En rad gnisslande kolkärror från södra dalarna väntar tålmodigt på genomsläpp, medan en smal, halvskymd sidoport för ugnshusens egna arbetare står på glänt vid murens östra pelare.",
       "val": [
         {
           "text": "Gå raka vägen till den smala sidoporten och ge Brandgyr-linjens tysta hammartecken till ugnsvakten",
@@ -743,11 +743,14 @@
       "tid": "Den tredje dagen i tredje höstmånaden · Förmiddag",
       "kartpunkt": "askravel",
       "musik": "assets/musik/Askravel.mp3",
-      "text": "Eldens sprakande förblir en sluten gåta för dig, eller också väljer du medvetet att hålla din själ fri från gudarnas makt medan skuggorna tätnar över Altrond. Den gamle eldprästen **Varkor** dömer dig inte och låter ingen besvikelse synas i sina sotiga anletsdrag. Han nickar långsamt, strör en nypa gul, välluktande bergskåda från **Altargs** karga sydsluttningar över det varma basaltkarets kant och låter den kryddiga, milda ångan driva fram över ditt ansikte i den tysta, rundvälvda kammaren.\n\nRöken löser upp den brännande svavelhostan i ditt bröst och värmer dina stela axlar efter morgonens hårda klättring genom Askskåran. Du känner nya krafter strömma åter genom trötta lemmar. ”Gå varsamt uppe vid **Brakons Urstäde**”, säger Varkor lågt när du reser dig. ”Smedernas hammare röstar hårt i dag, och djupt under stenarna vaknar något mycket äldre än rådets tvister.”",
+      "text": "Eldens sprakande förblir en sluten gåta för dig, eller också väljer du medvetet att hålla din själ fri från gudarnas makt medan skuggorna tätnar över Altrond. Den gamle eldprästen **Varkor** dömer dig inte och låter ingen besvikelse synas i sina sotiga anletsdrag. Han nickar långsamt och strör en nypa torkade, glödorange kronblad av **Eldslilja** — plockade längs **Brakkos** heta basaltklyftor när vulkanvinden drar upp — över det varma stenkarets kant, så att en kryddig, läkande ånga driver fram över ditt ansikte i den tysta, rundvälvda kammaren.\n\nRöken löser upp den brännande svavelhostan i ditt bröst och värmer dina stela axlar efter morgonens hårda klättring genom Askskåran. Innan du reser dig sätter Varkor en liten, vaxförseglad lerdosa nyblandad **Eldsliljasalva** i din handflata för de kalla vägarna bortom askan. ”Gå varsamt uppe vid **Brakons Urstäde**”, säger han lågt. ”Smedernas hammare röstar hårt i dag, och djupt under stenarna vaknar något mycket äldre än rådets tvister.”",
       "effekter": {
         "modifiera": {
           "KP": 2
-        }
+        },
+        "ge_foremal": [
+          "Eldsliljasalva"
+        ]
       },
       "val": [
         {
@@ -763,7 +766,7 @@
       "tid": "Den tredje dagen i tredje höstmånaden · Förmiddag",
       "kartpunkt": "askravel",
       "musik": "assets/musik/Askravel.mp3",
-      "text": "Under **Bälgvalvets** kolsvarta stenbågar — där två väldiga läderbälgar drivna av underjordiska ångkanaler blåser jämn, pulserande luft in i sju angränsande smedjor — trängs vapenhandlare, brynjeflätare och höglandets örthandlare kring låga bänkar av järnskodd ek. Gnistor regnar mjukt från de höga takfönstren, och luften ekar av skarpa filar mot stål, klirrande brynjerader och lågmält köpslående i skenet av hängande kolkorgar. Flera stånd packas redan ihop i dämpad oro inför **Smidesrådets** omröstning och den ovanliga **lila röken** över kratern, men de bästa mästarna håller ännu öppet för kontant silver.\n\nBredvid en brynjehandlare står dessutom en gammal, enögd kolsmed vid en djup järnlåda full av utslagna redskap, bortglömda läderfodral och sotiga burkar och bjuder främlingar att pröva sin lycka i bråtet utan avgift, blott för nöjet att se vad elden lämnat kvar.",
+      "text": "Under **Bälgvalvets** kolsvarta stenbågar — där två väldiga läderbälgar drivna av underjordiska ångkanaler blåser jämn, pulserande luft in i sju angränsande smedjor — trängs vapenhandlare, brynjeflätare och höglandets örthandlare kring låga bänkar av järnskodd ek. Vid valvets heta hörn står en ärrad kolsmed som just kört in sin **mobila smedja** från sluttningarna efter tre dygn i spåren av en sovande **Glodvask**; på disken håller han tätt förslutna järndosor med brännhett *Urkol* skrapat direkt ur bestens svalnande lavasköld. Flera stånd packas redan ihop i dämpad oro inför **Smidesrådets** omröstning och den ovanliga **lila röken** över kratern, men de bästa mästarna håller ännu öppet för kontant silver.\n\nBredvid en brynjehandlare står dessutom en gammal, enögd kolsmed vid en djup järnlåda full av utslagna redskap, bortglömda läderfodral och sotiga burkar och bjuder främlingar att pröva sin lycka i bråtet utan avgift, blott för nöjet att se vad elden lämnat kvar.",
       "val": [
         {
           "text": "Köp en tung, knivskarp Smedsyxa (+2 skada) i svart basaltstål av vapenmästaren",
@@ -811,6 +814,23 @@
             },
             "ge_foremal": [
               "Verau-kåda (+5 KP)"
+            ]
+          },
+          "goto": 27
+        },
+        {
+          "text": "Köp en tätt försluten järndosa brännhett Urkol, skrapat från en sovande Glodvasks ryggsköld",
+          "notis": "Kostar 2 silver · Ger Urkol i järndosa",
+          "krav": {
+            "silver": 2,
+            "ej_foremal": "Urkol i järndosa"
+          },
+          "effekter_val": {
+            "modifiera": {
+              "silver": -2
+            },
+            "ge_foremal": [
+              "Urkol i järndosa"
             ]
           },
           "goto": 27
@@ -2206,7 +2226,7 @@
       "musik": "assets/musik/Askravel.mp3",
       "bild": "assets/bilder/precatio5592_Fantasy_landscape_a_barren_land_of_burnt_ember_a_94e8a064-b08f-4861-ae81-d5653f370598_1.jpg",
       "bildtext": "Över Brakkos vida askfält reser sig de platta basaltbergen mot en blodröd horisont medan glödande ådror lyser i mörkret.",
-      "text": "Uppe på basaltkullens vindpinade, sotiga krön slår slättens sanna, ödsliga storhet emot dig som ett varmt, svavelmättat andetag ur jordens djupaste inre. Över ändlösa vidder av bränd, knastrande och sprucken aska reser sig väldiga platta basaltberg mot en blodröd hösthimmel, och i den snabbt fallande skymningen börjar smala, glödande ådror av levande hetta lysa svagt som sprickor i mörk kol. Vulkanen **Brakko** ruvar i fjärran under sin tunga lila rökplym, urgammal och likgiltig inför människors korta tvister och brinnande ärelystnad.\n\nMed kisande blick urskiljer du ändå två viktiga ting i dunklet nedanför. En halv fjärdingsväg norrut har tre tunga malmvagnar från **Bragenor** fastnat vid en nyöppnad rämna, omgivna av oroligt gungande lyktljus — och en bit öster om dem cirklar två ryttare med röda facklor kring **Svavelbäckens** vadställe. Ännu hinner du välja hur du skall ta dig fram till vagnarna innan natten sänker sig.",
+      "text": "Uppe på basaltkullens vindpinade, sotiga krön slår slättens ödsliga storhet emot dig som ett varmt, svavelmättat andetag ur jordens djupaste inre. Över ändlösa vidder av bränd, sprucken aska reser sig väldiga platta basaltberg mot en blodröd hösthimmel, medan vulkanen **Brakko** ruvar i fjärran under sin tunga lila rökplym. Rakt nedanför kullens varma läsida vilar en jättelik **Glodvask** hoprullad i tung sömn längs en glödande spricka bredvid en vält, övergiven **mobil smedja** som smederna tvingats lämna efter sättningen; ur bestens sprickiga lavastenssköld svettas ännu glimmande, brännheta flagor av *Urkol*, och med en kvarglömd järnskrapa samlar du tyst en rykande bit i en tät järndosa innan du blickar ut över slätten.\n\nMed kisande blick urskiljer du två viktiga ting i dunklet nedanför. En halv fjärdingsväg norrut har tre tunga malmvagnar från **Bragenor** fastnat vid en nyöppnad rämna, omgivna av oroligt gungande lyktljus — och en bit öster om dem cirklar två ryttare med röda facklor kring **Svavelbäckens** vadställe. Ännu hinner du välja hur du skall ta dig fram till vagnarna innan natten sänker sig.",
       "val": [
         {
           "text": "Lägg handen mot den varma basalten och läs glödådrornas mönster för att finna en rak, dold genväg till malmkaravanen",
@@ -2229,7 +2249,12 @@
           "text": "Rusa ned längs den västra rasbranten in i Skifferravinens svala dunkel",
           "goto": 80
         }
-      ]
+      ],
+      "effekter": {
+        "ge_foremal": [
+          "Urkol i järndosa"
+        ]
+      }
     },
     {
       "id": 77,
@@ -2238,7 +2263,7 @@
       "tid": "Den tjugofemte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "askravel",
       "musik": "assets/musik/Askravel.mp3",
-      "text": "Marken under dina stövlar blir brännande het även genom tjocka lädersulor när du följer **Svavelbäckens** sjudande, trånga ränna mot norr. Mellan sprickiga, svarta stenplattor skummar ett gulgrönt, bittert vatten som aldrig fryser ens mitt i den hårdaste fjällvintern, och ur varje nyöppnad klyfta bolmar täta sjok av stickande, frän ånga. Röken hänger lågt och trögt i den vindstilla skymningen, sveper in horisonten i en sjuklig, bärnstensgul dimma och får tårarna att rinna nedför dina sotiga kinder.\n\nFramför dig smalnar leden hastigt av till en knagglig stenrygg där två glödande rämnor nästan möts — ett sista farligt hinder innan slätten åter höjer sig mot fastare mark. Ett enda oförsiktigt andetag mitt i den heta ångpelaren kan bränna luftrören råa, men på andra sidan skymtar redan stilla vagnlyktor och ljudet av oroliga packmulor.",
+      "text": "Marken under dina stövlar blir brännande het även genom tjocka lädersulor när du följer **Svavelbäckens** sjudande, trånga ränna mot norr. Mellan sprickiga, svarta stenplattor skummar ett gulgrönt, bittert vatten som aldrig fryser ens mitt i den hårdaste fjällvintern, och ur varje nyöppnad klyfta bolmar täta sjok av stickande, frän ånga. Längs de svavelklädda kanterna klänger ändå sega, rödbladiga tuvor av **Basaltkrasse** som suger upp järn och svavel ur den svalnade lavastenen; du rycker snabbt med dig ett friskt knippe och tuggar ett par metallsmakande blad för att hålla den värsta rökhostan stången i svaveldiset.\n\nFramför dig smalnar leden hastigt av till en knagglig stenrygg där två glödande rämnor nästan möts — ett sista farligt hinder innan slätten åter höjer sig mot fastare mark. Ett enda oförsiktigt andetag mitt i den heta ångpelaren kan bränna luftrören råa, men på andra sidan skymtar redan stilla vagnlyktor och ljudet av oroliga packmulor.",
       "val": [
         {
           "text": "Spänn fast din askfältsmask i läder över näsa och mun och gå tryggt rakt genom svavelröken",
@@ -2267,7 +2292,12 @@
           "guda_akallan": true,
           "goto": 79
         }
-      ]
+      ],
+      "effekter": {
+        "ge_foremal": [
+          "Basaltkrasse"
+        ]
+      }
     },
     {
       "id": 78,
@@ -2890,13 +2920,18 @@
       "tid": "Den tjugosjätte morgonen i andra höstmånaden · Morgon",
       "kartpunkt": "askravel",
       "musik": "assets/musik/Askravel.mp3",
-      "text": "Ett kallt, askblekt gryningsljus sipprar långsamt fram bakom vulkanen **Brakkos** tunga lila rökplym när du bryter upp från **Obsidianröset** och vandrar vidare norrut över den frostiga askan. Landskapet förändras snabbt framför dina fötter: den platta, ändlösa askslätten spricker upp i mäktiga, skarpa trappsteg av sexkantiga basaltpelare som störtar ned i djupa, skuggiga klyftor. Under morgonluften ligger en sällsam, nästan andäktig stillhet, som om själva berggrunden vilade tungt efter gårdagens skälvning.\n\nLångt nedanför krönet framträder nu de gamla stenterrasserna vid **De Nedre Basalt-slussarna** — jättelika, urholkade kanaler som **Askravels** äldre släktled byggde med slägga och mod för att leda bort stigande lava från den norra vägen. Ur en ensam, lummig skreva halvvägs nedför klippväggen stiger inte gul svavelrök, utan en svag, vit slöja av sval och ren dimma.",
+      "text": "Ett kallt, askblekt gryningsljus sipprar långsamt fram bakom vulkanen **Brakkos** tunga lila rökplym när du bryter upp från **Obsidianröset** och vandrar vidare norrut över den frostiga askan. Den platta askslätten spricker snart upp i mäktiga, sexkantiga basaltpelare som störtar ned i djupa, skuggiga klyftor. Just längs krönets varma klippkant, där en plötslig glödhet vulkanvind sveper över den svarta stenen, slår en samling glödande orange **Eldsliljor** ut likt levande gnistor i gryningsdunklet; du skördar varsamt de kådrika kronbladen och pressar dem med lite olja ur packningen till en varm, väldoftande dosa **Eldsliljasalva**.\n\nLångt nedanför krönet framträder nu de gamla stenterrasserna vid **De Nedre Basalt-slussarna** — jättelika, urholkade kanaler som **Askravels** äldre släktled byggde med slägga och mod för att leda bort stigande lava från den norra vägen. Ur en ensam, lummig skreva halvvägs nedför klippväggen stiger inte gul svavelrök, utan en svag, vit slöja av sval och ren dimma.",
       "val": [
         {
           "text": "Sök dig ned längs de huggna trappstegen mot De Nedre Basalt-slussarna",
           "goto": 101
         }
-      ]
+      ],
+      "effekter": {
+        "ge_foremal": [
+          "Eldsliljasalva"
+        ]
+      }
     },
     {
       "id": 99,
@@ -2948,10 +2983,49 @@
       "tid": "Den tjugosjätte morgonen i andra höstmånaden · Morgon",
       "kartpunkt": "askravel",
       "musik": "assets/musik/Askravel.mp3",
-      "text": "Smala, fotnötta trappsteg inhuggna direkt i svarta, sexkantiga basaltpelare leder dig steg för steg ned i en djup, vindskyddad ravin där **Askravels** äldsta lavaslussar vilar i svalt morgondunkel. Jättelika, rostbruna järnluckor med tjocka nitar hänger halvöppna över gamla stenrännor som för länge sedan fyllts av stelnat, mörkt glänsande lavaglas. Ingen rök stiger här nere, och för första gången sedan du klev ut genom **Glodvars** norra malmport känns luften sval och frisk nog att andas djupt utan att det bränner i bröstet.\n\nDå når ett sällsamt, nästan overkligt ljud dina öron genom ravinens stillhet: det klara, silvriga porlet av kallt källvatten som faller mot slät sten — och där intill det lugna, rytmiska knackandet av en nött träkäpp mot en låg valvöppning klädd i fuktig grön ormbunksmossa.",
+      "text": "Smala, fotnötta trappsteg inhuggna direkt i svarta, sexkantiga basaltpelare leder dig ned i det heliga slusspass där **Askravels** äldsta lavaslussar vilar i svalt morgondunkel. Men halvvägs nedför trappan tvärstannar du med andan i halsen: tvärs över den trånga stenavsatsen står en mäktig **Glödbock** orörlig som gjuten malm, med tunga, rutilröda horn av himmelsjärn och en tät man av sprakande aska som fräser i morgonvinden. Runt dess klövar glöder färska, smälta obsidianspår likt svart, trögflytande glas i stenen, och i en svalnad spricka strax framför den blänker en fälld, rutilröd skärva av **Glödbockshorn**. Varje smed i landet vet passets gamla lag: **Glödbocken** skonar blott den som visar sann vördnad inför elden.\n\nBortom besten och de rostbruna järnluckorna stiger ett sällsamt, nästan overkligt ljud ur ravinens stillhet: det klara porlet av kallt källvatten mot slät sten — och där intill det lugna knackandet av en nött träkäpp mot ett lågt basaltvalv klätt i fuktig ormbunksmossa.",
       "val": [
         {
-          "text": "Kliv in genom det mossklädda basaltvalvet mot källvattnets porl",
+          "text": "Knäböj stilla på basaltsteget med tomma händer, visa smedernas vördnad inför elden och lyft försiktigt det fällda Glödbockshornet när besten bugar",
+          "notis": "Färdighet: Brakons elddisciplin · Vördnadsprovet ger Glödbockshorn oskadd",
+          "krav": {
+            "fardighet": "brakons_eld"
+          },
+          "effekter_val": {
+            "ge_foremal": [
+              "Glödbockshorn"
+            ]
+          },
+          "goto": 102
+        },
+        {
+          "text": "Kasta en gnistrande nypa Urkol framför bockens klövar som eldoffer och ta vara på Glödbockshornet när den viker åt sidan",
+          "notis": "Kräver: Urkol i järndosa · Vinner Glödbockens aktning och ger Glödbockshorn oskadd",
+          "krav": {
+            "foremal": "Urkol i järndosa"
+          },
+          "effekter_val": {
+            "ge_foremal": [
+              "Glödbockshorn"
+            ]
+          },
+          "goto": 102
+        },
+        {
+          "text": "Trotsa gnistregnet ur bockens sprakande man, ryck loss Glödbockshornet ur sprickan och kasta dig ned mot det mossklädda valvet",
+          "notis": "Kostar −2 KP av brännande gnistor · Ger Glödbockshorn",
+          "effekter_val": {
+            "modifiera": {
+              "KP": -2
+            },
+            "ge_foremal": [
+              "Glödbockshorn"
+            ]
+          },
+          "goto": 102
+        },
+        {
+          "text": "Böj huvudet tyst utan att röra hornskärvan, smyg förbi de smälta obsidianspåren och kliv in genom det mossklädda basaltvalvet mot källvattnets porl",
           "goto": 102
         }
       ]
@@ -3314,7 +3388,7 @@
       "tid": "Den tjugosjätte eftermiddagen i andra höstmånaden · Tidig eftermiddag",
       "kartpunkt": "askravel",
       "musik": "assets/musik/Askravel.mp3",
-      "text": "Svavelvinden tjuter utan uppehåll över det nakna, svarta stenspannet medan de tunga glödkorgarna gungar långsamt i sina kedjor och strör skarpa, dansande gnistor ned i klyftans omätliga djup. De två rödklädda **glödvakterna** håller smidda eldhillebarder korsade tvärs över den trånga brobanan, och långt borta vid den norra valvbågen rör sig inte **Timravars** askjägare en enda hårsmån — han bara väntar, tålmodig och känslokall som frost på gammal gravsten, på att du skall kliva ut i fri skottlinje.\n\nBakom dig finns bara **Glódkíms** förföljare ute på den brända askslätten; framför dig ligger den enda farbara vägen upp mot **Altargs** svala, dimmiga högland. Du mäter kallt avståndet mellan de sotiga stenribborna under bågen, känner svavelvindens exakta riktning mot de gungande eldkorgarna och låter fingrarna slutas hårt kring packningens läderrem.",
+      "text": "Svavelvinden tjuter utan uppehåll över det nakna, svarta stenspannet medan de tunga glödkorgarna gungar långsamt i sina kedjor och strör skarpa, dansande gnistor ned i klyftans omätliga djup. De två rödklädda **glödvakterna** håller smidda eldhillebarder korsade tvärs över den trånga brobanan, och långt borta vid den norra valvbågen rör sig inte **Timravars** askjägare en enda hårsmån — han bara väntar, tålmodig och känslokall som frost på gammal gravsten, på att du skall kliva ut i fri skottlinje. Mellan stenblocken vid fästet klänger tuvor av rödbladig **Basaltkrasse**, fuktiga av svaveldiset.\n\nBakom dig finns bara **Glódkíms** förföljare ute på den brända askslätten; framför dig ligger den enda farbara vägen upp mot **Altargs** svala, dimmiga högland. Du mäter kallt avståndet mellan de sotiga stenribborna under bågen, känner svavelvindens exakta riktning mot de gungande eldkorgarna och låter fingrarna slutas hårt kring packningens läderrem.",
       "val": [
         {
           "text": "Fäst ditt järnlänksrep i södra fästringen och svinga dig hand över hand längs murarhyllan under valvbågen",
@@ -3336,6 +3410,14 @@
             "lyckad_goto": 119,
             "misslyckad_goto": 120
           }
+        },
+        {
+          "text": "Slunga en nypa brännhett Urkol ur din järndosa rakt in i vakternas eldkorgar så att en bländande vit ljusvägg slår ut över bron",
+          "notis": "Kräver: Urkol i järndosa · Bländar glödvakterna direkt utan slag",
+          "krav": {
+            "foremal": "Urkol i järndosa"
+          },
+          "goto": 121
         },
         {
           "text": "Kasta torrt stoft och gnistpulver med vinddraget rakt in i eldkorgarna så att ett bländande vitt eldsken slår upp över bron",
@@ -3522,6 +3604,14 @@
           }
         },
         {
+          "text": "Höj det rutilröda Glödbockshornet rakt mot den ansiktslöse så att himmelsjärnets sprakande glöd tvingar skuggväsendet bakåt in i röken",
+          "notis": "Kräver: Glödbockshorn · Fruktas av skuggväsen och driver bort askjägaren utan strid",
+          "krav": {
+            "foremal": "Glödbockshorn"
+          },
+          "goto": 126
+        },
+        {
           "text": "Blotta Morvyrens svala gnistglas rakt mot hans skifferkalla ögon så att skogens uråldriga ljus tvingar honom tillbaka",
           "notis": "Öppnat av Morvyrens gnistglas (Bok IV) · Slår tillbaka askjägaren utan strid",
           "krav": {
@@ -3692,13 +3782,21 @@
       "tid": "Den tjugosjätte eftermiddagen i andra höstmånaden · Sen eftermiddag",
       "kartpunkt": "askravel",
       "musik": "assets/musik/Askravel.mp3",
-      "text": "Här, där **Askravels** svarta, glasblanka lava plötsligt möter **Altargs** grå, grovkorniga och åldriga urbergsgranit, slingrar sig **Rökpasset** brant uppför fjällsidan i långa, skickligt huggna slag. Varje hundra steg uppåt längs den slingrande stigen känns som att lämna en hel glödande värld bakom sig och kliva in i en sval, okänd annan. Långt nere bakom din rygg ger vulkanen **Brakko** ifrån sig ett sista, dovt och tungt muller genom molnen, som en väldig ugnshusport som sakta stängs i fjärran.\n\nFramför dig slutar askan äntligen att knastra under dina slitna stövlar och ersätts av fuktig, fotnött bergssten och små, motståndskraftiga tuvor av brunröd höglandsljung. Luften som sveper ned genom passet smakar inte längre av svavel och bränd malm, utan av våt lav, kall sten och kommande höstregn.",
+      "text": "Här, där **Askravels** svarta, glasblanka lava plötsligt möter **Altargs** grå, grovkorniga och åldriga urbergsgranit, slingrar sig **Rökpasset** brant uppför fjällsidan i långa, skickligt huggna slag. Längs den yttersta svarta basaltkanten löper ett sista, svalnat obsidianspår efter en vaktande **Glödbock**, och i de järnrika skårorna intill växer täta, rödbladiga tuvor av **Basaltkrasse**. Du plockar ett friskt knippe, tuggar några kryddigt metallsmakande blad som snabbt sköljer bort den sista rökhostan ur strupen och binder resten tryggt vid bältet medan vulkanen **Brakko** ger ifrån sig ett sista, dovt muller långt nere bakom din rygg.\n\nFramför dig slutar askan äntligen att knastra under dina slitna stövlar och ersätts av fuktig, fotnött bergssten och små, motståndskraftiga tuvor av brunröd höglandsljung. Luften som sveper ned genom passet smakar inte längre av svavel och bränd malm, utan av våt lav, kall sten och kommande höstregn.",
       "val": [
         {
           "text": "Fortsätt stigningen uppåt där svavelröken övergår i sval bergsdimma",
           "goto": 132
         }
-      ]
+      ],
+      "effekter": {
+        "ge_foremal": [
+          "Basaltkrasse"
+        ],
+        "modifiera": {
+          "KP": 1
+        }
+      }
     },
     {
       "id": 132,
@@ -6782,7 +6880,7 @@
       "tid": "Den åttonde dagen i tredje höstmånaden · Sen eftermiddag",
       "kartpunkt": "bragenor",
       "musik": "assets/musik/Altharg.mp3",
-      "text": "**Maren** är en rundkindad kvinna med grå flätor och ögon som genast läser av både vägdammet på dina stövlar och stelheten i dina axlar. Utan att fråga skänker hon upp en liten klunk varmt, kryddat honungsvatten i en träbägare som värmer strupen, innan hon pekar ut sina bästa varor för den som ska vidare norrut innan frosten biter sig fast i dalarna.\n\nPå det slitna ekbordet ligger knyten med rökt bäcköring och hårda havrekakor som håller i veckor, klara flaskor med **Ljungtinktur**, en väl försluten ask med kraftfull **Verau-kåda**, samt rena linnebindor ångande av krossad röllika och varm bivaxsalva. Hon nämner i förbigående att hon nyss sålt sömnört till en främmande man i silvergrå mantel som aldrig log — ett köp hon fann besynnerligt i en stad där ingen behöver hjälp att sova gott efter en kväll vid härden.",
+      "text": "**Maren** är en rundkindad kvinna med grå flätor och ögon som genast läser av både vägdammet på dina stövlar och stelheten i dina axlar. Utan att fråga skänker hon upp en liten klunk varmt, kryddat honungsvatten i en träbägare som värmer strupen, innan hon pekar ut sina bästa varor för den som ska vidare norrut innan frosten biter sig fast i dalarna.\n\nPå det slitna ekbordet ligger knyten med rökt bäcköring och hårda havrekakor, klara flaskor med **Ljungtinktur**, en väl försluten ask med kraftfull **Verau-kåda**, samt rena linnebindor ångande av krossad röllika och varm bivaxsalva. Från ståndets takbjälke hänger dessutom en varm, småsprakande glaslykta med en sällsam, ljusvingad **Eko-fjäril** — Bragenors nattfjäril vars tunna vingmembran fångar ljudvågor och spelar upp de sista orden den hörde när glaset värms. Maren rynkar pannan och nämner i förbigående att hon nyss sålt sömnört till en främmande man i silvergrå mantel som stod rakt under lyktan och mumlade kalla, besynnerliga ord innan han gled bort mot gästgivarsalen.",
       "val": [
         {
           "text": "Köp två dagsransoner färdkost av rökt öring och havrekakor",
@@ -6826,6 +6924,23 @@
             },
             "ge_foremal": [
               "Verau-kåda (+5 KP)"
+            ]
+          },
+          "goto": 244
+        },
+        {
+          "text": "Köp den varma glaslyktan med Marens Eko-fjäril som nyss fångade den silvergrå främlingens viskningar",
+          "notis": "Kostar 2 silvermynt · Föremål: Eko-fjäril i glaslykta",
+          "krav": {
+            "silver": 2,
+            "ej_foremal": "Eko-fjäril i glaslykta"
+          },
+          "effekter_val": {
+            "modifiera": {
+              "silver": -2
+            },
+            "ge_foremal": [
+              "Eko-fjäril i glaslykta"
             ]
           },
           "goto": 244
@@ -6920,14 +7035,19 @@
       "tid": "Den åttonde dagen i tredje höstmånaden · Sen eftermiddag",
       "kartpunkt": "bragenor",
       "musik": "assets/musik/Altharg.mp3",
-      "text": "Den unge barden sitter på brunnskanten med lutan stilla i knät och ser skakad ut. En äldre kvinna i förkläde lägger en tröstande hand på hans axel medan åhörarna mumlar oroligt. När du frågar vad som hänt sväljer pojken hårt och berättar att han just sjöng **Skaldar II:s** gladaste hånvisa från **Kvädeskrigen** — en sång han kunnat sedan barnsben — när tungan plötsligt gled in i en helt okänd, iskall strof som fick vattnet i brunnen att krusa sig.\n\nHan upprepar orden knappt hörbart: *\"Under lönnens valv ska rullen vila, när den falske sångarn bjuder natten in, och isflak glider under södra bron.\"* Ingen av stadsborna har någonsin hört en sådan rad förr, men pojken svär att orden kom som en isvind från en silvergrå mantel som nyss gled förbi i folkmassan på väg mot stora gästgivarsalen. Du känner pulsen stiga; det är hög tid att träda inför **Bragi**.",
+      "text": "Den unge barden sitter skakad på brunnskanten med lutan stilla i knät medan åhörarna mumlar oroligt omkring honom. När du frågar vad som hänt sväljer pojken hårt och berättar att han just sjöng **Skaldar II:s** gladaste hånvisa från **Kvädeskrigen** — en sång han kunnat sedan barnsben — när tungan plötsligt gled in i en helt okänd, iskall strof som fick brunnsvattnet att krusa sig. Bredvid hans luta skälver en skimrande **Eko-fjäril** i en varm glaslykta; när pojken kupar händerna om glaset slår dess sköra vingmembran och spelar upp en spöklik, viskande röst från den silvergrå mantel som nyss gled förbi i vimlet.\n\nEkot ur lyktan ljuder knappt hörbart: *\"Under lönnens valv ska rullen vila, när den falske sångarn bjuder natten in, och isflak glider under södra bron.\"* Med darrande händer sätter pojken glaslyktan i din famn så att **Skaldemästare Bragi** själv skall få höra vittnesmålet. Du känner pulsen stiga; det är hög tid att träda in i gästgivarsalen.",
       "val": [
         {
           "text": "Skynda genast över torget och in i Bragi-hälls stora gästgivarsal",
           "notis": "Sök upp Skaldemästare Bragi innan kvällens kväde börjar",
           "goto": 244
         }
-      ]
+      ],
+      "effekter": {
+        "ge_foremal": [
+          "Eko-fjäril i glaslykta"
+        ]
+      }
     },
     {
       "id": 244,
@@ -7082,6 +7202,14 @@
           "notis": "Öppnas av Drelvelns skuld · Genomskådar spejaren omedelbart",
           "krav": {
             "kronikemarke": "DRELVELNS_SKULD"
+          },
+          "goto": 255
+        },
+        {
+          "text": "Värm din Eko-fjäril i glaslykta över härdglöden så att dess vingmembran spelar upp Kvorans egna kalla viskningar inför hela salen",
+          "notis": "Kräver: Eko-fjäril i glaslykta · Avslöjar den falske skalden direkt inför Bragi",
+          "krav": {
+            "foremal": "Eko-fjäril i glaslykta"
           },
           "goto": 255
         },
@@ -7471,8 +7599,16 @@
       "tid": "Den åttonde dagen i tredje höstmånaden · Midnatt",
       "kartpunkt": "bragenor",
       "musik": "assets/musik/Altharg.mp3",
-      "text": "Högst upp i **Bragi-hälls** äldsta, tjockmurade stenflygel råder en djup och vördnadsfull midnattsstillhet som doftar svagt av gammalt bivax, knarrande läderband och torkad lavendel. På ett brett, mörknat ekbord i skenet av sex stadiga vaxljus öppnar **Skaldemästare Bragi** ett rikt bronsbeslaget skrin och rullar varsamt ut **Urkvädenas Pergament** — de trettiotvå ursprungliga hjältekväden som tecknats ned och vårdats sedan **Bragi I:s** och **Bragi II:s** dagar. Vid första anblicken ser de gulnade bladen ut som vackra, utsmyckade sångtexter, men i marginalerna löper fina, nästan osynliga bläckstreck som anger stjärnvinklar, flodkrökar och exakta avstånd mellan mellanlandets gamla hällar.\n\nDu lägger försiktigt ut **Altronds kartrulle** bredvid pergamentet och drar fram ditt svala **silverstift**. Stiftets spets dras nästan av sig själv mot skärningspunkten mellan **Altargs** karga högland och **Bragenors** flodkrök, som om världen själv längtade efter att linjen skulle dras färdigt.",
+      "text": "Högst upp i **Bragi-hälls** äldsta, tjockmurade stenflygel råder en djup och vördnadsfull midnattsstillhet som doftar svagt av gammalt bivax, knarrande läderband och torkad lavendel. På ett brett, mörknat ekbord i skenet av sex stadiga vaxljus öppnar **Skaldemästare Bragi** ett rikt bronsbeslaget skrin och rullar varsamt ut **Urkvädenas Pergament** — de trettiotvå ursprungliga hjältekväden som tecknats ned och vårdats sedan **Bragi I:s** och **Bragi II:s** dagar. Intill ljusen står dessutom skaldernas egen varma glaslykta med en silvervingad **Eko-fjäril**; i värmen från vaxlågorna slår nattfjärilens tunna vingmembran stilla och låter en glasklar, hundraårig strof ur ett gammalt kväde klinga genom kammaren — en oförvanskad röst från dalens forntid som sjunger om stjärnvinklar, flodkrökar och vägen mot norr.\n\nI pergamentets marginaler löper fina, nästan osynliga bläckstreck som anger exakta avstånd mellan mellanlandets gamla hällar. Du lägger försiktigt ut **Altronds kartrulle** bredvid pergamentet och drar fram ditt svala **silverstift**. Stiftets spets dras nästan av sig själv mot skärningspunkten mellan **Altargs** karga högland och **Bragenors** flodkrök, som om världen själv längtade efter att linjen skulle dras färdigt.",
       "val": [
+        {
+          "text": "Ställ din egen Eko-fjäril i glaslykta bredvid vaxljusen så att de båda nattfjärilarnas vingekon stämmer in i det gamla kvädet och leder silverstiftet utan darrning",
+          "notis": "Kräver: Eko-fjäril i glaslykta · Ristar in Bragenors bäring rent utan slag",
+          "krav": {
+            "foremal": "Eko-fjäril i glaslykta"
+          },
+          "goto": 264
+        },
         {
           "text": "Läs de dolda marginalstrecken med stenläsarens öga och för silverstiftet i ett enda rent drag",
           "notis": "Mätprov (SK) · Bonus från Glödlyssning & stenläsning",

@@ -835,11 +835,19 @@ const Spelbok = (() => {
       }
     }
     sparaSpelState(spelState);
+    const nyaNatur = KaraktarManager.skannaOchUpptackNatur(para);
     uppdateraSidebar();
 
     if (!KaraktarManager.arVidLiv() && !para.slut) {
       visaDodSkarm();
       return;
+    }
+
+    if (nyaNatur.length > 0 && !para.slut) {
+      const forsta = nyaNatur[0];
+      const etikett = forsta.typ === 'flora' ? 'Herbarium' : 'Bestiarium';
+      const extra = nyaNatur.length > 1 ? ` (+${nyaNatur.length - 1} till)` : '';
+      visaToast(`Ny fältnotis i ${etikett}: ${forsta.namn}${extra}`, 'gold');
     }
 
     // Lås upp nästa bok automatiskt när man når ett framgångsrikt bokslut!
@@ -1417,16 +1425,18 @@ const Spelbok = (() => {
 
         const bonus = KaraktarManager.hamtaSlagBonus('kampstyrka', null) + akallanRundaBonus;
         akallanRundaBonus = 0;
+        const giftBonus = KaraktarManager.konsumeraVapengiftSkada();
         const res = StridSystem.stridRunda(
           effektivKS + bonus,
           { kampstyrka: stridData.motstandare_kampstyrka, skada: stridData.motstandare_skada },
-          totalVapenBonus,
+          totalVapenBonus + giftBonus,
           skyddBonus
         );
 
         tS.textContent = res.spelarTarning;
         tF.textContent = res.fiendeTarning;
-        logga([{ typ: 'special', text: `— Runda ${runda++} —` }, ...res.log]);
+        const extraLog = giftBonus > 0 ? [{ typ: 'special', text: `Giftet på klingan biter in (+${giftBonus} extra skada)!` }] : [];
+        logga([{ typ: 'special', text: `— Runda ${runda++} —` }, ...extraLog, ...res.log]);
 
         spelarKP -= res.spelarSkada;
         fiendeKP -= res.fiendeSkada;
@@ -1652,13 +1662,15 @@ const Spelbok = (() => {
       if (grp.vapen.length === 0) {
         vapenEl.innerHTML = '<div class="equip-empty has-tip" tabindex="0" data-tip="Utan vapen får du −1 på Kampstyrka i närstrid.">Obeväpnad (−1 KS i strid)</div>';
       } else {
+        const giftAktiv = KaraktarManager.harVapengift();
         vapenEl.innerHTML = grp.vapen.map(v => {
           const aktiv = k.aktivt_vapen === v.namn;
-          const tip = `${v.info}${aktiv ? ' (Aktivt i strid.)' : ' Klicka för att göra aktivt.'}`;
+          const giftBadge = (aktiv && giftAktiv) ? ' <span class="gift-badge">☠ +2</span>' : '';
+          const tip = `${v.info}${aktiv ? (giftAktiv ? ' (Aktivt och giftstruket: +2 extra skada i nästa stridsrunda!)' : ' (Aktivt i strid.)') : ' Klicka för att göra aktivt.'}`;
           return `
             <button type="button" class="equip-item-btn has-tip${aktiv ? ' aktiv' : ''}" data-valj-vapen="${escapeAttr(v.namn)}" data-tip="${escapeAttr(tip)}">
               <span class="equip-dot">${aktiv ? '✦' : '○'}</span>
-              <span class="equip-name">${v.namn}</span>
+              <span class="equip-name">${v.namn}${giftBadge}</span>
             </button>
           `;
         }).join('');
@@ -1944,6 +1956,12 @@ const Spelbok = (() => {
       }
     }
 
+    const kronRubrik = document.getElementById('kronike-detalj-rubrik');
+    if (kronRubrik) {
+      const nasta = bokData?.bok?.nasta_bok || 'nästa bok';
+      kronRubrik.textContent = `Krönikemärken (${nasta})`;
+    }
+
     const kronEl = document.getElementById('kronike-detalj-lista');
     if (kronEl) {
       if (k.kronikemarken && k.kronikemarken.length > 0) {
@@ -1955,9 +1973,42 @@ const Spelbok = (() => {
           </div>
         `).join('');
       } else {
-        kronEl.innerHTML = '<p class="notebook-empty">Inga krönikemärken ännu. Stora vägval sätter spår som följer med in i Bok II.</p>';
+        kronEl.innerHTML = '<p class="notebook-empty">Inga krönikemärken ännu. Stora vägval sätter spår som följer med genom hela krönikan.</p>';
       }
     }
+
+    // Bestiarium & Herbarium (upptäckt flora & fauna)
+    const naturEl = document.getElementById('bestiarium-lista');
+    const naturCountEl = document.getElementById('bestiarium-count');
+    const naturFilterBtns = dialog.querySelectorAll('[data-natur-filter]');
+    const upptackta = KaraktarManager.hamtaUpptacktNatur();
+    const totaltNatur = KaraktarManager.NATUR_KATALOG.length;
+    if (naturCountEl) naturCountEl.textContent = `${upptackta.length} / ${totaltNatur} upptäckta`;
+
+    function renderaNaturLista(filter = 'alla') {
+      if (!naturEl) return;
+      const lista = filter === 'alla' ? upptackta : upptackta.filter(n => n.typ === filter);
+      if (lista.length === 0) {
+        naturEl.innerHTML = '<p class="notebook-empty">Inga arter antecknade här ännu. När du stöter på Altronds säregna varelser och växter förs de automatiskt in i ditt bestiarium och herbarium.</p>';
+        return;
+      }
+      naturEl.innerHTML = lista.map(n => `
+        <div class="ledtrad-kort natur-kort natur-${n.typ}">
+          <div class="ledtrad-meta">${n.typ === 'flora' ? 'Herbarium · Växt' : 'Bestiarium · Varelse'} &bull; ${n.rike}</div>
+          <h3>${n.namn}</h3>
+          <p>${n.beskrivning}</p>
+          <p class="natur-nytta"><strong>Fältnytta:</strong> ${n.nytta}</p>
+        </div>
+      `).join('');
+    }
+    naturFilterBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.naturFilter === 'alla');
+      btn.onclick = () => {
+        naturFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        renderaNaturLista(btn.dataset.naturFilter);
+      };
+    });
+    renderaNaturLista('alla');
 
     const textarea = document.getElementById('egna-anteckningar-input');
     if (textarea) {

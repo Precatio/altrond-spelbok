@@ -162,7 +162,7 @@
       "kartpunkt": "skarntal",
       "bild": "assets/bilder/precatio5592_A_fantasy_landscape_in_the_chasm_of_rocky_stones_b7a44d55-8397-4410-a33c-68daf481b149_3.jpg",
       "bildtext": "Den höga, dimhöljda klippbågen där bergsleden stiger upp mot Malgurds port.",
-      "text": "Du lämnar gränsbrons kalla eko och det blodfläckade snödrevet långt bakom dig medan den smala bergsstigen klättrar in i **Trimfjälls södra klipp-pass**. Här sluter sig en väldig, skuggig klyfta kring leden: lodräta väggar av blåsvart granit reser sig mot en snötung natthimmel, och högt mellan klippkrönen spänner en naturlig stenbåge likt en uråldrig port huggen av is och årtusenden. Vädret skiftar på bara några andetag — först piskande stormbyar som sliter hårt i manteln och fyller kragen med yrsnö, sedan en tung, ljudlös frostdimma som lägger vit rim över både skägg, ögonfransar och stela läderremmar.\n\nUnder dina stövlar knarrar den hårda skaren högt i nattmörkret, och varje andetag svider kallt ned i lungorna. Bortom den höga stenporten öppnar sig den kalla, ödsliga **Rimfrostens dal**, som du måste korsa innan du når lägerhyllans skyddande klippöverhäng och den sista iskammen upp mot Malgurd.",
+      "text": "Du lämnar gränsbrons kalla eko och det blodfläckade snödrevet långt bakom dig medan den smala bergsstigen klättrar in i **Trimfjälls södra klipp-pass**. Här sluter sig en väldig, skuggig klyfta kring leden: lodräta väggar av blåsvart granit reser sig mot en snötung natthimmel, och högt mellan klippkrönen spänner en naturlig stenbåge likt en uråldrig port huggen av is och årtusenden. Mitt i sprickorna i den kala, snöpiskade graniten — utan en enda handfull jord under sig — klänger sig hårda, mörkröda **skarnrosor** fast med knotiga rötter, som klara droppar av levande järn mot den svarta stenen. Skarntals klaner ser blomman som Skarns eget märke på uthållighet i karg klippa.\n\nVädret skiftar på bara några andetag — först piskande stormbyar som sliter hårt i manteln och fyller kragen med yrsnö, sedan en tung, ljudlös frostdimma som lägger vit rim över både skägg, ögonfransar och stela läderremmar. Under dina stövlar knarrar den hårda skaren högt i nattmörkret, och varje andetag svider kallt ned i lungorna. Bortom den höga stenporten öppnar sig den kalla, ödsliga **Rimfrostens dal**, som du måste korsa innan du når lägerhyllans skyddande klippöverhäng och den sista iskammen upp mot Malgurd.",
       "val": [
         {
           "text": "Stig igenom stenporten och fortsätt in i Rimfrostens dal",
@@ -1033,14 +1033,14 @@
     },
     {
       "id": 37,
-      "titel": "Härdbärarnas smältschakt",
+      "titel": "Järnväktaren i smältschaktet",
       "plats": "Skarntal · Södra smältschaktet i Malgurd",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Nere i Malgurds hetaste malmschakt slår en brännande, svavelstickande luft upp ur de svarta sprickorna i berggolvet tills svetten genast pärlar sig över tinningarna och halsen känns torr som fnöske. Mitt i den smala, sotiga gången står en tre meter hög, ihålig **Härdbärare** blick stilla — en väldig, ledad järnrustning bebodd av glödande, värmeätande parasiter som normalt vandrar långsamt genom de hetaste orterna och dricker hettan ur luften så att gruvfolket kan andas utan att kvävas.\n\nEfter den sextonde sättningen har en av dess tunga bröstplåtar hakat ur led, och ur den rödglödande springan surrar de oroliga glödparasiterna argt som en svärm vilda gnistor kring järnlederna. Bakom jätterustningens breda stövlar glänser en tappad läderväska full av obearbetad stjärnmalm samt en smal genväg ned mot djuporterna.",
+      "text": "Nere i Malgurds hetaste malmschakt slår en brännande, svavelstickande luft upp ur de svarta sprickorna i berggolvet tills svetten genast pärlar sig över tinningarna och halsen känns torr som fnöske. Mitt i den smala, sotiga gången står en tre meter hög, ihålig **Järnväktare** — en av de väldiga, ledade järnrustningar som Skarntals smeder lockar värmeätande, djuplevande **glödparasiter** in i för att kyla smältschakten och lyfta tunga klippblock.\n\nEfter den sextonde sättningen har både en av dess bröstplåtar hakat ur led och ett sprucket ång- och värmerör i bergväggen börjat blåsa rusig hetta rakt över rustningen. Utan sin lugna jämvikt rycker den lössläppta **Järnväktaren** vilt i sina tunga gångjärn, medan glödparasiterna surrar rasande ur springan som en svärm röda gnistor. På klippväggen strax bredvid sitter värmerörets grova avstängningsventil — och bakom jätterustningens breda stövlar glänser en tappad läderväska full av obearbetad stjärnmalm samt en smal genväg ned mot djuporterna.",
       "val": [
         {
-          "text": "Stäm upp Djupgångarnas lugna Gruvsång för att stilla glödparasiterna och haka fast bröstplåten igen",
+          "text": "Stäm upp Djupgångarnas lugna Gruvsång för att stilla glödparasiterna och haka fast Järnväktarens bröstplåt igen",
           "notis": "Kräver Gruvsång · Säker framgång, +3 silver & +2 nästa slag",
           "krav": {
             "fardighet": "gruvsang"
@@ -1048,11 +1048,11 @@
           "goto": 38
         },
         {
-          "text": "Använd en lång järnstång för att försiktigt kila tillbaka bröstplåten i sitt spår på avstånd",
+          "text": "Slå igen huvudventilen i bergväggen för att strypa värmetillförseln, kyla glödparasiterna och kila fast bröstplåten",
           "notis": "Mekanikprov (SK) · Bonus från Smide & låsverk",
           "strid_slag": {
-            "rubrik": "Laga Härdbärarens bröstplåt",
-            "beskrivning": "Hettan svider i ansiktet medan gnistorna dansar kring rustningens leder.",
+            "rubrik": "Strypa värmetillförseln och lugna Järnväktaren",
+            "beskrivning": "Utan het värmematning blir glödparasiterna snabbt tröga och Järnväktaren lugnar sig — men ventilen är brännhet.",
             "typ": "skicklighet",
             "fardighet_bonus": "smide_las",
             "svarighet": 10,
@@ -1061,10 +1061,25 @@
           }
         },
         {
-          "text": "Slink snabbt förbi på smalsidan längs bergväggen — låt Slumptabellen avgöra",
-          "notis": "Slumptabell (1–6) · Avgör passagen förbi den heta Härdbäraren",
+          "text": "Dra ditt vapen och möt den lössläppta Järnväktaren rakt i det glödande smältschaktet",
+          "notis": "Närstrid mot Lössläppt Järnväktare (KS 9, 14 KP)",
+          "strid": {
+            "aktiv": true,
+            "motstandare_namn": "Lössläppt Järnväktare",
+            "beskrivning": "En tre meter hög, ihålig järnrustning driven av rasande, värmeätande glödparasiter som fräser rödglödande kring varje led.",
+            "motstandare_kampstyrka": 9,
+            "motstandare_kp": 14,
+            "motstandare_skada": 3,
+            "seger_goto": 38,
+            "flykt_goto": 39,
+            "flykt_KP_kostnad": 3
+          }
+        },
+        {
+          "text": "Slink snabbt förbi i svalkan längs bergväggen — låt Slumptabellen avgöra",
+          "notis": "Slumptabell (1–6) · Avgör passagen förbi den heta Järnväktaren",
           "slump": {
-            "rubrik": "Förbi Härdbäraren i smältschaktet",
+            "rubrik": "Förbi Järnväktaren i smältschaktet",
             "beskrivning": "Välj en ruta i Slumptabellen för att se om du glider förbi oskadd eller bränns av gnistregnet.",
             "utfall": [
               {
@@ -1082,7 +1097,7 @@
               {
                 "min": 5,
                 "max": 6,
-                "text": "Härdbäraren lutar sig åt sidan och blottar både malmpungen och en flaska kall bergsvört!",
+                "text": "Järnväktaren lutar sig åt sidan och blottar både malmpungen och en flaska kall bergsvört!",
                 "goto": 41
               }
             ]
@@ -1093,11 +1108,11 @@
     },
     {
       "id": 38,
-      "titel": "Härdbäraren fortsätter sin vakt",
+      "titel": "Järnväktaren återupptar sin vakt",
       "plats": "Skarntal · Södra smältschaktet",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Med ett dovt, tryggt klonk knäpper den tunga bröstplåten äntligen tillbaka i sitt spår och låser sig fast kring järnkroppen. Det arga, skärande surrandet sjunker genast till ett mjukt, nöjt spinnande djupt inne under plåtarna, och de vilda röda gnistorna kring lederna slocknar en efter en. Den tre meter höga **Härdbäraren** drar in en hel våg av kvävande, svavelhet luft genom sitt öppna visir, så att draget sliter lätt i din kappa, lyfter sedan långsamt sin tunga järnfot med ett dovt skrap mot stenen och återupptar sin tysta vaktgång uppför schaktet.\n\nPå det sotiga golvet bakom rustningen plockar du upp den tappade läderpungen med tre goda silvermynt i växelmalm. Luften i hela den smala gången känns på ett ögonblick sällsamt sval, klar och lätt att andas igen, och varje rörelse tycks gå lättare än förut.",
+      "text": "Med ett dovt, tryggt klonk faller den tunga bröstplåten äntligen tillbaka i sitt spår och låser sig fast kring järnkroppen, medan det kvävande värmedraget i gången mojnar. Det arga, skärande surrandet från **glödparasiterna** sjunker genast till ett mjukt, nöjt spinnande djupt inne under plåtarna, och de vilda röda gnistorna kring lederna slocknar en efter en. När överhettan dör bort blir den tre meter höga **Järnväktaren** åter tung och foglig; den drar in en hel våg av svavelhet luft genom sitt öppna visir så att draget sliter lätt i din kappa, lyfter långsamt sin järnfot med ett dovt skrap mot stenen och återupptar sin tysta vaktgång uppför schaktet.\n\nPå det sotiga golvet bakom jätterustningen plockar du upp den tappade läderpungen med tre goda silvermynt i växelmalm. Luften i hela den smala gången känns på ett ögonblick sällsamt sval, klar och lätt att andas igen, och varje rörelse tycks gå lättare än förut.",
       "effekter": {
         "modifiera": {
           "silver": 3,
@@ -1118,7 +1133,7 @@
       "plats": "Skarntal · Södra smältschaktet",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Utan minsta förvarning skälver jätterustningens tunga bröstplåt till med ett skrällande, skärande järnskri som får stendammet att lossna från taket. Ur den rödglödande visirspringan sprutar en plötslig, vrålande pust av glödande kolstoft och skållhet ånga rakt ut över gången. Du slänger upp armen framför ansiktet i sista bråkdelen av en sekund; hettan bränner rakt genom ylleärmen och sveder din underarm med skarp, stickande smärta medan du kastar dig baklänges i skydd bakom en låg stenklack.\n\nHela luftgången fylls på sekunder av sur, kvävande svavelrök som får ögonen att tåras och bröstet att dra ihop sig i hårda hostningar. Medan Härdbäraren åter sjunker ned i sitt arga, gnistsprutande surrande lindar du snabbt en våt linnetrasa kring det röda brännsåret och klättrar försiktigt tillbaka upp mot Stora Korsvalvets svalare, klarare drag.",
+      "text": "Utan minsta förvarning skälver **Järnväktarens** tunga bröstplåt till med ett skrällande, skärande järnskri som får stendammet att lossna från taket. Upprörda av hettan sprutar **glödparasiterna** ut en plötslig, vrålande pust av glödande kolstoft och skållhet ånga rakt genom visirspringan över hela gången. Du slänger upp armen framför ansiktet i sista bråkdelen av en sekund; hettan bränner rakt genom ylleärmen och sveder din underarm med skarp, stickande smärta medan du kastar dig baklänges i skydd bakom en låg stenklack.\n\nHela luftgången fylls på sekunder av sur, kvävande svavelrök som får ögonen att tåras och bröstet att dra ihop sig i hårda hostningar. Medan den väldiga Järnväktaren åter sjunker ned i sitt arga, gnistsprutande surrande lindar du snabbt en våt linnetrasa kring det röda brännsåret och klättrar försiktigt tillbaka upp mot Stora Korsvalvets svalare, klarare drag.",
       "effekter": {
         "modifiera": {
           "KP": -2
@@ -1290,12 +1305,13 @@
       "plats": "Skarntal · Djupgångarnas vilo-ort",
       "tid": "Den nionde natten i andra höstmånaden · Djup natt",
       "kartpunkt": "skarntal",
-      "text": "Över en flat, sotad skifferhäll bredvid en liten glödbädd av torr, tjärig gruvved halstrar du den möra källöringen tillsammans med tjocka skivor fast skiffermussling. Snart fräser fettet mjukt mot den heta stenen och fyller hela den låga sido-orten med en oväntat varm, hemtrevlig doft av stekt fisk, skogssvamp och mild rök — som en ensam, trygg liten härd mitt i världens djupaste mörker under tusen alnar berg.\n\nDu äter långsamt och ordentligt tills värmen sprider sig ända ut i de stela fingrarna och den blytunga tröttheten släpper sitt grepp om dina skuldror. En rejäl överbliven portion rökt fisk och stekt svamp slår du omsorgsfullt in i vaxat linne som extra färdkost i ränseln, innan du kväver den sista glöden med kallt stendamm och bryter lägret.",
+      "text": "Över en flat, sotad skifferhäll bredvid en liten glödbädd av torr, tjärig gruvved halstrar du den möra källöringen tillsammans med tjocka skivor fast skiffermussling. Snart fräser fettet mjukt mot den heta stenen och fyller hela den låga sido-orten med en oväntat varm, hemtrevlig doft av stekt fisk, skogssvamp och mild rök — som en ensam, trygg liten härd mitt i världens djupaste mörker under tusen alnar berg.\n\nJust när du lutar dig mot källpelaren för att skopa aska över glöden fångar ditt öga ett stilla, gyllene skimmer i en djup spricka bakom stenen. Där växer en sällsynt **Stjärnsvamp** — en späd, guldfärgad underjordssvamp vars lena hatt sprider en klar, söt doft av nykrossad sötmandel i den råa gruvluften. Du skär varsamt loss den och sveper in den i vaxat linne i din ränsel bredvid en rejäl portion rökt fisk som extra färdkost, väl medveten om att dess sällsamma kraft kan komma att rädda dig i en hårdare stund längre fram.",
       "effekter": {
         "modifiera": {
           "KP": 2,
           "proviant": 1
-        }
+        },
+        "ge_foremal": "Stjärnsvamp"
       },
       "val": [
         {
@@ -1584,7 +1600,7 @@
       "plats": "Skarntal · Rasgången väster om pelarsalen",
       "tid": "Den tionde dagen i andra höstmånaden · Under jord",
       "kartpunkt": "skarntal",
-      "text": "Du låter den sjuttonde sättningen ta sin blytunga tull ur ditt eget sinne — en kall, ljudlös reva drar tvärs genom minnet — och kastar dig i samma andetag rakt mot den västra bergväggen. Bakom dina hälar brister pelarsalens svarta tak med ett åskande dån och skakar loss en våldsam skur av vassa skifferblock som krossas mot golvet i en kvävande sky av grått damm.\n\nStendammet sticker skarpt i halsen och slukar allt bakom dig i beckmörker, medan **Valdrimyrs** dova muller dör bort bakom rasmassorna och du hostande känner dig fram längs klippkanten. Men precis framför dina utsträckta händer möter du inte urberg utan en tunn, nyligen uppförd mellanvägg av tegel och fuktigt murbruk — och rakt genom sprickorna hörs dova mansröster och det metalliska skrapet av tunga järnhjul från **Gondryn Jarnkhals förbjudna tunnel**.",
+      "text": "Du låter den sjuttonde sättningen ta sin blytunga tull ur ditt eget sinne — en kall, ljudlös reva drar tvärs genom minnet — och kastar dig i samma andetag rakt mot den västra bergväggen. Bakom dina hälar brister pelarsalens svarta tak med ett åskande dån och skakar loss en våldsam skur av vassa skifferblock som krossas mot golvet i en kvävande sky av grått damm.\n\nStendammet sticker skarpt i halsen och slukar allt bakom dig i beckmörker medan **Valdrimyrs** dova muller dör bort bakom rasmassorna. Men när du trevar dig fram längs den branta rasväggen skymtar ett tunt, rödgult band av skör **malmlav** mot den fuktiga graniten — bergslaven som aldrig fäster någon annanstans än rakt över rika ådror av himmelsjärn. Genom att följa malmlavens smala, torra stråk hittar du säkert förbi rasmassorna ända fram till en tunn, nyligen uppförd mellanvägg av tegel och fuktigt murbruk — och rakt genom sprickorna hörs dova mansröster och det metalliska skrapet av tunga järnhjul från **Gondryn Jarnkhals förbjudna tunnel**.",
       "val": [
         {
           "text": "Bänd loss några lösa stenar i den tunna mellanväggen och ta dig igenom — låt Slumptabellen avgöra",
@@ -1643,14 +1659,17 @@
       "plats": "Skarntal · Sidoschaktet till Jarnkhals tunnel",
       "tid": "Den tionde dagen i andra höstmånaden · Under jord",
       "kartpunkt": "skarntal",
-      "text": "Det fuktiga, slarvigt blandade murbruket ger vika nästan helt ljudlöst under dina fingrar när du lirkar loss den första fogen. Du arbetar lugnt och metodiskt, bänder ut en lös tegelsten i taget och låter två tyngre block glida mjukt ned i det djupa stendammet vid dina knän utan att väcka ett enda skrapande eko i tunneln utanför. Genom den smala gluggen drar genast varm, tjärdoftande luft och flackande gult fackelsken rakt emot ditt ansikte.\n\nDu skjuter packningen tyst framför dig, klämmer dig smidigt igenom öppningen utan en enda skråma och rullar mjukt ut på den motsatta sidan. Innan någon på rälsspåret hinner ana oråd eller vända huvudet mot väggen glider du ljudlöst in i den djupa, skyddande skuggan bakom en grov timmerstolpe inne i **Gondryn Jarnkhals** fackelbelysta rälstunnel.",
+      "text": "Det fuktiga, slarvigt blandade murbruket ger vika nästan helt ljudlöst under dina fingrar när du lirkar loss den första fogen. Du arbetar lugnt och metodiskt, bänder ut en lös tegelsten i taget och låter två tyngre block glida mjukt ned i det djupa stendammet vid dina knän utan att väcka ett enda skrapande eko i tunneln utanför. Alldeles invid sprickans övre kant drar sig en tät, rödgul tuva **Malmlav** längs samma malmåder som ledde dig ur raset; du lossar varsamt en handfull med knivspetsen och stoppar den i ränseln som gruvgångarnas pålitliga vägvisare.\n\nGenom den smala gluggen drar genast varm, tjärdoftande luft och flackande gult fackelsken rakt emot ditt ansikte. Du skjuter packningen tyst framför dig, klämmer dig smidigt igenom öppningen utan en enda skråma och rullar ljudlöst in i den djupa, skyddande skuggan bakom en grov timmerstolpe inne i **Gondryn Jarnkhals** fackelbelysta rälstunnel.",
       "val": [
         {
           "text": "Spana längs järnrälsen i Jarnkhals tunnel",
           "goto": 62
         }
       ],
-      "musik": "assets/musik/Skarnhelm.mp3"
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "effekter": {
+        "ge_foremal": "Malmlav"
+      }
     },
     {
       "id": 61,
@@ -1836,14 +1855,14 @@
       "plats": "Cavrallons gräns · Klyftvävarnas grottavgrund",
       "tid": "Den tionde kvällen i andra höstmånaden · Skymning under berget",
       "kartpunkt": "cavrallon",
-      "text": "Smuggeltunneln slutar tvärt vid randen av en ofattbar, fuktig bergsklyfta där de lodräta klippväggarna skimrar i ett spöklikt, kallt sken av **blå lysmossa** — du har äntligen nått gränsen till **Cavrallon**. Hundra fot nedanför brusar svart, salt fjordvatten rakt in under bergets rötter, och havsstänket stiger som en kylig, sältstinn dimma upp mot ditt ansikte medan blåsten sjunger svagt mellan valven.\n\nTvärs över avgrunden spänner sig en smal, stålstark **hängbro**, spunnen av de oxstora grottspindlarna *klyftvävarna* och belagd med tjärade ekplankor som glänser vått i mosskenet. Just som din stövel möter första plankan darrar hela klyftan av **den artonde sättningen**! Lysmossan flämtar till, silkeslinorna sjunger gällt som spända strängar — och ur en skreva rakt över brons mitt kliver en enorm, åttabent **klyftvävare** ut på spänntrådarna, rasande och uppskrämd av skälvningen.",
+      "text": "Smuggeltunneln slutar tvärt vid randen av en ofattbar, fuktig bergsklyfta där de lodräta klippväggarna skimrar i ett spöklikt, kallt sken av **blå lysmossa** — du har äntligen nått gränsen till **Cavrallon**. Hundra fot nedanför brusar svart, salt fjordvatten rakt in under bergets rötter, och havsstänket stiger som en kylig, sältstinn dimma upp mot ditt ansikte medan blåsten sjunger svagt mellan valven.\n\nTvärs över avgrunden spänner sig en smal, svajande **silkeshängbro** belagd med tjärade ekplankor, spunnen av Cavrallons oxstora, porslinsbleka **Blindvävare** — grottspindlar vars fjädrande, klibbiga linor håller även när urberget skälver. Just som din stövel möter första plankan darrar hela klyftan av **den artonde sättningen**! Den blå lysmossan som annars håller mörkrets skuggväsen borta flämtar till och mörknar ett ögonblick — och genast kliver en kolsvart, pansrad **klyftvävare** fram över brons mitt, medan en uppskrämd, blek **Blindvävare** reser sina långa ben kring brofästets sidotrossar och drar i de sjungande silkeslinorna!",
       "val": [
         {
-          "text": "Svinga din brinnande lykta eller slå eld mot sidotrådarna så att klyftvävaren viker tillbaka i skrevan",
+          "text": "Svinga din brinnande lykta och slå klara gnistor ur eldstålet mot sidotrådarna så att den ljusskygga klyftvävaren viker tillbaka",
           "notis": "Nerv- & skicklighetsprov (SK) · Bonus från Klipp- & schaktklättring",
           "strid_slag": {
             "rubrik": "Driva undan klyftvävaren på silkeshängbron",
-            "beskrivning": "Bron svajar vilt över havsdjupet medan den artonde sättningen skakar fästena.",
+            "beskrivning": "Klyftvävare skyr blått lysmossesken och klara eldstålsgnistor, men bron svajar vilt över havsdjupet under sättningen.",
             "typ": "skicklighet",
             "fardighet_bonus": "schaktklattring",
             "svarighet": 11,
@@ -1852,11 +1871,11 @@
           }
         },
         {
-          "text": "Låt din malmhörsel eller en snabb rullning ta dig förbi under spindelns ben — låt Slumptabellen avgöra",
-          "notis": "Slumptabell (1–6) · Avgör passagen över hängbron",
+          "text": "Låt din malmhörsel eller en snabb rullning ta dig förbi under spindlarnas ben — låt Slumptabellen avgöra",
+          "notis": "Slumptabell (1–6) · Avgör passagen över spindelsilkesbron",
           "slump": {
-            "rubrik": "Över Klyftvävarnas hängbro",
-            "beskrivning": "Välj en ruta i Slumptabellen för att se hur du klarar bron och den vakna klyftvävaren.",
+            "rubrik": "Över spindelsilkesbron",
+            "beskrivning": "Välj en ruta i Slumptabellen för att se hur du klarar bron, klyftvävaren och Blindvävaren.",
             "utfall": [
               {
                 "min": 1,
@@ -1873,16 +1892,31 @@
               {
                 "min": 5,
                 "max": 6,
-                "text": "Klyftvävaren drar sig undan och du snappar åt dig en sträng klyftvävarsilke värd tre silver i Cavrennis!",
+                "text": "Spindlarna drar sig undan och du skär loss en klibbig härva Blindvävarsilke vid brofästet!",
                 "goto": 71
               }
             ]
           }
         },
         {
-          "text": "Dra ditt vapen och möt klyftvävaren mitt på den gungande silkeshängbron",
+          "text": "Dra ditt vapen och möt den kolsvarta klyftvävaren mitt på den gungande silkeshängbron",
           "notis": "Närstrid mot Klyftvävare",
           "goto": 70
+        },
+        {
+          "text": "Kliv ut längs sidotrossarna och tvinga dig förbi den uppskrämda Blindvävaren vid brofästet",
+          "notis": "Närstrid mot Uppskrämd Blindvävare (KS 8, 12 KP) · Seger ger Blindvävarsilke",
+          "strid": {
+            "aktiv": true,
+            "motstandare_namn": "Uppskrämd Blindvävare",
+            "beskrivning": "En oxstor, porslinsblek grottspindel från Cavrallons klyftor vars långa ben och klibbiga silke håller ett järngrepp om hängbrons trossar.",
+            "motstandare_kampstyrka": 8,
+            "motstandare_kp": 12,
+            "motstandare_skada": 3,
+            "seger_goto": 71,
+            "flykt_goto": 72,
+            "flykt_KP_kostnad": 3
+          }
         },
         {
           "text": "Ropa till Tarvelon — Det Fria Andedraget — och låt en plötslig uppvind ur klyftan bära dig förbi spindelns ben",
@@ -1936,15 +1970,16 @@
     },
     {
       "id": 71,
-      "titel": "Klyftvävarsilket",
+      "titel": "Blindvävarsilket",
       "plats": "Cavrallon · Västra klyftavsatsen",
       "tid": "Den tionde kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "cavrallon",
-      "text": "Ditt sista hugg tränger djupt in i fogen bakom klyftvävarens svarta pansarsköld, där mörkt blod väller fram i skenet från bergsgångens lysmossa. Besten rycker krampaktigt till, tappar fästet om de tjärade brorepen med ett skärande väsande och störtar vridande ned i det skummande, bottenlösa mörkret långt under hängbron. Först flera andetag senare når det dova plasket upp genom saltdimman och blandas med bruset från havet i djupet.\n\nMed bultande tinningar och tunga steg tar du dig över de sista gungande plankorna till västra brofästet. Runt den tjocka bärstolpen hänger en tät, silverglänsande härva av rent **klyftvävarsilke** som bestens spinnvårtor lämnat efter sig. Du skär försiktigt loss tråden — den är hårt eftertraktad av Cavrallons bankgille och lätt värd tre goda silvermynt nere i grotthamnen — innan du vänder blicken ned mot Salthålan och det kalla, blå återskenet från Cavrennis.",
+      "text": "När den sista skälvningen klingar av och klyftans blå **lysmossa** åter tänds till fullt, jämnt sken har odjuret släppt sitt grepp om de tjärade plankorna och försvunnit ned i skuggorna under hängbron. Med bultande tinningar och tunga steg skyndar du över de sista gungande ekbrädorna tills fast, regnvåt basalt äntligen tar emot dina stövlar på Cavrallons västra brofäste.\n\nKring den grova ankarstolpen hänger en tät, silvervit och sällsamt klibbig härva av nyspunnet **Blindvävarsilke**, tjockt som en tumme och starkare än hampatross. Du skär varsamt loss rullen och stoppar den i ränseln — Cavrallons bankgille väver in just sådana tunna trådar i sina skuldebrev så att minsta förfalskade bläckdrag färgas blodrött, och en hel härva är både en ovärderlig ankarlina och lätt värd gott silver i grotthamnen. Därefter vänder du blicken ned mot Salthålan och det kalla, blå återskenet från Cavrennis.",
       "effekter": {
         "modifiera": {
           "silver": 3
-        }
+        },
+        "ge_foremal": "Blindvävarsilke"
       },
       "val": [
         {
@@ -2968,10 +3003,10 @@
       "plats": "Skarntal · Östra bergskammen i Trimfjäll",
       "tid": "Den nionde morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "skarntal",
-      "text": "Den smala getstigen klamrar sig fast vid en fotsbred hylla hundra famnar över dalbotten. Här uppe är vinden ren och isande klar; långt i öster anar du de svarta, glaciärklädda spetsarna kring **Eryndrals** höga klocktempel.\n\nPlötsligt stannar du som förstenad. Rakt framför dig på en solbelyst, nysnöad stenbro över en frusen bergsbäck står en varelse som nästan aldrig skådas så långt västerut: en **vitpanter** — stor som en unghäst, klädd i tät, silkesvit päls som smälter in i snön, med **sex kraftiga, ljudlösa lemmar** och ljusa, bärnstensgula ögon. Dessa döva, uråldriga klosterväktare drivs ibland västerut över kammarna när bergen skälver. Den hör inte dina fotsteg, men dess morrhår känner minsta vibration i graniten — och den spärrar hela den smala stigen!",
+      "text": "Den smala getstigen klamrar sig fast vid en fotsbred hylla hundra famnar över dalbotten. Här uppe är vinden ren och isande klar; i sprickorna längs stupets torra, svarta granit blommar enstaka hårda, mörkröda **skarnrosor** rakt ur nakna berget, och långt i öster anar du de glaciärklädda spetsarna kring **Eryndrals** höga klocktempel.\n\nPlötsligt stannar du som förstenad. Rakt framför dig på en solbelyst, nysnöad stenbro över en frusen bergsbäck står en varelse som nästan aldrig skådas så långt västerut: en **sexbent vitpanter** — stor som en unghäst, klädd i tät, kritvit päls som smälter in i snön, med sex seniga, helt ljudlösa lemmar och klara, bärnstensgula ögon. Dessa döva bergspredatorer jagar längs Trimfjälls snöskrevor och känner både gruvornas klang och minsta skälvning i graniten rakt genom sina breda trampdynor — och nu spärrar den hela den smala stigen!",
       "val": [
         {
-          "text": "Slå en ren, klar grundton med din silverstämgaffel mot klipphällen — eller nynna Gruvsångens vibrationer rakt ned i stenen",
+          "text": "Slå en ren, klar grundton med din silverstämgaffel mot klipphällen — eller nynna en orädd strof av Gruvsången rakt ned i urberget",
           "notis": "Kräver Malmhörsel · Bergets rena ton lugnar den döva vitpantern",
           "krav": {
             "fardighet": "malmhorsel"
@@ -4440,7 +4475,7 @@
       "plats": "Skarntal · Malhalls yttersta ugnshall",
       "kartpunkt": "skarntal",
       "musik": "assets/musik/Skarnhelm.mp3",
-      "text": "Längst in i Klan Malhalls västra galleri, där takvalvet sänker sig mot rå basalt, står den sjunde masugnen kall och svart som en väldig gravsten. Kring dess slocknade askgrop ligger sönderslagna slaggstycken och två välta järnvagnar utspridda över stengolvet som spåren efter ett hastigt, tystat gräl. Luftdraget som smyger fram här inne luktar inte bara kall koks och fuktigt järn utan något långt skarpare: en torr, stickande strimma av *svartkrut* blandad med rått källvatten från djupare gångar.\n\nBakom den tjocka skorstensmuren skymtar en smal, nymurad inspektionslucka där murbruket ännu är ljust och fuktigt i fogarna. I samma ögonblick skrapar ett par järnskodda stövlar lågt bakom en av de välta vagnarna: en av **Gondryn Jarnkhals ugnsvakter** står tryckt i skuggan med en kort, blyskodd klubba i näven och vaktar något som gömts i den kalla askrännan.",
+      "text": "Längst in i Klan Malhalls västra galleri, där takvalvet sänker sig mot rå basalt, står den sjunde masugnen kall och svart som en väldig gravsten. Kring dess slocknade askgrop ligger sönderslagna slaggstycken och två välta järnvagnar utspridda över stengolvet som spåren efter ett hastigt, tystat gräl — och lutad snett mot ugnsmuren står en av Malhalls gigantiska **Järnväktare**, blick stilla och iskall med sänkt visir. Dess värmeätande **glödparasiter** har sjunkit i djup, trög dvala sedan någon med vilje släckte masugnen och ströp värmetillförseln så att jätten inte skulle röra sig ur fläcken.\n\nLuftdraget som smyger fram här inne luktar inte bara kall koks och fuktigt järn utan något långt skarpare: en torr, stickande strimma av *svartkrut* blandad med rått källvatten från djupare gångar. Bakom den tjocka skorstensmuren skymtar en smal, nymurad inspektionslucka där murbruket ännu är ljust och fuktigt i fogarna. I samma ögonblick skrapar ett par järnskodda stövlar lågt bakom en av de välta vagnarna: en av **Gondryn Jarnkhals ugnsvakter** står tryckt i skuggan av den stelnade Järnväktaren med en kort, blyskodd klubba i näven och vaktar något som gömts i den kalla askrännan.",
       "val": [
         {
           "text": "Lyssna på malmklangen och dra ut den dolda lastlistan ur askrännan utan att väcka vakten",
@@ -5818,7 +5853,7 @@
       "plats": "Cavrallons gräns · Utloppet ur Trimfjäll",
       "kartpunkt": "cavrallon",
       "musik": "assets/musik/Cavrellon_0.75x_.mp3",
-      "text": "Med ett dovt, tungt gnissel viker det järnbeslagna slussgallret äntligen undan och ger väg. I samma ögonblick slår en djup, frisk vindstöt rakt mot ditt ansikte, mättad med doften av öppet hav, våt tång och kallt regn mot mörk basaltklippa. Du sluter ögonen ett halvt andetag och fyller lungorna djupt; för första gången på många långa timmar lämnar du kvävande lampolja, kolstybb och Gondryn Jarnkhals vakthallar bakom din rygg.\n\nNär du kliver ut på den regnvåta klipphyllan vid Trimfjälls utlopp öppnar sig ett svindlande, dimfyllt svalg rakt framför dina fötter. Långt nere i djupet brusar Svartvattnet vitt mot osynliga klippor, och tvärs över den gapande mörka klyftan spänner **Klyftvävarnas hängbroar** sina långa, silvergrå linor mellan svarta bergväggar medan fuktiga dimsjok driver över räcket. Vägen mot Cavrennis ligger äntligen öppen.",
+      "text": "Med ett dovt, tungt gnissel viker det järnbeslagna slussgallret äntligen undan och ger väg. I samma ögonblick slår en djup, frisk vindstöt rakt mot ditt ansikte, mättad med doften av öppet hav, våt tång och kallt regn mot mörk basaltklippa. Du sluter ögonen ett halvt andetag och fyller lungorna djupt; för första gången på många långa timmar lämnar du kvävande lampolja, kolstybb och Gondryn Jarnkhals vakthallar bakom din rygg.\n\nNär du kliver ut på den regnvåta klipphyllan vid Svartvattnets utlopp öppnar sig ett svindlande, dimfyllt svalg rakt framför dina fötter, upplyst av kalla band av **blå lysmossa** längs bergväggen. Långt nere i djupet brusar forsvattnet vitt mot osynliga klippor, och tvärs över den gapande klyftan spänner svajande **silkeshängbroar** sina långa, fjädrande linor mellan svarta bergväggar. Alldeles under det närmaste brofästets stenkonsol hänger en tämjd, oxstor och spöklikt blek **Blindvävare** och spinner tyst ny, klibbig silvertråd kring en ankarbult där berget skälvt — Cavrallons eget levande brovaktarskrå i arbete medan dimsjoken driver över räcket.",
       "val": [
         {
           "text": "Kliv ut mot Klyftvävarnas hängbroar",
@@ -5866,7 +5901,7 @@
       "tid": "Tidig gryning · Strax före den artonde sättningen",
       "kartpunkt": "cavrallon",
       "musik": "assets/musik/Cavrellon_0.75x_.mp3",
-      "text": "Nedfarten från Salthålan slingrar sig längs smala, fuktiga stentrappor huggna rakt in i grottvalvets väldiga sidovägg. Här uppe, femtio alnar ovanför Cavrennis mörka vattenkanaler, klamrar sig **Lysmossans glashyttor** fast på terrasser av skiffer och tjärat trä. Bredvid kalla mattor av självlysande blå mossa glöder små kupolugnar i varm bärnstensfärg; här slipar Cavrallons glasmästare tjocka stormlinser som bryter dimman för fartyg på väg mot Taravoss.\n\nJust när du passerar den bredaste verkstaden stannar en gammal glasblåsare mitt i steget och tittar upp mot grottvalvets hundra alnar höga tak. De blå lysmossetrådarna som hänger i taksprickorna slocknar allesammans på samma sekund — och så rullar det djupa, magsura dånet in från norr.",
+      "text": "Nedfarten från Salthålan slingrar sig längs smala, fuktiga stentrappor huggna rakt in i grottvalvets väldiga sidovägg. Här uppe, femtio alnar ovanför **Cavrennis** mörka vattenkanaler, klamrar sig **Lysmossans glashyttor** fast på terrasser av skiffer och tjärat trä. Bredvid tjocka, mjuka mattor av självlysande blå **lysmossa** — som lyser upp hela grotthamnen med ett jämnt blågrönt sken utan eld eller rök och samtidigt håller mörkrets ljusskygga **klyftvävare** och skuggväsen borta från trapporna — glöder små kupolugnar i varm bärnstensfärg; här slipar Cavrallons glasmästare stormlinser och fäster sina kvitton vävda med **blindvävarsilke** vid dörrposterna.\n\nJust när du passerar den bredaste verkstaden stannar en gammal glasblåsare mitt i steget och tittar upp mot grottvalvets hundra alnar höga tak. De blå lysmossetrådarna som hänger i taksprickorna slocknar allesammans på samma sekund — och så rullar det djupa, magsura dånet in från norr.",
       "val": [
         {
           "text": "Håll i dig — den artonde sättningen slår in över Cavrennis!",
@@ -8121,9 +8156,10 @@
         "modifiera": {
           "KP": 2,
           "gudabundenhet": -1
-        }
+        },
+        "ge_foremal": "Stjärnsvamp"
       },
-      "text": "Du sjunker ned på knä bredvid det släta granitkaret och låter det kalla, kristallklara källvattnet skölja bort gruvdamm, svett och torkat sotskikt ur ögonen och tinningarna tills den stela huden åter vaknar till liv. Sedan kupar du båda händerna under den tunna, mineralfriska strålen och dricker långsamt i djupa, jämna klunkar. Vattnet smakar rent urberg, regn och enkel, jordisk stillhet långt från all kamp.\n\nMedan tio stilla minuter glider förbi i halvmörkret känner du hur den tunga, uråldriga tyngden som dröjt sig kvar från Valdrimyrs pelarsal sakta släpper sitt kalla grepp om ditt bröst och dina tinningar. Den fina skälvningen i fingrarna stillnar, skråmorna slutar bulta lika hett, och när du till slut reser dig från källkanten gör du det med klar blick, lugn andhämtning och stadigt steg inför Jarnkhals tunnel.",
+      "text": "Du sjunker ned på knä bredvid det släta granitkaret och låter det kalla, kristallklara källvattnet skölja bort gruvdamm, svett och torkat sotskikt ur ögonen och tinningarna tills den stela huden åter vaknar till liv. Sedan kupar du båda händerna under den tunna, mineralfriska strålen och dricker långsamt i djupa, jämna klunkar. Vattnet smakar rent urberg, regn och enkel, jordisk stillhet långt från all kamp.\n\nMedan tio stilla minuter glider förbi och den tunga bördan från Valdrimyrs pelarsal sakta släpper sitt grepp om ditt bröst, upptäcker du ett milt gyllene sken under källkarets skuggiga stenkant där en tunn strimma himmelsjärn glimmar i graniten. Där står en ensam, sällsynt **Stjärnsvamp** och sprider en mild, oväntad doft av sötmandel över den fuktiga stenen. Du skär varsamt loss svampen och lindar den i rent linne i ränseln, innan du reser dig med klar blick, lugn andhämtning och stadigt steg inför Jarnkhals tunnel.",
       "val": [
         {
           "text": "Kliv fram mot fackelskenet i Gondryn Jarnkhals förbjudna tunnel",
