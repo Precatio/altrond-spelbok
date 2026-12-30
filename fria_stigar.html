@@ -229,21 +229,24 @@
         <!-- FLIK 4: RESA & INTERAKTIV KARTA -->
         <section class="ow-tab-pane" id="ow-pane-resa">
           <div class="ow-travel-routes" id="ow-resvagar-lista"></div>
-          <div class="map-toolbar" style="margin-top:1rem">
-            <span class="map-toolbar-hint">Klicka på en plats på världskartan för att se avstånd, faronivå och resor.</span>
+          <div class="map-toolbar ow-map-toolbar" style="margin-top:1rem">
+            <span class="map-toolbar-hint">Tryck på en ikon för att läsa om platsen eller påbörja en färd.</span>
             <div class="map-zoom-controls">
+              <button type="button" class="btn btn-sm" id="ow-map-labels" title="Växla visning av platsnamn">Namn: Smart</button>
+              <button type="button" class="btn btn-sm" id="ow-map-center" title="Centrera på din position">◎ Hitta mig</button>
               <button type="button" class="btn btn-sm map-zoom-btn" id="ow-map-out">−</button>
               <button type="button" class="btn btn-sm map-zoom-reset" id="ow-map-reset">100%</button>
               <button type="button" class="btn btn-sm map-zoom-btn" id="ow-map-in">+</button>
             </div>
           </div>
-          <div class="map-stage-scroll" id="ow-map-scroll">
-            <div class="map-stage" id="ow-map-stage">
+          <div class="map-stage-scroll ow-map-scroll" id="ow-map-scroll">
+            <div class="map-stage ow-map-stage" id="ow-map-stage" data-label-mode="smart" data-zoom-tier="far">
               <img src="assets/kartor/atrium2.jpg" alt="Karta över Altrond" class="map-image">
               <svg class="map-route-svg" id="ow-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
               <div class="map-pins" id="ow-map-pins"></div>
             </div>
           </div>
+          <div class="ow-map-legend" id="ow-map-legend"></div>
           <div class="map-info-card" id="ow-map-info"></div>
         </section>
         </div>
@@ -323,6 +326,7 @@
           <div class="sidebar-card-body">
             <div class="bokverktyg-grid">
               <button type="button" class="btn btn-sm" id="ow-btn-faltbok">Fältbok <span id="ow-badge-uppdrag" class="badge-pill">0</span></button>
+              <button type="button" class="btn btn-sm" id="ow-btn-karta-modal">Karta</button>
               <button type="button" class="btn btn-sm" id="ow-btn-sparfil">Sparfil</button>
             </div>
             <div class="sidebar-bottom-btns" style="margin-top:0.5rem">
@@ -361,6 +365,40 @@
 </dialog>
 
 <!-- ============================================================
+     DIALOG: VÄRLDSKARTA (TILLGÄNGLIG ÄVEN UNDER PÅGÅENDE FÄRD!)
+     ============================================================ -->
+<dialog id="ow-dialog-karta" class="book-dialog book-dialog-wide" closedby="any" aria-labelledby="ow-karta-dlg-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">ALTROND · Atlas &amp; Färdkarta</div>
+      <h1 id="ow-karta-dlg-titel">Karta över Altrond</h1>
+    </div>
+    <form method="dialog"><button type="submit" class="dialog-close-btn">✕</button></form>
+  </div>
+  <div class="dialog-body">
+    <div class="map-toolbar ow-map-toolbar">
+      <span class="map-toolbar-hint" id="ow-karta-dlg-hint">Din färdväg och Altronds 30 städer och äventyrsplatser.</span>
+      <div class="map-zoom-controls">
+        <button type="button" class="btn btn-sm" id="ow-dlg-map-labels">Namn: Smart</button>
+        <button type="button" class="btn btn-sm" id="ow-dlg-map-center">◎ Hitta mig</button>
+        <button type="button" class="btn btn-sm map-zoom-btn" id="ow-dlg-map-out">−</button>
+        <button type="button" class="btn btn-sm map-zoom-reset" id="ow-dlg-map-reset">100%</button>
+        <button type="button" class="btn btn-sm map-zoom-btn" id="ow-dlg-map-in">+</button>
+      </div>
+    </div>
+    <div class="map-stage-scroll ow-map-scroll" id="ow-dlg-map-scroll">
+      <div class="map-stage ow-map-stage" id="ow-dlg-map-stage" data-label-mode="smart" data-zoom-tier="far">
+        <img src="assets/kartor/atrium2.jpg" alt="Karta över Altrond" class="map-image">
+        <svg class="map-route-svg" id="ow-dlg-map-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        <div class="map-pins" id="ow-dlg-map-pins"></div>
+      </div>
+    </div>
+    <div class="ow-map-legend" id="ow-dlg-map-legend"></div>
+    <div class="map-info-card" id="ow-dlg-map-info"></div>
+  </div>
+</dialog>
+
+<!-- ============================================================
      DIALOG: SPARFIL (EXPORT / IMPORT)
      ============================================================ -->
 <dialog id="ow-dialog-sparfil" class="book-dialog" closedby="any" aria-labelledby="ow-spar-titel">
@@ -388,8 +426,8 @@
 
 <div class="toast" id="toast-global"></div>
 
-<script src="js/varldsvavare.js?v=33"></script>
-<script src="js/reseskildring.js?v=33"></script>
-<script src="js/fria_stigar.js?v=33"></script>
+<script src="js/varldsvavare.js?v=34"></script>
+<script src="js/reseskildring.js?v=34"></script>
+<script src="js/fria_stigar.js?v=34"></script>
 </body>
 </html>

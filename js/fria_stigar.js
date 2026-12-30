@@ -6,8 +6,35 @@
 
 const FriaStigar = (() => {
   const SAVE_KEY = 'altrond_fria_stigar_v1';
-  const DATA_URL = 'data/fria_stigar_varld.json?v=33';
-  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=33';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=34';
+  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=34';
+
+  const MAJOR_STADER = new Set(['umbryt', 'nedrynn', 'bragenor', 'taravoss', 'sundvar', 'skarntal', 'veyrdhal', 'askravel', 'eryndral', 'isvaldrim', 'altrum']);
+
+  const STANDARD_IKON = {
+    umbryt: 'hamn', taravoss: 'hamn', sundvar: 'hamn',
+    nedrynn: 'stad', bragenor: 'stad', eryndral: 'stad',
+    skarntal: 'gruva', cavrallon: 'gruva',
+    veyrdhal: 'skog', dalviren: 'trask',
+    askravel: 'vulkan', altarg: 'ruin',
+    isvaldrim: 'is', altrum: 'ruin'
+  };
+
+  const KART_IKONER = {
+    stad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l4-2 4 2 4-2 4 2v12"/><path d="M4 9V5h3v2h4V5h2v2h4V5h3v4"/><path d="M10 21v-5h4v5"/></svg>',
+    hamn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5V21"/><path d="M5 13a7 7 0 0 0 14 0"/><path d="M8 10h8"/></svg>',
+    borg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8h3v3h3V6h2v5h3V8h3v13"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>',
+    trask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M4 20c2-1.2 4-1.2 6 0s4 1.2 6 0 3.5-1 5 0"/><path d="M8 13V6"/><path d="M12 14V4"/><path d="M16 13V7"/></svg>',
+    ruin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V8"/><path d="M18 20v-9"/><path d="M5 8h9"/><path d="M11 20v-7"/></svg>',
+    skog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l-5.5 8h3L5 17h14l-4.5-6h3L12 3z"/><path d="M12 17v4"/></svg>',
+    gruva: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20L9 7l4 6 3-4 6 11H2z"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/></svg>',
+    vulkan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11h6l6 11H3z"/><path d="M10 9c0-2 1.5-2.5 2-4 .5 1.5 2 2 2 4"/></svg>',
+    is: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M4.5 7l15 10"/><path d="M19.5 7l-15 10"/></svg>',
+    by: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-7 9 7"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg>'
+  };
+
+  let kartLabelMode = 'smart'; // 'smart' | 'all' | 'none'
+  let dlgKartZoom = 1;
 
   const DYGN = ['Morgon', 'Dag', 'Skymning', 'Natt'];
   const MANADER = ['Första höstmånaden', 'Andra höstmånaden', 'Vintermånaden', 'Vårmånaden', 'Sommarmånaden'];
@@ -1695,9 +1722,12 @@ const FriaStigar = (() => {
               <h4>${esc(def.namn)} ×${antal}</h4>
               <p>${esc(def.info)}${prisHint}</p>
             </div>
-            <div style="text-align:right">
-              <div class="ow-price-tag">${pris} Ag</div>
-              <button type="button" class="btn btn-sm" data-salj="${id}">Sälj 1</button>
+            <div style="text-align:right;display:flex;flex-direction:column;gap:0.25rem;align-items:flex-end">
+              <div class="ow-price-tag">${pris} Ag/st</div>
+              <div style="display:flex;gap:0.25rem;flex-wrap:wrap;justify-content:flex-end">
+                <button type="button" class="btn btn-sm" data-salj="${id}">Sälj 1</button>
+                ${antal > 1 ? `<button type="button" class="btn btn-sm" data-salj-alla="${id}">Alla (${pris * antal} Ag)</button>` : ''}
+              </div>
             </div>
           </div>
         `;
@@ -1738,6 +1768,22 @@ const FriaStigar = (() => {
           geXP('handel', 1);
           spara();
           visaToast(`Sålde ${hamtaForemalDef(id).namn} för ${pris} silver.`, 'gold');
+          renderaAllt();
+        });
+      });
+
+      box.querySelectorAll('[data-salj-alla]').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.dataset.saljAlla;
+          const ant = antalAv(id);
+          if (ant <= 0) return;
+          const pris = beraknaPris(id, plats, true);
+          const total = pris * ant;
+          if (!taForemal(id, ant)) return;
+          state.silver += total;
+          geXP('handel', Math.min(4, ant));
+          spara();
+          visaToast(`Sålde ${ant} × ${hamtaForemalDef(id).namn} för ${total} silver!`, 'gold');
           renderaAllt();
         });
       });
@@ -1974,44 +2020,86 @@ const FriaStigar = (() => {
   }
 
   // ============================================================
-  // FLIK 4: RESA & INTERAKTIV KARTA
+  // FLIK 4: RESA & INTERAKTIV ATLAS-KARTA (v3.1)
   // ============================================================
-  function renderaResorOchKarta(plats) {
-    const routesEl = document.getElementById('ow-resvagar-lista');
-    const harAsna = antalAv('packasna') > 0;
-    const harSnipa = antalAv('segelsnipa') > 0;
+  function hamtaPlatsIkon(p) {
+    return (p && p.ikon && KART_IKONER[p.ikon]) ? p.ikon : (STANDARD_IKON[p?.id] || (p?.typ === 'stad' ? 'stad' : 'ruin'));
+  }
 
-    if (routesEl) {
-      routesEl.innerHTML = (plats.grannar || []).map(g => {
-        const mal = hamtaPlats(g.id);
-        const arSjo = g.typ === 'sjo';
-        const kostnad = (arSjo && !harSnipa) ? (g.farja_pris || 5) : 0;
-        const faktiskaDagar = (arSjo && harSnipa) ? Math.max(2, g.dagar - 1) : g.dagar;
-        return `
-          <div class="ow-route-card">
-            <h4>${arSjo ? '⛵' : '🥾'} ${esc(mal.namn)}</h4>
-            <div class="ow-route-meta">
-              Fara ${mal.fara}/5 &bull; ${faktiskaDagar} ${faktiskaDagar === 1 ? 'dag' : 'dagar'} (rollspelas dag för dag)${kostnad > 0 ? ` &bull; Färja ${kostnad} Ag` : (arSjo ? ' &bull; Egen snipa!' : (harAsna ? ' &bull; Packåsna sparar ranson' : ''))}
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" data-resa="${g.id}" data-dagar="${faktiskaDagar}" data-typ="${g.typ}" data-pris="${kostnad}">
-              ✦ Ge dig av mot ${esc(mal.namn)}
-            </button>
-          </div>
-        `;
-      }).join('');
+  function harKronikaPaPlats(platsId) {
+    return (kronikaData.kronikor || []).some(k => {
+      const st = (state.kronikaStatus || {})[k.id];
+      if (st && st.klar) return false;
+      if (!st) return k.start_plats === platsId;
+      const kap = k.kapitel.find(c => c.nr === st.kapitel);
+      return kap && kap.plats === platsId;
+    });
+  }
 
-      routesEl.querySelectorAll('[data-resa]').forEach(b => {
-        b.addEventListener('click', () => {
-          resaTill(b.dataset.resa, parseInt(b.dataset.dagar, 10), b.dataset.typ, parseInt(b.dataset.pris, 10));
-        });
-      });
+  function renderaKartLegend(el) {
+    if (!el) return;
+    el.innerHTML = `
+      <span class="ow-legend-item"><span class="ow-legend-dot leg-aktiv"></span>Du är här</span>
+      <span class="ow-legend-item"><span class="ow-legend-dot leg-mal"></span>På väg hit</span>
+      <span class="ow-legend-item"><span class="ow-legend-dot leg-besokt"></span>Besökt</span>
+      <span class="ow-legend-item"><span class="ow-legend-dot leg-obesokt"></span>Obesökt</span>
+      <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.stad}</span>Stad</span>
+      <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.hamn}</span>Hamn</span>
+      <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.borg}</span>Slott/Borg</span>
+      <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.trask}</span>Träsk</span>
+      <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.ruin}</span>Ruin</span>
+      <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.skog}</span>Skog</span>
+      <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.gruva}</span>Gruva</span>
+      <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.vulkan}</span>Vulkan</span>
+      <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.is}</span>Is/Glaciär</span>
+      <span class="ow-legend-item"><strong>✦</strong> Sidokrönika</span>
+      <span class="ow-legend-item"><span class="ow-legend-dot leg-lm"></span>Landmärke</span>
+    `;
+  }
+
+  function centreraKarta(scrollId, stageId, targetPlats) {
+    const sc = document.getElementById(scrollId);
+    const st = document.getElementById(stageId);
+    if (!sc || !st || !targetPlats) return;
+    const x = (targetPlats.x / 100) * st.scrollWidth - sc.clientWidth / 2;
+    const y = (targetPlats.y / 100) * st.scrollHeight - sc.clientHeight / 2;
+    sc.scrollTo({ left: Math.max(0, x), top: Math.max(0, y), behavior: 'smooth' });
+  }
+
+  function uppdateraKartZoomOchEtiketter(stageId, resetBtnId, labelBtnId, z) {
+    const st = document.getElementById(stageId);
+    if (st) {
+      st.style.setProperty('--map-zoom', String(z));
+      const tier = z >= 1.75 ? 'close' : (z >= 1.3 ? 'mid' : 'far');
+      st.dataset.zoomTier = tier;
+      st.dataset.labelMode = kartLabelMode;
     }
+    const rBtn = document.getElementById(resetBtnId);
+    if (rBtn) rBtn.textContent = `${Math.round(z * 100)}%`;
+    const lBtn = document.getElementById(labelBtnId);
+    if (lBtn) {
+      lBtn.textContent = kartLabelMode === 'smart' ? 'Namn: Smart' : (kartLabelMode === 'all' ? 'Namn: Alla' : 'Namn: Dolda');
+    }
+  }
 
-    // Rita kartnålar + linjer
-    const pinsEl = document.getElementById('ow-map-pins');
-    const svgEl = document.getElementById('ow-map-svg');
-    const infoEl = document.getElementById('ow-map-info');
+  function renderaKartVy(prefix, isDialog = false) {
+    const plats = hamtaPlats(state.platsId);
+    const pinsEl = document.getElementById(`${prefix}-pins`);
+    const svgEl = document.getElementById(`${prefix}-svg`);
+    const infoEl = document.getElementById(`${prefix}-info`);
+    const legEl = document.getElementById(`${prefix}-legend`);
     if (!pinsEl || !svgEl) return;
+
+    renderaKartLegend(legEl);
+    uppdateraKartZoomOchEtiketter(
+      `${prefix}-stage`,
+      `${prefix}-reset`,
+      `${prefix}-labels`,
+      isDialog ? dlgKartZoom : kartZoom
+    );
+
+    const resaFranId = state.resa ? state.resa.franId : null;
+    const resaTillId = state.resa ? state.resa.tillId : null;
 
     const ritade = new Set();
     let linesHtml = '';
@@ -2021,39 +2109,108 @@ const FriaStigar = (() => {
         if (ritade.has(key)) return;
         ritade.add(key);
         const m = hamtaPlats(g.id);
-        const aktiv = (p.id === plats.id || m.id === plats.id);
-        linesHtml += `<line x1="${p.x}" y1="${p.y}" x2="${m.x}" y2="${m.y}" class="${aktiv ? 'map-route-bok1' : 'map-route-vidare'}" />`;
+        const arResa = resaFranId && resaTillId && (
+          (p.id === resaFranId && m.id === resaTillId) ||
+          (p.id === resaTillId && m.id === resaFranId)
+        );
+        const aktiv = !state.resa && (p.id === plats.id || m.id === plats.id);
+        const cls = arResa ? 'map-route-resa' : (aktiv ? 'map-route-bok1' : 'map-route-vidare');
+        linesHtml += `<line x1="${p.x}" y1="${p.y}" x2="${m.x}" y2="${m.y}" class="${cls}" />`;
       });
     });
     svgEl.innerHTML = linesHtml;
 
-    pinsEl.innerHTML = '';
-    function visaKort(p) {
+    const harSnipa = antalAv('segelsnipa') > 0;
+    let valdPinBtn = null;
+
+    function visaKort(p, pinBtn = null) {
+      if (valdPinBtn) valdPinBtn.classList.remove('selected');
+      if (pinBtn) {
+        pinBtn.classList.add('selected');
+        valdPinBtn = pinBtn;
+      }
       if (!infoEl) return;
-      const arHar = p.id === state.platsId;
-      const granne = (plats.grannar || []).find(g => g.id === p.id);
+      const arHar = !state.resa && p.id === state.platsId;
+      const arMal = state.resa && p.id === state.resa.tillId;
+      const arFran = state.resa && p.id === state.resa.franId;
+      const besokt = (state.besokta || []).includes(p.id);
+      const granne = !state.resa ? (plats.grannar || []).find(g => g.id === p.id) : null;
+      const arSjo = granne && granne.typ === 'sjo';
+      const kostnad = (granne && arSjo && !harSnipa) ? (granne.farja_pris || 5) : 0;
+      const dagar = granne ? ((arSjo && harSnipa) ? Math.max(2, granne.dagar - 1) : granne.dagar) : 0;
+      const folkHar = (kronikaData.karaktarer || []).filter(n => hamtaKaraktarPlats(n) === p.id).map(n => n.namn);
+      const harKr = harKronikaPaPlats(p.id);
+
+      const statusBits = [
+        esc(p.rike),
+        `Fara ${p.fara}/5`,
+        p.typ === 'stad' ? 'Stad' : 'Äventyrsplats',
+        arHar ? 'Du är här' : (arMal ? `På väg hit (Dag ${state.resa.dagNu}/${state.resa.totalDagar})` : (arFran ? 'Avfärdsplats' : (besokt ? 'Besökt' : 'Outforskad')))
+      ];
+
       infoEl.innerHTML = `
-        <div class="map-info-eyebrow">${esc(p.rike)} &bull; Fara ${p.fara}/5${arHar ? ' &bull; Du är här' : ''}</div>
+        <div class="map-info-eyebrow">${statusBits.join(' &bull; ')}</div>
         <h3>${esc(p.namn)}</h3>
-        <p>${esc((p.beskrivning_dag || '').slice(0, 220))}...</p>
-        ${granne ? `<p style="margin-top:0.4rem;font-style:italic">Direkt resväg härifrån (${granne.dagar} ${granne.dagar === 1 ? 'dag' : 'dagar'}).</p>` : ''}
+        <p>${esc((p.beskrivning_dag || '').slice(0, 230))}...</p>
+        ${harKr ? `<p style="margin-top:0.35rem;color:var(--ink-red)"><strong>✦ En sidokrönika har ett öppet kapitel här.</strong></p>` : ''}
+        ${folkHar.length > 0 ? `<p style="margin-top:0.3rem;font-size:0.86rem"><em>Kända vandrare här just nu: ${esc(folkHar.join(', '))}</em></p>` : ''}
+        ${granne ? `
+          <div style="margin-top:0.65rem;display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" id="${prefix}-go-btn">
+              ${arSjo ? '⛵' : '🥾'} Ge dig av mot ${esc(p.namn)} (${dagar} dagar${kostnad > 0 ? ` · ${kostnad} Ag` : ''})
+            </button>
+          </div>
+        ` : ''}
       `;
+      infoEl.querySelector(`#${prefix}-go-btn`)?.addEventListener('click', () => {
+        if (isDialog) document.getElementById('ow-dialog-karta')?.close();
+        resaTill(p.id, dagar, granne.typ, kostnad);
+      });
     }
 
+    pinsEl.innerHTML = '';
     varld.platser.forEach(p => {
       const btn = document.createElement('button');
-      const arHar = p.id === state.platsId;
-      const arGranne = (plats.grannar || []).some(g => g.id === p.id);
+      const arHar = !state.resa ? (p.id === state.platsId) : (p.id === state.resa.franId);
+      const arMal = !!(state.resa && p.id === state.resa.tillId);
+      const arGranne = !state.resa && (plats.grannar || []).some(g => g.id === p.id);
+      const besokt = (state.besokta || []).includes(p.id);
+      const harKr = harKronikaPaPlats(p.id);
+      const arMajor = MAJOR_STADER.has(p.id);
+      const ikonKey = hamtaPlatsIkon(p);
+
+      const classes = [
+        'map-pin',
+        'ow-map-pin',
+        p.typ === 'stad' ? 'pin-stad' : 'pin-vildmark',
+        arMajor ? 'pin-major' : 'pin-minor',
+        besokt ? 'pin-besokt' : 'pin-obesokt'
+      ];
+      if (arGranne) classes.push('pin-granne');
+      if (arHar) classes.push('pin-aktiv');
+      if (arMal) classes.push('pin-mal');
+      if (harKr) classes.push('pin-kronika');
+
       btn.type = 'button';
-      btn.className = `map-pin${arGranne || arHar ? ' pin-bok1' : ' pin-varld'}${arHar ? ' pin-aktiv' : ''}`;
+      btn.className = classes.join(' ');
       btn.style.left = `${p.x}%`;
       btn.style.top = `${p.y}%`;
-      btn.innerHTML = `<span class="pin-dot"></span><span class="pin-label">${esc(p.namn.split(' · ')[0])}</span>`;
-      btn.addEventListener('click', () => visaKort(p));
+      btn.title = `${p.namn} (${p.rike} · Fara ${p.fara}/5)`;
+
+      const badgeHtml = arMal
+        ? '<span class="ow-pin-badge badge-mal" title="Resmål">⚑</span>'
+        : (harKr ? '<span class="ow-pin-badge" title="Sidokrönika här">✦</span>' : '');
+
+      const kortNamn = p.namn.split(' · ')[0];
+      btn.innerHTML = `
+        <span class="ow-pin-icon-wrap">${KART_IKONER[ikonKey] || KART_IKONER.stad}${badgeHtml}</span>
+        <span class="pin-label">${esc(kortNamn)}</span>
+      `;
+      btn.addEventListener('click', () => visaKort(p, btn));
       pinsEl.appendChild(btn);
     });
 
-    // Rita även dina egna upptäckta, bestående landmärken på världskartan!
+    // Upptäckta bestående landmärken
     (state.landmarken || []).forEach(lm => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -2072,7 +2229,65 @@ const FriaStigar = (() => {
       });
       pinsEl.appendChild(btn);
     });
-    visaKort(plats);
+
+    visaKort(state.resa ? hamtaPlats(state.resa.tillId) : plats);
+  }
+
+  function oppnaKartaModal() {
+    const dlg = document.getElementById('ow-dialog-karta');
+    if (!dlg || !state) return;
+    const hintEl = document.getElementById('ow-karta-dlg-hint');
+    if (hintEl) {
+      hintEl.textContent = state.resa
+        ? `På väg från ${hamtaPlats(state.resa.franId).namn} mot ${hamtaPlats(state.resa.tillId).namn} (Dag ${state.resa.dagNu} av ${state.resa.totalDagar}).`
+        : `Du befinner dig i ${hamtaPlats(state.platsId).namn}. Besökta platser: ${(state.besokta || []).length} / ${varld.platser.length}.`;
+    }
+    renderaKartVy('ow-dlg-map', true);
+    dlg.showModal();
+    setTimeout(() => {
+      const fokus = state.resa ? hamtaPlats(state.resa.tillId) : hamtaPlats(state.platsId);
+      centreraKarta('ow-dlg-map-scroll', 'ow-dlg-map-stage', fokus);
+    }, 60);
+  }
+
+  function renderaResorOchKarta(plats) {
+    const routesEl = document.getElementById('ow-resvagar-lista');
+    const harAsna = antalAv('packasna') > 0;
+    const harSnipa = antalAv('segelsnipa') > 0;
+
+    if (routesEl) {
+      routesEl.innerHTML = (plats.grannar || []).map(g => {
+        const mal = hamtaPlats(g.id);
+        const arSjo = g.typ === 'sjo';
+        const kostnad = (arSjo && !harSnipa) ? (g.farja_pris || 5) : 0;
+        const faktiskaDagar = (arSjo && harSnipa) ? Math.max(2, g.dagar - 1) : g.dagar;
+        const besokt = (state.besokta || []).includes(mal.id);
+        return `
+          <div class="ow-route-card">
+            <h4>${arSjo ? '⛵' : '🥾'} ${esc(mal.namn)} ${besokt ? '' : '<small style="color:var(--ink-gold);font-weight:400">(ny plats)</small>'}</h4>
+            <div class="ow-route-meta">
+              Fara ${mal.fara}/5 &bull; ${faktiskaDagar} ${faktiskaDagar === 1 ? 'dag' : 'dagar'} (dag för dag)${kostnad > 0 ? ` &bull; Färja ${kostnad} Ag` : (arSjo ? ' &bull; Egen snipa!' : (harAsna ? ' &bull; Packåsna sparar ranson' : ''))}
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-resa="${g.id}" data-dagar="${faktiskaDagar}" data-typ="${g.typ}" data-pris="${kostnad}">
+              ✦ Ge dig av mot ${esc(mal.namn)}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      routesEl.querySelectorAll('[data-resa]').forEach(b => {
+        b.addEventListener('click', () => {
+          resaTill(b.dataset.resa, parseInt(b.dataset.dagar, 10), b.dataset.typ, parseInt(b.dataset.pris, 10));
+        });
+      });
+    }
+
+    renderaKartVy('ow-map', false);
+  }
+
+  function hittaAtbarFangst() {
+    const ordning = ['halstrad_fisk', 'rokt_vilt', 'honungskaka', 'isroding', 'grottal', 'fjordtorsk', 'ravklo_krabba', 'silvergadda', 'viltkott', 'fjallripa', 'skogshare'];
+    return ordning.find(id => antalAv(id) > 0) || null;
   }
 
   // ============================================================
@@ -2193,6 +2408,8 @@ const FriaStigar = (() => {
       const harProv = antalAv('proviant') > 0;
       const harAsna = antalAv('packasna') > 0;
       const friNattAsna = harAsna && (r.dagNu % 2 === 0);
+      const fangstId = hittaAtbarFangst();
+      const fangstDef = fangstId ? hamtaForemalDef(fangstId) : null;
       fasHtml = `
         <div class="ow-event-panel" style="display:block;margin-top:1.15rem">
           <div class="ow-journey-phase-tag">✦ Skymning &amp; Nattläger · Dag ${r.dagNu} av ${r.totalDagar}</div>
@@ -2205,7 +2422,13 @@ const FriaStigar = (() => {
               ? `<button type="button" class="val-knapp" data-jlager="asna">✦ Ät ur packåsnans extra förråd och sov varmt vid elden (sparar din proviant · +4 KP)</button>`
               : (harProv
                 ? `<button type="button" class="val-knapp" data-jlager="proviant">✦ Ät 1 proviant vid lägerelden och sov ut till gryningen (${antalAv('proviant')} kvar · +4 KP)</button>`
-                : `<button type="button" class="val-knapp" disabled>Du har ingen proviant kvar i ränseln</button>`)}
+                : '')}
+            ${fangstDef
+              ? `<button type="button" class="val-knapp" data-jlager="fangst">✦ Halstra och ät 1 ${esc(fangstDef.namn)} över lägerelden (${antalAv(fangstId)} i ränseln · +4 KP)</button>`
+              : ''}
+            ${!friNattAsna && !harProv && !fangstDef
+              ? `<button type="button" class="val-knapp" disabled>Du har varken proviant eller fångst kvar i ränseln</button>`
+              : ''}
             <button type="button" class="val-knapp" data-jlager="jaga">Sök egen kvällsmat i skymningen (Jakt/Fiske-prov — lyckat ger varm mat, misslyckat ger hunger)</button>
             <button type="button" class="val-knapp" data-jlager="svalt">Lägg dig utan mat i kylan och spara dina tillgångar (−3 KP, men du når nästa gryning)</button>
           </div>
@@ -2223,7 +2446,10 @@ const FriaStigar = (() => {
       <div class="ow-journey-progress">
         <div class="ow-journey-route-row">
           <span>${r.vagTyp === 'sjo' ? '⛵' : '🥾'} ${esc(fran.namn)} &rarr; ${esc(till.namn)}</span>
-          <span>Dag ${r.dagNu} av ${r.totalDagar}</span>
+          <span style="display:inline-flex;align-items:center;gap:0.5rem">
+            <span>Dag ${r.dagNu} av ${r.totalDagar}</span>
+            <button type="button" class="btn btn-sm" id="ow-journey-open-map" style="padding:0.12rem 0.5rem;font-size:0.72rem">Karta</button>
+          </span>
         </div>
         <div class="ow-journey-track"><div class="ow-journey-fill" style="width:${Math.min(100, proc)}%"></div></div>
       </div>
@@ -2231,6 +2457,8 @@ const FriaStigar = (() => {
       ${foljeHtml}
       ${fasHtml}
     `;
+
+    panel.querySelector('#ow-journey-open-map')?.addEventListener('click', oppnaKartaModal);
 
     // Bind händelseval under färd
     panel.querySelectorAll('[data-jval]').forEach(btn => {
@@ -2385,6 +2613,19 @@ const FriaStigar = (() => {
       state.kp = Math.min(state.kpMax, state.kp + 4);
       state.mattnad = 95;
       text = Reseskildring.skapaLagerScen(aktivPlats, state.vader, true, false, false);
+    } else if (val === 'fangst') {
+      const fId = hittaAtbarFangst();
+      if (fId && taForemal(fId, 1)) {
+        state.kp = Math.min(state.kpMax, state.kp + 4);
+        state.mattnad = 95;
+        rubrik = `Varm ${hamtaForemalDef(fId)?.namn || 'fångst'} över glöden`;
+        text = Reseskildring.skapaLagerScen(aktivPlats, state.vader, false, true, false);
+      } else {
+        state.kp = Math.max(1, state.kp - 3);
+        state.mattnad = Math.max(0, state.mattnad - 25);
+        rubrik = 'Kall och hungrig natt';
+        text = Reseskildring.skapaLagerScen(aktivPlats, state.vader, false, false, true);
+      }
     } else if (val === 'jaga') {
       const bast = Math.max(hamtaFardighetsTotal('jakt'), hamtaFardighetsTotal('fiske'));
       const slag = t6() + bast;
@@ -2607,11 +2848,22 @@ const FriaStigar = (() => {
         taForemal(id, 1);
         visaToast(`${def.namn} struket på ditt vapen (+${state.vapengift} extra skada i nästa stridsrunda).`, 'gold');
       } else {
-        if (def.effekt.kp) state.kp = Math.min(state.kpMax, state.kp + def.effekt.kp);
-        if (def.effekt.mattnad) state.mattnad = Math.min(100, state.mattnad + def.effekt.mattnad);
-        if (def.effekt.slag_bonus) state.slagBonus = (state.slagBonus || 0) + def.effekt.slag_bonus;
+        const delar = [];
+        if (def.effekt.kp) {
+          state.kp = Math.min(state.kpMax, state.kp + def.effekt.kp);
+          delar.push(`+${def.effekt.kp} KP`);
+        }
+        if (def.effekt.mattnad) {
+          state.mattnad = Math.min(100, state.mattnad + def.effekt.mattnad);
+          delar.push(`+${def.effekt.mattnad}% mättnad`);
+        }
+        if (def.effekt.slag_bonus) {
+          state.slagBonus = (state.slagBonus || 0) + def.effekt.slag_bonus;
+          delar.push(`+${def.effekt.slag_bonus} på nästa slag`);
+        }
         taForemal(id, 1);
-        visaToast(`Använde ${def.namn}.`, 'gold');
+        const verb = def.effekt.mattnad ? 'Åt' : 'Använde';
+        visaToast(`${verb} ${def.namn}${delar.length ? ` (${delar.join(', ')})` : ''}.`, 'gold');
       }
       spara();
       renderaSidebar();
@@ -2723,7 +2975,9 @@ const FriaStigar = (() => {
       const def = hamtaForemalDef(id);
       if (!def) return '';
       const kanAnv = !!(def.effekt || def.kategori === 'vapen' || def.kategori === 'rustning');
-      const etikett = def.kategori === 'vapen' || def.kategori === 'rustning' ? 'Utrusta' : 'Använd';
+      const etikett = (def.kategori === 'vapen' || def.kategori === 'rustning')
+        ? 'Utrusta'
+        : (def.effekt && def.effekt.mattnad ? 'Ät' : 'Använd');
       return `
         <div class="ow-inv-row" title="${esc(def.info)}">
           <span class="ow-inv-name">${esc(def.namn)}${ant > 1 ? ` ×${ant}` : ''}</span>
@@ -2952,17 +3206,25 @@ const FriaStigar = (() => {
     });
 
     document.getElementById('ow-btn-lager')?.addEventListener('click', () => {
-      if (antalAv('proviant') < 1) return visaToast('Du behöver 1 proviant för att slå vildmarksläger (eller jaga/fiska först!).', 'danger');
+      const harProv = antalAv('proviant') >= 1;
+      const fangstId = !harProv ? hittaAtbarFangst() : null;
+      if (!harProv && !fangstId) return visaToast('Du behöver 1 proviant eller egen fångst (fisk/vilt) för att slå vildmarksläger!', 'danger');
       const plats = hamtaPlats(state.platsId);
-      taForemal('proviant', 1);
+      let matNamn = 'proviant';
+      if (harProv) {
+        taForemal('proviant', 1);
+      } else {
+        matNamn = hamtaForemalDef(fangstId)?.namn || fangstId;
+        taForemal(fangstId, 1);
+      }
       state.kp = Math.min(state.kpMax, state.kp + 8);
       state.mattnad = Math.min(100, state.mattnad + 40);
       framTid(1, 0);
       geXP('hantverk', 1);
       const html = typeof Reseskildring !== 'undefined'
-        ? Reseskildring.skapaLagerScen(plats, state.vader, true, false, false).split(/\n\n+/).map(s => `<p>${s}</p>`).join('')
-        : '<p>Du vilar ut vid en varm lägereld.</p>';
-      visaHandelseResultat('Vildmarksläger vid elden', html);
+        ? Reseskildring.skapaLagerScen(plats, state.vader, harProv, !harProv, false).split(/\n\n+/).map(s => `<p>${s}</p>`).join('')
+        : `<p>Du vilar ut vid en varm lägereld och äter ${esc(matNamn)}.</p>`;
+      visaHandelseResultat(`Vildmarksläger vid elden (${matNamn})`, html);
       renderaAllt();
     });
 
@@ -2972,16 +3234,37 @@ const FriaStigar = (() => {
       renderaAllt();
     });
 
-    // Karta zoom
-    const sattZoom = (z) => {
-      kartZoom = Math.max(1, Math.min(2.6, Math.round(z * 100) / 100));
-      document.getElementById('ow-map-stage')?.style.setProperty('--map-zoom', String(kartZoom));
-      const rBtn = document.getElementById('ow-map-reset');
-      if (rBtn) rBtn.textContent = `${Math.round(kartZoom * 100)}%`;
+    // Karta zoom, centrering & smarta etiketter (inline + dialog)
+    const vaxlaEtiketter = () => {
+      kartLabelMode = kartLabelMode === 'smart' ? 'all' : (kartLabelMode === 'all' ? 'none' : 'smart');
+      uppdateraKartZoomOchEtiketter('ow-map-stage', 'ow-map-reset', 'ow-map-labels', kartZoom);
+      uppdateraKartZoomOchEtiketter('ow-dlg-map-stage', 'ow-dlg-map-reset', 'ow-dlg-map-labels', dlgKartZoom);
     };
-    document.getElementById('ow-map-in')?.addEventListener('click', () => sattZoom(kartZoom + 0.35));
-    document.getElementById('ow-map-out')?.addEventListener('click', () => sattZoom(kartZoom - 0.35));
-    document.getElementById('ow-map-reset')?.addEventListener('click', () => sattZoom(1));
+    const sattInlineZoom = (z) => {
+      kartZoom = Math.max(1, Math.min(2.8, Math.round(z * 100) / 100));
+      uppdateraKartZoomOchEtiketter('ow-map-stage', 'ow-map-reset', 'ow-map-labels', kartZoom);
+    };
+    const sattDlgZoom = (z) => {
+      dlgKartZoom = Math.max(1, Math.min(2.8, Math.round(z * 100) / 100));
+      uppdateraKartZoomOchEtiketter('ow-dlg-map-stage', 'ow-dlg-map-reset', 'ow-dlg-map-labels', dlgKartZoom);
+    };
+    document.getElementById('ow-map-in')?.addEventListener('click', () => sattInlineZoom(kartZoom + 0.35));
+    document.getElementById('ow-map-out')?.addEventListener('click', () => sattInlineZoom(kartZoom - 0.35));
+    document.getElementById('ow-map-reset')?.addEventListener('click', () => sattInlineZoom(1));
+    document.getElementById('ow-map-labels')?.addEventListener('click', vaxlaEtiketter);
+    document.getElementById('ow-map-center')?.addEventListener('click', () => {
+      if (state) centreraKarta('ow-map-scroll', 'ow-map-stage', hamtaPlats(state.platsId));
+    });
+
+    document.getElementById('ow-dlg-map-in')?.addEventListener('click', () => sattDlgZoom(dlgKartZoom + 0.35));
+    document.getElementById('ow-dlg-map-out')?.addEventListener('click', () => sattDlgZoom(dlgKartZoom - 0.35));
+    document.getElementById('ow-dlg-map-reset')?.addEventListener('click', () => sattDlgZoom(1));
+    document.getElementById('ow-dlg-map-labels')?.addEventListener('click', vaxlaEtiketter);
+    document.getElementById('ow-dlg-map-center')?.addEventListener('click', () => {
+      if (!state) return;
+      const fokus = state.resa ? hamtaPlats(state.resa.tillId) : hamtaPlats(state.platsId);
+      centreraKarta('ow-dlg-map-scroll', 'ow-dlg-map-stage', fokus);
+    });
 
     // Mobil-tavla
     document.getElementById('ow-btn-mob-tavla')?.addEventListener('click', () => {
@@ -2992,6 +3275,7 @@ const FriaStigar = (() => {
     });
 
     document.getElementById('ow-btn-faltbok')?.addEventListener('click', oppnaFaltbok);
+    document.getElementById('ow-btn-karta-modal')?.addEventListener('click', oppnaKartaModal);
     document.getElementById('ow-btn-sparfil')?.addEventListener('click', () => document.getElementById('ow-dialog-sparfil')?.showModal());
     document.getElementById('ow-btn-import-start')?.addEventListener('click', () => document.getElementById('ow-dialog-sparfil')?.showModal());
 

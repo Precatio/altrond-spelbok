@@ -3,7 +3,7 @@
     "titel": "ALTROND · Fria stigar",
     "undertitel": "En öppen värld i Altronds nya tidsålder",
     "intro": "Trettiotvå sättningar har stillnat och stjärnan Orunvel lyser åter klart i norrhimlen. Vägarna mellan Altronds riken står åter öppna — fiska vid Vatflodens mynning, handla mellan hamnarna, brygg örter vid din egen lägereld eller vandra långt upp i norr mot okända vidunder.",
-    "version": "2.0"
+    "version": "3.1"
   },
   "bakgrunder": [
     {
@@ -367,7 +367,8 @@
         {
           "till": "nedrynn",
           "dagar": 3,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "sundvar",
@@ -378,7 +379,20 @@
         {
           "till": "askravel",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "sjoborg",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 4
+        },
+        {
+          "till": "sorgvassen",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [
@@ -458,7 +472,8 @@
         "malm": 1.45,
         "lyx": 1.25,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "hamn"
     },
     {
       "id": "nedrynn",
@@ -492,22 +507,38 @@
         {
           "till": "umbryt",
           "dagar": 3,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "bragenor",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "askravel",
           "dagar": 3,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "dalviren",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "gramyren",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "kvarnbacken",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [
@@ -586,7 +617,8 @@
         "malm": 1.25,
         "lyx": 1.15,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "stad"
     },
     {
       "id": "bragenor",
@@ -624,27 +656,50 @@
         {
           "till": "nedrynn",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "altarg",
           "dagar": 2,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "altrum",
           "dagar": 2,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "eryndral",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "taravoss",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "kvarnbacken",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "skuggvakten",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "timravars_ring",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [
@@ -725,7 +780,8 @@
         "malm": 1.35,
         "lyx": 1.45,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "stad"
     },
     {
       "id": "taravoss",
@@ -782,7 +838,14 @@
         {
           "till": "bragenor",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "skuggvakten",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [
@@ -867,7 +930,8 @@
         "malm": 1.5,
         "lyx": 1.2,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "hamn"
     },
     {
       "id": "sundvar",
@@ -914,7 +978,32 @@
         {
           "till": "dalviren",
           "dagar": 2,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "sjoborg",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 4
+        },
+        {
+          "till": "gramyren",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "skarhamn",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 5
+        },
+        {
+          "till": "vindtemplet",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 4
         }
       ],
       "fiske": [
@@ -988,7 +1077,8 @@
         "malm": 1.35,
         "lyx": 1.3,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "hamn"
     },
     {
       "id": "skarntal",
@@ -1027,17 +1117,38 @@
         {
           "till": "cavrallon",
           "dagar": 3,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "isvaldrim",
           "dagar": 3,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "eryndral",
           "dagar": 3,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "dimmon",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 6
+        },
+        {
+          "till": "skuggvakten",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "koppargapet",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [
@@ -1119,7 +1230,8 @@
         "malm": 0.7,
         "lyx": 1.15,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "gruva"
     },
     {
       "id": "cavrallon",
@@ -1153,7 +1265,8 @@
         {
           "till": "skarntal",
           "dagar": 3,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "taravoss",
@@ -1164,7 +1277,26 @@
         {
           "till": "veyrdhal",
           "dagar": 2,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "dimmon",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 6
+        },
+        {
+          "till": "skuggvakten",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "tystlunden",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [
@@ -1238,7 +1370,8 @@
         "malm": 0.9,
         "lyx": 0.9,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "gruva"
     },
     {
       "id": "veyrdhal",
@@ -1276,7 +1409,8 @@
         {
           "till": "cavrallon",
           "dagar": 2,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "taravoss",
@@ -1287,7 +1421,20 @@
         {
           "till": "dalviren",
           "dagar": 2,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "skarhamn",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "tystlunden",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [
@@ -1367,7 +1514,8 @@
         "malm": 1.45,
         "lyx": 1.25,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "skog"
     },
     {
       "id": "dalviren",
@@ -1392,17 +1540,32 @@
         {
           "till": "veyrdhal",
           "dagar": 2,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "sundvar",
           "dagar": 2,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "nedrynn",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "gramyren",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "skarhamn",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [
@@ -1475,7 +1638,8 @@
         "malm": 1.3,
         "lyx": 1.1,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "trask"
     },
     {
       "id": "askravel",
@@ -1514,17 +1678,38 @@
         {
           "till": "umbryt",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "nedrynn",
           "dagar": 3,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "altarg",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "sorgvassen",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "askudden",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "brakkos_gap",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [],
@@ -1590,7 +1775,8 @@
         "malm": 0.7,
         "lyx": 1.15,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "vulkan"
     },
     {
       "id": "altarg",
@@ -1616,17 +1802,44 @@
         {
           "till": "askravel",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "bragenor",
           "dagar": 2,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "altrum",
           "dagar": 5,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "kvarnbacken",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "brakkos_gap",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "timravars_ring",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "norrhamn",
+          "dagar": 4,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [],
@@ -1687,7 +1900,8 @@
         "malm": 1.0,
         "lyx": 1.1,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "ruin"
     },
     {
       "id": "eryndral",
@@ -1722,22 +1936,44 @@
         {
           "till": "bragenor",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "skarntal",
           "dagar": 3,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "isvaldrim",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "altrum",
           "dagar": 3,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "koppargapet",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "rimfastet",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "vitglaciaren",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [],
@@ -1801,7 +2037,8 @@
         "malm": 1.15,
         "lyx": 0.85,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "stad"
     },
     {
       "id": "isvaldrim",
@@ -1840,17 +2077,32 @@
         {
           "till": "skarntal",
           "dagar": 3,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "eryndral",
           "dagar": 4,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "altrum",
           "dagar": 6,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "dimmon",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 7
+        },
+        {
+          "till": "vitglaciaren",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [
@@ -1929,7 +2181,8 @@
         "malm": 1.25,
         "lyx": 0.75,
         "utrustning": 1.0
-      }
+      },
+      "ikon": "is"
     },
     {
       "id": "altrum",
@@ -1955,22 +2208,32 @@
         {
           "till": "bragenor",
           "dagar": 2,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "altarg",
           "dagar": 5,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "eryndral",
           "dagar": 3,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "isvaldrim",
           "dagar": 6,
-          "vag": "land"
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "timravars_ring",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [
@@ -2038,6 +2301,1979 @@
         "malm": 1.0,
         "lyx": 1.0,
         "utrustning": 1.0
+      },
+      "ikon": "ruin"
+    },
+    {
+      "id": "sjoborg",
+      "namn": "Sjöborgs sjunkna slott",
+      "rike": "Södra arkipelagen · Sjunkna borgen",
+      "typ": "vildmark",
+      "ikon": "borg",
+      "x": 57,
+      "y": 79,
+      "fara": 3,
+      "bild": "assets/bilder/precatio5592_fantasy_landscape_melancholy_large_castles_built_13ab3499-b14e-42ef-b664-f05950f7eaca_2.jpg",
+      "musik": "assets/musik/Sunnarith.mp3",
+      "beskrivning_dag": "Mellan Södra arkipelagens låga skär reser sig Sjöborgs väldiga, halvt sjunkna fästning ur det gröngrå tidvattnet som ett vittrat minne av en glömd kustmakt. Saltfrätta ringmurar av ljus kalksten och mörk basalt omger en översvämmad borggård där vågorna skvalpar tyst genom kluvna portvalv och över breda paradtrappor som leder rakt ned i djupet. Vid lågvatten blottas de slemmiga grundstenarna, tätt beklädda med bärnstensgul ambertång, havstulpaner och glänsande små krabbskal.\n\nSedan de trettiotvå sättningarna lagt sig och fredstiden öppnat farlederna mellan Umbryt och Sundvar styr djärva fiskare och vrakletare åter sina snipor in i borgens lä för att kasta krok mellan de sjunkna tornen. Över de vindpinade tinnarna seglar skrikande trutar och tärnor mellan skottgluggarna.\n\nLuften är sval, vid och mättad av havssalt, våt kalksten och frän basaltkrasse, medan dyningen rullar långsamt in genom de gamla vaktrummen med ett djupt, ihåligt sus.",
+      "beskrivning_natt": "När mörkret faller över arkipelagen sjunker Sjöborgs brutna silhuett in i en kylig, glittrande tystnad under Orunvels skarpa sken i norr. Havet stiger med nattfloden och fyller de lägre gångarna med kolsvart vatten som fångar skälvande silverstrimmor från stjärnhimlen, medan drivande sjörök sveper långsamt runt de murade hörntornen och de halvrasade bröstvärnen. Längs de fuktiga, saltstänkta murfötterna slår enstaka sotsvarta obsidianliljor ut sina svala blomkalkar i skydd av murstenarnas djupa skugga.\n\nI de dunkla vattenvalven hörs bara det jämna kluckandet mot nedsjunkna bropelare, gnisslet från en lös järnhake och det plötsliga plasket när något tungt bryter ytan inne i den översvämmade riddarsalen. Den vandrare som lägrar sig på borgens övre murkrön bör hålla elden vaken, ty både smygande tidvattenvargar och blänkande strömrockor jagar ostört mellan de sjunkna portarna tills gryningen åter vänder floden.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "dimma",
+        "klart",
+        "regn",
+        "storm"
+      ],
+      "grannar": [
+        {
+          "till": "umbryt",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 4
+        },
+        {
+          "till": "sundvar",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 4
+        },
+        {
+          "till": "sorgvassen",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "vindtemplet",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 4
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "fjordtorsk",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "silvergadda",
+          "vikt": 3,
+          "min_niva": 1
+        },
+        {
+          "foremal": "grottal",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "skogshare",
+          "vikt": 3,
+          "min_niva": 1
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 2,
+          "min_niva": 2
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "ambertang",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "basaltkrasse",
+          "vikt": 3,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "salt",
+          "vikt": 3,
+          "min_niva": 1,
+          "tid": "dag"
+        },
+        {
+          "foremal": "obsidianlilja",
+          "vikt": 2,
+          "min_niva": 3,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "tidvattenvarg",
+        "stromrocka",
+        "dyvaltare",
+        "urvaktare_sten"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 0.9,
+        "kott": 1.15,
+        "skinn": 1.1,
+        "orter": 1.0,
+        "malm": 1.25,
+        "lyx": 1.2,
+        "utrustning": 1.05
+      }
+    },
+    {
+      "id": "gramyren",
+      "namn": "Gråmyrens dimmiga träsk",
+      "rike": "Mellanlandet · Dimmiga träsket",
+      "typ": "vildmark",
+      "ikon": "trask",
+      "x": 48,
+      "y": 63,
+      "fara": 3,
+      "bild": "assets/bilder/precatio5592_A_fantasy_setting_rain_wind_mud_--ar_169_--sref__3b2a4241-a029-44e0-ae0e-d14400e7922e_1.jpg",
+      "musik": "assets/musik/Myrkvidr.mp3",
+      "beskrivning_dag": "Mellan Nedrynns flodslätt och Dalvirens mörka utlöpare breder Gråmyren ut sig som en vidsträckt, vattensjuk slätt av gungfly, bleka tuvor och rödbruna myrgölar. Under en nästan ständigt mulen himmel böjer sig knotiga videbuskar och gråsvarta alar för den fuktiga vinden som driver fina regnslöjor längs de sjunkande kavelbroarna. Gamla, halvmultnade spänger av kluven ek slingrar sig från tuva till tuva, kantade av lutande vägmärken som byborna i Kvarnbacken ibland förnyar när höstflödet dragit förbi.\n\nTrots den bistra marken har örtsamlare och torvskärare börjat återvända sedan freden lagt ro över landsvägarna. I de svala, skuggiga sänkorna växer pepprig rotkrasse och feta klungor av blåsvart skuggsvamp, medan magra vildharar skymtar på de få torra moränkullarna.\n\nLuften smakar tungt av våt torv, pors, regnvåt lera och stillastående vatten, och vartenda felsteg bredvid timmerstockarna svarar med ett sugande, blytungt smackande från dyns mörka botten.",
+      "beskrivning_natt": "Så snart skymningen sjunker tjocknar dimman över Gråmyren till en tät, kylig vägg där både kavelbroar och vägmärken löses upp på några få stegs avstånd. Bara den skarpa glansen från Orunvel förmår ibland tränga igenom diset och måla de svarta tjärnarna i matt tenngrått sken. Mellan murkna rötter och dyiga bäckdrag slår sällsynt, blekblå minnesört ut sina späda kalkar, medan enstaka skimrande ekofjärilar driver ljudlöst över vassen och återger avlägsna, förvrängda skärvor av vind och röster.\n\nI nattens råa kyla blir träsket sällan stilla. Tungt plaskande i de djupa rännorna förråder dyvältare och gamla flodvältare som söker byte nära spängerna, och knakandet från knäckta grenar bakom dimridån kan lika gärna vara en glidande rotkrypare som en rastlös minnesätare som vakar vid myrens mörkaste vatten.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "dimma",
+        "regn",
+        "storm",
+        "klart"
+      ],
+      "grannar": [
+        {
+          "till": "sundvar",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "dalviren",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "nedrynn",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "kvarnbacken",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "grottal",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "silvergadda",
+          "vikt": 4,
+          "min_niva": 1
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "skogshare",
+          "vikt": 3,
+          "min_niva": 1
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "skuggsvamp",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "rotkrasse",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "minnesort",
+          "vikt": 2,
+          "min_niva": 3,
+          "tid": "natt"
+        },
+        {
+          "foremal": "ekofjaril",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "dyvaltare",
+        "flodvaltare",
+        "rotkrypare",
+        "minnesatare"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 1.0,
+        "kott": 1.05,
+        "skinn": 1.0,
+        "orter": 0.85,
+        "malm": 1.25,
+        "lyx": 1.15,
+        "utrustning": 1.05
+      }
+    },
+    {
+      "id": "dimmon",
+      "namn": "Dimmön · Vrakbukten",
+      "rike": "Västerhavet · Skeppsvrakens ö",
+      "typ": "vildmark",
+      "ikon": "hamn",
+      "x": 17,
+      "y": 27,
+      "fara": 4,
+      "bild": "assets/bilder/precatio5592_A_seascape_of_narrow_straits_and_channels_black__64083764-7de0-46cb-997b-0469410441ce_0.jpg",
+      "musik": "assets/musik/Tharavos.mp3",
+      "beskrivning_dag": "Långt ute i Västerhavets kalla nordliga strömmar skär Dimmöns svarta basaltklippor upp ur en labyrint av trånga, dånande sund och ständigt drivande sjörök. Längs Vrakbuktens grova rullstensstrand reser sig blekta, saltbitna skrov och knäckta spant från årtionden av förlista handelsskutor, sälfångare och isbåtar som förts fel av förrädiska strömvirvlar mellan Skarntal och Isvaldrim. Vågorna kastar upp tjocka bälten av bärnstensgul ambertång och vitt havsskum mot de branta klipphällarna.\n\nSedan farlederna åter vaknat efter fredens återkomst landstiger enstaka djärva vrakbärgare och havsfiskare i vikens smalaste lä för att bärga kopparbeslag, grovt havssalt och rik fångst av fjordtorsk ur de kalla kanalerna. Uppe bland de svarta skrevorna klamrar sig hårda skarnrosor fast mot vinden medan stormfåglar dyker brant i skummet.\n\nLuften biter kallt av saltstänk, våt drivved, kallt järn och frän tång, och dyningens tunga slag mot klipporna tystnar aldrig.",
+      "beskrivning_natt": "När natten sluter sig över Västerhavet lägger sig en tät, isande dimma i kanalerna och döljer varenda undervattensgrynna under ett jämnt, skummande brus. Högt över klippspetsarna lyser Orunvel kallt genom trasiga molnslöjor, och i skrevorna under överhängen glöder blekblå sjok av självlysande lysmossa tillsammans med enstaka mörka obsidianliljor som trivs i den salta fukten. Mellan de halvsjunkna skeppsskroven slår vindbyarna i hängande tågvirke så att hela bukten knarrar som en levande hamn utan besättning.\n\nNattetid är Vrakbukten ingen plats för en oaktsam vandrare. Kalla skuggor rör sig ljudlöst mellan rullstenarna när utsvultna tidvattenvargar och förlupna rimulvar söker ilandflutet byte, medan blinda grottvävare och glänsande strömrockor håller vakt vid de djupa, vattenspolade klyftorna nedanför de spruckna klippväggarna.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "dimma",
+        "storm",
+        "regn",
+        "snoyra"
+      ],
+      "grannar": [
+        {
+          "till": "skarntal",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 6
+        },
+        {
+          "till": "cavrallon",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 6
+        },
+        {
+          "till": "isvaldrim",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 7
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "fjordtorsk",
+          "vikt": 5,
+          "min_niva": 2
+        },
+        {
+          "foremal": "isroding",
+          "vikt": 3,
+          "min_niva": 3
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "grottal",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "ambertang",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "salt",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "skarnros",
+          "vikt": 3,
+          "min_niva": 2,
+          "tid": "dag"
+        },
+        {
+          "foremal": "obsidianlilja",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        },
+        {
+          "foremal": "lysmossa",
+          "vikt": 2,
+          "min_niva": 3,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "tidvattenvarg",
+        "stromrocka",
+        "blindvavare",
+        "rimulv"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 0.8,
+        "kott": 1.25,
+        "skinn": 1.15,
+        "orter": 1.1,
+        "malm": 1.2,
+        "lyx": 1.3,
+        "utrustning": 1.15
+      }
+    },
+    {
+      "id": "kvarnbacken",
+      "namn": "Kvarnbacken",
+      "rike": "Nedrynns utmark · Kvarnbyn",
+      "typ": "stad",
+      "ikon": "by",
+      "x": 54,
+      "y": 51,
+      "fara": 1,
+      "bild": "assets/bilder/precatio5592_A_sweeping_river_landscape_with_broad_fast-flowi_1931a842-0c8e-462b-b3cc-cb5044c35965_2.jpg",
+      "musik": "assets/musik/To_Atrium_and_beoynd.mp3",
+      "beskrivning_dag": "Kvarnbacken klättrar lugnt uppför en grönskande sluttning ovanför en bred, snabbströmmande biflod där tre vitmenade vattenkvarnar mal korn och råg från gryning till kväll i ett stadigvarande, rogivande brus. Nedanför de tunga ekhjulen skummar det klara vattnet förbi en välvd stenbro, där sluttande kornåkrar, hassellundar och blommande lindar ramar in timrade gårdar med torvtak och vitkalkade murstockar. Längs byvägen rullar höglastade spannmålskärror mellan Nedrynns slussar och Bragenors stora korsväg.\n\nSedan de trettiotvå sättningarna stillnade och fredstiden öppnat vägen upp mot Altargs högland har kvarnbyn blomstrat till en gästfri anhalt för forbönder, örtsamlare och vandrande hantverkare. På den lilla handelsbacken framför smedjan byts nymalet mjöl, honungskakor, pepprig rotkrasse och rökt viltkött mot salt och stadiga verktyg.\n\nÖver gårdarna dröjer en varm, trygg doft av nybakat bröd, vått ekvirke, krossad skugglavendel och friskt forsvatten, medan svalornas vassa skrin sveper tätt över åkrarna.",
+      "beskrivning_natt": "När aftonen sänker sig över Kvarnbacken stänger mjölnarna dammluckorna en efter en tills forsbruset dämpas till ett jämnt, sövande porlande runt stenbrons bropelare. Varmt talgljus glöder bakom blyinfattade fönster i stugorna längs backen, och från Mjölnarens Krog stiger doften av enrisrökt kött, nystekt rågbröd och värmd äppelmust ut i den svala kvällsluften. Högst upp över de mörka granhöjderna tänds Orunvel klart och speglar sig som en lugn, stadig punkt i kvarndammens svarta vatten.\n\nLängs åkrarnas stenmurar och ängarnas daggvåta diken slår enstaka späda minnesörter ut under natten, och syrsor spelar tätt bland klöver och nässlor. Även om byns nattvakt håller grindarna stängda och lyktorna tända hörs ibland det fjärran ylandet från vilda gråvargar borta i skogsbrynet mot Gråmyren och höglandets kalla sluttningar.",
+      "vardshus": {
+        "namn": "Mjölnarens Krog",
+        "rum_pris": 3,
+        "mat_pris": 2,
+        "rykten": [
+          "Örtsamlarna som kommer norrifrån Gråmyren säger att blåsvart skuggsvamp och nattplockad minnesört står tätt kring de gamla spängerna.",
+          "Forbönderna på väg till Bragenor klagar över att malm och smidesvaror fortfarande är dyra här nere i dalen jämfört med Skarntal.",
+          "En gammal mjölnare påstår att flodens bästa silvergäddor står i bakvattnet strax nedanför tredje kvarnrännan strax före skymning."
+        ]
+      },
+      "hus": {
+        "namn": "Kvarnstugan vid forsen",
+        "pris": 75,
+        "beskrivning": "En vitmenad stuga i grovt timmer och gråsten intill den övre kvarnrännan, med varm bakugn, torr vedbod och egen trappa ned till det klara forsvattnet."
+      },
+      "vader_vikter": [
+        "klart",
+        "regn",
+        "dimma"
+      ],
+      "grannar": [
+        {
+          "till": "nedrynn",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "bragenor",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "gramyren",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "altarg",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "silvergadda",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 2,
+          "min_niva": 2
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "skogshare",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 3,
+          "min_niva": 2
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "rotkrasse",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "skugglavendel",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "minnesort",
+          "vikt": 2,
+          "min_niva": 3,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "vild_gravarg",
+        "dyvaltare",
+        "hamnbuse"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "honungskaka",
+        "rokt_vilt",
+        "salt",
+        "metspo",
+        "skordekniv",
+        "jaktdolk"
+      ],
+      "pris_mod": {
+        "fisk": 0.95,
+        "kott": 0.85,
+        "skinn": 0.95,
+        "orter": 0.9,
+        "malm": 1.2,
+        "lyx": 1.15,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "skuggvakten",
+      "namn": "Skuggvaktens borgruin",
+      "rike": "Västra bergsryggen · Övergivna fästet",
+      "typ": "vildmark",
+      "ikon": "borg",
+      "x": 35,
+      "y": 44,
+      "fara": 4,
+      "bild": "assets/bilder/precatio5592_fantasy_landscape_melancholy_medieval_large_cast_ff56a723-8732-484d-9ac8-dcce7667e327_1.jpg",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "beskrivning_dag": "Högt uppe på den vindpinade västra bergsryggen reser sig Skuggvaktens väldiga, halvt instörtade gränsfäste som en mörk tandrad av grå granit mot den skiftande fjällhimlen. En gång vakade dess breda ringmurar och kluvna vakttorn över de branta passen mellan Taravoss, Skarntal och Bragenor, men efter gamla fejder och de trettiotvå sättningarnas oroliga år återstår bara gräsbevuxna bröstvärn, rostade portgaller och vindlande trappgångar fyllda av nedrasad skiffer.\n\nTrots fredstidens lugn färdas få karavaner nära murarna utan ärende. Ändå söker sig härdade samlare hit för att skrapa koppargrön malmlav från de solvärmda granitblocken, plocka rödbruna skarnrosor mellan rasbranterna och leta silverglänsande valvmossa eller gammalt urkol ur de raserade förrådsvalven.\n\nVinden sveper ständigt hårt genom de tomma portbågarna och bär med sig en tunn, kall doft av våt sten, ljung, rost och snö från topparna, medan skrämda fjällripor lyfter brant ut över avgrunden.",
+      "beskrivning_natt": "När natten drar in över bergsryggen sjunker kylan snabbt mellan Skuggvaktens spruckna murar, och blåsten viner i låga, klagande stråk genom skottgluggar och tomma trapphus. Under Orunvels klara norrsken kastar de brutna tornen långa, skarpa skuggor över den övervuxna borggården, och i fuktiga källarvalv tänds enstaka svagt skimrande stjärnsvampar längs de nedrasade valvbågarna. Rimfrost fäster tyst på de rostade järnhakarna och på torra grässtrån som slår mot stenen.\n\nHär uppe i bergens enslighet är natten farlig för varje obeväpnad resenär. Skygga vitpantrar smyger tyst längs murkrönen på jakt efter villebråd, smidiga klyftvävare klättrar ur de djupa rämnorna nedanför yttermuren, och längst inne i kärntornets mörker sägs gamla sten- och järnvaktare ännu röra sig vid minsta ljud av steg över gruset.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "storm",
+        "dimma",
+        "klart",
+        "snoyra"
+      ],
+      "grannar": [
+        {
+          "till": "taravoss",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "skarntal",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "cavrallon",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "bragenor",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "koppargapet",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        }
+      ],
+      "fiske": [],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "renhorn",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "malmlav",
+          "vikt": 4,
+          "min_niva": 2,
+          "tid": "dag"
+        },
+        {
+          "foremal": "skarnros",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "valvmossa",
+          "vikt": 3,
+          "min_niva": 3,
+          "tid": "alla"
+        },
+        {
+          "foremal": "stjarnsvamp",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        },
+        {
+          "foremal": "urkol",
+          "vikt": 2,
+          "min_niva": 3,
+          "tid": "alla"
+        }
+      ],
+      "fiender": [
+        "vitpanter",
+        "klyftvavare",
+        "jarnvaktare",
+        "urvaktare_sten"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 1.3,
+        "kott": 1.05,
+        "skinn": 0.9,
+        "orter": 1.0,
+        "malm": 0.95,
+        "lyx": 1.15,
+        "utrustning": 1.1
+      }
+    },
+    {
+      "id": "skarhamn",
+      "namn": "Skärhamn",
+      "rike": "Sydvästra udden · Fiskeläget",
+      "typ": "stad",
+      "ikon": "hamn",
+      "x": 33,
+      "y": 74,
+      "fara": 2,
+      "bild": "assets/bilder/precatio5592_fantasy_medieval_city_harbour_area_medieval_sail_4523e0c9-613a-419f-8a95-4546e0456f54_3.jpg",
+      "musik": "assets/musik/Sunnarith.mp3",
+      "beskrivning_dag": "Skärhamn trängs runt en skyddad, halvmånformad vik på Altronds sydvästra udde, där gråa skärgårdshällar möter utlöparna från Veyrdhals stora skogar. Längs de tjärade träbryggorna står tätbyggda sjöbodar på nötta ekpålar, omgivna av långa torkställningar med spjälkad fjordtorsk, upphängda garn och högar av flätade krabbtinor. Smäckra fiskesnipor med rödbruna linnesegel glider ständigt in genom gattet bakom den stenlagda vågbrytaren, medan sjöfåglarna kretsar skränande över rensborden.\n\nSedan fredstiden åter tryggat kustfarten mot Sundvar och de sydliga uddarna har det väderbitna fiskeläget vuxit till en livlig bytesplats mellan havsfolk och skogsvandrare. Vid bryggtorget vägs färsk fångst, grovt salt och bärnstensgul ambertång mot tjära, viltkött och läkeörter som burits fram längs skogsstigarna.\n\nVarje frisk vindpust bär med sig en kraftig, ärlig blandning av varm trätjära, rökt fisk, saltvatten och nyhugget furuvirke, medan hamnbusar och sjömän skämtar högljutt mellan tunnorna.",
+      "beskrivning_natt": "När kvällsdimman rullar in från skären tänds vindlyktor av mässing och horn längs Skärhamns bryggor och målar glittrande, skälvande ljusstråk i den mörka hamnbassängen under Orunvels klara glans. Inifrån Sälskärets Värdshus strömmar värmen från torvbrasan tillsammans med lågmälda sjömansvisor, skratt och klirret av bägare, medan kalfatrarnas tjärgrytor svalnar långsamt på stenkajen och sprider en tjock, rökig doft ut över vattnet.\n\nLängre ut mot ytterudden ligger de släckta sjöbodarna och den steniga strandkanten i djup skugga, där enstaka mörka obsidianliljor öppnar sig bland tångvallarna. Nattväktarna vandrar parvis med järnskodda påkar längs gattet, för under mörka nätter händer det att fräcka hamnbusar länsar obevakade nätkorgar eller att glupska tidvattenvargar och strömrockor vågar sig ända in vid ytterbryggans mörka pålar.",
+      "vardshus": {
+        "namn": "Sälskärets Värdshus",
+        "rum_pris": 4,
+        "mat_pris": 2,
+        "rykten": [
+          "Fiskarna som seglar söderut säger att vinden sjunger märkligt högt bland Vindtemplets sjunkna pelare när vädret slår om.",
+          "Skogslöpare från Veyrdhal varnar för att Tystlunden i väster blir allt tätare — men den som vågar sig in kan finna rent blindvävarsilke.",
+          "Den som lastar halstrad fisk och salt här i Skärhamn får ofta bra betalt av bergs- och inlandsbor norr om skogarna."
+        ]
+      },
+      "hus": {
+        "namn": "Skärstugan vid ytterbryggan",
+        "pris": 80,
+        "beskrivning": "En vädertät fiskarstuga av tjärat kärnvirke på läsidans granithäll, med egen liten båtplats, murat rökskåp och stadig gråstensspis mot höststormarna."
+      },
+      "vader_vikter": [
+        "klart",
+        "regn",
+        "dimma",
+        "storm"
+      ],
+      "grannar": [
+        {
+          "till": "veyrdhal",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "sundvar",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 5
+        },
+        {
+          "till": "vindtemplet",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 4
+        },
+        {
+          "till": "dalviren",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "tystlunden",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "fjordtorsk",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "silvergadda",
+          "vikt": 3,
+          "min_niva": 1
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "skogshare",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 3,
+          "min_niva": 2
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "ambertang",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "salt",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "dag"
+        },
+        {
+          "foremal": "skugglavendel",
+          "vikt": 3,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "obsidianlilja",
+          "vikt": 1,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "hamnbuse",
+        "tidvattenvarg",
+        "stromrocka"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "halstrad_fisk",
+        "salt",
+        "ambertangste",
+        "metspo",
+        "fiskenat",
+        "batkniv",
+        "tjarad_rock"
+      ],
+      "pris_mod": {
+        "fisk": 0.7,
+        "kott": 1.05,
+        "skinn": 1.1,
+        "orter": 1.0,
+        "malm": 1.35,
+        "lyx": 1.2,
+        "utrustning": 0.95
+      }
+    },
+    {
+      "id": "tystlunden",
+      "namn": "Tystlunden",
+      "rike": "Veyrdhals västkant · Urskogen",
+      "typ": "vildmark",
+      "ikon": "skog",
+      "x": 15,
+      "y": 61,
+      "fara": 3,
+      "bild": "assets/bilder/precatio5592_A_vast_dark_ancient_forest_landscape_towering_pi_454242f5-147a-4a1c-8a45-519240ab49a9_0.jpg",
+      "musik": "assets/musik/Vedmarken.mp3",
+      "beskrivning_dag": "Väster om Veyrdhals levande kronbyar sluter sig Tystlundens mäktiga urskog i ett högt, gröndunkelt valv av urgamla furor, jättegranar och knotiga ekar som aldrig känt en yxa. Markens fotsdjupa mattor av sammetsmjuk mossa, fallna barr och tjocka ormbunkar suger upp nästan vartenda fotsteg, så att till och med en hel karavan skulle röra sig fram i en sällsam, tät stillhet. Högt uppe i de tunga grenverken susar den salta västervinden dämpat, medan tunna strålar av dagsljus bryter fram över klara, blykalla skogsbäckar.\n\nSedan freden åter öppnat stigarna mellan Veyrdhal, Cavrallon och Skärhamn söker djärva örtsamlare och jägare hit efter silverådrad veraukada, blåsvart skuggsvamp och trådar av starkt blindvävarsilke som spunnits mellan kullfallna jättestammar.\n\nLuften står sval, kådrik och nästan orörlig mellan de mörka stammarna, fylld av våt bark, multnande löv, bitter grankåda och vild skogsmossa.",
+      "beskrivning_natt": "När mörkret faller tätnar Tystlunden till en ogenomtränglig sal av svarta stammar där knappt en strimma av Orunvels norrsken når ända ned genom de mångdubbla grenvalven. Kylan kryper upp ur bäckravinerna i tunna, marknära slöjor, och i gläntorna kring de äldsta rotvälten slår blekblå minnesört ut medan enstaka ekofjärilar glimmar tyst som fallande gnistor och viskar tillbaka spröda fragment av skogens egna ljud.\n\nStillheten efter skymningen är dock sällan tom. Ett dovt knakande i undervegetationen kan förråda en tung trädslukare som krossar unga stammar i mörkret, medan glidande rotkrypare, vilda gråvargar och skygga minnesätare drar nytta av den täta mossan för att nalkas ett läger ljudlöst långt innan glöden hinner kasta sitt sken mellan trädstammarna.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "dimma",
+        "klart",
+        "regn"
+      ],
+      "grannar": [
+        {
+          "till": "veyrdhal",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "cavrallon",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "skarhamn",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "silvergadda",
+          "vikt": 3,
+          "min_niva": 1
+        },
+        {
+          "foremal": "grottal",
+          "vikt": 3,
+          "min_niva": 2
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "viltkott",
+          "vikt": 5,
+          "min_niva": 2
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "skogshare",
+          "vikt": 3,
+          "min_niva": 1
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "veraukada",
+          "vikt": 4,
+          "min_niva": 2,
+          "tid": "dag"
+        },
+        {
+          "foremal": "skuggsvamp",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "blindvavarsilke",
+          "vikt": 3,
+          "min_niva": 3,
+          "tid": "alla"
+        },
+        {
+          "foremal": "ekofjaril",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        },
+        {
+          "foremal": "minnesort",
+          "vikt": 2,
+          "min_niva": 3,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "rotkrypare",
+        "tradslukare",
+        "vild_gravarg",
+        "minnesatare"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 1.15,
+        "kott": 0.85,
+        "skinn": 0.85,
+        "orter": 0.8,
+        "malm": 1.35,
+        "lyx": 1.1,
+        "utrustning": 1.05
+      }
+    },
+    {
+      "id": "vindtemplet",
+      "namn": "Vindtemplets ruiner",
+      "rike": "Södra udden · Sjunkna pelarna",
+      "typ": "vildmark",
+      "ikon": "ruin",
+      "x": 45,
+      "y": 81,
+      "fara": 3,
+      "bild": "assets/bilder/precatio5592_fantasy_landscape_portray_the_god_of_Dreams_and__3b5c4dc2-b80a-41cf-b977-842555b2b2e8_3.jpg",
+      "musik": "assets/musik/Enter_Atrium_2.mp3",
+      "beskrivning_dag": "Ytterst på den södra udden, där det öppna havets långa dyningar rullar in mot ljusa kalkstenshällar, reser sig Vindtemplets kluvna och halvt sjunkna pelargångar rakt mot himlen. Slanka kolonner av saltvittrad marmor står i brutna rader längs breda terrasser vars nedersta trappsteg försvinner ned i det klara, turkosskiftande vattnet. När sydvästvinden sveper fritt mellan de urholkade kapitälerna uppstår ett lågt, skiftande sus som påminner sjöfarare om avlägsna sångröster och drömmar ur en förgången tid.\n\nNu när fredstiden åter öppnat sunden mellan Sundvar, Skärhamn och Sjöborg styr nyfikna resenärer, skalder och örtsamlare då och då i land vid den naturliga stenbryggan. Mellan de spruckna marmorplattorna växer kraftig basaltkrasse och silvrig valvmossa, och i lä bakom altarpodiet glimmar ibland klara klangkristaller i solljuset.\n\nLuften är ljus, hög och ren av havssalt, solvärmd sten och torkad tång under ett ändlöst himlavalv.",
+      "beskrivning_natt": "I nattmörkret förvandlas Vindtemplets ruiner till ett drömlikt, silverblekt landskap där Orunvels kalla norrsken glänser över våta marmortrappor och brutna kolonner. Brisen sjunker ofta till ett mjukt, melodiskt viskande genom de gamla pelarraderna medan vågorna slår långsamma, fosforescerande ringar kring de yttersta, nedsjunkna socklarna. I de svala skuggorna mellan stenblocken tänds späda, självlysande stjärnsvampar som speglar sig svagt i de grunda regnpölarna på det gamla tempelgolvet.\n\nMen skönheten på udden döljer gamla faror så snart solen försvunnit. Från de halvt raserade källarvalven stiger rasslande svärmar av arkivmalar mot varje tänd lykta, en tung stenvaktare kan vakna vid altartrappan, och nere vid vattenbrynet jagar både strömrockor och vaksamma tidvattenvargar i skuggan av de sjunkna pelarna.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "klart",
+        "storm",
+        "dimma",
+        "regn"
+      ],
+      "grannar": [
+        {
+          "till": "sundvar",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 4
+        },
+        {
+          "till": "skarhamn",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 4
+        },
+        {
+          "till": "sjoborg",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 4
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "fjordtorsk",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "silvergadda",
+          "vikt": 2,
+          "min_niva": 1
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 2,
+          "min_niva": 2
+        },
+        {
+          "foremal": "skogshare",
+          "vikt": 2,
+          "min_niva": 1
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "basaltkrasse",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "valvmossa",
+          "vikt": 3,
+          "min_niva": 3,
+          "tid": "alla"
+        },
+        {
+          "foremal": "klangkristall",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "dag"
+        },
+        {
+          "foremal": "stjarnsvamp",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        },
+        {
+          "foremal": "ambertang",
+          "vikt": 3,
+          "min_niva": 1,
+          "tid": "alla"
+        }
+      ],
+      "fiender": [
+        "urvaktare_sten",
+        "arkivmal_svarm",
+        "stromrocka",
+        "tidvattenvarg"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 0.95,
+        "kott": 1.2,
+        "skinn": 1.15,
+        "orter": 0.95,
+        "malm": 1.2,
+        "lyx": 1.0,
+        "utrustning": 1.1
+      }
+    },
+    {
+      "id": "sorgvassen",
+      "namn": "Sorgvassens träsk",
+      "rike": "Sydöstra låglandet · Torvmossarna",
+      "typ": "vildmark",
+      "ikon": "trask",
+      "x": 73,
+      "y": 74,
+      "fara": 3,
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_dark_nighttime_twillight_gre_361561dc-2093-458b-be4a-8b40555532eb_3.jpg",
+      "musik": "assets/musik/Myrkvidr.mp3",
+      "beskrivning_dag": "Mellan Umbryts kusthöjder och Askravels rökiga utlöpare sjunker låglandet ned i Sorgvassens vidsträckta torvmossar, där svartbrunt myrvatten speglar en blygrå himmel mellan höga ruggar av vindböjd bladvass. Gamla kavelbroar av kolsvart, fuktindränkt ek slingrar sig från tuva till tuva över gungande gungfly, kantade av lutande stolpar där tidigare generationers torvskärare en gång band sina flata eko-pråmar.\n\nSedan de trettiotvå sättningarna lagt sig har vattennivån sjunkit en handbredd och blottlagt vitnade alrötter, bräckta bäckfåror och små holmar av seg torv där skarp rotkrasse grönskar tätt. Hägrar står orörliga i vasskanten medan silvergäddor och mörka grottålar glider under den oljiga ytan.\n\nLuften står tung och fuktig av blöt vitmossa, ruttnande löv, järnrik dy och svag sälta som driver in från östkusten. Varje steg bortom de sjunkna stockarna kräver ett vaksamt öga, ty både dyvältare och glupska rotkrypare söker svalka i de djupa torvgravarna.",
+      "beskrivning_natt": "När skymningen lägger sig över torvmossarna stiger en tät, kylig dimma rakt upp ur de svarta gölarna och suddar ut gränsen mellan fast tuva och bottenlös dy. I det grå mörkret tänds spridda kluster av svagt lysande lysmossa längs de halvruttna kavelbroarna, medan blåsvart skuggsvamp och enstaka obsidianliljor öppnar sig vid alarnas knotiga rötter under Orunvels bleka glans i norr.\n\nTystnaden bryts bara av ett plötsligt, tungt plums i vassen, det ihåliga kväkandet från dolda grodor och strömrockornas glidande vågsvall i de bredare kanalerna. En frän doft av sumpgas, kall torv och fuktig bark sveper genom vassen när en ensam flodvältare vänder sin breda rygg i det mörka bakvattnet och får vattenspegeln att skälva länge omkring de gamla träpålarna.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "dimma",
+        "regn",
+        "klart",
+        "storm"
+      ],
+      "grannar": [
+        {
+          "till": "umbryt",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "askravel",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "sjoborg",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "askudden",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 6
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "silvergadda",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "grottal",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 2,
+          "min_niva": 2
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "skogshare",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "rotkrasse",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "skuggsvamp",
+          "vikt": 5,
+          "min_niva": 2,
+          "tid": "natt"
+        },
+        {
+          "foremal": "lysmossa",
+          "vikt": 3,
+          "min_niva": 2,
+          "tid": "natt"
+        },
+        {
+          "foremal": "obsidianlilja",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "dyvaltare",
+        "flodvaltare",
+        "stromrocka",
+        "rotkrypare"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 0.9,
+        "kott": 1.15,
+        "skinn": 1.15,
+        "orter": 0.85,
+        "malm": 1.35,
+        "lyx": 1.2,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "askudden",
+      "namn": "Askuddens fyrby",
+      "rike": "Östra basaltkusten · Fyrbyn",
+      "typ": "stad",
+      "ikon": "hamn",
+      "x": 86,
+      "y": 54,
+      "fara": 3,
+      "bild": "assets/bilder/precatio5592_A_rugged_coastal_landscape_with_deep_fjords_and__ac1f38dc-83e4-40b1-a258-117392b0ebdb_2.jpg",
+      "musik": "assets/musik/Askravel.mp3",
+      "beskrivning_dag": "Ytterst på den sönderskurna basaltkusten klänger Askuddens fyrby fast vid svarta, sexkantiga klipphyllor där östhavets kalla dyningar slår upp vita skumpelare mot våta stenmurar. Högst över udden reser sig det grova, järnbandade fyrtornet, vars tunga eldkorg matas med tätt urkol från Askravel så att sjöfarare kan runda de vassa undervattensskären i både sjörök och askdis.\n\nLängs de trånga, vindpinade bryggorna hänger tjocka knippen av soltorkad ambertång och rensad fjordtorsk på knarrande träställningar av drivved. Under överhängande klippvalv sjuder breda saltpannor över ljumma vulkaniska sprickor, där saltkokare skrapar vita skorpor ur kokande havsvatten medan smeder hamrar förtöjningsringar och kortbladiga båtknivar.\n\nSedan kustfarten åter öppnat efter de trettiotvå sättningarna byts här salt, fisk och värmande salvor mot kornmjöl, virke och järn. Luften bär en rå, livgivande blandning av havssalt, stenkolsrök, torkad tång och den svaga, varma svaveldoften som ständigt drar ned från Brakkos sluttningar.",
+      "beskrivning_natt": "Så snart mörkret sänker sig över de svarta klippuddarna flammar fyrtornets höga kolbål upp som en skarp, eldröd gnista mot den drivande sjödimman och kastar långa, dansande skuggor över de smala gränderna och förtöjda fiskesniporna. Nere i den skyddade viken lyser små talglyktor bakom tjocka fönsterluckor av drivved medan kroggästernas dova röster blandas med bränningarnas tunga, obevekliga dån mot basaltpelarna.\n\nBortom de yttersta torkställningarna drar salt kall vind in från öppet hav, och i klippfickornas ljumma skugga breder sotsvarta obsidianliljor ut sina smala kronblad under Orunvels klara norrsken. Fiskarna bommar sina båthus noga före midnatt, ty i det skummande tidvattnet stryker både vaksamma tidvattenvargar och fräcka kajrövare längs de hala bryggspångarna på jakt efter oförsiktiga skeppare.",
+      "vardshus": {
+        "namn": "Fyrvaktarens Krog",
+        "rum_pris": 6,
+        "mat_pris": 3,
+        "rykten": [
+          "Saltpannorna på Askudden ger vitt havssalt till lågt pris — fraktar du det in mot Skarntal eller Norrhamn får du ett gott överskott i silver.",
+          "Lotsarna som seglar söderut mot Sorgvassens mynning varnar för tjock nattdimma och strömrockor som följer kölvattnet in bland vassen.",
+          "Norröver vid Brakkos glödfält sägs gamla urkolsådror ha spruckit fram i dagen, men ingen oförberedd vandrare klarar sig förbi glödbockarna där."
+        ]
+      },
+      "hus": {
+        "namn": "Basaltstugan vid fyren",
+        "pris": 95,
+        "beskrivning": "En lågmäld, tjockmurad fiskarstuga av svart basalt i lä bakom fyrtornets sockel, med egen rökkammare, bastant ekdörr och utsikt över de östra skären."
+      },
+      "vader_vikter": [
+        "storm",
+        "dimma",
+        "klart",
+        "askregn"
+      ],
+      "grannar": [
+        {
+          "till": "askravel",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "brakkos_gap",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "sorgvassen",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 6
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "fjordtorsk",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "silvergadda",
+          "vikt": 2,
+          "min_niva": 1
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "skogshare",
+          "vikt": 3,
+          "min_niva": 1
+        },
+        {
+          "foremal": "fjallripa",
+          "vikt": 3,
+          "min_niva": 2
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "ambertang",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "salt",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "dag"
+        },
+        {
+          "foremal": "basaltkrasse",
+          "vikt": 3,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "obsidianlilja",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "tidvattenvarg",
+        "hamnbuse",
+        "stromrocka",
+        "glodbock"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "halstrad_fisk",
+        "salt",
+        "ambertangste",
+        "eldsliljasalva",
+        "basaltklinga",
+        "smedsforlade"
+      ],
+      "pris_mod": {
+        "fisk": 0.75,
+        "kott": 1.35,
+        "skinn": 1.25,
+        "orter": 1.15,
+        "malm": 0.9,
+        "lyx": 1.2,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "brakkos_gap",
+      "namn": "Brakkos glödfält",
+      "rike": "Vulkanens norra flank · Lavaslätten",
+      "typ": "vildmark",
+      "ikon": "vulkan",
+      "x": 84,
+      "y": 42,
+      "fara": 5,
+      "bild": "assets/bilder/precatio5592_Fantasy_landscape_a_barren_land_of_burnt_ember_a_175bcb47-2cd0-40d1-ab21-65f4f4133f39_2.jpg",
+      "musik": "assets/musik/Askravel.mp3",
+      "beskrivning_dag": "På vulkanen Brakkos nordliga flank breder ett vidsträckt, sönderbrutet glödfält ut sig i svarta, glasblanka lavaryggar och djupa, ångande sprickor där bergets inre hetta aldrig helt har svalnat. Även sedan de trettiotvå sättningarna stillnade ryker gulvita svavelkällor sakta mellan skarpa slaggbågar, och i solskenet dallrar luften av torr värme över ändlösa dyner av kolgrå pimpsten och krossad basalt.\n\nTrots den fientliga marken biter sig sträv basaltkrasse och flammande eldsliljor fast längs de ljumma sprickkanterna, medan hårda ådror av glänsande urkol och sällsynta skärvor av himmelsjärn ligger blottade i rasbranterna. Längst i nordost störtar stelnade lavatungor rakt ned i det kalla östhavet under ständiga moln av fräsande ånga, där djärva skeppare någon gång ankrar på vägen mot Norrhamn.\n\nDoften är torr, bränd och stickande av svavel, hett järn och het aska, och varje vandrare hör glödbockarnas tunga klövar smattra mot skarp sten bakom de sotiga kammarna.",
+      "beskrivning_natt": "När dagsljuset slocknar förvandlas Brakkos glödfält till ett dunkelt, glödande nätverk av kopparröda rännor som lyser svagt nedifrån de djupaste lavasprickorna under en rökslöjad natthimmel. Fin aska yr tyst i den varma fallvinden och täcker kängor och kläder med ett torrt, grått puder, medan stjärnan Orunvel kämpar sig igenom rökbanden långt i norr som en kall, stilla punkt över den svedda öknen.\n\nI lä bakom avsvalnade basaltblock vecklar kyliga obsidianliljor ut sina mörka kalkar i den ljumma nattluften. Långt ute över fältet slår vilda glödbockar gnistor ur hällarna med sina malmhårda horn, medan enstaka glödväsk-vakter och uråldriga järnväktare rör sig tungt mellan de övergivna slagggravarna utan att någonsin unna sig vila.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "askregn",
+        "storm",
+        "klart",
+        "dimma"
+      ],
+      "grannar": [
+        {
+          "till": "askravel",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "askudden",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "altarg",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "norrhamn",
+          "dagar": 4,
+          "vag": "sjo",
+          "farja_pris": 8
+        }
+      ],
+      "fiske": [],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 3,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "basaltkrasse",
+          "vikt": 4,
+          "min_niva": 1,
+          "tid": "dag"
+        },
+        {
+          "foremal": "eldslilja",
+          "vikt": 5,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "urkol",
+          "vikt": 4,
+          "min_niva": 3,
+          "tid": "alla"
+        },
+        {
+          "foremal": "obsidianlilja",
+          "vikt": 3,
+          "min_niva": 4,
+          "tid": "natt"
+        },
+        {
+          "foremal": "himmelsjarn",
+          "vikt": 1,
+          "min_niva": 5,
+          "tid": "alla"
+        }
+      ],
+      "fiender": [
+        "glodvask_vakt",
+        "glodbock",
+        "jarnvaktare",
+        "urvaktare_sten"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 1.65,
+        "kott": 1.45,
+        "skinn": 1.3,
+        "orter": 1.05,
+        "malm": 0.7,
+        "lyx": 1.2,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "timravars_ring",
+      "namn": "Timravars stenring",
+      "rike": "Norra högslätten · Minneskretsen",
+      "typ": "vildmark",
+      "ikon": "ruin",
+      "x": 62,
+      "y": 34,
+      "fara": 5,
+      "bild": "assets/bilder/precatio5592_A_dark_mysterious_highland_landscape_with_black__82f18adc-a85b-4825-9219-ab93c57eb9b1_0.jpg",
+      "musik": "assets/musik/Altum.mp3",
+      "beskrivning_dag": "Uppe på den öppna, vindkammade högslätten mellan Altrums sjunkna dal och Rimfästets glaciärrand reser sig Timravars stenring — tolv höga, svarta bautastenar huggna i en exakt cirkel kring en nedsänkt häll av slipad skiffer. De väderbitna sidorna bär grunda, slingrande ristningar från en svunnen tid före de trettiotvå sättningarna, och mellan blocken ligger kluvna överliggare halvbegravda i kort fjällgräs och brun ljung.\n\nInga herdar driver sina hjordar in i ringens mitt, fastän vilda fjällrenar ibland betar längs sluttningen och snövita fjällripor trycker bland ljungtuvorna. I den svala skuggan vid stenarnas fot växer sammetstät, silvergrön valvmossa i breda kuddar, och i djupa markrämnor glimmar sällsynta flisor av mörkt himmelsjärn.\n\nHöglandsvinden drar oavbrutet över platån med en ren, torr doft av ljung, gammal sten och annalkande fjällkyla, medan utsikten öppnar sig vida mot både Bragenors flodkrök och norrens blånande ismassiv.",
+      "beskrivning_natt": "När skymningen sluter sig kring högslätten tycks de tolv svarta monoliterna växa på höjden mot den klara, iskalla stjärnhimlen, och Orunvels skarpa ljus faller rakt ned i skifferhällens grunda, regnfyllda skål i ringens mitt. Tunn rimfrost lägger sig hastigt över de gamla ristningarna, medan blekblå minnesört och femuddig stjärnsvamp skjuter fram ur skuggorna mellan de fallna stenblocken och skimrande ekofjärilar fladdrar tyst mellan tuvorna.\n\nKring stenkretsen vilar en tung, andlös stillhet där minsta knaster från en lägereld ekar märkligt långt över ljungen. Mellan monoliterna glider ljudlösa skuggor från Timravars forna dagar, och både vaksamma minnesätare och urgamla stenväktare tycks vakna till liv så snart mörkret lagt sig tungt över den ödsliga kretsen.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "klart",
+        "dimma",
+        "snoyra",
+        "storm"
+      ],
+      "grannar": [
+        {
+          "till": "altrum",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "altarg",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "bragenor",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "rimfastet",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        }
+      ],
+      "fiske": [],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "renhorn",
+          "vikt": 3,
+          "min_niva": 3
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "valvmossa",
+          "vikt": 5,
+          "min_niva": 3,
+          "tid": "alla"
+        },
+        {
+          "foremal": "minnesort",
+          "vikt": 4,
+          "min_niva": 3,
+          "tid": "natt"
+        },
+        {
+          "foremal": "stjarnsvamp",
+          "vikt": 3,
+          "min_niva": 4,
+          "tid": "natt"
+        },
+        {
+          "foremal": "ekofjaril",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        },
+        {
+          "foremal": "himmelsjarn",
+          "vikt": 1,
+          "min_niva": 5,
+          "tid": "alla"
+        }
+      ],
+      "fiender": [
+        "timravar_skugga",
+        "minnesatare",
+        "urvaktare_sten",
+        "fjallpanter"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 1.35,
+        "kott": 1.25,
+        "skinn": 1.15,
+        "orter": 0.95,
+        "malm": 1.05,
+        "lyx": 1.05,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "koppargapet",
+      "namn": "Koppargapet",
+      "rike": "Trimfjälls pass · Smältugnsbyn",
+      "typ": "stad",
+      "ikon": "gruva",
+      "x": 31,
+      "y": 30,
+      "fara": 3,
+      "bild": "assets/bilder/precatio5592_Underground_halls_glowing_with_forge_fires_mole-_71304c7b-7ce1-420e-87bf-dbd6e9db41a3_3.jpg",
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "beskrivning_dag": "Djupt inskuret i ett trångt bergspass i Trimfjäll klättrar Koppargapet på smala stenterrasser längs ärggröna bergväggar, där breda kopparådror och mörka gruvorter öppnar sig rakt in i urberget. Vattenhjul drivna av dånande smältvattenbäckar håller tunga malmkrossar i ständig gång, medan höga smältugnar av eldfast tegel bolmar vit rök och gjuter glödande tackor av koppar och klockbrons till både Skarntals smedjor och Eryndrals klockgjutare.\n\nSedan bergspassen åter öppnats efter de trettiotvå sättningarna ringer mulåsnornas bjällror dagligen över de välvda stenbroarna som spänner tvärs över klyftan. På torgavsatsen framför huvudschaktet byter gruvarbetare koppargrön malmlav, tätt urkol och härdade bergshackor mot rökt kött, havssalt och varma ulvfällar.\n\nHela ravinen fylls av en kärv, livlig doft av hett metalldamm, fuktig granit, björkved och kall fjällbäck, medan klangfulla rop från vinschkarlarna ekar mellan de branta, skuggiga stupen.",
+      "beskrivning_natt": "När kvällskylan strömmar ned från Trimfjälls snöfält glöder smältugnarnas öppningar varmt orange tvärs över hela klyftan och målar de ärggröna klippväggarna i skiftande guld och kopparrött. Inne i de uthuggna bergrummen dämpas hammarslagen till ett stadigt sorl av väsande bälgar och glödande slagg som kyls i tråg av iskallt bergsvatten, medan oljelyktor gungar längs trätrapporna och de smala gångbroarna under Orunvels skarpa sken mellan fjälltopparna.\n\nUtanför de järnbeslagna schaktportarna står nattskiftets vakter med tunga hamrar och lyktor av hamrad mässing, ty i de obelysta sidogångarna lurar både tysta blindvävare och skarpa klyftvävare. Uppe längs de snöiga klippkanterna rör sig stundtals snabba vitpantrar i mörkret, lockade av rökdoften från smältugnsbyns härdar och stallar.",
+      "vardshus": {
+        "namn": "Smältugnens Härbärge",
+        "rum_pris": 6,
+        "mat_pris": 3,
+        "rykten": [
+          "Klockgjutarna i Eryndral köper upp nästan all vår renaste brons — men här i passet betalar gruvfolket villigt extra för fisk, salt och torkade örter.",
+          "Malmsökarna som drog mot Skuggvakten i veckan berättade om färska spår av vitpanter på de höga snöhyllorna ovanför västra bron.",
+          "I de nedersta vattenschakten simmar feta grottålar i det kalla källvattnet, men få vågar sänka linan där nere efter mörkrets inbrott."
+        ]
+      },
+      "hus": {
+        "namn": "Gruvstugan vid kopparschaktet",
+        "pris": 105,
+        "beskrivning": "En stadigt timrad bergsstuga infälld mot en varm smältugnsmur ovanför huvudterrassen, med eget malmförråd, kraftig eldstad och god lä mot fjällstormarna."
+      },
+      "vader_vikter": [
+        "klart",
+        "snoyra",
+        "dimma",
+        "storm"
+      ],
+      "grannar": [
+        {
+          "till": "skarntal",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "eryndral",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "skuggvakten",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "isroding",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "grottal",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 3,
+          "min_niva": 2
+        },
+        {
+          "foremal": "renhorn",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "malmlav",
+          "vikt": 5,
+          "min_niva": 1,
+          "tid": "alla"
+        },
+        {
+          "foremal": "urkol",
+          "vikt": 4,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "skarnros",
+          "vikt": 3,
+          "min_niva": 2,
+          "tid": "dag"
+        },
+        {
+          "foremal": "klangkristall",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "alla"
+        }
+      ],
+      "fiender": [
+        "klyftvavare",
+        "vitpanter",
+        "jarnvaktare",
+        "blindvavare"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "rokt_vilt",
+        "salt",
+        "glodhammare",
+        "glaciarhacka",
+        "smedsforlade",
+        "malgurds_brynja"
+      ],
+      "pris_mod": {
+        "fisk": 1.5,
+        "kott": 1.2,
+        "skinn": 1.05,
+        "orter": 1.3,
+        "malm": 0.72,
+        "lyx": 1.15,
+        "utrustning": 0.95
+      }
+    },
+    {
+      "id": "rimfastet",
+      "namn": "Rimfästets isborg",
+      "rike": "Nordöstra glaciärmassivet · Isborgen",
+      "typ": "vildmark",
+      "ikon": "borg",
+      "x": 64,
+      "y": 21,
+      "fara": 5,
+      "bild": "assets/bilder/precatio5592_A_castle_made_of_ice_shimmering_ice_blue_halls_c_cc736c91-36cb-4e59-9fd3-b100a1ceb0e9_2.jpg",
+      "musik": "assets/musik/Isvaldrim.mp3",
+      "beskrivning_dag": "Krönande en brant rygg i det nordöstra glaciärmassivet reser sig Rimfästet som en öde, gnistrande borg sammanfogad av frostkluven ursten och tjocka, djupblå isväggar. Höga, räfflade tornspiror och genomskinliga valvbågar bryter det låga norrlandsljuset i skarpa skiftningar av silver och safir, medan snödrivor väller in genom brustna portvalv och över frusna borggårdar där ingen härd brunnit på mansåldrar.\n\nNedanför den yttre ringmuren rinner en halvt istäckt källränna där sällsynt isröding blixtrar förbi i det iskalla vattnet. I borgens tysta arkader och frostiga stenskrevor skimrar klara klangkristaller, silvrig valvmossa och inbäddade skärvor av himmelsjärn som frusit fast sedan tiderna före de trettiotvå sättningarna.\n\nVinden sveper nålvass genom de tomma fönstergluggarna med en skarp doft av torr snö, gammal is och ren fjälluft, medan spår efter både rimulvar och tunga frimbete-tjurar korsar de snötäckta borgtrapporna.",
+      "beskrivning_natt": "Under polarnattens vida himlavalv flammar Rimfästets istorn upp i ett kallt, genomlyst skimmer av blågrönt norrsken och det silverklara skenet från Orunvel rakt i zenit. Varje vindstöt driver fina slöjor av snökristaller tvärs över den frusna borggården, och inifrån de djupa isvalven hörs ibland ett dovt, knäppande knakande när den urgamla blåisen drar ihop sig i den bitande frosten.\n\nI lä bakom de tjocka, frostklädda pelarna tänds små, blekvita kronor av stjärnsvamp i mörkret. Ingen vandrare vågar sova utan eldvakt inom borgens murar, ty om nätterna stryker silverpälsade rimulvar längs murkrönen, tunga stenväktare rör sig i skuggorna och tysta skuggor från Timravar dröjer kvar inne i de islagda salarna.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "snoyra",
+        "klart",
+        "storm",
+        "dimma"
+      ],
+      "grannar": [
+        {
+          "till": "eryndral",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "vitglaciaren",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "norrhamn",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "timravars_ring",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "isroding",
+          "vikt": 3,
+          "min_niva": 3
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "renhorn",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 3,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "stjarnsvamp",
+          "vikt": 4,
+          "min_niva": 3,
+          "tid": "natt"
+        },
+        {
+          "foremal": "klangkristall",
+          "vikt": 3,
+          "min_niva": 3,
+          "tid": "alla"
+        },
+        {
+          "foremal": "valvmossa",
+          "vikt": 3,
+          "min_niva": 3,
+          "tid": "alla"
+        },
+        {
+          "foremal": "himmelsjarn",
+          "vikt": 2,
+          "min_niva": 5,
+          "tid": "alla"
+        }
+      ],
+      "fiender": [
+        "rimulv",
+        "frimbete_tjur",
+        "urvaktare_sten",
+        "timravar_skugga"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 1.3,
+        "kott": 1.25,
+        "skinn": 0.95,
+        "orter": 1.2,
+        "malm": 1.1,
+        "lyx": 0.9,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "norrhamn",
+      "namn": "Norrhamns utpost",
+      "rike": "Nordöstra iskusten · Fångstutposten",
+      "typ": "stad",
+      "ikon": "is",
+      "x": 76,
+      "y": 26,
+      "fara": 4,
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_dark_mountain_village_wolf_p_1986d243-4747-419c-8efc-355b85854542_3.jpg",
+      "musik": "assets/musik/Isvaldrim.mp3",
+      "beskrivning_dag": "Inkilad i en djup, vindskyddad vik där svarta kustfjäll stupar rakt ned i drivisens rand ligger Norrhamns utpost bakom grova palissader av saltvittrad drivved och vallar av hårt packad skiffer. Låga, torvtäckta fångststugor och rökiga torkbodar trängs kring en upphuggen båtränna där isförstärkta jaktbåtar ligger uppdragna på hala stockrullar, omgivna av utspända vargskinn, renhorn och rader av rödglänsande isröding.\n\nÖver stora järnkittlar sjuder klart frimspäck till lampolja och smörjning åt kustens båtfolk, medan jägare i tjocka pälsar slipar harpunspetsar och glaciärhackor i lä bakom stenmurarna. Sedan farleden längs östkusten åter blivit farbar efter de trettiotvå sättningarna anlöper djärva köpmän från sydliga hamnar för att byta salt, spannmål och läkeörter mot nordens pälsverk och torkad fångst.\n\nLuften är bitande frisk och mättad av rök från torvhärdar, kokande späck, salt sjöis och hartsrik enved från de knotiga fjällsluttningarna ovanför viken.",
+      "beskrivning_natt": "När natten faller över iskusten tänds tjocka späcklampor i utpostens vakttorn och längs båtrännans iskanter, där varma, gulröda ljuskäglor speglar sig i det svarta, sörjiga vattnet under gröna band av norrsken och stjärnan Orunvels kalla glans. Inne i de låga stugorna slår värmen från eldhärdar, kokande köttgrytor och torkande ylle mot besökaren så snart sälskinnsdraperiet dras åt sidan.\n\nUtanför palissaden viner isvinden fritt över snödrivorna och bär med sig det skarpa knakandet från drivisen längre ut i fjorden. På de svarta fjällkammarna höjer rimulvar sina utdragna ylanden mot stjärnorna, frimbete-tjurar frustar vita frostmoln vid isrännan och nattvakterna håller alltid laddade harpuner inom räckhåll vid portens tunga träbom.",
+      "vardshus": {
+        "namn": "Harpunens & Eldens Stuga",
+        "rum_pris": 7,
+        "mat_pris": 4,
+        "rykten": [
+          "Vargskinn och frimspäck hämtar vi ur isen varje vecka, men den som för med sig torkade örter eller malm söderifrån får bra betalt här i viken.",
+          "Skepparna som vågar korsa isvattnet ned till Brakkos glödfält säger att man ser rödglöden över havet långt innan kusten syns i dimman.",
+          "Två dagsmarscher västerut ligger Rimfästets isborg — några jägare fann ren klangkristall och stjärnsvamp där, men fick fly undan en flock rimulvar."
+        ]
+      },
+      "hus": {
+        "namn": "Fångststugan vid isviken",
+        "pris": 110,
+        "beskrivning": "En lågt byggd, dubbeltimrad fångststuga med torvtak, vindfång av sälskinn och en stadig späckhärd som håller kylan borta även under de hårdaste vinterstormarna."
+      },
+      "vader_vikter": [
+        "snoyra",
+        "storm",
+        "klart",
+        "dimma"
+      ],
+      "grannar": [
+        {
+          "till": "rimfastet",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "altarg",
+          "dagar": 4,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "brakkos_gap",
+          "dagar": 4,
+          "vag": "sjo",
+          "farja_pris": 8
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "isroding",
+          "vikt": 5,
+          "min_niva": 1
+        },
+        {
+          "foremal": "fjordtorsk",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "ravklo_krabba",
+          "vikt": 2,
+          "min_niva": 3
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 4,
+          "min_niva": 1
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 5,
+          "min_niva": 2
+        },
+        {
+          "foremal": "renhorn",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "viltkott",
+          "vikt": 3,
+          "min_niva": 2
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "frimspack",
+          "vikt": 4,
+          "min_niva": 2,
+          "tid": "alla"
+        },
+        {
+          "foremal": "skarnros",
+          "vikt": 4,
+          "min_niva": 2,
+          "tid": "dag"
+        },
+        {
+          "foremal": "stjarnsvamp",
+          "vikt": 2,
+          "min_niva": 4,
+          "tid": "natt"
+        }
+      ],
+      "fiender": [
+        "rimulv",
+        "frimbete_tjur",
+        "vitpanter",
+        "tidvattenvarg"
+      ],
+      "marknad_saljer": [
+        "proviant",
+        "halstrad_fisk",
+        "rokt_vilt",
+        "salt",
+        "glaciarhacka",
+        "glaciarharpun",
+        "vargfallsmantel"
+      ],
+      "pris_mod": {
+        "fisk": 0.85,
+        "kott": 0.9,
+        "skinn": 0.72,
+        "orter": 1.5,
+        "malm": 1.3,
+        "lyx": 0.85,
+        "utrustning": 1.0
+      }
+    },
+    {
+      "id": "vitglaciaren",
+      "namn": "Vitglaciärens klyfta",
+      "rike": "Yttersta norr · Blåisens rike",
+      "typ": "vildmark",
+      "ikon": "is",
+      "x": 49,
+      "y": 15,
+      "fara": 5,
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_heavy_snow_camera_perspectiv_baf59b1a-83ee-4cdc-b929-7b7d4a52df47_0.jpg",
+      "musik": "assets/musik/Isvaldrim.mp3",
+      "beskrivning_dag": "Allra längst i norr, mellan Isvaldrims packiskust och Eryndrals höga bergsryggar, rämnar det bländvita glaciärtäcket i en hisnande, slingrande klyfta av mångtusenårig blåis. Lodräta isväggar skimrar i djup turkos och klarglas, krönta av tunga snödrivor och knivskarpa istappar som hänger likt spjut över de smala isbryggor där jägare och fjällfarare prövar varje steg med järnskodd hacka.\n\nLångt nere på klyftans botten porlar en isgrön smältvattenström fram ur mörka isgrottor där skygga isrödingar söker skydd, och längs vindskyddade stenhyllor klänger frosttålig valvmossa intill svarta skärvor av himmelsjärn som isen långsamt skjutit upp i dagen sedan de trettiotvå sättningarna stillnade.\n\nLuften är glasklar, tunn och brännande kall med en ren doft av nysnö och krossad is. Här utplånar snöyran varje fotspår på några ögonblick, medan vita fjällripor och tysta rovdjur smälter helt samman med det bländande ljuset.",
+      "beskrivning_natt": "När natten breder ut sig över blåisens rike sjunker temperaturen tills andedräkten fryser till fina iskristaller i luften, och hela klyftan lyser upp inifrån av det starka, silvriga skenet från Orunvel och norrskenets långsamt böljande slöjor. I de stilla, djupa isgrottorna glimmar frostvit stjärnsvamp svagt i mörkret som spröda gnistor mot den mörkblå isväggen, medan den kalla smältvattenbäcken viskar dämpat under tjocka isvalv.\n\nBortom klyftans överkant tjuter nordanvinden oavbrutet över de ändlösa snöfälten och bär med sig rimulvarnas kalla flockrop. I skuggorna längs de smala snöbryggorna rör sig både smidiga vitpantrar, ilskna frimbete-tjurar och tysta minnesätare som lockas till den svaga värmen från en enslig, skälvande lägereld.",
+      "vardshus": null,
+      "hus": null,
+      "vader_vikter": [
+        "snoyra",
+        "storm",
+        "klart",
+        "dimma"
+      ],
+      "grannar": [
+        {
+          "till": "isvaldrim",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "eryndral",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "rimfastet",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        }
+      ],
+      "fiske": [
+        {
+          "foremal": "isroding",
+          "vikt": 4,
+          "min_niva": 3
+        }
+      ],
+      "jakt": [
+        {
+          "foremal": "fjallripa",
+          "vikt": 4,
+          "min_niva": 2
+        },
+        {
+          "foremal": "renhorn",
+          "vikt": 4,
+          "min_niva": 3
+        },
+        {
+          "foremal": "vargskinn",
+          "vikt": 3,
+          "min_niva": 3
+        }
+      ],
+      "skord": [
+        {
+          "foremal": "stjarnsvamp",
+          "vikt": 4,
+          "min_niva": 3,
+          "tid": "natt"
+        },
+        {
+          "foremal": "frimspack",
+          "vikt": 3,
+          "min_niva": 3,
+          "tid": "alla"
+        },
+        {
+          "foremal": "valvmossa",
+          "vikt": 3,
+          "min_niva": 4,
+          "tid": "alla"
+        },
+        {
+          "foremal": "himmelsjarn",
+          "vikt": 2,
+          "min_niva": 5,
+          "tid": "alla"
+        }
+      ],
+      "fiender": [
+        "rimulv",
+        "frimbete_tjur",
+        "vitpanter",
+        "minnesatare"
+      ],
+      "marknad_saljer": [],
+      "pris_mod": {
+        "fisk": 1.3,
+        "kott": 1.3,
+        "skinn": 0.9,
+        "orter": 1.4,
+        "malm": 1.15,
+        "lyx": 0.85,
+        "utrustning": 1.0
       }
     }
   ],
@@ -2060,7 +4296,11 @@
       "kategori": "ravara",
       "tagg": "fisk",
       "pris": 4,
-      "info": "Slank, blänkande flod- och kustfisk från Vatfloden och södra vikarna. Lätt att halstra över glöd."
+      "info": "Slank, blänkande flod- och kustfisk från Vatfloden och södra vikarna. Lätt att halstra över glöd. Kan ätas direkt, halstras vid lägerelden eller säljas på torget.",
+      "effekt": {
+        "kp": 2,
+        "mattnad": 24
+      }
     },
     {
       "id": "fjordtorsk",
@@ -2068,7 +4308,11 @@
       "kategori": "ravara",
       "tagg": "fisk",
       "pris": 5,
-      "info": "Fast och mjäll djupvattensfisk från Taravoss och Sundvars kalla strömmar."
+      "info": "Fast och mjäll djupvattensfisk från Taravoss och Sundvars kalla strömmar. Kan ätas direkt, halstras vid lägerelden eller säljas på torget.",
+      "effekt": {
+        "kp": 2,
+        "mattnad": 26
+      }
     },
     {
       "id": "isroding",
@@ -2076,7 +4320,11 @@
       "kategori": "ravara",
       "tagg": "fisk",
       "pris": 8,
-      "info": "Sällsynt, rödskimrande röding fångad ur glaciärsprickor och klara fjällsjöar i norr."
+      "info": "Sällsynt, rödskimrande röding fångad ur glaciärsprickor och klara fjällsjöar i norr. Kan ätas direkt, halstras över elden eller säljas dyrt i hamnstäderna.",
+      "effekt": {
+        "kp": 3,
+        "mattnad": 30
+      }
     },
     {
       "id": "ravklo_krabba",
@@ -2084,7 +4332,11 @@
       "kategori": "ravara",
       "tagg": "fisk",
       "pris": 6,
-      "info": "Stor kustkrabba med rostfärgat skal och sött kött som älskas vid värdshusborden i inlandet."
+      "info": "Stor kustkrabba med rostfärgat skal och sött kött som älskas vid värdshusborden i inlandet. Kan ätas direkt, kokas vid lägerelden eller säljas på torget.",
+      "effekt": {
+        "kp": 2,
+        "mattnad": 25
+      }
     },
     {
       "id": "grottal",
@@ -2092,7 +4344,11 @@
       "kategori": "ravara",
       "tagg": "fisk",
       "pris": 7,
-      "info": "Fet och näringsrik ål ur Cavrallons underjordiska vattenkanaler. Eftertraktad rökfisk."
+      "info": "Fet och näringsrik ål ur Cavrallons underjordiska vattenkanaler. Eftertraktad rökfisk. Kan ätas direkt, halstras vid elden eller säljas till värdshusen.",
+      "effekt": {
+        "kp": 3,
+        "mattnad": 28
+      }
     },
     {
       "id": "skogshare",
@@ -2100,7 +4356,11 @@
       "kategori": "ravara",
       "tagg": "kott",
       "pris": 4,
-      "info": "Nyskjuten hare från hagar, skogsbryn och ängsmarker. God både i gryta och rökt."
+      "info": "Nyskjuten hare från hagar, skogsbryn och ängsmarker. God både i gryta och rökt. Kan ätas direkt, rökas vid lägerelden eller säljas på marknaden.",
+      "effekt": {
+        "kp": 2,
+        "mattnad": 25
+      }
     },
     {
       "id": "viltkott",
@@ -2108,7 +4368,11 @@
       "kategori": "ravara",
       "tagg": "kott",
       "pris": 6,
-      "info": "Mör bog av hjort, vildsvin eller höglandsbock — stadig föda för långa dagsmarscher."
+      "info": "Mör bog av hjort, vildsvin eller höglandsbock — stadig föda för långa dagsmarscher. Kan ätas direkt, rökas till hållbar mat eller säljas på torget.",
+      "effekt": {
+        "kp": 3,
+        "mattnad": 30
+      }
     },
     {
       "id": "fjallripa",
@@ -2116,7 +4380,11 @@
       "kategori": "ravara",
       "tagg": "kott",
       "pris": 7,
-      "info": "Vitfläckig bergsfågel med fin smak av ljung och fjällbjörk. Högt skattad i städerna."
+      "info": "Vitfläckig bergsfågel med fin smak av ljung och fjällbjörk. Högt skattad i städerna. Kan ätas direkt, halstras vid elden eller säljas dyrt i söder.",
+      "effekt": {
+        "kp": 3,
+        "mattnad": 28
+      }
     },
     {
       "id": "halstrad_fisk",

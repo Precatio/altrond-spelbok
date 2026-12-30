@@ -2342,8 +2342,27 @@ body.drawer-scroll-lock {
   }
 
   .map-stage-scroll .map-stage {
-    min-width: calc(580px * var(--map-zoom, 1));
+    min-width: calc(440px * var(--map-zoom, 1));
     border: none;
+  }
+
+  .map-pin {
+    font-size: 0.6rem;
+    gap: 0.16rem;
+  }
+
+  .pin-label,
+  .pin-varld .pin-label {
+    font-size: 0.56rem;
+    -webkit-text-stroke: 2.1px #120d08;
+    max-width: 82px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pin-dot {
+    width: 8px;
+    height: 8px;
   }
 
   .folk-grid,
