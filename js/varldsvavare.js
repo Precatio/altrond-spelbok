@@ -236,79 +236,79 @@ const Varldsvavare = (() => {
 
     const arketyp = slumpInt(1, 4);
 
-    // ARKETYP 1: Namngiven vägfarare med handel, utbyte eller vägvisning
+    // ARKETYP 1: Namngiven vägfarare med handel, utbyte eller vägvisning (135–175 ord)
     if (arketyp === 1) {
-      const mynt = slumpInt(4, 7 + plats.fara * 2);
+      const mynt = slumpInt(5, 8 + plats.fara * 2);
       const sv = 8 + plats.fara;
       return {
         id: `gen_resande_${Date.now()}`,
         rubrik: `Möte med ${namn}, ${roll}`,
-        text: `${vaderTxt} när du ${tidOrd} möter ${namn}, en ${roll}, som slagit en kort rast ${kuliss}.${meritRad} Vid sin sida har ${namn} en välbunden packning som doftar av färsk ${lokaltDef.namn.toLowerCase()} och erbjuder både byteshandel och nyheter från stigen bortom ${plats.namn}.`,
+        text: `${vaderTxt} när du ${tidOrd} skymtar en smal rökstrimma och snart står öga mot öga med ${namn}, en ${roll} som slagit en kort rast ${kuliss}. Elden brinner lågt mellan tre svärtade stenar, och bredvid en sliten läderväska ligger en nött vandringsstav och en kittel som doftar svagt av varma örter.${meritRad}\n\n${namn} reser sig halvt, mäter dig med lugna, vana ögon och nickar välkomnande mot en torr sten vid elden. Ur den välbundna packningen skymtar ett fint knippe ${lokaltDef.namn.toLowerCase()}, och ${namn} berättar lågmält om vägarna bortom ${plats.namn} — om oväder, priser på närmaste torg och ett svårt vägparti längre fram där sällskap kunde löna sig för er båda.`,
         val: [
           {
             text: `Köp eller byt till dig ${lokaltDef.namn} genom skarp köpslagan`,
             fardighet: 'handel',
             svarighet: sv,
-            lyckad_text: `Ni når snabbt samförstånd över en klunk varm dryck. ${namn} räcker dig ${lokaltDef.namn} och bjuder dessutom på några extra mynt i mellanskillnad.`,
+            lyckad_text: `Över en varm kopp dryck för ni ett livligt men respektfullt samtal om vägar och marknadspriser. Till slut skrattar ${namn} gott, räcker över ${lokaltDef.namn} i vaxat tyg och lägger dessutom till några blanka silvermynt i mellanskillnad för de färska nyheter du delat med dig av.`,
             lyckad_effekt: { foremal: lokaltId, silver: slumpInt(2, 5), xp: { handel: 2 } },
-            misslyckad_text: `${namn} skrattar gott men viker inte en tum på priset — du får åtminstone en bit bröd och goda råd längs vägen.`,
-            misslyckad_effekt: { mattnad: 12, xp: { handel: 1 } }
+            misslyckad_text: `${namn} ler snett och skakar på huvudet åt ditt bud — priset ligger fast som berggrund. Ändå skiljs ni som vänner över en bit grovt bröd och goda råd om vilka vägkrogar som bäst undviks efter mörkrets inbrott.`,
+            misslyckad_effekt: { mattnad: 14, xp: { handel: 1 } }
           },
           {
             text: `Dela elden en stund och utbyt vägkännedom om trakten`,
-            resultat_text: `Samtalet med ${namn} skänker både vila och nya fältkunskaper om genvägarna kring ${plats.namn}.`,
-            effekt: { kp: 3, mattnad: 15, xp: { vildmark: 2 } }
+            resultat_text: `Du slår dig ned en timme vid den lilla elden medan vädret driver förbi utanför vindskyddet. Samtalet med ${namn} skänker både efterlängtad värme, ny mättnad och värdefulla detaljer om genvägar, vadställen och vildmarkstecken kring ${plats.namn}.`,
+            effekt: { kp: 3, mattnad: 18, xp: { vildmark: 2 } }
           },
           {
             text: `Erbjud ditt beskydd längs den närmaste etappen mot betalning`,
             fardighet: 'vildmark',
             svarighet: sv + 1,
-            lyckad_text: `Du leder ${namn} säkert förbi en hal och svårpasserad sträcka och får ${mynt} blanka silvermynt i tack.`,
+            lyckad_text: `Du går först med vaksam blick och leder ${namn} säkert förbi en hal, rasbenägen sträcka där skuggorna annars lurar tätt. Vid nästa vägskäl trycker ${namn} tacksamt ${mynt} tunga silvermynt i din hand innan era vägar åter skiljs åt.`,
             lyckad_effekt: { silver: mynt, xp: { vildmark: 2 } },
-            misslyckad_text: `Ni tvingas ta en lerig omväg i blåsten, men ${namn} tackar ändå för sällskapet med ett par silvermynt.`,
+            misslyckad_text: `Etappen visar sig blötare och tyngre än ni trott; ni tvingas ta en stenig omväg i blåsten där du skrapar knäna mot en hal rot. ${namn} är ändå tacksam för ditt sällskap och delar med sig av ett par silvermynt vid avskedet.`,
             misslyckad_effekt: { silver: 2, kp: -2, xp: { vildmark: 1 } }
           }
         ]
       };
     }
 
-    // ARKETYP 2: Gömt fynd / bortglömd gömma i biomet
+    // ARKETYP 2: Gömt fynd / bortglömd gömma i biomet (135–175 ord)
     if (arketyp === 2) {
       const sv = 8 + plats.fara;
       const mynt = slumpInt(5, 10 + plats.fara * 3);
       return {
         id: `gen_fynd_${Date.now()}`,
         rubrik: `En gömma ${kuliss.split(' ').slice(0, 4).join(' ')}`,
-        text: `${vaderTxt}. Medan du spanar ${tidOrd} ${kuliss} faller din blick på en halvt övertäckt trälåda och färska spår i marken. Någon har gömt förnödenheter — eller övergett sin packning i hast — långt från närmaste vaktpost i ${plats.namn}.`,
+        text: `${vaderTxt}. Medan du spanar ${tidOrd} ${kuliss} fastnar blicken på något som inte hör naturen till: hörnet av en mörk, tjärad trälåda som halvt skjutits in under stenar och ris. Fuktiga, knappt synliga avtryck i marken runtomkring avslöjar att någon rört sig här helt nyligen — antingen en smugglare som lagt upp ett lönnförråd, eller en förföljd vandrare som tvingats lämna sin packning i hast.\n\nLångt från närmaste vaktpost i ${plats.namn} råder djup stillhet kring gömman. Ett tunt, spänt snöre skymtar precis vid lockets järnhaspe, och runt den närmaste kröken försvinner ett otydligt spår bort i terrängen. Du väger risken mot vinsten innan du sträcker ut handen.`,
         val: [
           {
             text: `Undersök lådan varsamt efter fällor och spår innan du öppnar den`,
             fardighet: 'hantverk',
             svarighet: sv,
-            lyckad_text: `Du ser en spänd benhake i locket, lossar den lugnt och bärgar både ${lokaltDef.namn} och ${mynt} silvermynt!`,
+            lyckad_text: `Med lugna, säkra fingrar följer du det spända snöret till en dold benhake på insidan av gångjärnet och hakar av fällan utan ett ljud. Inuti lådan vilar ett välbevarat fynd av ${lokaltDef.namn} tillsammans med en liten tygpung som rymmer ${mynt} blanka silvermynt.`,
             lyckad_effekt: { foremal: lokaltId, silver: mynt, xp: { hantverk: 2 } },
-            misslyckad_text: `Locket knäpper till mot knogarna och du river dig på en rostig spik, men får ändå med dig ${lokaltDef.namn}.`,
+            misslyckad_text: `Locket snäpper till hårdare än du väntat när du bänder upp haspen, och en skarp järnkil river djupt över knogarna. Med svidande hand lyckas du ändå bärga ${lokaltDef.namn} ur den fuktiga halmen innan du ger dig av.`,
             misslyckad_effekt: { foremal: lokaltId, kp: -3, xp: { hantverk: 1 } }
           },
           {
             text: `Spåra avtrycken runt gömman för att se vad som skrämde bort ägaren`,
             fardighet: 'jakt',
             svarighet: sv,
-            lyckad_text: `Spåren avslöjar tydliga rörelsemönster och leder dig till ännu en kvarlämnad proviantpåse längre bort.`,
+            lyckad_text: `Du läser spåren med skärpt blick och ser hur en jäktad bärare tappat en del av sin last femtio steg längre bort bakom en sten. Där finner du torra, välpackade proviantransoner utan att behöva röra själva fällan.`,
             lyckad_effekt: { foremal: 'proviant', antal: 2, xp: { jakt: 2 } },
-            misslyckad_text: slumpFiende ? `Du böjer dig för nära — ur skuggorna kastar sig plötsligt en ${slumpFiende.namn}!` : `Spåren suddas ut i vädret och du återvänder tomhänt.`,
+            misslyckad_text: slumpFiende ? `Du följer spåret några steg för långt in i dunklet — plötsligt hörs ett vasst fräsande och en ${slumpFiende.namn} kastar sig rakt ut emot dig!` : `Vädret har redan suddat ut spåren på berghällen; efter en lång, kylig omväg återvänder du trött och tomhänt till huvudstigen.`,
             misslyckad_effekt: slumpFiende ? { strid_varelse: slumpFiende.id } : { kp: -2 }
           },
           {
             text: `Låt gömman ligga orörd och vandra tyst vidare`,
-            resultat_text: `Du lämnar platsen som du fann den och sparar dina krafter för färden framöver.`,
+            resultat_text: `Du låter lådan förbli dold under riset — den som lagt ut fällor i ödemarken har sällan gott sinne mot klåfingriga främlingar. Med oförbrukad kraft och lugn puls fortsätter du stadigt längs stigen.`,
             effekt: { kp: 1 }
           }
         ]
       };
     }
 
-    // ARKETYP 3: Väder & naturfenomen — sällsynt chans för skörd eller fiske
+    // ARKETYP 3: Väder & naturfenomen — sällsynt chans för skörd eller fiske (135–175 ord)
     if (arketyp === 3) {
       const arVatten = (plats.fiske || []).length > 0;
       const fard = arVatten ? 'fiske' : 'orter';
@@ -316,33 +316,33 @@ const Varldsvavare = (() => {
       return {
         id: `gen_natur_${Date.now()}`,
         rubrik: arVatten ? `Ett sällsynt skifte i strömmen` : `En oväntad ådra i vildmarken`,
-        text: `${vaderTxt} ${tidOrd} ${kuliss}. Naturen kring ${plats.namn} tycks vakna till för ett flyktigt ögonblick: ${arVatten ? 'vattnet virvlar mörkt kring ett grunt parti där stora fenor glimmar precis under ytan' : `en smal vindkorridor blottar en rik förekomst av ${lokaltDef.namn.toLowerCase()} längs en svåråtkomlig brant`}.`,
+        text: `${vaderTxt} ${tidOrd} ${kuliss}. Just som du tänker vandra vidare tycks hela naturen kring ${plats.namn} hålla andan för ett flyktigt, sällsamt ögonblick. ${arVatten ? 'Vattnet virvlar mörkt kring en skyddad djuphåla intill en nedsjunken stenbank, där starka fenor och glimmande ryggar plötsligt bryter ytan i ett tätt, rastlöst stim som snart kommer att dra vidare ut i strömmen.' : `En smal vindkorridor och skiftande ljus blottar en rik, orörd förekomst av ${lokaltDef.namn.toLowerCase()} längs en hal, svåråtkomlig brant där få vandrare någonsin vågar klättra ut.`}\n\nDu känner igen värdet i det du ser — ett sådant ögonblick bjuds sällan mer än en gång under en hel månad, men underlaget är förrädiskt och tiden knapp innan vädret eller strömmen åter vänder.`,
         val: [
           {
             text: arVatten ? `Kasta lina rakt i strömvirveln innan stimmet drar vidare` : `Klättra ut på kanten och bärga dubbel skörd av ${lokaltDef.namn}`,
             fardighet: fard,
             svarighet: sv,
-            lyckad_text: `Med säkra händer utnyttjar du ögonblicket fullt ut och säkrar hela två fina exemplar av ${lokaltDef.namn}!`,
+            lyckad_text: `Med lugna händer och perfekt tajming tar du tillvara ögonblicket fullt ut. Innan skiftet är över har du bärgat hela två praktfulla exemplar av ${lokaltDef.namn} och märker hur ditt handlag blivit ännu säkrare.`,
             lyckad_effekt: { foremal: lokaltId, antal: 2, xp: { [fard]: 2 } },
-            misslyckad_text: `Underlaget ger vika ett ögonblick och du slår i knät, men lyckas ändå rädda ett exemplar av ${lokaltDef.namn}.`,
+            misslyckad_text: `En hal sten ger vika under klacken och du slår i knät hårt mot berget, men med ett snabbt grepp lyckas du ändå rädda med dig ett fint exemplar av ${lokaltDef.namn} upp på fast mark igen.`,
             misslyckad_effekt: { foremal: lokaltId, antal: 1, kp: -2, xp: { [fard]: 1 } }
           },
           {
             text: `Ta det säkra före det osäkra och studera platsen för framtida färder`,
-            resultat_text: `Du memorerar tecknen i vatten och väder och känner dig märkbart säkrare på traktens natur.`,
+            resultat_text: `Du stannar kvar på tryggt avstånd och iakttar noga hur ström, vind och terräng samspelar kring ${plats.namn}. Även utan direkt skörd lämnar du platsen med skarpare fältkunskap för kommande vandringar.`,
             effekt: { xp: { [fard]: 2, vildmark: 1 } }
           }
         ]
       };
     }
 
-    // ARKETYP 4: Farligt spår / varelsemöte med smyg, jakt eller strid
+    // ARKETYP 4: Farligt spår / varelsemöte med smyg, jakt eller strid (135–175 ord)
     const fi = slumpFiende || Object.values(varld.varelser)[0];
     const sv = 9 + plats.fara;
     return {
       id: `gen_best_${Date.now()}`,
       rubrik: `Skuggan av en ${fi.namn}`,
-      text: `${vaderTxt} när ett lågt, främmande ljud skär genom tystnaden ${tidOrd} ${kuliss}. Mellan skuggorna skymtar du en ${fi.namn} — ${fi.beskrivning.charAt(0).toLowerCase() + fi.beskrivning.slice(1)} Ännu har den inte fått fullt vittring på dig.`,
+      text: `${vaderTxt} när ett lågt, främmande ljud plötsligt får dig att stanna mitt i steget ${tidOrd} ${kuliss}. Ljuden från skog, vind och vatten tystnar som på ett givet tecken. Knappt trettio steg framför dig, halvt skymd av skuggorna i terrängen kring ${plats.namn}, rör sig en ${fi.namn} — ${fi.beskrivning.charAt(0).toLowerCase() + fi.beskrivning.slice(1)}\n\nVid varelsens fötter skymtar resterna av en riven packning som doftar av färsk ${lokaltDef.namn.toLowerCase()} och glimmande mynt. Ännu står vinden i din riktning och besten har inte fått full vittring på dig — men varje andetag du drar avgör om mötet slutar i blod, list eller tyst reträtt.`,
       val: [
         {
           text: `Gå rakt i närstrid mot ${fi.namn} för ära och byte`,
@@ -352,14 +352,14 @@ const Varldsvavare = (() => {
           text: `Smyg runt i lä av vinden och plundra det övergivna bytet den vaktar`,
           fardighet: 'jakt',
           svarighet: sv,
-          lyckad_text: `Ljudlöst glider du förbi i motvinden och får med dig både ${lokaltDef.namn} och ${slumpInt(4, 9)} silvermynt utan att dra blankt!`,
+          lyckad_text: `Tyst som en skugga glider du längs motvinden, kryper fram bakom en låg ås och drar åt dig både ${lokaltDef.namn} och en klirrande liten myntpung utan att den mäktiga ${fi.namn.toLowerCase()}n ens vänder på huvudet.`,
           lyckad_effekt: { foremal: lokaltId, silver: slumpInt(4, 9), xp: { jakt: 2 } },
-          misslyckad_text: `En sten rullar under din klack — ${fi.namn} vänder sig blixtsnabbt rakt mot dig!`,
+          misslyckad_text: `En lös skärva knäcks under din stövel — ljudet skär skarpt genom tystnaden och i samma hjärtslag vänder sig ${fi.namn} blixtsnabbt rakt mot dig!`,
           misslyckad_effekt: { strid_varelse: fi.id }
         },
         {
           text: `Dra dig tyst tillbaka innan den får vittring på dig`,
-          resultat_text: `Du backar steg för steg ut ur ${fi.namn.toLowerCase()}s jaktmark och fortsätter oskadd.`,
+          resultat_text: `Med blicken stadigt fäst vid skuggan backar du steg för steg ut ur ${fi.namn.toLowerCase()}s jaktmark och gör en vid, försiktig lov runt området tills luften åter känns fri.`,
           effekt: { xp: { vildmark: 1 } }
         }
       ]

@@ -6,7 +6,7 @@
 
 const FriaStigar = (() => {
   const SAVE_KEY = 'altrond_fria_stigar_v1';
-  const DATA_URL = 'data/fria_stigar_varld.json?v=31';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=32';
 
   const DYGN = ['Morgon', 'Dag', 'Skymning', 'Natt'];
   const MANADER = ['Första höstmånaden', 'Andra höstmånaden', 'Vintermånaden', 'Vårmånaden', 'Sommarmånaden'];
@@ -192,7 +192,10 @@ const FriaStigar = (() => {
 
   function laggLogg(text) {
     if (!state) return;
-    state.dagbok.unshift({ dag: state.dag, tid: DYGN[state.passIdx], plats: hamtaPlats(state.platsId).namn, text });
+    const platsLabel = state.resa
+      ? `På väg mot ${hamtaPlats(state.resa.tillId).namn}`
+      : hamtaPlats(state.platsId).namn;
+    state.dagbok.unshift({ dag: state.dag, tid: DYGN[state.passIdx], plats: platsLabel, text });
     if (state.dagbok.length > 80) state.dagbok.length = 80;
   }
 
@@ -354,7 +357,12 @@ const FriaStigar = (() => {
       const btn = document.getElementById('ow-btn-fortsatt');
       const card = document.getElementById('ow-creation-card');
       if (bar) bar.style.display = 'flex';
-      if (btn) btn.textContent = `› Fortsätt som ${sparad.namn} (${hamtaPlats(sparad.platsId).namn}, Dag ${sparad.dag})`;
+      if (btn) {
+        const platsInfo = sparad.resa
+          ? `På väg mot ${hamtaPlats(sparad.resa.tillId).namn}`
+          : hamtaPlats(sparad.platsId).namn;
+        btn.textContent = `› Fortsätt som ${sparad.namn} (${platsInfo}, Dag ${sparad.dag})`;
+      }
       if (card) card.style.display = 'none';
     }
   }
@@ -576,6 +584,7 @@ const FriaStigar = (() => {
       kista: {},
       rykte: {},
       besokta: [startPlats.id],
+      resa: null,
       varldshandelseId: typeof Varldsvavare !== 'undefined' ? Varldsvavare.VARLDSHANDELSER[0].id : null,
       landmarken: [],
       dynamiskaUppdrag: [],
@@ -610,6 +619,54 @@ const FriaStigar = (() => {
     const plats = hamtaPlats(state.platsId);
     const arNatt = state.passIdx === 3;
     const manad = MANADER[Math.floor((state.dag - 1) / 30) % MANADER.length];
+
+    const jPanel = document.getElementById('ow-journey-panel');
+    const locCtrl = document.getElementById('ow-location-controls');
+
+    // OM SPELAREN ÄR PÅ EN PÅGÅENDE DAG-FÖR-DAG-FÄRD:
+    if (state.resa) {
+      const fran = hamtaPlats(state.resa.franId);
+      const till = hamtaPlats(state.resa.tillId);
+      const synPlats = (state.resa.dagNu <= Math.ceil(state.resa.totalDagar / 2)) ? fran : till;
+
+      document.getElementById('ow-plats-rike').textContent = state.resa.underplats || `${fran.namn} → ${till.namn}`;
+      const faraEl = document.getElementById('ow-plats-fara');
+      const maxFara = Math.max(fran.fara, till.fara);
+      faraEl.textContent = `Fara ${maxFara}/5`;
+      faraEl.className = `ow-fara-badge${maxFara >= 4 ? ' fara-hog' : ''}`;
+      document.getElementById('ow-plats-namn').textContent = state.resa.rubrik || `På väg mot ${till.namn}`;
+      document.getElementById('ow-klocka-dag').textContent = `Dag ${state.dag} · ${manad}`;
+      document.getElementById('ow-klocka-tid').textContent = DYGN[state.passIdx];
+      document.getElementById('ow-klocka-vader').textContent = VADER_NAMN[state.vader] || state.vader;
+
+      const pulseEl = document.getElementById('ow-world-pulse');
+      const vh = aktivVarldshandelse();
+      if (pulseEl && vh) {
+        pulseEl.innerHTML = `<strong>Världspuls:</strong> ${esc(vh.rubrik)} — ${esc(vh.text)}`;
+      }
+
+      const imgEl = document.getElementById('ow-plats-bild');
+      if (imgEl && synPlats.bild) {
+        imgEl.src = synPlats.bild;
+        imgEl.alt = synPlats.namn;
+      }
+
+      const descEl = document.getElementById('ow-plats-beskrivning');
+      if (descEl) descEl.innerHTML = '';
+
+      if (locCtrl) locCtrl.style.display = 'none';
+      if (jPanel) {
+        jPanel.style.display = 'block';
+        renderaFardPanel(jPanel, fran, till);
+      }
+      renderaSidebar();
+      uppdateraMusik();
+      return;
+    }
+
+    // NORMAL PLATS-VY
+    if (jPanel) jPanel.style.display = 'none';
+    if (locCtrl) locCtrl.style.display = 'block';
 
     // Plats-huvud
     document.getElementById('ow-plats-rike').textContent = plats.rike || plats.namn;
@@ -811,6 +868,7 @@ const FriaStigar = (() => {
     }
 
     if (typ === 'fiska') {
+      const tidNamn = DYGN[state.passIdx];
       const bonus = hamtaFardighetsTotal('fiske') + ((state.passIdx === 0 || state.passIdx === 2) ? 1 : 0) + (vhLokal && vh.fiskeBonus ? vh.fiskeBonus : 0) + (state.slagBonus || 0);
       state.slagBonus = 0;
       framTid(1, 7);
@@ -823,24 +881,26 @@ const FriaStigar = (() => {
         geForemal(vald.foremal, antal);
         const def = hamtaForemalDef(vald.foremal);
         geXP('fiske', 1);
-        visaHandelseResultat('Lyckat fiske',
-          `Vattnet ligger svalt och stilla vid ${plats.namn}. Efter ett tålmodigt pass drar du upp <strong>${antal} × ${esc(def.namn)}</strong>! Du kan antingen halstra fångsten över lägereld till hållbar proviant eller sälja den på marknaden.`
-        );
+        const scenHtml = typeof Reseskildring !== 'undefined'
+          ? Reseskildring.skapaFiskeScen(plats, state.vader, tidNamn, true, def, antal).split(/\n\n+/).map(s => `<p>${s}</p>`).join('')
+          : `<p>Du drar upp <strong>${antal} × ${esc(def.namn)}</strong>.</p>`;
+        visaHandelseResultat('Lyckat fiske', scenHtml);
       } else {
-        visaHandelseResultat('Mager fångst',
-          `Du väntar länge med blicken över vattenytan, men strömmen driver fel och nappen uteblir. Ändå lär du dig något om strömmarna här vid ${plats.namn}.`
-        );
+        const scenHtml = typeof Reseskildring !== 'undefined'
+          ? Reseskildring.skapaFiskeScen(plats, state.vader, tidNamn, false, null, 0).split(/\n\n+/).map(s => `<p>${s}</p>`).join('')
+          : `<p>Nappen uteblir denna gång.</p>`;
+        visaHandelseResultat('Stilla vatten, tom korg', scenHtml);
       }
       renderaAllt();
       return;
     }
 
     if (typ === 'jaga') {
+      const tidNamn = DYGN[state.passIdx];
       const bonus = hamtaFardighetsTotal('jakt') + (vhLokal && vh.jaktBonus ? vh.jaktBonus : 0) + (state.slagBonus || 0);
       state.slagBonus = 0;
       framTid(1, 9);
       geXP('jakt', 1);
-      // Chans för farligt möte i farliga trakter (fara >= 3)
       const fiender = (plats.fiender || []).map(id => varld.varelser[id]).filter(v => v && !v.legendarisk);
       if (plats.fara >= 3 && fiender.length > 0 && Math.random() < 0.25) {
         const fi = fiender[slumpInt(0, fiender.length - 1)];
@@ -856,19 +916,22 @@ const FriaStigar = (() => {
         geForemal(vald.foremal, antal);
         const def = hamtaForemalDef(vald.foremal);
         geXP('jakt', 1);
-        visaHandelseResultat('God jaktlycka',
-          `Ljudlöst följer du färska spår genom terrängen kring ${plats.namn} och återvänder med <strong>${antal} × ${esc(def.namn)}</strong> i ränseln.`
-        );
+        const scenHtml = typeof Reseskildring !== 'undefined'
+          ? Reseskildring.skapaJaktScen(plats, state.vader, tidNamn, true, def, antal).split(/\n\n+/).map(s => `<p>${s}</p>`).join('')
+          : `<p>Du återvänder med <strong>${antal} × ${esc(def.namn)}</strong>.</p>`;
+        visaHandelseResultat('God jaktlycka', scenHtml);
       } else {
-        visaHandelseResultat('Viltet skrämdes bort',
-          `En kvist knäcks under stöveln eller vinden vänder i fel ögonblick — spåren försvinner in i snåren utan byte den här gången.`
-        );
+        const scenHtml = typeof Reseskildring !== 'undefined'
+          ? Reseskildring.skapaJaktScen(plats, state.vader, tidNamn, false, null, 0).split(/\n\n+/).map(s => `<p>${s}</p>`).join('')
+          : `<p>Viltet försvinner in i snåren.</p>`;
+        visaHandelseResultat('Spåren kallnar i vinden', scenHtml);
       }
       renderaAllt();
       return;
     }
 
     if (typ === 'skorda') {
+      const tidNamn = DYGN[state.passIdx];
       const bonus = hamtaFardighetsTotal('orter') + (vhLokal && vh.skordBonus ? vh.skordBonus : 0) + (state.slagBonus || 0);
       state.slagBonus = 0;
       const arNatt = state.passIdx === 3;
@@ -886,13 +949,15 @@ const FriaStigar = (() => {
         geForemal(vald.foremal, antal);
         const def = hamtaForemalDef(vald.foremal);
         geXP('orter', 1);
-        visaHandelseResultat('Rik skörd',
-          `Med van blick finner du vad få förbipasserande lägger märke till och bärgar <strong>${antal} × ${esc(def.namn)}</strong> (${esc(def.info)}).`
-        );
+        const scenHtml = typeof Reseskildring !== 'undefined'
+          ? Reseskildring.skapaSkordScen(plats, state.vader, tidNamn, true, def, antal).split(/\n\n+/).map(s => `<p>${s}</p>`).join('')
+          : `<p>Du bärgar <strong>${antal} × ${esc(def.namn)}</strong>.</p>`;
+        visaHandelseResultat('Rik örtskörd', scenHtml);
       } else {
-        visaHandelseResultat('Få fynd i marken',
-          `Du söker länge bland skrevor, rötter och stenar kring ${plats.namn}, men finner inga brukbara växter just detta pass.`
-        );
+        const scenHtml = typeof Reseskildring !== 'undefined'
+          ? Reseskildring.skapaSkordScen(plats, state.vader, tidNamn, false, null, 0).split(/\n\n+/).map(s => `<p>${s}</p>`).join('')
+          : `<p>Du finner inga brukbara växter denna gång.</p>`;
+        visaHandelseResultat('Få fynd i marken', scenHtml);
       }
       renderaAllt();
       return;
@@ -952,9 +1017,10 @@ const FriaStigar = (() => {
     const panel = document.getElementById('ow-event-panel');
     if (!panel) return;
     panel.style.display = 'block';
+    const bodyHtml = htmlText.trim().startsWith('<p>') ? htmlText : `<p>${htmlText}</p>`;
     panel.innerHTML = `
       <h3>${esc(rubrik)}</h3>
-      <p>${htmlText}</p>
+      <div class="para-text">${bodyHtml}</div>
       <button type="button" class="btn btn-sm" id="ow-btn-stang-ev">Fortsätt</button>
     `;
     panel.querySelector('#ow-btn-stang-ev')?.addEventListener('click', stangHandelse);
@@ -965,9 +1031,10 @@ const FriaStigar = (() => {
     const panel = document.getElementById('ow-event-panel');
     if (!panel) return;
     panel.style.display = 'block';
+    const stycken = String(h.text || '').split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
     panel.innerHTML = `
       <h3>${esc(h.rubrik)}</h3>
-      <p>${esc(h.text)}</p>
+      <div class="para-text">${stycken}</div>
       <div class="ow-event-choices">
         ${h.val.map((v, idx) => {
           const tagg = v.fardighet ? ` <em>(${FARDIGHET_NAMN[v.fardighet] || v.fardighet} · svårighet ${v.svarighet})</em>` : '';
@@ -1422,15 +1489,15 @@ const FriaStigar = (() => {
         const mal = hamtaPlats(g.id);
         const arSjo = g.typ === 'sjo';
         const kostnad = (arSjo && !harSnipa) ? (g.farja_pris || 5) : 0;
-        const provKrav = Math.max(1, arSjo ? g.dagar : (harAsna ? Math.ceil(g.dagar / 2) : g.dagar));
+        const faktiskaDagar = (arSjo && harSnipa) ? Math.max(2, g.dagar - 1) : g.dagar;
         return `
           <div class="ow-route-card">
             <h4>${arSjo ? '⛵' : '🥾'} ${esc(mal.namn)}</h4>
             <div class="ow-route-meta">
-              Fara ${mal.fara}/5 &bull; ${g.dagar} ${g.dagar === 1 ? 'dag' : 'dagar'} &bull; ${provKrav} proviant${kostnad > 0 ? ` &bull; Färja ${kostnad} Ag` : (arSjo ? ' &bull; Egen snipa (Gratis!)' : '')}
+              Fara ${mal.fara}/5 &bull; ${faktiskaDagar} ${faktiskaDagar === 1 ? 'dag' : 'dagar'} (rollspelas dag för dag)${kostnad > 0 ? ` &bull; Färja ${kostnad} Ag` : (arSjo ? ' &bull; Egen snipa!' : (harAsna ? ' &bull; Packåsna sparar ranson' : ''))}
             </div>
-            <button type="button" class="btn btn-primary btn-sm" data-resa="${g.id}" data-dagar="${g.dagar}" data-typ="${g.typ}" data-pris="${kostnad}" data-prov="${provKrav}">
-              ✦ Res till ${esc(mal.namn)}
+            <button type="button" class="btn btn-primary btn-sm" data-resa="${g.id}" data-dagar="${faktiskaDagar}" data-typ="${g.typ}" data-pris="${kostnad}">
+              ✦ Ge dig av mot ${esc(mal.namn)}
             </button>
           </div>
         `;
@@ -1438,7 +1505,7 @@ const FriaStigar = (() => {
 
       routesEl.querySelectorAll('[data-resa]').forEach(b => {
         b.addEventListener('click', () => {
-          resaTill(b.dataset.resa, parseInt(b.dataset.dagar, 10), b.dataset.typ, parseInt(b.dataset.pris, 10), parseInt(b.dataset.prov, 10));
+          resaTill(b.dataset.resa, parseInt(b.dataset.dagar, 10), b.dataset.typ, parseInt(b.dataset.pris, 10));
         });
       });
     }
@@ -1511,56 +1578,345 @@ const FriaStigar = (() => {
     visaKort(plats);
   }
 
-  function resaTill(malId, dagar, typ, pris, provKrav) {
+  // ============================================================
+  // DAG-FÖR-DAG-FÄRDLÄGE (STILLA VANDRINGAR, VÄDER & LÄGER)
+  // ============================================================
+  function resaTill(malId, dagar, typ, pris) {
     if (pris > 0 && state.silver < pris) {
       return visaToast(`Du behöver ${pris} silvermynt för färjan (eller köp en egen Segelsnipa!).`, 'danger');
     }
     if (pris > 0) state.silver -= pris;
 
-    if (antalAv('proviant') >= provKrav) {
-      taForemal('proviant', provKrav);
-    } else {
-      const saknas = provKrav - antalAv('proviant');
-      if (antalAv('proviant') > 0) taForemal('proviant', antalAv('proviant'));
-      state.kp = Math.max(1, state.kp - saknas * 3);
-      state.mattnad = Math.max(0, state.mattnad - saknas * 25);
-      visaToast(`Ont om proviant under resan (−${saknas * 3} KP av hunger).`, 'danger');
-    }
+    const fran = hamtaPlats(state.platsId);
+    const till = hamtaPlats(malId);
 
-    state.platsId = malId;
-    if (!state.besokta.includes(malId)) state.besokta.push(malId);
-    framTid(dagar * 2, 5);
-    geXP('vildmark', dagar);
-    if (typ === 'sjo') geXP('fiske', 1);
+    state.resa = {
+      franId: fran.id,
+      tillId: till.id,
+      dagNu: 1,
+      totalDagar: Math.max(2, dagar),
+      vagTyp: typ,
+      skede: 'dag', // 'dag' | 'handelse' | 'lager'
+      handelse: null,
+      dagensRastGjord: false
+    };
 
-    const mal = hamtaPlats(malId);
-    laggLogg(`Anlände till ${mal.namn} (${typ === 'sjo' ? 'sjövägen' : 'landvägen'}).`);
-    uppdateraMusik();
-    bytTab('utforska');
-
-    // Slumpmässig färdhändelse (handskriven eller nyvävd!) eller bakhåll på vägen
-    const r = Math.random();
-    const resHandelser = (varld.handelser || []).filter(h => h.typ === 'resa' && (h.platser.includes(malId) || h.platser.includes('alla')));
-    const fiender = (mal.fiender || []).map(id => varld.varelser[id]).filter(v => v && !v.legendarisk);
-
-    if (r < 0.22 && resHandelser.length > 0) {
-      visaInteraktivHandelse(resHandelser[slumpInt(0, resHandelser.length - 1)]);
-    } else if (r < 0.45 && typeof Varldsvavare !== 'undefined') {
-      const gen = Varldsvavare.genereraScen(mal, state, varld, 'resa');
-      gen.rubrik = `På vägen mot ${mal.namn} · ${gen.rubrik}`;
-      visaInteraktivHandelse(gen);
-    } else if (r < 0.58 && fiender.length > 0 && mal.fara >= 2) {
-      const fi = fiender[slumpInt(0, fiender.length - 1)];
-      visaToast(`Under färden mot ${mal.namn} korsas din stig av: ${fi.namn}!`, 'danger');
-      startaStrid(fi);
-    } else {
-      visaHandelseResultat(`Ankomst till ${mal.namn}`,
-        `Efter ${dagar} ${dagar === 1 ? 'dags' : 'dagars'} ${typ === 'sjo' ? 'seglats' : 'vandring'} når du fram till <strong>${esc(mal.namn)}</strong> i ${VADER_NAMN[state.vader].toLowerCase()}.`
-      );
-    }
-
+    stangHandelse();
+    laggLogg(`Gav dig av ${typ === 'sjo' ? 'sjövägen' : 'landvägen'} från ${fran.namn} mot ${till.namn} (${state.resa.totalDagar} dagar).`);
+    byggResedag();
     spara();
     renderaAllt();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function byggResedag() {
+    if (!state.resa) return;
+    const fran = hamtaPlats(state.resa.franId);
+    const till = hamtaPlats(state.resa.tillId);
+    const aktivPlats = (state.resa.dagNu <= Math.ceil(state.resa.totalDagar / 2)) ? fran : till;
+
+    // Skiftande väder för varje resdag baserat på området man vandrar igenom!
+    const vikter = aktivPlats.vader_vikter || ['klart', 'dimma', 'regn'];
+    state.vader = vikter[slumpInt(0, vikter.length - 1)];
+    state.passIdx = 0; // Gryning/morgon på nya resdagen
+
+    const skildring = typeof Reseskildring !== 'undefined'
+      ? Reseskildring.skapaResedagText(fran, till, state.resa.dagNu, state.resa.totalDagar, state.resa.vagTyp, state.vader, antalAv('packasna') > 0, antalAv('segelsnipa') > 0)
+      : { rubrik: `Dag ${state.resa.dagNu} av ${state.resa.totalDagar}`, underplats: aktivPlats.namn, text: `Du vandrar vidare mot ${till.namn}.` };
+
+    state.resa.rubrik = skildring.rubrik;
+    state.resa.underplats = skildring.underplats;
+    state.resa.text = skildring.text;
+    state.resa.dagensRastGjord = false;
+    state.resa.handelse = null;
+
+    // Majoriteten (~62%) av resdagarna är långa, stilla vandringar genom väder och landskap;
+    // Ibland (~38%, lite högre i farliga trakter) bryts stillheten av en områdesbaserad slumpad händelse!
+    const handelseChans = Math.min(0.48, 0.28 + aktivPlats.fara * 0.04);
+    if (Math.random() < handelseChans) {
+      const omradesIds = [fran.id, till.id, 'alla'];
+      const handskrivna = (varld.handelser || []).filter(h =>
+        h.typ === 'resa' && h.platser.some(pid => omradesIds.includes(pid))
+      );
+      if (handskrivna.length > 0 && Math.random() < 0.62) {
+        state.resa.handelse = handskrivna[slumpInt(0, handskrivna.length - 1)];
+      } else if (typeof Varldsvavare !== 'undefined') {
+        state.resa.handelse = Varldsvavare.genereraScen(aktivPlats, state, varld, 'resa');
+      }
+      state.resa.skede = state.resa.handelse ? 'handelse' : 'dag';
+    } else {
+      state.resa.skede = 'dag';
+    }
+    spara();
+  }
+
+  function renderaFardPanel(panel, fran, till) {
+    const r = state.resa;
+    const aktivPlats = (r.dagNu <= Math.ceil(r.totalDagar / 2)) ? fran : till;
+    const proc = Math.round(((r.dagNu - 1 + (r.skede === 'lager' ? 0.65 : 0.25)) / r.totalDagar) * 100);
+    const stycken = String(r.text || '').split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
+
+    let fasHtml = '';
+
+    if (r.skede === 'handelse' && r.handelse) {
+      const h = r.handelse;
+      const hStycken = String(h.text || '').split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
+      fasHtml = `
+        <div class="ow-event-panel" style="display:block;margin-top:1.15rem">
+          <div class="ow-journey-phase-tag">✦ Händelse längs leden · ${esc(aktivPlats.rike)}</div>
+          <h3>${esc(h.rubrik)}</h3>
+          <div class="para-text">${hStycken}</div>
+          <div class="ow-event-choices">
+            ${h.val.map((v, idx) => {
+              const tagg = v.fardighet ? ` <em>(${FARDIGHET_NAMN[v.fardighet] || v.fardighet} · svårighet ${v.svarighet})</em>` : '';
+              return `<button type="button" class="val-knapp" data-jval="${idx}">${esc(v.text)}${tagg}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    } else if (r.skede === 'dag') {
+      const arSistaDagen = r.dagNu >= r.totalDagar;
+      const kanFiska = (aktivPlats.fiske || []).length > 0;
+      const kanSkorda = (aktivPlats.skord || []).length > 0;
+      fasHtml = `
+        <div class="ow-journey-choices">
+          <div class="ow-journey-phase-tag">✦ Stilla vandringsdag · Välj hur du tar dig an dagen</div>
+          <button type="button" class="val-knapp" data-jact="vidare">
+            ${arSistaDagen
+              ? `✦ Fortsätt den sista sträckan fram till ${esc(till.namn)}`
+              : `✦ Håll jämn marsch mot horisonten tills skymningen faller och det är dags att slå läger`}
+          </button>
+          ${!r.dagensRastGjord && kanFiska ? `<button type="button" class="val-knapp" data-jact="fiska">Stanna en stund vid vattnet längs vägen och kasta ut linan</button>` : ''}
+          ${!r.dagensRastGjord && kanSkorda ? `<button type="button" class="val-knapp" data-jact="skorda">Ta en lugn avstickare längs vägkanterna för att söka örter och råvaror</button>` : ''}
+          ${!r.dagensRastGjord ? `<button type="button" class="val-knapp" data-jact="spana">Klättra upp på en höjd och spana ut över landskapet (kan avslöja ett nytt landmärke)</button>` : ''}
+          <button type="button" class="val-knapp" data-jact="vand">Vänd om tillbaka mot ${esc(fran.namn)} (${r.dagNu} ${r.dagNu === 1 ? 'dag' : 'dagar'} tillbaka)</button>
+        </div>
+      `;
+    } else if (r.skede === 'lager') {
+      const harProv = antalAv('proviant') > 0;
+      const harAsna = antalAv('packasna') > 0;
+      const friNattAsna = harAsna && (r.dagNu % 2 === 0);
+      fasHtml = `
+        <div class="ow-event-panel" style="display:block;margin-top:1.15rem">
+          <div class="ow-journey-phase-tag">✦ Skymning &amp; Nattläger · Dag ${r.dagNu} av ${r.totalDagar}</div>
+          <h3>Natten sänker sig längs vägen</h3>
+          <div class="para-text">
+            <p>Skuggorna har slutit sig kring leden mellan ${esc(fran.namn)} och ${esc(till.namn)}, och ${VADER_NAMN[state.vader].toLowerCase()} fyller skymningsluften. Du söker lä inför natten och gör dig redo att vila ut innan gryningen tar dig vidare mot ${esc(till.namn)}.</p>
+          </div>
+          <div class="ow-event-choices">
+            ${friNattAsna
+              ? `<button type="button" class="val-knapp" data-jlager="asna">✦ Ät ur packåsnans extra förråd och sov varmt vid elden (sparar din proviant · +4 KP)</button>`
+              : (harProv
+                ? `<button type="button" class="val-knapp" data-jlager="proviant">✦ Ät 1 proviant vid lägerelden och sov ut till gryningen (${antalAv('proviant')} kvar · +4 KP)</button>`
+                : `<button type="button" class="val-knapp" disabled>Du har ingen proviant kvar i ränseln</button>`)}
+            <button type="button" class="val-knapp" data-jlager="jaga">Sök egen kvällsmat i skymningen (Jakt/Fiske-prov — lyckat ger varm mat, misslyckat ger hunger)</button>
+            <button type="button" class="val-knapp" data-jlager="svalt">Lägg dig utan mat i kylan och spara dina tillgångar (−3 KP, men du når nästa gryning)</button>
+          </div>
+        </div>
+      `;
+    }
+
+    panel.innerHTML = `
+      <div class="ow-journey-progress">
+        <div class="ow-journey-route-row">
+          <span>${r.vagTyp === 'sjo' ? '⛵' : '🥾'} ${esc(fran.namn)} &rarr; ${esc(till.namn)}</span>
+          <span>Dag ${r.dagNu} av ${r.totalDagar}</span>
+        </div>
+        <div class="ow-journey-track"><div class="ow-journey-fill" style="width:${Math.min(100, proc)}%"></div></div>
+      </div>
+      <div class="para-text">${stycken}</div>
+      ${fasHtml}
+    `;
+
+    // Bind händelseval under färd
+    panel.querySelectorAll('[data-jval]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = r.handelse.val[parseInt(btn.dataset.jval, 10)];
+        const rubrik = r.handelse.rubrik;
+        r.handelse = null;
+        r.skede = 'dag';
+        r.dagensRastGjord = true;
+        utforHandelseVal(rubrik, v);
+      });
+    });
+
+    // Bind dagsval under färd
+    panel.querySelectorAll('[data-jact]').forEach(btn => {
+      btn.addEventListener('click', () => hanteraFardDagsVal(btn.dataset.jact, aktivPlats, fran, till));
+    });
+
+    // Bind kvällslägerval under färd
+    panel.querySelectorAll('[data-jlager]').forEach(btn => {
+      btn.addEventListener('click', () => hanteraFardLager(btn.dataset.jlager, aktivPlats, till));
+    });
+  }
+
+  function hanteraFardDagsVal(act, aktivPlats, fran, till) {
+    const r = state.resa;
+    if (!r) return;
+
+    if (act === 'vidare') {
+      geXP('vildmark', 1);
+      if (r.vagTyp === 'sjo') geXP('fiske', 1);
+      if (r.dagNu >= r.totalDagar) {
+        // ANKOMST TILL MÅLET!
+        state.platsId = till.id;
+        if (!state.besokta.includes(till.id)) state.besokta.push(till.id);
+        state.resa = null;
+        state.passIdx = 2; // Skymning vid ankomst
+        laggLogg(`Anlände efter ${r.totalDagar} dagars färd till ${till.namn}.`);
+        spara();
+        uppdateraMusik();
+        bytTab('utforska');
+        visaHandelseResultat(`Ankomst till ${till.namn}`,
+          `<p>Efter ${r.totalDagar} dagars vandring genom skiftande väder och landskap kliver du äntligen in i <strong>${esc(till.namn)}</strong>. Packningen känns tung mot axlarna, stövlarna bär spår av hela färdvägen och doften av eldar och röster välkomnar dig framme vid målet.</p>`
+        );
+        renderaAllt();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      // Gå vidare till aftonlägret för denna resdag
+      state.passIdx = 2; // Skymning
+      r.skede = 'lager';
+      stangHandelse();
+      spara();
+      renderaAllt();
+      return;
+    }
+
+    if (act === 'fiska') {
+      r.dagensRastGjord = true;
+      const slag = t6() + hamtaFardighetsTotal('fiske');
+      geXP('fiske', 1);
+      const mojliga = (aktivPlats.fiske || []).filter(f => (f.min_niva || 1) <= hamtaFardighetsTotal('fiske') + 1);
+      if (slag >= 7 && mojliga.length > 0) {
+        const vald = viktatVal(mojliga);
+        geForemal(vald.foremal, 1);
+        const def = hamtaForemalDef(vald.foremal);
+        const html = Reseskildring.skapaFiskeScen(aktivPlats, state.vader, 'eftermiddag', true, def, 1).split(/\n\n+/).map(s => `<p>${s}</p>`).join('');
+        visaHandelseResultat('Fiskerast längs leden', html);
+      } else {
+        const html = Reseskildring.skapaFiskeScen(aktivPlats, state.vader, 'eftermiddag', false, null, 0).split(/\n\n+/).map(s => `<p>${s}</p>`).join('');
+        visaHandelseResultat('Stilla vatten längs leden', html);
+      }
+      spara();
+      renderaAllt();
+      return;
+    }
+
+    if (act === 'skorda') {
+      r.dagensRastGjord = true;
+      const slag = t6() + hamtaFardighetsTotal('orter');
+      geXP('orter', 1);
+      const mojliga = (aktivPlats.skord || []).filter(s => s.tid !== 'natt' && (s.min_niva || 1) <= hamtaFardighetsTotal('orter') + 1);
+      if (slag >= 7 && mojliga.length > 0) {
+        const vald = viktatVal(mojliga);
+        geForemal(vald.foremal, 1);
+        const def = hamtaForemalDef(vald.foremal);
+        const html = Reseskildring.skapaSkordScen(aktivPlats, state.vader, 'eftermiddag', true, def, 1).split(/\n\n+/).map(s => `<p>${s}</p>`).join('');
+        visaHandelseResultat('Örtskörd längs vägkanten', html);
+      } else {
+        const html = Reseskildring.skapaSkordScen(aktivPlats, state.vader, 'eftermiddag', false, null, 0).split(/\n\n+/).map(s => `<p>${s}</p>`).join('');
+        visaHandelseResultat('Få örter längs stigen', html);
+      }
+      spara();
+      renderaAllt();
+      return;
+    }
+
+    if (act === 'spana') {
+      r.dagensRastGjord = true;
+      geXP('vildmark', 1);
+      if (!Array.isArray(state.landmarken)) state.landmarken = [];
+      const antalLm = state.landmarken.filter(l => l.platsId === aktivPlats.id).length;
+      if (typeof Varldsvavare !== 'undefined' && antalLm < 4 && Math.random() < 0.55) {
+        const nyttLm = Varldsvavare.genereraLandmarke(aktivPlats, state.landmarken);
+        if (nyttLm) {
+          state.landmarken.push(nyttLm);
+          laggLogg(`Spanade ut längs leden och fann landmärket: ${nyttLm.namn} (${aktivPlats.namn}).`);
+          visaToast(`Nytt landmärke ritat på kartan: ${nyttLm.namn}!`, 'gold');
+          visaHandelseResultat(`Upptäckt från krönet: ${nyttLm.namn}`,
+            `<p>Från den vindpinade höjden skymtar du något halvt dolt bortom allfarvägen: <strong>${esc(nyttLm.namn)}</strong>. ${esc(nyttLm.beskrivning)}</p><p>Du märker noggrant ut platsen på din fältkarta — den ligger nu kvar för dig att besöka när du befinner dig i ${esc(aktivPlats.namn)}.</p>`
+          );
+          spara();
+          renderaAllt();
+          return;
+        }
+      }
+      visaHandelseResultat('Vidsträckt utsikt över Altrond',
+        `<p>Från krönet breder hela nejden kring ${esc(aktivPlats.namn)} ut sig under den växlande himlen. Du läser horisontens höjder, ser var vägen kröker sig vidare mot ${esc(till.namn)} och andas djupt av den klara luften innan du klättrar ned till leden igen.</p>`
+      );
+      spara();
+      renderaAllt();
+      return;
+    }
+
+    if (act === 'vand') {
+      const gamlaFran = r.franId;
+      const gamlaTill = r.tillId;
+      const stegBak = Math.max(1, r.dagNu);
+      r.franId = gamlaTill;
+      r.tillId = gamlaFran;
+      r.totalDagar = stegBak;
+      r.dagNu = 1;
+      r.skede = 'dag';
+      laggLogg(`Vände om längs vägen och styr åter mot ${fran.namn}.`);
+      visaToast(`Du vänder om tillbaka mot ${fran.namn}.`, 'gold');
+      byggResedag();
+      renderaAllt();
+    }
+  }
+
+  function hanteraFardLager(val, aktivPlats, till) {
+    const r = state.resa;
+    if (!r) return;
+    let rubrik = 'Nattläger längs leden';
+    let text = '';
+
+    if (val === 'asna') {
+      state.kp = Math.min(state.kpMax, state.kp + 4);
+      state.mattnad = 95;
+      text = Reseskildring.skapaLagerScen(aktivPlats, state.vader, true, false, false);
+    } else if (val === 'proviant' && taForemal('proviant', 1)) {
+      state.kp = Math.min(state.kpMax, state.kp + 4);
+      state.mattnad = 95;
+      text = Reseskildring.skapaLagerScen(aktivPlats, state.vader, true, false, false);
+    } else if (val === 'jaga') {
+      const bast = Math.max(hamtaFardighetsTotal('jakt'), hamtaFardighetsTotal('fiske'));
+      const slag = t6() + bast;
+      geXP('jakt', 1);
+      if (slag >= 8) {
+        state.kp = Math.min(state.kpMax, state.kp + 3);
+        state.mattnad = 85;
+        rubrik = 'Varm fångst över glöden';
+        text = Reseskildring.skapaLagerScen(aktivPlats, state.vader, false, true, false);
+      } else {
+        state.kp = Math.max(1, state.kp - 3);
+        state.mattnad = Math.max(0, state.mattnad - 25);
+        rubrik = 'Kall och hungrig natt';
+        text = Reseskildring.skapaLagerScen(aktivPlats, state.vader, false, false, true);
+      }
+    } else {
+      state.kp = Math.max(1, state.kp - 3);
+      state.mattnad = Math.max(0, state.mattnad - 25);
+      rubrik = 'Kall och hungrig natt';
+      text = Reseskildring.skapaLagerScen(aktivPlats, state.vader, false, false, true);
+    }
+
+    // Ny resdag gryr!
+    state.dag += 1;
+    if (typeof Varldsvavare !== 'undefined' && state.dag % 5 === 1) {
+      const nyVh = Varldsvavare.slumpaVarldshandelse(state.varldshandelseId);
+      state.varldshandelseId = nyVh.id;
+      laggLogg(`Världsrykte: ${nyVh.rubrik}.`);
+    }
+    r.dagNu += 1;
+    byggResedag();
+    const html = text.split(/\n\n+/).map(s => `<p>${s}</p>`).join('');
+    visaHandelseResultat(rubrik, html);
+    spara();
+    renderaAllt();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // ============================================================
@@ -1840,7 +2196,9 @@ const FriaStigar = (() => {
     document.getElementById('ow-badge-uppdrag').textContent = String(state.uppdragAktiva.length);
 
     // Mobilrad
-    document.getElementById('ow-mob-plats').textContent = plats.namn.split(' · ')[0];
+    document.getElementById('ow-mob-plats').textContent = state.resa
+      ? `På väg (${state.resa.dagNu}/${state.resa.totalDagar})`
+      : plats.namn.split(' · ')[0];
     document.getElementById('ow-mob-kp').textContent = `KP ${state.kp}/${state.kpMax}`;
     document.getElementById('ow-mob-silver').textContent = `${state.silver} Ag`;
     document.getElementById('ow-mob-tid').textContent = `Dag ${state.dag}`;
@@ -1943,7 +2301,9 @@ const FriaStigar = (() => {
 
   function uppdateraMusik() {
     if (!state) return;
-    const plats = hamtaPlats(state.platsId);
+    const plats = state.resa
+      ? (state.resa.dagNu <= Math.ceil(state.resa.totalDagar / 2) ? hamtaPlats(state.resa.franId) : hamtaPlats(state.resa.tillId))
+      : hamtaPlats(state.platsId);
     const audio = document.getElementById('bg-music');
     if (!audio || !plats.musik) return;
     if (audio.dataset.track === plats.musik) return;
@@ -1969,12 +2329,16 @@ const FriaStigar = (() => {
 
     document.getElementById('ow-btn-lager')?.addEventListener('click', () => {
       if (antalAv('proviant') < 1) return visaToast('Du behöver 1 proviant för att slå vildmarksläger (eller jaga/fiska först!).', 'danger');
+      const plats = hamtaPlats(state.platsId);
       taForemal('proviant', 1);
       state.kp = Math.min(state.kpMax, state.kp + 8);
       state.mattnad = Math.min(100, state.mattnad + 40);
       framTid(1, 0);
       geXP('hantverk', 1);
-      visaToast('Varm lägereld och vila (+8 KP, +40% mättnad).', 'gold');
+      const html = typeof Reseskildring !== 'undefined'
+        ? Reseskildring.skapaLagerScen(plats, state.vader, true, false, false).split(/\n\n+/).map(s => `<p>${s}</p>`).join('')
+        : '<p>Du vilar ut vid en varm lägereld.</p>';
+      visaHandelseResultat('Vildmarksläger vid elden', html);
       renderaAllt();
     });
 

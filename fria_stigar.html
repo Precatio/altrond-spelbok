@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f4ecdc">
   <title>ALTROND · Fria stigar — Den öppna världen</title>
   <meta name="description" content="En öppen sandlådevärld i Altronds nya tidsålder. Vandra fritt mellan fjorton riken, fiska, jaga, skörda örter, handla, bygg eget hem och utmana legendariska vidunder.">
-  <link rel="stylesheet" href="css/style.css?v=30">
-  <link rel="stylesheet" href="css/fria_stigar.css?v=30">
+  <link rel="stylesheet" href="css/style.css?v=32">
+  <link rel="stylesheet" href="css/fria_stigar.css?v=32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -177,10 +177,14 @@
 
         <div class="para-text ow-place-desc" id="ow-plats-beskrivning"></div>
 
+        <!-- FÄRDLÄGE (DAG-FÖR-DAG-RESA MELLAN RIKEN) -->
+        <section class="ow-journey-panel" id="ow-journey-panel" style="display:none"></section>
+
         <!-- Aktiv händelse / resultatlogg mitt på boksidan -->
         <section class="ow-event-panel" id="ow-event-panel" style="display:none"></section>
 
-        <!-- Handlingsflikar -->
+        <!-- Handlingsflikar (döljs automatiskt under pågående färd) -->
+        <div id="ow-location-controls">
         <nav class="ow-tabs" id="ow-tabs" role="tablist" aria-label="Platsens handlingar">
           <button type="button" class="ow-tab-btn active" data-tab="utforska">Vildmark &amp; Sysslor</button>
           <button type="button" class="ow-tab-btn" data-tab="stad" id="ow-tab-stad">Stad &amp; Marknad</button>
@@ -236,6 +240,7 @@
           </div>
           <div class="map-info-card" id="ow-map-info"></div>
         </section>
+        </div>
       </main>
 
       <!-- HÖGER: VANDRARENS HANDLINGSTAVLA -->
@@ -367,7 +372,8 @@
 
 <div class="toast" id="toast-global"></div>
 
-<script src="js/varldsvavare.js?v=31"></script>
-<script src="js/fria_stigar.js?v=31"></script>
+<script src="js/varldsvavare.js?v=32"></script>
+<script src="js/reseskildring.js?v=32"></script>
+<script src="js/fria_stigar.js?v=32"></script>
 </body>
 </html>
