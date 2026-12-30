@@ -3,7 +3,7 @@
     "titel": "ALTROND · Fria stigar",
     "undertitel": "En öppen värld i Altronds nya tidsålder",
     "intro": "Trettiotvå sättningar har stillnat och stjärnan Orunvel lyser åter klart i norrhimlen. Vägarna mellan Altronds riken står åter öppna — fiska vid Vatflodens mynning, handla mellan hamnarna, brygg örter vid din egen lägereld eller vandra långt upp i norr mot okända vidunder.",
-    "version": "3.1"
+    "version": "4.0"
   },
   "bakgrunder": [
     {
@@ -8508,6 +8508,1684 @@
             "kp": 4,
             "xp": {
               "orter": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_01",
+      "typ": "resa",
+      "platser": [
+        "umbryt",
+        "nedrynn",
+        "kvarnbacken"
+      ],
+      "rubrik": "Vält saltvagn i gyttjan",
+      "text": "Efter nattens ihållande hällregn har landsvägen mellan de låga åkrarna förvandlats till en tung, glänsande ränna av upptrampad lera och vattenfyllda hjulspår. Mitt i den djupaste svackan lutar en tvåhjulig forvagn farligt mot dikeskanten med vänstra axeltappen knäckt rakt av som en murken gren. En bredaxlad kusk i lerig yllerock försöker förgäves lugna sin frustande draghäst medan hårt snörda säckar av grovkornigt kustsalt sakta glider allt närmare det svarta regnvattnet i vägrenen.\n\nOm säckarna välter ned i diket smälter hela månadens förtjänst bort på några få minuter och blir till intet. Kusken stryker svett och regndroppar ur pannan, ser upp när dina stövlar klafsar genom gyttjan och ropar hest efter en hjälpande hand innan nästa tunga regnskur driver in över pilhäckarna.",
+      "val": [
+        {
+          "text": "Kila upp vagnsaxeln med färskt björkträ och stadigt rep",
+          "fardighet": "hantverk",
+          "svarighet": 9,
+          "lyckad_text": "Du letar rätt på en rak, seg björkslana vid vägrenen, täljer snabbt två passande kilar och spänner ihop den spruckna axeln med hårt surrat hamparep. När draghästen tar i rullar vagnen stadigt upp på fast grus igen. Kusken tömmer glatt en handfull blanka silvermynt i din hand och berömmer ditt säkra handlag.",
+          "lyckad_effekt": {
+            "silver": 10,
+            "rykte": 1,
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Träet du huggit visar sig vara blött och sprött, och just när ni lyfter flakets ena hörn knäcker slanan rakt av med en skarp smäll. Vagnssidan slår tungt ned mot din skuldra så att du stapplar baklänges ut i den kalla lervällingen. Till slut får ni loss säckarna för hand, men nyckelbenet värker länge.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Erbjud bärhjälp i utbyte mot en oskadad saltsäck",
+          "fardighet": "handel",
+          "svarighet": 9,
+          "lyckad_text": "Du väger dina ord lugnt och påpekar att halva lasten snart är förstörd utan snabba, starka händer. Kusken grymtar bistert men nickar strax och slår till på avtalet. Tillsammans hinner ni bära hela traven upp på torr stenmark före regnet, och du binder stolt en tung påse rent kustsalt vid ränseln.",
+          "lyckad_effekt": {
+            "foremal": "salt",
+            "antal": 1,
+            "xp": {
+              "handel": 2
+            }
+          },
+          "misslyckad_text": "Kusken mörknar av ditt krav och fräser argt att han hellre ser varenda saltsäck smälta i diket än låter sig pressas av en främling vid vägkanten. Den skarpa ordväxlingen stjäl dyrbar tid medan vatten rinner in under presenningen, och när du till sist vandrar vidare har du bara leriga stövlar.",
+          "misslyckad_effekt": {
+            "xp": {
+              "handel": 1
+            }
+          }
+        },
+        {
+          "text": "Bär snabbt undan de yttersta säckarna utan betalning",
+          "resultat_text": "Utan många ord hugger du tag i de glidande säckarna och sliter dem upp på torrt gräs innan regnvattnet hinner suga upp genom grovväven. Kusken pustar ut, nickar uppriktigt tacksamt och räcker över en stadig bit nybakt bröd med lagrad ost som han sparat under kuskbocken för egen del.",
+          "effekt": {
+            "foremal": "proviant",
+            "antal": 1,
+            "rykte": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_02",
+      "typ": "resa",
+      "platser": [
+        "nedrynn",
+        "bragenor",
+        "sjoborg"
+      ],
+      "rubrik": "Drivande pråm i flodkröken",
+      "text": "Där den breda floden kröker sig kring en lång, stenig grusbank glider en plattbottnad lastpråm ljudlöst fram ur det bleka morgondiset. Styråran hänger löst på sned i klykan och ingen sjöman syns vid staken; endast några tjärade vidjekorgar, upprullade nät och en halvt övertäckt trälåda skymtar ovanför relingen. Längre nedströms stiger redan det dova, sugande bruset där strömmen smalnar av mellan skarpa kalkstenshällar och fallna alstammar.\n\nEn lång, genomblöt förtöjningstross släpar likt en mörk orm genom det klara vattnet, bara några steg från strandens yttersta vassrugg. Samtidigt krusar sig vattenytan ovanligt tungt i bakvattnet intill pråmens akter, som om något stort, slemtäckt och vaksamt redan följer det drivande skrovet längs strömfåran. Dimman lättar sakta över åsarna, och du har bara ett par ögonblick på dig innan strömmen drar pråmen utom räckhåll.",
+      "val": [
+        {
+          "text": "Kasta en stark draglina och fånga pråmens förtöjningstross",
+          "fardighet": "fiske",
+          "svarighet": 10,
+          "lyckad_text": "Du svingar en viktad lina i ren båge över det kyliga vattnet och krokar tag mitt i den släpande trossen på första kastet. Med spjärn mot en rotfast alstam svänger du pråmens bog mot lugnvattnet. Under presenningen finner du färsk halstrad fisk och blanka silvermynt i en förseglad bleckdosa.",
+          "lyckad_effekt": {
+            "foremal": "halstrad_fisk",
+            "silver": 6,
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "Linan hakar i en nedsänkt gren i stället för trossen, och det tunga rycket från den drivande pråmen sliter huden röd tvärs över handflatan innan du hinner släppa. Skrovet slår hårt mot klipporna längre ned i forsen och vidjekorgarna sprids som bleka flisor i det virvlande skummet.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Vada ut över grusbanken för att gripa relingen för hand",
+          "fardighet": "vildmark",
+          "svarighet": 10,
+          "lyckad_text": "Du läser strömfåran väl och hittar den fasta ryggen av blankslipad flodsten under ytan. Det kalla vattnet når dig till låren, men du hinner gripa förtöjningsringen och bärga både en hel säck torr proviant och en skinnpung med silver innan du låter den skadade pråmen driva vidare.",
+          "lyckad_effekt": {
+            "foremal": "proviant",
+            "silver": 8,
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Grusbanken slutar tvärt under dina stövlar och den kalla strömmen virvlar tungt kring midjan när du tappar balansen. Plasket väcker genast den stora skuggan i bakvattnet: med ett dovt vrål bryter en fjällryggad flodvältare vattenytan och kastar sig rasande rakt mot dig!",
+          "misslyckad_effekt": {
+            "strid_varelse": "flodvaltare"
+          }
+        },
+        {
+          "text": "Samla det som redan spolats upp längs vasskanten",
+          "resultat_text": "Du lämnar den opålitliga strömfåran åt sig själv och följer lugnt den våta sandreveln längs strandbrynet. I en stilla krök av vassen ligger en vattentät läderpåse som fallit överbord, full med torra reskakor och salt fläsk, vilket sparar både dina krafter och torra kläder.",
+          "effekt": {
+            "foremal": "proviant",
+            "antal": 1,
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_03",
+      "typ": "resa",
+      "platser": [
+        "gramyren",
+        "sorgvassen",
+        "dalviren"
+      ],
+      "rubrik": "Sjunkande dimma över kärren",
+      "text": "På några få, tysta andetag sänker sig en mjölkvit och isande kall myrdimma över den låga kavelbron och suddar ut både horisont, trädkronor och varje välkänt riktmärke. Mossans tunga, söta lukt av våt torv och stillastående järnvatten tätnar kring dina axlar, och de murkna ekplankorna under dina stövlar blir genast lika hala som blöt bark. Endast en svag, blygrå skiftning högt i töcknet antyder var dagen ännu dröjer ovanför den kvävande slöjan.\n\nStrax bortom synhåll kluckar det djupt och tungt i den svarta dyn, följt av ett långdraget, slemmigt prassel genom fjolårsvassen. Längs kanten av de halvt sjunkna stockarna lyser små tuvor av blekgrön valvmossa likt svaga lyktor som visar var den fasta spången slutar och det bottenlösa gungflyet tar vid.",
+      "val": [
+        {
+          "text": "Följ vinddrag och mossans lutning genom tjockan",
+          "fardighet": "vildmark",
+          "svarighet": 10,
+          "lyckad_text": "Du sänker blicken, känner det nästan omärkliga vinddraget mot kinden och prövar varje fuktig stock med vandringsstaven innan du flyttar tyngden. Steg för steg lämnar du de förrädiska dyhålen bakom dig och kliver upp på en torr tallås medan dimman sakta lättar bakom din rygg.",
+          "lyckad_effekt": {
+            "xp": {
+              "vildmark": 3
+            },
+            "mattnad": 5
+          },
+          "misslyckad_text": "En snedlagd stock glider plötsligt undan i den svarta torven och du sjunker till knäna i kall dy med ett tungt plask som ekar genom tystnaden. Innan du ens hinner dra upp stöveln skjuter en slemtäckt dyvältare fram ur vassen, väsande och redo att hugga!",
+          "misslyckad_effekt": {
+            "strid_varelse": "dyvaltare"
+          }
+        },
+        {
+          "text": "Skörda den lysande valvmossan längs spångens kant",
+          "fardighet": "orter",
+          "svarighet": 9,
+          "lyckad_text": "Du sjunker varsamt ned på ett knä och lossar de täta, daggfuktiga kuddarna av valvmossa utan att riva upp den mjuka torven under dem. Det lugna gröna skenet lyser svagt genom din linneduk, och när du reser dig har dimman redan börjat lätta över de närmaste alarna.",
+          "lyckad_effekt": {
+            "foremal": "valvmossa",
+            "antal": 1,
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "I ivern sträcker du dig aningen för långt ut över den såphala kanten av kavelbron. Din fria hand skrapar hårt mot vassa videgrenar och spräckta trästubbar innan du hinner återfå balansen, och den fina mossan sjunker oåtkomlig rakt ned i det kalla, svarta myrvattnet.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Stå blickstilla på en torr tuva tills dimman drar förbi",
+          "resultat_text": "Du sveper kappan tätt om kroppen, stöder dig mot din stav och väntar tålmodigt utan att ge ifrån dig ett enda ljud. Det tunga plasket i vassen driver sakta bort åt andra hållet, och när en klar vindpust till sist river upp dimtäcket fortsätter du vandringen helt oskadd.",
+          "effekt": {
+            "mattnad": -5,
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_04",
+      "typ": "resa",
+      "platser": [
+        "vindtemplet",
+        "eryndral",
+        "altrum"
+      ],
+      "rubrik": "Rådvilla pilgrimer vid vägskälet",
+      "text": "Vid ett väderbitet stenröse där den gamla stenlagda färdvägen delar sig i tre smala, gräsbevuxna fårstigar sitter tre dammiga pilgrimer i nötta grå vadmalsskåpor. Den äldsta av dem håller en sprucken lerkruka varsamt i knät medan hennes två yngre följeslagare grälar lågmält och trött om vilken åsrygg som leder förbi de raserade ravinklyftorna före mörkningen. Deras lejde vägvisare lämnade dem redan vid gryningen när tunga ovädersmoln tornade upp över de västra höjderna.\n\nEftermiddagssolen står redan lågt över bergskammarna och kastar långa, kopparfärgade skuggor över ljungheden. När dina steg hörs mot stenhällarna tystnar grälet tvärt, och tre par trötta, dammiga ögon vänds mot dig med stilla hopp om både råd och vägledning. Den kalla kvällsvinden sveper redan in från de öde sluttningarna och påminner om hur snart mörkret faller.",
+      "val": [
+        {
+          "text": "Visa och led dem upp över den säkrare åsryggen",
+          "fardighet": "vildmark",
+          "svarighet": 9,
+          "lyckad_text": "Du läser vindens riktning och de gamla mossa-märkta ledstenarna utan minsta tvekan. Efter en kort vandring över ljungheden öppnar sig den breda dalvägen framför dem i det varma kvällsljuset. Den äldsta pilgrimen välsignar din stig och skänker dig torkad minnesört och silver.",
+          "lyckad_effekt": {
+            "foremal": "minnesort",
+            "silver": 6,
+            "rykte": 1,
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Den gamla stig du minns har rasat ned i en brant skifferravin under vårens häftiga snösmältning. Ni tvingas klättra tillbaka genom snåriga enbuskar i den tilltagande skymningen, och när ni äntligen når rätt åsrygg är både pilgrimerna och du själv ordentligt trötta och skrapade.",
+          "misslyckad_effekt": {
+            "mattnad": -8,
+            "kp": -1
+          }
+        },
+        {
+          "text": "Byt vägbeskrivningar mot deras örter och resenyheter",
+          "fardighet": "handel",
+          "svarighet": 9,
+          "lyckad_text": "Du ritar upp en tydlig karta i vägdammets sand och markerar varje frisk vattenkälla och vindskydd längs åskammen. Imponerade av din lokalkännedom tackar pilgrimerna genom att skänka dig en välluktande flaska minnesörtste och några slantar för att du sparat dem en dagsmarsch.",
+          "lyckad_effekt": {
+            "foremal": "minnesortste",
+            "silver": 5,
+            "xp": {
+              "handel": 2
+            }
+          },
+          "misslyckad_text": "Pilgrimerna skakar stilla men bestämt på huvudena när du nämner ersättning, och den yngste mumlar allvarligt att vägkorsningens barmhärtighet aldrig borde säljas för silver. De lyssnar visserligen på dina råd men packar sedan tyst ihop sina ränslar och vandrar vidare.",
+          "misslyckad_effekt": {
+            "xp": {
+              "handel": 1
+            }
+          }
+        },
+        {
+          "text": "Sätt dig en stund vid röset och dela kall matsäck",
+          "resultat_text": "Du slår dig ned på en solvarm sten, bryter enkelt bröd med de tre vandrarna och lyssnar till deras lågmälda berättelser från fjärran dalar. Vilan och det lugna sällskapet skänker ny ro åt både kropp och sinne, och de skänker dig en söt honungskaka med på färden.",
+          "effekt": {
+            "foremal": "honungskaka",
+            "kp": 2,
+            "mattnad": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_05",
+      "typ": "resa",
+      "platser": [
+        "veyrdhal",
+        "tystlunden",
+        "skuggvakten"
+      ],
+      "rubrik": "Grå skuggor längs skogsbrynet",
+      "text": "Den täta, hundraåriga granskogen har plötsligt blivit onaturligt tyst. Inga nötskrikor varnar längre uppe i de mörka kronorna, och endast det torra knarret från dina egna stövlar mot fjolårsbarren hörs längs den smala viltstigen. När du sneglar bakåt över axeln skymtar du tre låga, gråraggiga gestalter som rör sig helt ljudlöst mellan de mossiga stammarna, alltid på samma avvaktande, jämna avstånd bakom dig.\n\nEn stor ledarhane med blekgula ögon stannar på en flat sten, sänker nosen och vädrar djupt i den kyliga skymningsluften. Flocken är mager och utsvulten efter en sen köldknäpp och låter sig inte skrämmas bort av blotta rop. Mellan granstammarna drar de båda andra vargarna sig redan tyst ut mot flankerna, och du måste handla bestämt innan mörkret sluter sig helt under grenverket.",
+      "val": [
+        {
+          "text": "Stå fast med draget stål och driv bort ledarhanen",
+          "fardighet": "strid",
+          "svarighet": 10,
+          "lyckad_text": "Du ställer dig stadigt med ryggen mot en grov gran, slår klingan hårt mot en torr gren och möter ledarhanens kalla blick utan att vika en tum. När den stora vargen gör ett provande utfall parerar du med ett skarpt hugg i luften. Flocken drar sig morrande undan in i skuggan.",
+          "lyckad_effekt": {
+            "xp": {
+              "strid": 3
+            }
+          },
+          "misslyckad_text": "Din vänstra fot slinter oväntat i den daggvåta mossan just som du höjer vapnet för att visa dig stark. Ledarhanen läser din tvekan på ett kort ögonblick, lägger öronen bakåt, blottar sina gula huggtänder och kastar sig fram ur granriset rakt mot dig!",
+          "misslyckad_effekt": {
+            "strid_varelse": "vild_gravarg"
+          }
+        },
+        {
+          "text": "Läs vinden och bryt vittringen i den kalla skogsbäcken",
+          "fardighet": "jakt",
+          "svarighet": 10,
+          "lyckad_text": "Du viker tyst ned mot den steniga bäckfåran, vadar långsamt mot strömmen och kliver upp på en hög, blåsig klippkant där din lukt bärs bort med vinden. Bredvid en fallen björk finner du dessutom ett övergivet vargskinn som en jägare tappat i skogen.",
+          "lyckad_effekt": {
+            "foremal": "vargskinn",
+            "xp": {
+              "jakt": 2
+            }
+          },
+          "misslyckad_text": "Skogsbäcken visar sig vara både djupare och halare än du beräknat i skymningsljuset. Du faller hårt på knä över en vass skifferkant och slår upp smalbenet ordentligt, men lyckas åtminstone ta dig över till andra stranden där flocken till sist ger upp förföljandet.",
+          "misslyckad_effekt": {
+            "kp": -3
+          }
+        },
+        {
+          "text": "Släng en bit torkad mat bakom dig och skynda mot öppen mark",
+          "resultat_text": "Du tar fram en liten bit torkat kött ur packningen, kastar den mot den mossiga stenen och ökar takten lugnt utan att börja springa. Medan vargarna morrande trängs kring bytet hinner du ut på den öppna ängen där skogens skuggor inte längre vågar följa dig.",
+          "effekt": {
+            "mattnad": -8,
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_06",
+      "typ": "resa",
+      "platser": [
+        "dimmon",
+        "skarhamn",
+        "taravoss"
+      ],
+      "rubrik": "Strandad bärnstensbåt i bränningen",
+      "text": "Längs den dimhöljda stenstranden skummar bränningen kritvitt kring en smal, klinkbyggd bärnstensbåt som kilat hårt fast mellan två svarta, algtäckta skär. Den ena åran har knäckts rakt av mot klippan, och vid aktertoften klamrar sig en genomblöt ung sjöman fast med en trasig ylletröja hårt lindad om sin skadade handled. Ekskrovet knakar olycksbådande varje gång en ny tung dyning rullar in från det blygrå, oroliga havet.\n\nMellan skären är vattnet bara midjedjupt vid ebb, men baksuget drar med iskall kraft utåt efter varje bruten våg. Sjömannen skriker hest över dånet att båten är lastad med färsk fångst och klara bärnstensstycken som snart går förlorade om kölen spricker helt mot grundet. Saltstänket piskar svalt mot ditt ansikte medan nästa tunga dyning reser sig längre ut.",
+      "val": [
+        {
+          "text": "Kasta ut en lina och manövrera båten fri mellan vågorna",
+          "fardighet": "fiske",
+          "svarighet": 10,
+          "lyckad_text": "Du väntar ut den sjunde, lugnare dyningen, slår en säker pålstek och kastar linan rakt i sjömannens friska hand. Med rätt tajming lyfter nästa våg skrovet av grundet så att ni kan dra båten upp på sanden. Tacksam ger han dig en stor fjordtorsk och blankt silver.",
+          "lyckad_effekt": {
+            "foremal": "fjordtorsk",
+            "silver": 8,
+            "rykte": 1,
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "En sned, oväntad bränning slår tungt över skäret innan du hinner spjärna emot mot klippan. Linan rycker dig ur balans och du faller sidledes så att armbågen skrapas blodig mot de vassa havstulpanerna. Sjömannen lyckas själv hoppa i land, men båten slår sönder i skummet.",
+          "misslyckad_effekt": {
+            "kp": -3
+          }
+        },
+        {
+          "text": "Vada ut vid vågdalen och täta läckan med kilar och tjära",
+          "fardighet": "hantverk",
+          "svarighet": 10,
+          "lyckad_text": "Mellan två skummande vallar kliver du upp på skäret och driver snabbt in två täljda granpluggar och tjärad blånor i den glipande bordläggningen. Vattnet slutar forsa in, och tillsammans ror ni in båten i lugnt lä. Sjömannen belönar dig frikostigt med silvermynt ur sin bältespung.",
+          "lyckad_effekt": {
+            "silver": 12,
+            "rykte": 1,
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Det iskalla saltvattnet sköljer rakt över dina händer och sliter verktyget ur greppet innan träkilen hunnit bita fast i bordet. En tung våg slår dig till bröstet så att du flämtande får dra dig tillbaka mot land, genomfrusen och med blåslagna knogar.",
+          "misslyckad_effekt": {
+            "kp": -2,
+            "mattnad": -5
+          }
+        },
+        {
+          "text": "Hjälp sjömannen i säkerhet på land och värm honom",
+          "resultat_text": "Du ropar åt honom att lämna båten åt havet och räcker ut din stadiga vandringsstav från den yttersta klipphällen. Skakande av köld kliver han i land och sveper in sig i din torra reservfilt. Som tack för räddningen delar han med sig av färsk ambertång ur sin ficka.",
+          "effekt": {
+            "foremal": "ambertang",
+            "rykte": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_07",
+      "typ": "resa",
+      "platser": [
+        "koppargapet",
+        "cavrallon",
+        "skarntal"
+      ],
+      "rubrik": "Stenras i det trånga bergspasset",
+      "text": "Ett dovt, rullande brak ekar bort mellan de höga, rödstrimmiga klippväggarna, och när du rundar nästa skarpa krök möts du av en rykande vall av nykrossad skiffer, grus och skarpkantade malmblock. Hela den smala klövjestigen genom bergspasset ligger begraven under två manshöjder av lösa stenar som ännu knäpper och sätter sig. Fint kopparfärgat damm hänger stilla i den kalla bergsluften och lägger sig som torrt mjöl över din kappa och packning.\n\nHögre upp längs den branta rasrännan skymtar en smal, stadig klipphylla där vilda berggetter trampat upp ett spår, medan den nyblottade bergväggen vid fotkanten skimrar svagt av grönärgade malmlavstuvor som aldrig tidigare nåtts av solens ljus. Ännu rullar enstaka småstenar rasslande nedför vallen och påminner om hur skört berget ovanför passet fortfarande är.",
+      "val": [
+        {
+          "text": "Finn fotfäste längs den smala hyllan ovanför raset",
+          "fardighet": "vildmark",
+          "svarighet": 10,
+          "lyckad_text": "Du prövar varje skifferkant noggrant med både fot och hand innan du flyttar tyngden, och tar dig smidigt förbi hela raset utan att rubba en sten. På en torr avsats ovanför passet hittar du en tappad gruvarbetarväska med rent urkol och välbevarade verktygsremmar.",
+          "lyckad_effekt": {
+            "foremal": "urkol",
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "En bred, lös skifferskiva ger plötsligt vika under din häl och sänder en skramlande kaskad av grus rakt ned i klyftan. Du glider ett gott stycke på rygg innan du lyckas gripa tag i en seg enrot, med sönderskrapade knogar och bultande hjärta.",
+          "misslyckad_effekt": {
+            "kp": -3
+          }
+        },
+        {
+          "text": "Skörda den nyblottade malmlaven längs den spräckta väggen",
+          "fardighet": "orter",
+          "svarighet": 9,
+          "lyckad_text": "Med din vassa knivspets skrapar du snabbt och säkert loss stora, rena sjok av metallskimrande malmlav från den svala bergväggen innan fler småstenar hinner rasa ned. Sedan klättrar du försiktigt över rasets lägre kant med en värdefull skörd tryggt i din örtpåse.",
+          "lyckad_effekt": {
+            "foremal": "malmlav",
+            "antal": 1,
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "Just som knivbladet lossar den tjockaste tuvan faller en handstor stenskärva högt uppifrån branten och träffar din skuldra med en dov, svidande duns. Du kastar dig genast undan ur raslinjen och får lämna både laven och en sönderriven rockärm bakom dig.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Plocka lugnt ned de lösa blocken och röj en smal gång",
+          "resultat_text": "Du väljer tålamod framför brådska, lyfter undan de tyngsta skifferblocken ett i taget och trampar en stadig, säker passage över grusvallen. Arbetet tar musten ur armarna och väcker hungern, men du kommer helskinnad förbi och lämnar vägen öppen för nästa vandrare.",
+          "effekt": {
+            "mattnad": -6,
+            "rykte": 1,
+            "xp": {
+              "hantverk": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_08",
+      "typ": "resa",
+      "platser": [
+        "askudden",
+        "sundvar",
+        "taravoss"
+      ],
+      "rubrik": "Slocknad fyrlykta vid skymningen",
+      "text": "Längs den vindpinade, salta kuststigen reser sig en hög, tjärad fyrstolpe längst ute på en smal klipptunga högt ovanför de vita bränningarna. I kväll är dess stora, tjocka hornlykta helt mörk; en rå kastby har slitit upp den rostiga järnluckan och släckt veken i ett kallt moln av saltstänk. Längre ut i skymningsdiset skymtar redan den mörka silhuetten av en tvåmastad kustskuta som styr rakt mot de dolda, knivskarpa undervattensgrynnorna.\n\nStormvinden rycker hårt i din kappa och bär med sig det dova, outtröttliga dånet från klipporna långt nedanför. Om ljuset inte tänds inom några korta minuter, eller om ingen lyckas varna skepparen i tid, kommer ekskrovet att rivas upp mot revet innan nattmörkret fallit helt. Uppe vid fyrstolpens rostiga stege klirrar luckan vilt i blåsten.",
+      "val": [
+        {
+          "text": "Klättra upp, laga luckhaken och tänd veken i blåsten",
+          "fardighet": "hantverk",
+          "svarighet": 10,
+          "lyckad_text": "Du bänder snabbt rätt den skeva järnhaken, skyddar lågan med din egen kropp och får oljeveken att flamma upp i ett stadigt, varmgult sken. Ute på fjärden ser du skutan genast falla av mot djupt vatten, och vid stolpens fot finner du fyrvaktarens kvarglömda silverpung.",
+          "lyckad_effekt": {
+            "silver": 9,
+            "rykte": 2,
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "En rå, piskande vindstöt slår upp järnluckan rakt mot din hand just som eldstålet slår gnistor över veken. Den rostiga kanten skär ett svidande sår tvärs över knogarna, och det dröjer länge innan du till sist får liv i lågan under frysande regnstänk.",
+          "misslyckad_effekt": {
+            "kp": -2,
+            "rykte": 1
+          }
+        },
+        {
+          "text": "Tänd en fackla och signalera in farleden från krönet",
+          "fardighet": "fiske",
+          "svarighet": 9,
+          "lyckad_text": "Du binder ihop torr ljung och tjärad trasa på din stav, tänder eld och svingar det gamla kusttecknet för farligt grund i breda, tydliga bågar. Från skutans däck besvaras signalen genast med två klara slag i skeppsklockan när rodret läggs om i säker kurs.",
+          "lyckad_effekt": {
+            "rykte": 2,
+            "xp": {
+              "fiske": 3
+            }
+          },
+          "misslyckad_text": "Den salta sjödimman fuktar facklan så att lågan bara fräser ilsket och slocknar i de hårda kastvindarna. Du står kvar på klippan och ropar tills rösten brister, men först när månen bryter genom molnen ser skutan bränningarna och hinner med nöd och näppe vända.",
+          "misslyckad_effekt": {
+            "mattnad": -5,
+            "xp": {
+              "fiske": 1
+            }
+          }
+        },
+        {
+          "text": "Sök lä bakom klippkammen och samla torr drivved åt fyren",
+          "resultat_text": "Du samlar snabbt ett rejält fång torr drivved och tång under det överhängande klippblocket och tänder en låg men stark eldhärd som syns klart utifrån sjön. Skutan girar i god tid förbi grynnorna, medan du själv får torka stövlarna vid värmen en kort stund.",
+          "effekt": {
+            "kp": 1,
+            "rykte": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_09",
+      "typ": "resa",
+      "platser": [
+        "norrhamn",
+        "vitglaciaren",
+        "rimfastet",
+        "isvaldrim"
+      ],
+      "rubrik": "Frusen spricka på isleden",
+      "text": "Den vältrampade slädleden över det öppna, vindpinade isfältet bryts tvärt av en djup, nyuppkommen rämna där svart smältvatten susar kallt långt nere i den blå skuggan. En tunn snöbrygga som drivit ihop under natten täcker ännu sprickans norra ände, men fina, hårstråtunna sprickor strålar redan ut likt spindelväv över den blanka blåisen kring kanterna. Kölden biter vasst i kinderna och vinden driver nålfina snökorn över skaren.\n\nPå motsatta sidan av rämnan syns tydliga slädmärken som löper rakt mot skyddad barrskog och avlägsna rökstrimmor från varma härdar. Intill en halvt översnöad ledstör ligger två grova granslanor och en frusen repstump kvarglömda av tidigare, mer försiktiga resenärer. Under isen knäpper det dovt med jämna mellanrum när glaciärvinden pressar mot den frysta viken och får skaren att sjunga svagt.",
+      "val": [
+        {
+          "text": "Pröva isens bärkraft steg för steg med din stav",
+          "fardighet": "vildmark",
+          "svarighet": 10,
+          "lyckad_text": "Du läser isens klang och färg med van blick, väljer den tjocka kärnisen strax söder om den förrädiska snöbryggan och glider lätt över sprickan utan att en enda flisa lossnar. Vid ledstören på andra sidan finner du en helfrusen men färsk fjällripa i en övergiven snara.",
+          "lyckad_effekt": {
+            "foremal": "fjallripa",
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Snöbryggan bär dina första försiktiga steg men brister sedan plötsligt med ett dovt, ihåligt knäpp. Du kastar dig raklång framåt och hinner gripa tag i den motstående iskanten, men ditt ena ben doppas djupt i det iskalla vattnet innan du flämtande drar dig upp.",
+          "misslyckad_effekt": {
+            "kp": -3,
+            "mattnad": -5
+          }
+        },
+        {
+          "text": "Bind samman granslanorna till en provisorisk spång",
+          "fardighet": "hantverk",
+          "svarighet": 9,
+          "lyckad_text": "Med köldstela men stadiga fingrar surrar du granslanorna tätt samman, kilar fast ändarna djupt i snöskaren och kryper tryggt över sprickan. Du lämnar spången kvar åt kommande resenärer och stoppar ett stycke torkat frimspäck som legat vid ledstören i din ficka.",
+          "lyckad_effekt": {
+            "foremal": "frimspack",
+            "rykte": 1,
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Den gamla repstumpen är spröd av djup frost och brister med en torr snärt mitt under överfarten. Slanorna glider isär under dina knän så att du slår revbenen hårt mot iskanten innan du till sist lyckas rulla över på säker mark, andfådd och öm i sidan.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Gå den långa omvägen kring sprickans ände i motvind",
+          "resultat_text": "Du avstår klokt från alla risker på den falska isen och följer sprickans långa, krökta rand ut mot moränkanten. Drivsnön når dig till vaderna och den råa motvinden äter av dina krafter, men när du når leden igen står du hel och torr på säker grund.",
+          "effekt": {
+            "mattnad": -10,
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_10",
+      "typ": "resa",
+      "platser": [
+        "altarg",
+        "timravars_ring",
+        "eryndral"
+      ],
+      "rubrik": "Den sjungande klyftan",
+      "text": "Bergsstigen smalnar plötsligt av mellan två höga, mörka basaltväggar som reser sig likt kluvna sköldar mot den bleka höglandshimlen. När den svala vinden sveper ned genom passagen väcks en ren, långdragen ton ur de smala sprickorna i berget, lika klar som en struken glaskant men djup nog att kännas ända in i bröstbenet. Torra små gruskorn dansar sakta över de flata hällarna i takt med det sjungande luftdraget.\n\nNere i klyftans djupa lä glimmar en hel rad genomskinliga kristallspetsar ur en mörk skreva, och runt en ljungtuva svävar en blek, nästan genomskinlig ekofjäril som dras till ljudet. Samtidigt tycks en mossig, grovhuggen stenstod längre in i skuggan skifta en hårsmån varje gång vinden mojnar. Den svala klangen dröjer kvar mot tänderna likt en tyst inbjudan.",
+      "val": [
+        {
+          "text": "Klättra ned i klyftan och lossa en ren klangkristall",
+          "fardighet": "vildmark",
+          "svarighet": 11,
+          "lyckad_text": "Du sätter fötterna ljudlöst på de stadiga avsatserna, väntar in en lugn stund i vinden och vickar varsamt loss en fingerlång, fullkomligt klar klangkristall ur basaltskrevan utan att störa klyftans stillhet. Uppe på stigen igen sjunger kristallen ännu svagt i din varma handflata.",
+          "lyckad_effekt": {
+            "foremal": "klangkristall",
+            "xp": {
+              "vildmark": 3
+            }
+          },
+          "misslyckad_text": "En lös basaltflisa rullar skramlande ned mot bottnen och bryter vindens rena ton med ett vasst, splittrat eko. Den mossiga stenstoden i klyftans mörka skugga rätar plötsligt tungt på sig: en grå urväktare av levande sten vaknar och kliver emot dig!",
+          "misslyckad_effekt": {
+            "strid_varelse": "urvaktare_sten"
+          }
+        },
+        {
+          "text": "Fånga varsamt ekofjärilen i din öppna linneduk",
+          "fardighet": "orter",
+          "svarighet": 10,
+          "lyckad_text": "Du håller andan, väntar tills vindens rena ton sväller genom passagen och låter linneduken sänka sig mjukt som dimma över ljungtuvan. Ekofjärilen lägger sig stilla mot det ljusa tyget med oskadda, skimrande vingar, och du förvarar den tryggt i din lilla näverask.",
+          "lyckad_effekt": {
+            "foremal": "ekofjaril",
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "Din skugga faller en aning för hastigt över ljungtuvan när du tar ett sista steg närmare. Med ett fint, knappt hörbart fladder lyfter ekofjärilen rakt upp i luftströmmen och försvinner högt uppe mot himlens ljusa springa, långt utom ditt räckhåll.",
+          "misslyckad_effekt": {
+            "xp": {
+              "orter": 1
+            }
+          }
+        },
+        {
+          "text": "Stanna på krönet och låt den klara tonen rensa tankarna",
+          "resultat_text": "Du lägger ned packningen, sluter ögonen och lyssnar stilla till hur vinden spelar genom den mörka stenen. Den kalla, rena klangen löser upp tröttheten ur axlar och panna, och efter en kort stund fortsätter du vandringen med lättare steg och klarare blick.",
+          "effekt": {
+            "kp": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_11",
+      "typ": "resa",
+      "platser": [
+        "alla"
+      ],
+      "rubrik": "Nattlig lägereld med hemlighetsfull köpman",
+      "text": "När skymningen blånat över nejden och luften blivit rå skymtar en stilla, inbjudande glöd bakom en låg skärm av flätade enkvistar strax intill stigen. Där sitter en senig, mörkögd köpman i sliten vadmalskappa och rör långsamt i en sotig järngryta som sprider en ljuvlig doft av vilda rotfrukter, örter och torkad skinka. Bakom hans rygg vilar två smala, järnbeslagna klövjekistor bredvid en tjudrad mulåsna som tuggar tyst och belåtet på en knippe hö.\n\nKöpmanen lyfter blicken utan minsta förvåning när du kliver in i det varma eldskenet och vinkar dig närmare med träskeden. Han talar med en mjuk, avlägsen brytning och påpekar att natten blir lång för den som vandrar ensam utan sällskap och färska nyheter. Glöden sprakar lugnt under grytan medan mörkret djupnar bakom enbuskarna.",
+      "val": [
+        {
+          "text": "Köpslå om en ovanlig vara ur hans låsta klövjekistor",
+          "fardighet": "handel",
+          "svarighet": 10,
+          "lyckad_text": "Du märker genast vilka sällsynta småsaker han försöker dölja bakom enkla tygbuntar och prutar med skarp tunga och lugnt leende. Till slut skrattar köpmanen lågt och släpper en välbevarad burk stark eldsliljasalva för ett fyndpris jämte goda råd om marknaderna i grannbygden.",
+          "lyckad_effekt": {
+            "foremal": "eldsliljasalva",
+            "xp": {
+              "handel": 3
+            }
+          },
+          "misslyckad_text": "Köpmanens leende blir artigt men kallt och tillslutet när du pressar priset en bit för hårt. Han slår igen det järnbeslagna kistlocket med en kort knäpp, konstaterar att färdvägen ännu är lång och låter resten av kvällen förflyta under sval, fåordig tystnad.",
+          "misslyckad_effekt": {
+            "xp": {
+              "handel": 1
+            }
+          }
+        },
+        {
+          "text": "Byt kunskap om stigar, väder och dolda vattendrag",
+          "fardighet": "vildmark",
+          "svarighet": 9,
+          "lyckad_text": "Du berättar sakligt om nedfallna broar, gyttjiga vägskäl och friska källor som du nyligen passerat, och köpmanen lyssnar med klar uppmärksamhet. Som tack för dina värdefulla varningar sticker han åt dig en näve blanka silvermynt och visar en torr genväg mot nästa dal.",
+          "lyckad_effekt": {
+            "silver": 8,
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Köpmanen skakar roat på huvudet, rör vidare i grytan och påpekar att han själv färdades längs exakt samma väg för bara tre dagar sedan och redan känner varenda sten och vadställe. Ändå får du sitta och värma händerna vid hans glöd en stund.",
+          "misslyckad_effekt": {
+            "kp": 1
+          }
+        },
+        {
+          "text": "Tacka för en skål varm soppa och dela tystnaden vid elden",
+          "resultat_text": "Du slår dig ned på en torr stubbe, tar emot en djup träskål med rykande soppa och låter eldens värme tränga djupt in i stela leder. Varken du eller köpmanen ställer onödiga frågor, och när du bryter upp har hungern lagt sig och stegen känns betydligt lättare.",
+          "effekt": {
+            "kp": 2,
+            "mattnad": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_12",
+      "typ": "resa",
+      "platser": [
+        "bragenor",
+        "skarntal",
+        "skuggvakten"
+      ],
+      "rubrik": "Trasig hängbro över klyftan",
+      "text": "Över en djup, dånande bergsklyfta spänner sig en åldrig hängbro av tjärat hamparep och väderbitna, gråblekta ekplankor. Vinterns hårda stormar har gått illa åt fästena: den ena övre bärlinan har skavts rakt av mot den vassa klippkanten, så att hela bron lutar brant åt vänster och gungar tungt i de kalla kastvindarna. Långt nere i den fuktiga skuggan bryter vitt, dånande skum mot blankslipade stenblock och fallna stammar.\n\nEn omväg längs ravinens branta kant skulle kosta många tunga timmar över snårig, obanad stenmark. Samtidigt ligger en tjock rulle reservtåg ännu kvar i en halvt murken trälåda intill brofästet, om dina händer bara är stadiga nog att arbeta i blåsten. Det fuktiga forsdånet stiger oavbrutet ur djupet och får repen att darra svagt under dina fingrar.",
+      "val": [
+        {
+          "text": "Splitsa ny bärlina och strama upp brofästet",
+          "fardighet": "hantverk",
+          "svarighet": 10,
+          "lyckad_text": "Du knyter en säker fiskarknop runt järnringen, splitsar in det friska hamparepet och drar åt tills ekplankorna åter ligger i våg. Bron bär dig stadigt över klyftan, och på motsatta sidan hittar du en gammal tullbössa med några kvarglömda, blanka silvermynt.",
+          "lyckad_effekt": {
+            "silver": 8,
+            "rykte": 1,
+            "xp": {
+              "hantverk": 3
+            }
+          },
+          "misslyckad_text": "Just som du spänner det nya repet slår en kraftig kastvind tag i brons mitt så att den grova linan glider genom greppet och bränner ett djupt, svidande märke över dina fingrar. Du lyckas ändå fästa repet hjälpligt nog för att krypa över.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Ta dig lätt över längs det hela sidorepet",
+          "fardighet": "vildmark",
+          "svarighet": 10,
+          "lyckad_text": "Du sätter fötterna tätt mot den stadiga bärsidan, flyttar vikten lugnt i takt med vindens gungning och når andra stranden utan att ens tappa andan. I en fuktig skreva vid motsatta brofästet plockar du dessutom en fräsch, pepprig tuva basaltkrasse.",
+          "lyckad_effekt": {
+            "foremal": "basaltkrasse",
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "En murken ekplanka brister mitt över det dånande djupet med ett torrt, skrämmande brak. Du hinner slänga båda armarna om den hela bärlinan och dra dig upp igen, men slår knät hårt mot en vass brädkant och når fast mark darrande av ansträngning.",
+          "misslyckad_effekt": {
+            "kp": -3
+          }
+        },
+        {
+          "text": "Följ ravinens kant nedströms till ett grunt vadställe",
+          "resultat_text": "Du litar inte på de gamla, skavda repen utan söker dig i stället nedför den steniga sluttningen tills forsen breder ut sig över breda grusbankar. Det kalla vattnet biter i dina vader och omvägen tar tid, men du når tryggt andra sidan utan en enda skråma.",
+          "effekt": {
+            "mattnad": -8,
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_13",
+      "typ": "resa",
+      "platser": [
+        "tystlunden",
+        "veyrdhal",
+        "kvarnbacken"
+      ],
+      "rubrik": "Tjuvjägares giller i skymningen",
+      "text": "I en undanskymd, mossig sänka mellan två kullfallna gamla ekar blänker nyhugget, ljust trä mot den mörka skogsmullen. Tvärs över den vältrampade djurstigen har någon omsorgsfullt gillrat både en tung fällstock och en hel rad råa järnsnaror av den förbjudna sort som byarnas skogvaktare strängt beivrar. I den yttersta snaran kämpar en skrämd skogshare med illamärkt, trasslat bakben, och i den fuktiga lövmullen syns färska avtryck efter tunga järnskodda stövlar.\n\nEn tunn, bitter rökstrimma av rå björkved driver sakta genom undervegetationen längre in bland täta hasselbuskar. Den som lagt ut detta giller kan knappast befinna sig mer än några få pilskott bort i den klarnande skogsskymningen. Haren piper svagt och rycker i järnet medan skuggorna förlängs över mossan kring de kullfallna ekarna.",
+      "val": [
+        {
+          "text": "Oskadliggör fällstocken och tag hand om den snärjda haren",
+          "fardighet": "jakt",
+          "svarighet": 9,
+          "lyckad_text": "Du kilar försiktigt in en torr gren under fällstockens spärr, löser ut spänningen med ett dovt brak och skär sedan upp alla snarorna i sänkan. Haren är tyvärr för skadad för att klara sig i vildmarken, så du gör ett snabbt slut på lidandet och tar vara på viltet.",
+          "lyckad_effekt": {
+            "foremal": "skogshare",
+            "rykte": 1,
+            "xp": {
+              "jakt": 2
+            }
+          },
+          "misslyckad_text": "Spärrpinnen sitter hårdare fastklämd än du beräknat. När du bänder loss den smäller en dold sidofjäder igen rakt över din handled med en skarp smäll. Haren sliter sig fri i panik och försvinner i snåren medan du knyter en linneduk om den svullna handen.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Följ de färska stövelspåren mot tjuvjägarnas läger",
+          "fardighet": "vildmark",
+          "svarighet": 10,
+          "lyckad_text": "Du smyger tyst i motvind längs spåren och finner en tom glödplats där tjuvjägarna nyss brutit upp i all hast. Vid en grov granrot har de lämnat efter sig en bunt välrökt viltkött och några tappade silvermynt som du tar med dig efter att ha rivit gömslet.",
+          "lyckad_effekt": {
+            "foremal": "rokt_vilt",
+            "silver": 5,
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "En torr, gömd björkgren knäcks högt under din stövelsula bara tio steg från den tunna rökstrimman. Ur det täta hasselsnåret reser sig genast en bredaxlad, råbarkad slagskämpe med draget kortsvärd i näven och svär ilsket att du lagt näsan i helt fel affärer!",
+          "misslyckad_effekt": {
+            "strid_varelse": "hamnbuse"
+          }
+        },
+        {
+          "text": "Befria haren på avstånd och markera fällan tydligt",
+          "resultat_text": "Du petar varsamt upp järnsnaran med spetsen på din vandringsstav så att den skrämda haren skuttar haltande men fri in bland ormbunkarna. Därefter kastar du en tung sten i fällstocken så den slår igen helt ofarligt, hänger en bruten gren som varning och vandrar vidare.",
+          "effekt": {
+            "rykte": 1,
+            "xp": {
+              "jakt": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_14",
+      "typ": "resa",
+      "platser": [
+        "brakkos_gap",
+        "askravel",
+        "askudden"
+      ],
+      "rubrik": "Vulkaniska ångsprickor över glödfältet",
+      "text": "Under dina stövlar börjar den mörka, spräckta lavamarken plötsligt darra med ett hest, stigande väsande. Längs en ny rämna tvärs över den sotiga vandringsleden slår tjocka vita pelare av svavelhet ånga rakt upp mot den grå skyn, och en het vindpust virvlar upp ett sjudande täcke av fin, rödgrå aska som svider skarpt i både ögon och hals. Värmen stiger obehagligt fort ända genom dina tjocka sulor.\n\nBortom den värsta, skållheta ångridån reser sig stadiga kammar av svalnad svart basalt, och i den fuktiga värmekanten intill en av rämnorna har en sällsynt eldslilja slagit ut sina glödröda kronblad. Men rörelsen i askan längre bort avslöjar också en ilsken skugga med glödande horn, som skrapar otåligt med klövarna mot den sotiga hällen.",
+      "val": [
+        {
+          "text": "Korsa fältet snabbt längs de svala basaltkammarna",
+          "fardighet": "vildmark",
+          "svarighet": 10,
+          "lyckad_text": "Du drar en fuktad duk tätt över munnen, läser hur ångvindarna vänder och hoppar säkert från basaltkam till basaltkam tills fältets hetta ligger bakom dig. På den kalla sidan finner du dessutom en ren skärva himmelsjärn som tryckts upp ur askan.",
+          "lyckad_effekt": {
+            "foremal": "himmelsjarn",
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Den tjocka, svavelstinkande ångan slår blint rakt i ansiktet så att du tappar all riktning och råkar kliva mitt in i en revirhävdares glödbädd. Med ett mullrande, gnistsprutande frustande stormar en väldig glödbock fram ur den heta röken med sänkta, glödande horn!",
+          "misslyckad_effekt": {
+            "strid_varelse": "glodbock"
+          }
+        },
+        {
+          "text": "Skörda eldsliljan i värmezonen innan ångan tätnar",
+          "fardighet": "orter",
+          "svarighet": 10,
+          "lyckad_text": "Du lindar tjock ylletrasa om handen mot den brännheta luftströmmen, lutar dig blixtsnabbt fram och skär loss eldsliljan med hela den varma löken i behåll. De glödröda kronbladen doftar kryddigt och torrt i din läderpåse när du skyndar bort från sprickan.",
+          "lyckad_effekt": {
+            "foremal": "eldslilja",
+            "antal": 1,
+            "xp": {
+              "orter": 3
+            }
+          },
+          "misslyckad_text": "En oväntad, vrålande ångstöt slår upp rakt under knivbladet och skållar din underarm ilsket röd innan du ens hinner rycka tillbaka handen. Den ömtåliga blomman sveds genast till svart aska i hettan medan du kastar dig baklänges i skydd bakom stenen.",
+          "misslyckad_effekt": {
+            "kp": -3
+          }
+        },
+        {
+          "text": "Vänta ut utbrottet i lä bakom ett högt lavablock",
+          "resultat_text": "Du kryper ihop på läsidan av ett stort, svalt basaltblock, täcker näsa och mun med din tjocka mantelflik och väntar lugnt tills det hetta väsandet avtar. Askan lägger sig som grå rimfrost över marken, och du tar dig helt oskadd vidare genom den svalnande passagen.",
+          "effekt": {
+            "mattnad": -6,
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_resa_15",
+      "typ": "resa",
+      "platser": [
+        "alla"
+      ],
+      "rubrik": "Spår av en försvunnen kurir",
+      "text": "Vid en tvär, skuggig krök av landsvägen ligger en sönderriven sadelväska av mörkt, oljat läder slängd mitt bland ljungtuvorna. Runt om i det våta gräset lyser vita pergamentrullar med brutna röda vaxsigill, och i vägkantens lösa sand syns djupa, upprörda hovavtryck efter en häst som stegrat sig och skenat vilt bort mot horisonten. Två mörka droppar blod har stelnat på en grå flissten invid en smal gångstig som viker av in i de täta snåren.\n\nVinden bläddrar prasslande i de spridda breven medan en stor korp lyfter tungt och kraxande från närmaste talltopp. Något hastigt, oväntat och våldsamt har utspelat sig på denna ensliga vägsträcka för knappt en timme sedan. Längre bort i diket ligger dessutom kurirens knäckta vattenflaska och en tappad matsäckspåse halvt gömd under ormbunkarna.",
+      "val": [
+        {
+          "text": "Följ blodspåren in i snårskogen för att finna kuriren",
+          "fardighet": "jakt",
+          "svarighet": 9,
+          "lyckad_text": "Du läser de brutna kvistarna och den släpande hälen säkert fram till en mörk rotvälta där en skakad, lätt sårad kurir gömt sig. Du förbinder hans axel och delar ditt friska vatten; tacksam överräcker han en liten pung med resesilver för din snabba rådighet.",
+          "lyckad_effekt": {
+            "silver": 10,
+            "rykte": 2,
+            "xp": {
+              "jakt": 2
+            }
+          },
+          "misslyckad_text": "Blodspåren löper ut över hårda, kala hällar och försvinner snart spårlöst i ett tätt virrvarr av slån och vassa törnsnår. Du river upp både rockärm och händer på taggarna innan du tvingas vända tillbaka till landsvägen utan att ha funnit någon kurir.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Samla de spridda breven och tyd varningstecknen",
+          "fardighet": "handel",
+          "svarighet": 9,
+          "lyckad_text": "Du binder varsamt ihop de viktiga köpebreven och ser på de diskreta märkena i marginalen vilket handelshus som äger sändningen. Mellan två förseglade blad faller några utlovade bärarpenningar ut som hittelön åt den som räddar och förvarar posten i säkert förvar.",
+          "lyckad_effekt": {
+            "silver": 8,
+            "rykte": 1,
+            "xp": {
+              "handel": 2
+            }
+          },
+          "misslyckad_text": "Bläcket på flera av arken har redan flutit ut i den svala morgondaggen och de smala tecknen i marginalen ger ingen klar ledning om avsändaren. Du lägger ändå rullarna i prydlig ordning under en torr sten så att nästa patrull lättare ska finna dem.",
+          "misslyckad_effekt": {
+            "xp": {
+              "handel": 1
+            }
+          }
+        },
+        {
+          "text": "Rädda den oskadade matsäcken och res ett tydligt röse",
+          "resultat_text": "Du plockar omsorgsfullt samman breven i den trasiga läderväskan, hänger den högt på en synlig gren och staplar tre ljusa stenar vid vägkanten som tydlig varning. Ur kurirens tappade sadelrem tar du bara med en hel påse proviant som annars blivit rävarnas byte.",
+          "effekt": {
+            "foremal": "proviant",
+            "antal": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_01",
+      "typ": "utforska",
+      "platser": [
+        "sjoborg"
+      ],
+      "rubrik": "Sjunken borgkällare under vattenytan",
+      "text": "I en undanskymd, skuggig vrå av Sjöborgs halvt sjunkna yttermur leder en bred, sliten kalkstenstrappa rakt ned i det klara, grönskiftande sjövattnet. Genom den stilla vattenytans blanka spegel syns välvda källarbågar, välta ektunnor täckta av fin dy och en tjock, järnbeslagen ekport som står på glänt bara ett par famnar ned. Skarpa solstrålar skär snett genom djupet och får något metallblankt att glimma lockande inne i en stenhylla bredvid dörrposten.\n\nLuften under det fuktiga stenvalvet luktar svalt av sjömossa, våt kalk och gammal sjöbotten. Mellan trappans nedersta, algtäckta steg slingrar sig smala skuggor av mörka ålar, medan ett dovt, dragande virvelstråk längre in avslöjar att källaren står i öppen förbindelse med djupare vatten och att något vaksamt ännu rör sig i mörkret.",
+      "val": [
+        {
+          "text": "Håll andan och dyk ned till den glimmande väggnischen",
+          "fardighet": "fiske",
+          "svarighet": 10,
+          "lyckad_text": "Du fyller lungorna lugnt och glider ljudlöst ned längs den kalla kalkstenstrappan. I väggnischen griper dina fingrar en tung, grönärgad silverbägare fylld med gamla mynt. Med några kraftiga bentag bryter du ytan igen innan vattnets kyla hinner stelna dina lemmar.",
+          "lyckad_effekt": {
+            "silver": 14,
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "Just som din utsträckta hand når den glimmande väggnischen slår det kalla vattnet plötsligt våldsamt kring dina ben i mörkret. Ur den halvöppna, sjunkna källarporten skjuter en bred, blixtsnabb strömrocka fram och piskar upp vattnet i ett rasande, oförvarnat anfall!",
+          "misslyckad_effekt": {
+            "strid_varelse": "stromrocka"
+          }
+        },
+        {
+          "text": "Sänk en krokad lina efter grottål i det mörka trapphålet",
+          "fardighet": "hantverk",
+          "svarighet": 9,
+          "lyckad_text": "Med stadiga händer böjer du snabbt en skarp järnhake på linan och sänker ned den i skuggan under det fuktiga valvet. Utan att väta mer än rockärmarna krokar och halar du upp en fet, spänstig grottål som gömt sig bland de gamla nätresterna vid porten.",
+          "lyckad_effekt": {
+            "foremal": "grottal",
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Järnhaken kilas ohjälpligt fast bakom ett rostigt gångjärnsbeslag på den sjunkna ekporten, och när du drar till med full kraft brister linan med en skarp snärt som river upp huden över din knoge. Källarens hemligheter får ligga kvar i sitt kalla lugn.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Sök igenom de övre, torra trappstegen i lugn och ro",
+          "resultat_text": "Du nöjer dig klokt med de översta stegen ovanför den kalla vattenlinjen, där vårens högvatten lämnat kvar snäckskal, våt mossa och ett par bortglömda silvermynt djupt inkilade i en gammal murfog. Du torkar av fyndet mot kappan och kliver åter upp i dagsljuset.",
+          "effekt": {
+            "silver": 4,
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_02",
+      "typ": "utforska",
+      "platser": [
+        "kvarnbacken",
+        "nedrynn"
+      ],
+      "rubrik": "Den gamla brunnen vid magasinet",
+      "text": "Bakom Kvarnbackens äldsta, grånade sädesmagasin, nästan helt gömd under vildvuxna fläderbuskar och nässlor, står en djup, rundmurad brunn av nötta gråstenar. Dess spånklädda takskjul har för länge sedan lutat snett i vinden, men en grov, rostig järnkedja hänger ännu hårt sträckt ned i det svala, ekande mörkret. När du lutar dig över brunnskanten stiger den friska doften av klart källvatten emot dig, och långt där nere glänser ett runt, ljust föremål mot ytan.\n\nVinschrullen av hård ek knarrar torrt när du prövar järnveven, och dess ena fäste sitter löst i det murkna sidotimret. Bredvid brunnskaret sipprar samtidigt en smal, iskall rännil klart källvatten fram genom en mossig stenränna, kantad av friska, gröna stjälkar som darrar mjukt i det klara flödet.",
+      "val": [
+        {
+          "text": "Staga upp vinschrullen och hissa upp den tunga kedjan",
+          "fardighet": "hantverk",
+          "svarighet": 9,
+          "lyckad_text": "Du kilar fast det lösa fästet med en kraftig stenflisa och vevar lugnt upp den tunga kedjan ur djupet. I den gamla kopparhinken ligger en tätförsluten tenndosa med blankt silver och en burk välbevarad honungskaka som sänkts ned för svalkans skull.",
+          "lyckad_effekt": {
+            "silver": 8,
+            "foremal": "honungskaka",
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Halvvägs upp ur djupet spricker den murkna ekaxeln med ett skarpt, oväntat knak som skär genom tystnaden. Järnveven slår våldsamt baklänges med full tyngd och träffar din underarm hårt medan kedjan och den tunga hinken dundrar tillbaka ned i det svarta brunnshålet.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Sänk ned en egen krok för att bärga glimten från bottnen",
+          "fardighet": "fiske",
+          "svarighet": 9,
+          "lyckad_text": "Med lugn hand firar du ned en stadig krok längs stenväggen och känner snart hur järnet får rent fäste i ett läderhandtag. Varsamt drar du upp en gammal vattentät flaska med starkt ambertångste och några blanka mynt som fastnat i remmen.",
+          "lyckad_effekt": {
+            "foremal": "ambertangste",
+            "silver": 4,
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "Kroken skrapar bara fruktlöst mot hala, mossiga kalkstenar i mörkret och hakar till sist ohjälpligt fast i en nedsänkt ekbjälke. Du får skära av linan och lämna brunnens botten orörd, men har åtminstone lärt dig hur oväntat djupt schaktet går.",
+          "misslyckad_effekt": {
+            "xp": {
+              "fiske": 1
+            }
+          }
+        },
+        {
+          "text": "Drick dig otörstig vid stenrännan och skölj dammet av dig",
+          "resultat_text": "Du kupar händerna under den iskalla, kristallklara källstrålen som rinner bredvid brunnskaret och dricker i långa, svalkande klunkar tills törsten släpper. Sedan fyller du din fältflaska och plockar några färska, spröda stjälkar pepprig rotkrasse som vuxit tätt kring den fuktiga foten.",
+          "effekt": {
+            "foremal": "rotkrasse",
+            "kp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_03",
+      "typ": "utforska",
+      "platser": [
+        "gramyren",
+        "sorgvassen"
+      ],
+      "rubrik": "Lysande sporskog i skymningen",
+      "text": "Långt inne bland de krokiga, förvridna alrötterna, där den svarta marken fjädrar mjukt och sugande under varje fotsteg, öppnar sig en stilla och sällsam glänta. Tätt intill murkna stubbar och fallna stammar skjuter midjehöga kluster av blekblått skimrande skuggsvampar upp ur den fuktiga myllan, och ett tunt, glittrande spordamm svävar ljudlöst genom den vindstilla kvällsluften. Det kalla skenet kastar långa, darrande skuggor över träskets svarta vattenpölar.\n\nDoften som möter dig är söt, tungt jordig och lätt bedövande om man andas in den för djupt. Bland de knutiga, fuktglänsande rötterna i gläntans mörkaste utkant prasslar det plötsligt svagt, som när sega, tunga rankor drar sig samman under den våta torven. Ändå är det svårt att slita blicken från det sällsamma blå skenet.",
+      "val": [
+        {
+          "text": "Skörda de mogna skuggsvamparna med skyddad andedräkt",
+          "fardighet": "orter",
+          "svarighet": 10,
+          "lyckad_text": "Du knyter en fuktig duk stadigt över näsa och mun, kliver lätt över de torra alrötterna och skär två felfria hattar av skuggsvamp innan spormolnet hinner virvla upp. Det kalla blå skenet dämpas i din vaxade påse när du smyger ut ur gläntan.",
+          "lyckad_effekt": {
+            "foremal": "skuggsvamp",
+            "antal": 2,
+            "xp": {
+              "orter": 3
+            }
+          },
+          "misslyckad_text": "Kniven råkar riva upp en övermogen sporkapsel som brister i ett tätt, kvävande moln. Du hostar häftigt och trampar tungt på en svällande rot — som genast vrider sig levande kring din stövel när en hungrig rotkrypare bryter upp ur dyn!",
+          "misslyckad_effekt": {
+            "strid_varelse": "rotkrypare"
+          }
+        },
+        {
+          "text": "Spana tyst efter småvilt som söker skydd i det blå skenet",
+          "fardighet": "jakt",
+          "svarighet": 9,
+          "lyckad_text": "Du håller dig noga på läsidan om spormolnet och väntar blickstilla bakom en bred, mossig alstam. Snart kilar en välfödd skogshare fram för att gnaga på de yttersta svampfötterna, och med ett rent, snabbt kast säkrar du kvällens måltid utan att störa träsket.",
+          "lyckad_effekt": {
+            "foremal": "skogshare",
+            "xp": {
+              "jakt": 2
+            }
+          },
+          "misslyckad_text": "Det fina spordammet driver plötsligt med ett svagt vinddrag rakt mot ditt gömställe och får ögonen att rinna och halsen att rivas av en skarp hosta. Viltet flyr genast ut i den täta vassen och du drar dig snabbt mot friskare luft med bultande huvudvärk.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Samla ren valvmossa i gläntans ytterkant och vänd om",
+          "resultat_text": "Du stannar klokt nog utanför det täta, söta spormolnet där kvällsvinden ännu håller luften ren och klar. Längs de yttersta alstammarna växer tjocka, fuktiga kuddar av lysande valvmossa som du skördar utan fara innan du lämnar den tysta sporskogen bakom dig.",
+          "effekt": {
+            "foremal": "valvmossa",
+            "xp": {
+              "orter": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_04",
+      "typ": "utforska",
+      "platser": [
+        "vindtemplet",
+        "altrum"
+      ],
+      "rubrik": "Den spruckna vindstatyn",
+      "text": "På en hög, utsatt terrass av vittrad kalksten reser sig en väldig, huvudlös staty vars djupt huggna mantelveck fångar den friska höglandsvinden i en låg, stadig susning genom den kalla stenen. Århundraden av frost och regn har kluvit fotstycket i en smal, skarp springa som löper ända in mot sockelns kärna. Djupt inne i sprickan skymtar det bleka hörnet av ett hårt snörat vaxduksknyte som någon gömt undan stormen för länge sedan.\n\nRunt hela det fyrkantiga fotstycket slingrar sig nästan utplånade tecken huggna med smal mejsel, och i den vindskyddade skuggan bakom stenen står späda, silvergröna stjälkar av svalt doftande minnesört i rik och stilla blom. Vinden sveper oavbrutet över terrassens kalla hällar och tycks viska mellan de vittrade vecken.",
+      "val": [
+        {
+          "text": "Lirka försiktigt ut vaxduksknytet ur den trånga sprickan",
+          "fardighet": "hantverk",
+          "svarighet": 10,
+          "lyckad_text": "Med knivspetsen och en böjd ståltråd drar du tålmodigt och varsamt ut knytet utan att rubba den spruckna sockeln ur sitt läge. Innanför dubbla lager gulnad vaxduk ligger en liten hög gamla silvermynt och en vacker, klar klangkristall som skimrar svagt i solljuset.",
+          "lyckad_effekt": {
+            "foremal": "klangkristall",
+            "silver": 6,
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Den kalla stenfogen nyper hårdare kring vaxduksknytet än du beräknat i blåsten. När du bänder till med knivbladet brister en spröd kant av kalkstenen och klämmer dina fingrar smärtsamt mot sockeln medan knytet glider ännu djupare ned i ett helt oåtkomligt mörker.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Tyd ristningarna kring sockeln efter en dold öppning",
+          "fardighet": "vildmark",
+          "svarighet": 10,
+          "lyckad_text": "Du stryker bort grå lav från de nötta tecknen och ser att de märker ut de fyra vindarnas riktningar. När du trycker in den norra hörnstenen glider en smal lönnsten åt sidan och blottar ett välbevarat krus med starkt minnesörtste och silver.",
+          "lyckad_effekt": {
+            "foremal": "minnesortste",
+            "silver": 5,
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Vind, regn och djup vinterfrost har nött ned tecknen alltför långt för att de ska ge ett säkert svar. Du trycker och prövar sten efter sten kring fotstycket utan att något rubbas, och får till sist nöja dig med suset uppe på den tomma terrassen.",
+          "misslyckad_effekt": {
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        },
+        {
+          "text": "Skörda den doftande minnesörten i lä bakom fotstycket",
+          "resultat_text": "Du låter statyns hemliga springa vila i fred och sätter dig i skönt lä bakom den höga sockeln. Där skär du en frisk bukett silvergrön minnesört och sitter en kort stund i den lugna vinden tills både axlar och tankar återfått sin stadga.",
+          "effekt": {
+            "foremal": "minnesort",
+            "kp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_05",
+      "typ": "utforska",
+      "platser": [
+        "dimmon",
+        "skarhamn"
+      ],
+      "rubrik": "Förstenad vrakkista i bukten",
+      "text": "I Vrakbuktens kalla, dimmiga skugga, där långsamma, tunga dyningar rullar in över svarta klapperstenar, sticker de väldiga ekspanterna av en sedan länge förlist galär upp ur våtsanden likt grå, saltblekta revben. Halvt inbäddad mellan de ruttnande bordplankorna och tjocka, stenhårda lager av vit snäckkalk vilar en bred, järnbeslagen skeppskista vars kupade lock ännu står emot havets ständiga nötning.\n\nBredvid kistan skvalpar klara tidvattenpölar fulla av stora, rödskaliga rävklo-krabbor som kryper in och ut under det våta timret. Längre ut bland de dimhöljda vrakresterna hörs samtidigt ett dovt, blött morrande som påminner dig om att kustens rovdjur sällan sover vid lågvatten. Tidvattnet har redan nått sin lägsta vändpunkt, och den grå saltdimman driver nu allt tätare in mellan de mörka, slemmiga klipporna.",
+      "val": [
+        {
+          "text": "Hugg loss snäckkalken och bänd upp skeppskistans lås",
+          "fardighet": "hantverk",
+          "svarighet": 10,
+          "lyckad_text": "Med korta, dämpade slag spräcker du den tjocka kalkskorpan utan att väcka ekot över bukten, och det sönderrostade låset ger vika. Under ett lager stelnad tjära hittar du en tät läderpung full av gamla sjöfararmynt och en liten flaska rent salt.",
+          "lyckad_effekt": {
+            "silver": 14,
+            "foremal": "salt",
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Det tjocka järnbeslaget brister plötsligt med en skarp, klingande smäll som bär långt över den dimmiga stenstranden och väcker ekot mellan klipporna. Innan du ens hunnit lyfta det tunga locket kastar sig en våt, gråfläckig tidvattenvarg fram mellan de murkna spanten!",
+          "misslyckad_effekt": {
+            "strid_varelse": "tidvattenvarg"
+          }
+        },
+        {
+          "text": "Plocka stora rävklo-krabbor ur de djupa gömslena vid kölen",
+          "fardighet": "fiske",
+          "svarighet": 9,
+          "lyckad_text": "Du väntar tills vågen drar sig tillbaka ur tidvattenpölen, griper snabbt och säkert om de hårda sköldarna bakifrån och drar fram två tunga rävklo-krabbor utan att deras klor når dina fingrar. Med korgen fylld drar du dig tyst upp på torr strand.",
+          "lyckad_effekt": {
+            "foremal": "ravklo_krabba",
+            "antal": 2,
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "En dold, stor krabba under det nedersta spantet nyper blixtsnabbt rakt över din tumme innan du hinner rycka undan handen ur pölen. Du sliter dig loss med en svidande, blödande skåra i huden medan krabborna snabbt backar in i mörkret under skrovet.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Samla ren ambertång och lösa mynt längs strandlinjen",
+          "resultat_text": "Du låter både den tunga kistan och vrakets mörka, lurande skuggor vara helt i fred. I stället plockar du lugnt två fina knippen färsk ambertång som morgonvågorna spolat upp på den rena sanden och hittar tre grönärgade silvermynt glimmande mellan de vita snäckskalen.",
+          "effekt": {
+            "foremal": "ambertang",
+            "silver": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_06",
+      "typ": "utforska",
+      "platser": [
+        "koppargapet",
+        "cavrallon"
+      ],
+      "rubrik": "Gömd gruvstoll i klyftan",
+      "text": "Bakom ett halvt raserat redskapsskjul i den röda, skrovliga bergskanten öppnar sig en smal och sval gruvstoll som nästan helt täckts av snåriga nyponbuskar och slån. Innanför de grova, tjärade stämplingsbjälkarna står en skev liten gruvvagn av järnbeslagen ek på rostiga skenor, halvt fylld med blanka stycken nybrutet urkol. Ett tunt, svalt drag från bergets inre för med sig den torra lukten av fuktig malm, järn och kall kalksten.\n\nLängre in i mörkret glimmar breda sjok av mjukt självlysande lysmossa längs de våta väggarna, och bortom nästa krök glänser en smal ådra av mörkt metallstoft. Men de översta takbjälkarna knarrar lågt under bergets tyngd och en vass, dov metallklang ekar plötsligt djupt inne i schaktet, som tunga steg mot kall sten.",
+      "val": [
+        {
+          "text": "Stötta stämplingen och hugg loss en skärva vid inre ådern",
+          "fardighet": "hantverk",
+          "svarighet": 11,
+          "lyckad_text": "Du driver in två stadiga träkilar under den sneda tvärbjälken så att knarret tystnar, smyger ljudlöst in till den inre bergväggen och knackar loss en tät, vacker klump rent himmelsjärn innan du drar dig ut i det trygga dagsljuset igen.",
+          "lyckad_effekt": {
+            "foremal": "himmelsjarn",
+            "xp": {
+              "hantverk": 3
+            }
+          },
+          "misslyckad_text": "Hammarslaget ekar skarpt och hårt genom den tomma gruvgången och tycks genast väcka något tungt ur sin mångåriga vila längre in. Med ett skrällande rassel av tjocka järnplåtar kliver en rostig, gnisslande järnväktare fram ur mörkret för att försvara schaktet!",
+          "misslyckad_effekt": {
+            "strid_varelse": "jarnvaktare"
+          }
+        },
+        {
+          "text": "Skörda den klara lysmossan längs stollens yttervägg",
+          "fardighet": "orter",
+          "svarighet": 9,
+          "lyckad_text": "Du stannar klokt nära den trygga mynningen där luften är frisk och skalar varsamt av två breda, daggfuktiga band av självlysande lysmossa från den kalla bergväggen. Det mjuka, svala ljuset lyser svagt genom din tygpåse när du åter kliver ut bakom nyponbuskarna.",
+          "lyckad_effekt": {
+            "foremal": "lysmossa",
+            "antal": 2,
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "En tung, fuktig skifferflisa släpper plötsligt från den mörka väggen just som du drar knivbladet längs mossan och rasar rakt ned över din vänstra stövelspets. Du haltar snabbt ut i den friska luften med en ömmande, svullen vrist och nästan tom örtpåse.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Plocka färdigbrutet urkol ur vagnen vid mynningen",
+          "resultat_text": "Du ger dig inte längre in i det knarrande, osäkra schaktet än dagsljuset når. Ur den skeva gruvvagnen väljer du lugnt ut två täta, rena stycken urkol som ännu doftar svagt av tjära, sveper in dem i läder och lämnar klyftan bakom dig.",
+          "effekt": {
+            "foremal": "urkol",
+            "antal": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_07",
+      "typ": "utforska",
+      "platser": [
+        "rimfastet",
+        "isvaldrim"
+      ],
+      "rubrik": "Frusen vaktkur på rimmuren",
+      "text": "Längst ute på ett vindpinat, snötungt murkrön reser sig en liten fyrkantig vaktkur av mörk granit som nästan helt smält samman med de hårda snödrivorna. En tät gardin av glasklara, spetsiga istappar hänger längs det låga takskägget, och den tunga ekdörren har frusit stadigt fast i en hård vall av blå kärnis. Genom den smala skottgluggen faller blekt, kallt vinterljus över en järnbeslagen vapenkista och en liten gjutjärnskamin inne i hörnet.\n\nDen råa nordanvinden tjuter gällt längs stenmuren och driver vassa snökristaller över trappstegen. I den packade snön alldeles invid kurväggen löper stora, färska tassavtryck som svänger ned och försvinner bakom den bortre strävpelaren. Under takskägget sitter också ett litet väggskåp vars rostiga järnhake slår mjukt mot träet i den råa blåsten.",
+      "val": [
+        {
+          "text": "Bryt upp isdörren och genomsök den gamla vapenkistan",
+          "fardighet": "strid",
+          "svarighet": 10,
+          "lyckad_text": "Med två tunga, bestämda axelstötar spräcker du den tjocka isskaren så att ekdörren äntligen slår upp med ett knak. Inuti den torra vapenkistan finner du en hel bit gott frimspäck, varma yllesockor och en handfull blanka vaktmynt sedan det sista skiftet.",
+          "lyckad_effekt": {
+            "foremal": "frimspack",
+            "silver": 8,
+            "xp": {
+              "strid": 2
+            }
+          },
+          "misslyckad_text": "Braket när den tjocka isen spricker och ekdörren slår upp ekar skarpt längs muren och drar omedelbart till sig skuggan bakom den bortre strävpelaren. Med rimfrost i den grå pälsen och vilda, glödande ögon kastar sig en stor rimulv uppför trappstegen rakt emot dig!",
+          "misslyckad_effekt": {
+            "strid_varelse": "rimulv"
+          }
+        },
+        {
+          "text": "Tänd en låg eld i kaminen och tina upp i skydd av muren",
+          "fardighet": "vildmark",
+          "svarighet": 9,
+          "lyckad_text": "Du lirkar upp luckan genom skottgluggen, kryper in genom den smala öppningen och får snabbt god fyr i några torra taksparrar. Kaminens knastrande värme driver frosten ur märg och ben, och du reser dig med förnyad kraft och en kvarglömd bit rökt vilt.",
+          "lyckad_effekt": {
+            "foremal": "rokt_vilt",
+            "kp": 3,
+            "xp": {
+              "vildmark": 2
+            }
+          },
+          "misslyckad_text": "Den smala skorstenspipan visar sig vara helt igensatt av hårdpackad is, så den stickande röken slår genast tillbaka in i det trånga stenrummet. Hostande och med svidande, tårande ögon får du kväva glöden med snö och dra dig ut i blåsten igen.",
+          "misslyckad_effekt": {
+            "kp": -1,
+            "mattnad": -5
+          }
+        },
+        {
+          "text": "Plocka proviant ur väggskåpet utanför och dra dig ned i lä",
+          "resultat_text": "Du stannar utanför den fastfrusna ekdörren, bänder varsamt upp den lilla förrådsluckan under takskägget och finner en väl inlindad ranson hårda brödkakor och saltat kött som vinterkylan hållit fullt färska. Sedan skyndar du tyst ned från den kalla, utsatta muren.",
+          "effekt": {
+            "foremal": "proviant",
+            "antal": 1,
+            "mattnad": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_08",
+      "typ": "utforska",
+      "platser": [
+        "askudden",
+        "askravel",
+        "brakkos_gap"
+      ],
+      "rubrik": "Övergiven smedja i askan",
+      "text": "I lä av en hög, svart klippvägg står en låg stensmedja vars tunga skiffertak delvis rasat in under årens täta askregn. Den breda ässjan ligger kall under ett mjukt, orört täcke av grått stoft, men en gammal läderbälg suckar ännu svagt varje gång de varma vindbyarna sveper in genom dörrgluggen. Kring det sotiga städet ligger långa järntänger, spruckna smältdeglar och högar av glänsande mörk slagg som skramlar torrt under dina tunga stövlar.\n\nBortom kolbåset syns en halvt igenmurad härd där något tätt och stålblått skymtar mellan sotiga tegelstenar. Samtidigt rör sig en svag, pulserande röd glöd djupt nere i slaggkärlet, som om elden här inne aldrig riktigt slocknat helt. Utanför på askstigen hörs avlägset skrammel från en kringvandrande skrothandlares kärra.",
+      "val": [
+        {
+          "text": "Rensa den kalla härden och bärga metallen ur slaggen",
+          "fardighet": "hantverk",
+          "svarighet": 10,
+          "lyckad_text": "Du använder en lång smedstång för att försiktigt och tyst lyfta bort de sotiga tegelstenarna utan att rubba det pyrande glödkärlet intill. Mellan den kalla askan ligger en orostad tacka av äkta himmelsjärn samt några blanka silvermynt gömda under städets träkubbe.",
+          "lyckad_effekt": {
+            "foremal": "himmelsjarn",
+            "silver": 6,
+            "xp": {
+              "hantverk": 3
+            }
+          },
+          "misslyckad_text": "Smedstången slinter mot tegelkanten och välter hela det heta slaggkärlet i en sprakande kaskad av gnistor! Ur den pyrande, svarta askan reser sig plötsligt en tung, glödande vaktgestalt av sot och slagg — en rasande glödvask-vakt som spärrar smedjans enda dörr!",
+          "misslyckad_effekt": {
+            "strid_varelse": "glodvask_vakt"
+          }
+        },
+        {
+          "text": "Byt de fina smedstängerna med en förbipasserande samlare",
+          "fardighet": "handel",
+          "svarighet": 9,
+          "lyckad_text": "Just som du plockar upp ett par välbalanserade järntänger dyker en kringvandrande skrothandlare upp i den sotiga dörröppningen. Du pekar skickligt på stålets klara klang och fina smide och får ut en rejäl handfull silver utan att behöva släpa det tunga järnet själv.",
+          "lyckad_effekt": {
+            "silver": 11,
+            "xp": {
+              "handel": 2
+            }
+          },
+          "misslyckad_text": "Skrothandlaren synar de sotiga tängerna med kall, misstänksam blick, pekar genast på en fin hårspricka vid niten och skrattar torrt åt ditt utgångspris. Han vänder snart på klacken, vandrar vidare längs den dammiga askstigen och lämnar dig ensam i den dragiga smedjan.",
+          "misslyckad_effekt": {
+            "xp": {
+              "handel": 1
+            }
+          }
+        },
+        {
+          "text": "Fyll din säck med rent urkol ur det torra kolbåset",
+          "resultat_text": "Du låter den pyrande härden och dess röda sken vara och håller dig till det välbevarade kolbåset intill dörren. Där ligger torrt, tätt urkol av högsta slag, och du packar snabbt ned två goda stycken innan askan åter börjar yra över takbjälkarna.",
+          "effekt": {
+            "foremal": "urkol",
+            "antal": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_09",
+      "typ": "utforska",
+      "platser": [
+        "timravars_ring",
+        "altarg"
+      ],
+      "rubrik": "Uråldrigt minnesblock i stenringen",
+      "text": "Inne i stenringens vidsträckta, tysta cirkel, där vinden alltid tycks lägga sig i samma ögonblick man kliver mellan de höga bautastenarna, vilar ett midjehögt, lätt lutande basaltblock. Dess flata ovansida är täckt av fina, slingrande ristningar som samlat nattens svala dagg i tunna silverstrimmor. Varje fotsteg låter underligt dämpat mot den kortklippta ljungen, och ljuset över hällen har en sällsam, klar och tidlös skärpa.\n\nLängs blockets skuggiga spricka glimmar spetsen av en fullkomligt ren klangkristall, medan en obruten krans av blekgrön minnesört slår rot kring dess mörka fot. Men när du lutar dig närmare märker du hur din egen skugga drar sig en aning för långsamt över den kalla stenen, som om själva platsen envist höll kvar varje gästs avtryck.",
+      "val": [
+        {
+          "text": "Följ de ristade spåren och lossa klangkristallen ur sprickan",
+          "fardighet": "vildmark",
+          "svarighet": 11,
+          "lyckad_text": "Du rör dig med stilla vördnad, följer stenringens riktning med solen och lyfter varsamt ut klangkristallen i det korta ögonblick luften står som mest stilla. Basaltblocket förblir lugnt och tyst under dina fingrar och kristallen bär med sig ett rent, svalt skimmer.",
+          "lyckad_effekt": {
+            "foremal": "klangkristall",
+            "xp": {
+              "vildmark": 3
+            }
+          },
+          "misslyckad_text": "När knivspetsen råkar skrapa hårt mot de gamla ristningarna fryser luften kring hela basaltblocket plötsligt till bitande is. Din fördröjda skugga sliter sig hastigt loss från den mörka stenen, reser sig hög och kolsvart och sveper fram som en kall Timravar-skugga!",
+          "misslyckad_effekt": {
+            "strid_varelse": "timravar_skugga"
+          }
+        },
+        {
+          "text": "Skörda varsamt ur kransen av blekgrön minnesört",
+          "fardighet": "orter",
+          "svarighet": 9,
+          "lyckad_text": "Du klipper varsamt endast vart tredje stjälkskott kring blockets fot så att den gröna kransen förblir obruten mot stenen. Den späda minnesörten doftar friskt av regn och gammal sommar, och när du reser dig känns blicken märkbart skarpare och huvudet klart.",
+          "lyckad_effekt": {
+            "foremal": "minnesort",
+            "antal": 2,
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "En plötslig, isande svindel slår emot dig från den kalla stenen så att du tvingas stödja ena handen hårt mot marken. När dimman framför dina ögon sakta lättar märker du att du krossat de spröda stjälkarna under din egen stövel.",
+          "misslyckad_effekt": {
+            "kp": -1,
+            "xp": {
+              "orter": 1
+            }
+          }
+        },
+        {
+          "text": "Sitt stilla mot den varma ytterstenen och hämta andan",
+          "resultat_text": "Du lämnar mittblocket och dess ristningar helt orörda och lutar ryggen mot en av de yttre bautastenarna som ännu håller eftermiddagens solvärme. Den djupa tystnaden i ringen lägger sig som balsam över trötta nerver, och du lämnar platsen märkbart utvilad.",
+          "effekt": {
+            "kp": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_10",
+      "typ": "utforska",
+      "platser": [
+        "skarhamn",
+        "taravoss",
+        "sundvar"
+      ],
+      "rubrik": "Glömt drivnät vid yttersta skäret",
+      "text": "Längst ute på ett lågt, saltstänkt granitskär har nattens starka ström slagit ett långt, tjärat drivnät i dubbla, hårda varv kring en lutande sjömärkespåle. De grova hampamaskorna böljar tungt fram och tillbaka i det klara sundvattnet, och mellan korkflötena blänker blanka, silvriga fiskryggar som ännu slår vilt mot strömmen. Bland tångruskorna i nätets underkant glimmar dessutom en krokig blytyngd och ett nött mässingsspänne som hakat i maskorna.\n\nTidvattnet stiger redan långsamt över den flata granithällen medan en väderbiten skärgårdsgubbe i en tjärad träeka ror hårt ut från sundets andra sida, uppenbart på ivrig spaning efter sitt slitna nät innan det driver ut till havs. Måsarna skriker gällt och kretsar tätt över fångsten som ännu blänker vilt i det klara, kalla vattnet.",
+      "val": [
+        {
+          "text": "Hala upp nätet mot strömmen och bärga den rika fångsten",
+          "fardighet": "fiske",
+          "svarighet": 9,
+          "lyckad_text": "Du spjärnar stadigt mot graniten och drar in hampan med jämna, rytmiska tag så att de våta maskorna inte skär in i händerna. Innan gubben hinner fram har du rett ut hela härvan, och tacksam låter han dig behålla två ståtliga fjordtorskar.",
+          "lyckad_effekt": {
+            "foremal": "fjordtorsk",
+            "antal": 2,
+            "rykte": 1,
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "En sned, tung våg rycker plötsligt till i det vattenfyllda nätet så att den tjärade bärlinan skär ett djupt, svidande sår tvärs över din handrygg. Nätet sliter sig loss från pålen och driver ut i djuprännan medan du torkar blodet mot ärmen.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Rädda nätet och förhandla om bärgarlön med ägaren",
+          "fardighet": "handel",
+          "svarighet": 9,
+          "lyckad_text": "Du lyckas dra upp korkflötena på torr sten och knyta ihop de värsta revorna innan ekan lägger till mot skäret. Fiskaren skrockar uppskattande, medger att nätet kostat honom halva höstens förtjänst och betalar villigt en redlig bärgarlön i blankt silver.",
+          "lyckad_effekt": {
+            "silver": 10,
+            "rykte": 1,
+            "xp": {
+              "handel": 2
+            }
+          },
+          "misslyckad_text": "Den gamle fiskaren muttrar surt under det grå skägget när du nämner bärgarlön och fräser att sjöfolk hjälper varandra på skären utan sniken köpslagan. Han drar tungt ned sitt våta nät i ekan och ror därifrån mot sundet med korta, irriterade årtag.",
+          "misslyckad_effekt": {
+            "xp": {
+              "handel": 1
+            }
+          }
+        },
+        {
+          "text": "Lossa en ensam fisk vid kanten och håll kvar nätet åt ekan",
+          "resultat_text": "Du håller lugnt fast bärlinan om sjömärkespålen tills ekan når skäret, så att nätet inte sliter sig och driver till havs. Gubben lyfter på sin våta sydväst i stilla, ärligt tack och kastar upp en färsk, blänkande fjordtorsk åt dig på den torra hällen.",
+          "effekt": {
+            "foremal": "fjordtorsk",
+            "rykte": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_11",
+      "typ": "utforska",
+      "platser": [
+        "tystlunden",
+        "veyrdhal"
+      ],
+      "rubrik": "Övervuxet jaktpass i gläntan",
+      "text": "Högt uppe i klykan mellan tre väldiga, lavtäckta furor skymtar ett åldrigt jaktpass av grånade stockar och spruckna brädor. En tät vinda av mörk murgröna och lång skägglav har nästan helt dolt den smala trästege som löper rakt upp längs den tjockaste stammen. Härifrån blickar man ut över en stilla, solfläckad skogsglänta där färska klövspår korsar den daggvåta ljungen ned mot en dunkel bäckravin.\n\nVid tallarnas mäktiga rötter växer frodiga, mörkvioletta tuvor av skugglavendel i den djupa skuggan, och bredvid stegens fot står en halvt igenvuxen redskapslåda. Men högre upp i kronan knakar en av de grova grenarna ovanligt tungt fastän ingen vind blåser i skogen, och tjock, mörk, klibbig kåda droppar sakta ned över de grånade stegpinnarna nedanför dig.",
+      "val": [
+        {
+          "text": "Klättra ljudlöst upp i passet och spana efter vilt",
+          "fardighet": "jakt",
+          "svarighet": 10,
+          "lyckad_text": "Du prövar varje stegpinne ljudlöst och sätter dig blickstilla i skuggan av det låga bröstvärnet. Efter en kort stund kliver en stor hjort fram vid gläntans bortre kant, och du finner både ett nyfällt, ståtligt renhorn och färska viltspår innan du klättrar ned.",
+          "lyckad_effekt": {
+            "foremal": "renhorn",
+            "xp": {
+              "jakt": 3
+            }
+          },
+          "misslyckad_text": "Just som du svingar dig upp över det knarrande träräcket vrider sig den grova grenen med ett torrt, skärande gnissel! Det är ingen vanlig tallgren utan en lurande trädslukare som blixtsnabbt fäller sina vassa, klibbiga utskott rakt emot dig i halvmörkret!",
+          "misslyckad_effekt": {
+            "strid_varelse": "tradslukare"
+          }
+        },
+        {
+          "text": "Skörda den täta skugglavendeln kring de skuggiga rötterna",
+          "fardighet": "orter",
+          "svarighet": 9,
+          "lyckad_text": "Du lämnar den höga, knarrande plattformen i fred och böjer dig i stället ned mellan de mossiga tallrötterna. Med varsam egg skär du en yppig, kryddoftande knippe skugglavendel och lägger den torr i din örtpåse innan du glider bort mellan stammarna.",
+          "lyckad_effekt": {
+            "foremal": "skugglavendel",
+            "antal": 1,
+            "xp": {
+              "orter": 2
+            }
+          },
+          "misslyckad_text": "De grova tallrötterna är förrädiskt hala av våta barr, och när du lutar dig fram slinter kniven och rispar ett svidande jack över tummen. Samtidigt rasar en murken bräda ned från tornet intill dig och får dig att snabbt lämna gläntan.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Öppna redskapslådan vid stammens fot och ta det som håller",
+          "resultat_text": "Du bänder försiktigt upp det fuktsvällande locket på den gamla redskapslådan. Det mesta har ätits av mögel och myror, men längst ned i en vaxad linneduk ligger ett gott stycke rökt vilt och en kort bit oangripet snöre som kommer väl till pass.",
+          "effekt": {
+            "foremal": "rokt_vilt",
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_12",
+      "typ": "utforska",
+      "platser": [
+        "sundvar",
+        "umbryt"
+      ],
+      "rubrik": "Gömd smugglargrotta vid tidvattnet",
+      "text": "Bakom en tät, nedhängande gardin av knotiga björkrötter och vildkaprifol öppnar sig en låg strandgrotta i den mörka klippväggen, helt osynlig från kuststigen ovanför. På den våta, släta sandbottnen löper färska kölspår efter en smal roddbåt rakt in mot dunklet, där prydligt staplade, tjärade småfat och en halvt nedbrunnen talglykta avslöjar att grottan nyligen haft nattliga gäster.\n\nDen skarpa, sträva doften av havssalt, ny tjära och dyrbart kryddte blandas med vågornas stilla brus utanför mynningen. Plötsligt knarrar gruset djupare inne i det låga valvet, och en mager vaktpost i tjock sjömanströja kliver fram med en tung, järnbeslagen påk i handen och granskar dig med kalla, misstänksamma ögon i talglyktans flackande sken, medan vågornas brus skär av varje ljud utifrån stranden.",
+      "val": [
+        {
+          "text": "Tala lugnt, visa att du kan hålla tyst och köpslå om en vara",
+          "fardighet": "handel",
+          "svarighet": 10,
+          "lyckad_text": "Du håller händerna synliga och nämner i lugn ton att en tyst kund alltid är värd mer än ett bråk vid lågvatten. Vakten slappnar av med ett snett grin och låter dig byta till dig en utmärkt flaska ambertångste och några slantar för din diskretion.",
+          "lyckad_effekt": {
+            "foremal": "ambertangste",
+            "silver": 5,
+            "xp": {
+              "handel": 3
+            }
+          },
+          "misslyckad_text": "Vaktposten spottar föraktfullt i våtsanden och morrar hest att nyfikna främlingar i grottan bara drar med sig oönskade bekymmer. När du backar ut mot rotgardinen drämmer han till din skuldra med påken som en rå varning att aldrig återvända hit.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Stå upp mot vakten när han försöker spärra din väg ut",
+          "fardighet": "strid",
+          "svarighet": 10,
+          "lyckad_text": "Innan den tunga påken hinner svingas kliver du tätt in på honom, avväpnar slaget med en ren parad och tvingar honom baklänges mot tunnorna. Han kastar snabbt en liten skinnpung med silver på sanden och lovar hest att låta dig gå i fred.",
+          "lyckad_effekt": {
+            "silver": 12,
+            "xp": {
+              "strid": 2
+            }
+          },
+          "misslyckad_text": "Den våta, lösa strandsanden viker plötsligt undan under din främre stövel just som du tar spjärn mot marken, och du tappar genast övertaget. Med ett hest, argsint vrål kastar sig hamnbusen över dig med lyftad järnpåk i det trånga, ekande strandvalvet!",
+          "misslyckad_effekt": {
+            "strid_varelse": "hamnbuse"
+          }
+        },
+        {
+          "text": "Smyg baklänges ut genom rotgardinen innan han hinner fram",
+          "resultat_text": "Du möter hans kalla blick utan hot, lyfter båda händerna i fredligt tecken och drar dig lugnt baklänges ut bakom björkrötterna. På den yttersta stenen råkar en påse grovt salt ligga kvarglömd, och du tar den tyst med dig upp på stigen.",
+          "effekt": {
+            "foremal": "salt",
+            "xp": {
+              "vildmark": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_13",
+      "typ": "utforska",
+      "platser": [
+        "vitglaciaren",
+        "norrhamn"
+      ],
+      "rubrik": "Sprucken blå glaciärklyfta",
+      "text": "Det skarpa, kalla solljuset bryts i knivskarpa, isblå pelare nere i en smal och svindlande klyfta som skär rakt genom glaciärens buktande rygg. Ungefär tre manslängder ned mot det bottenlösa, skimrande dunklet vilar en översnöad klövjepackning från en sedan länge försvunnen fjällexpedition på en trång ishylla, ännu fastbunden i en sliten men hel läderrem. Ljudet av droppande smältvatten ekar långsamt likt tunga klockslag från djupet.\n\nNärmare klyftans övre, räfflade kant sticker både en frusen proviantlåda och stora, klara stycken frimspäck fram ur isväggen. Men uppe på den motsatta snödrivan fladdrar ett nästan osynligt, snövitt pälsbräm i det bländande ljuset. Kylan från klyftans djup stiger som rök kring dina stövlar, och varje försiktigt steg på den blanka blåisen kräver absolut balans.",
+      "val": [
+        {
+          "text": "Fira dig ned längs isväggen och bärga klövjepackningen",
+          "fardighet": "vildmark",
+          "svarighet": 11,
+          "lyckad_text": "Du förankrar repet säkert kring en fastfrusen klippnobb, sparkar små, säkra steg i den hårda blåisen och når packningen på ishyllan. Inuti den välbevarade läderväskan ligger både en tung pung med blanka silvermynt och en sällsynt, oskadad skärva äkta himmelsjärn.",
+          "lyckad_effekt": {
+            "silver": 10,
+            "foremal": "himmelsjarn",
+            "xp": {
+              "vildmark": 3
+            }
+          },
+          "misslyckad_text": "Just som du andfådd halar dig tillbaka över den vassa iskanten med den tunga packningen i greppet slår en tyst, snövit skugga ned från motsatta snödrivan. En väldig vitpanter blottar sina huggtänder och kastar sig ljudlöst emot dig över den hala isen!",
+          "misslyckad_effekt": {
+            "strid_varelse": "vitpanter"
+          }
+        },
+        {
+          "text": "Hugg försiktigt loss frimspäck och fryst fågel nära kanten",
+          "fardighet": "jakt",
+          "svarighet": 9,
+          "lyckad_text": "Du håller kroppen platt mot den fasta isen så att din tyngd sprids jämnt, lossar ett fint stycke frimspäck samt en helfrusen fjällripa ur den kalla snöfickan och glider försiktigt tillbaka utan att störa den vaksamma skuggan på den motsatta drivan.",
+          "lyckad_effekt": {
+            "foremal": "frimspack",
+            "xp": {
+              "jakt": 2
+            }
+          },
+          "misslyckad_text": "Den spröda, överhängande iskanten spricker plötsligt med ett vasst knallskott rakt under din armbåge och kastar dig hårt bakåt över den grova, skärande skaren. Du klarar dig undan djupet men river upp både kappärmen och huden längs hela din underarm.",
+          "misslyckad_effekt": {
+            "kp": -2
+          }
+        },
+        {
+          "text": "Lämna klyftan orörd och följ den trygga moränryggen vidare",
+          "resultat_text": "Du ser hur förrädisk den tunna, överhängande snökanten verkligen är och väljer klokt att hedra glaciärens tysta varning. Längs den mörka, solvarma moränryggen finner du i stället skönt lä undan isvinden och några torra brödkakor gömda i ett gammalt stenröse.",
+          "effekt": {
+            "foremal": "proviant",
+            "kp": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_14",
+      "typ": "utforska",
+      "platser": [
+        "nedrynn",
+        "bragenor",
+        "dalviren"
+      ],
+      "rubrik": "Rökig kolmila i skogsbrynet",
+      "text": "I en undanskymd, tyst sänka mellan täta, höga granar stiger en tunn, tjärdoftande rökpelare rakt upp mot den mulna himlen. Framför dig reser sig en manshög, stybbtäckt kolmila som rasat in en aning på ena sidan, så att vassa, gula eldtungor redan börjat slicka fram genom en vidgande spricka i det svarta jordtäcket. Några steg bort står kolarens lilla timmerkoja med vidöppen dörr och pyrande härd, men ingen människa syns eller hörs i närheten.\n\nOm sprickan inte tätas inom några korta minuter slår hela milan upp i öppen brand och ödelägger veckors slitsamt arbete. Samtidigt syns djupa, upprörda avtryck i stybben runt kojans knut, som om någon nyligen flytt in bland träden i ren panik, och en ensam skyffel står lutad mot väggen.",
+      "val": [
+        {
+          "text": "Skotta stybb och fuktig mossa över sprickan och rädda milan",
+          "fardighet": "hantverk",
+          "svarighet": 9,
+          "lyckad_text": "Du griper kolarens långskaftade skyffel, kastar tunga sjok av blöt mossa och mörk stybb över glödsprickan och trampar tätt tills lågan kvävs till lugn vit rök. När kolaren strax återvänder tacksam belönar han dig med fint urkol och blankt silver.",
+          "lyckad_effekt": {
+            "foremal": "urkol",
+            "silver": 8,
+            "rykte": 2,
+            "xp": {
+              "hantverk": 2
+            }
+          },
+          "misslyckad_text": "Den sköra jordkanten vidgar sig plötsligt under din tyngd och en het svallvåg av kvävande rök och flygande gnistor slår rakt upp i ditt ansikte. Du tvingas kasta dig åt sidan i mossan med svedda ögonbryn och brännande, sotiga knogar.",
+          "misslyckad_effekt": {
+            "kp": -3
+          }
+        },
+        {
+          "text": "Undersök de upprörda spåren kring kojans knut",
+          "fardighet": "jakt",
+          "svarighet": 10,
+          "lyckad_text": "Du läser avtrycken i stybben genast: en stor gråvarg har skrämt kolaren upp mot torpet och sedan dragit sig ned mot skogsbäcken. Du finner kolarens tappade bältespung med silver och ett varmt knyte viltkött vid granroten utan att väcka rovdjuret.",
+          "lyckad_effekt": {
+            "foremal": "viltkott",
+            "silver": 5,
+            "xp": {
+              "jakt": 2
+            }
+          },
+          "misslyckad_text": "Du böjer dig ned i den svarta stybben för att granska spåren och märker alldeles för sent att den skyldige ännu lurar tyst bakom vedtraven. En mager, morrande gråvarg kastar sig fram ur skuggan med blottade huggtänder rakt emot dig!",
+          "misslyckad_effekt": {
+            "strid_varelse": "vild_gravarg"
+          }
+        },
+        {
+          "text": "Värm dig kort vid kojans trygga härd och laga en varm bit mat",
+          "resultat_text": "Du sparkar igen det värsta hålet i milan med stöveln, kliver in i kojans lugna skugga och värmer en bit torkat kött över glöden. Den starka, bekanta lukten av tjära och varm ved driver fukten ur kläderna innan du ger dig av igen.",
+          "effekt": {
+            "kp": 2,
+            "mattnad": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "h_slump_utf_15",
+      "typ": "utforska",
+      "platser": [
+        "norrhamn",
+        "isvaldrim",
+        "rimfastet"
+      ],
+      "rubrik": "Nattligt norrsken över isviken",
+      "text": "När vinternatten mörknat helt över den frusna isviken flammar breda, långsamt böljande slöjor av smaragdgrönt och blekviolett norrsken upp över hela det klara himlavalvet. Ljuset faller så skarpt att skuggorna från snödrivorna vandrar tyst över skaren, och luften står alldeles stilla i den bitande, klara frosten. En bit ut från stranden ligger en nyhuggen fiskevak som speglar himlens färgspel likt ett runt fönster av blankt, mörkt glas.\n\nLängre bort över den vita, frusna ljungheden lyser små bleka hattar av sällsynt stjärnsvamp svagt upp i takt med skenet ovanifrån. Samtidigt tycks en tunn, ljudlös och fladdrande skugga dra sig allt närmare över snön, lockad av nattens tysta prakt, medan den tjocka isen under hela viken sjunger lågt och utdraget i den djupa midvinterns kyla.",
+      "val": [
+        {
+          "text": "Sänk din pimpellina i den blanka vaken under norrskenet",
+          "fardighet": "fiske",
+          "svarighet": 9,
+          "lyckad_text": "Du sätter dig på en tjock bunt granris vid iskanten och låter betet dansa lugnt i det mörka djupet. Det dröjer inte många andetag förrän linan spänns hårt, och du halar upp två glänsande, rödfläckiga isrödingar som skimrar vackert i det gröna skenet.",
+          "lyckad_effekt": {
+            "foremal": "isroding",
+            "antal": 2,
+            "xp": {
+              "fiske": 2
+            }
+          },
+          "misslyckad_text": "Den skarpa nattfrosten biter så hårt i dina fingrar att den våta linan fryser fast mot iskanten i samma stund som en tung fisk hugger. Tafsen brister genast med ett sprött knäpp, och du får gnugga händerna varma innanför kappan med tom korg.",
+          "misslyckad_effekt": {
+            "kp": -1,
+            "xp": {
+              "fiske": 1
+            }
+          }
+        },
+        {
+          "text": "Vandra ut över den upplysta heden och skörda stjärnsvamp",
+          "fardighet": "orter",
+          "svarighet": 11,
+          "lyckad_text": "Du följer skuggorna med lätta, snabba steg över den knarrande skaren och skär två helt oskadade stjärnsvampar vars klara hattar fångar norrskenets kalla ljus. I din vaxade påse behåller de sin rena, svala doft hela vägen tillbaka mot skyddad mark.",
+          "lyckad_effekt": {
+            "foremal": "stjarnsvamp",
+            "antal": 2,
+            "xp": {
+              "orter": 3
+            }
+          },
+          "misslyckad_text": "I det ständigt vandrande ljusspelet förlorar du känslan för avstånd och märker inte hur den tunna, fladdrande skuggan redan hunnit ända fram till dig. Kylan tätnar plötsligt till en svidande tystnad när en hungrig minnesätare sveper ned emot dig över snön!",
+          "misslyckad_effekt": {
+            "strid_varelse": "minnesatare"
+          }
+        },
+        {
+          "text": "Stå stilla på strandkrönet och låt norrskenet skänka ro",
+          "resultat_text": "Du stoppar händerna djupt i vantarna och ser länge hur de gröna och blekvioletta banden långsamt väver sig över den frusna isviken. Den väldiga stillheten under natthimlen läker både kroppslig trötthet och oro, och du återvänder till lägret med stadigt mod.",
+          "effekt": {
+            "kp": 3,
+            "xp": {
+              "vildmark": 1
             }
           }
         }

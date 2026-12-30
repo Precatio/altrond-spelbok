@@ -6,8 +6,8 @@
 
 const FriaStigar = (() => {
   const SAVE_KEY = 'altrond_fria_stigar_v1';
-  const DATA_URL = 'data/fria_stigar_varld.json?v=36';
-  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=36';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=37';
+  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=37';
 
   const MAJOR_STADER = new Set(['umbryt', 'nedrynn', 'bragenor', 'taravoss', 'sundvar', 'skarntal', 'veyrdhal', 'askravel', 'eryndral', 'isvaldrim', 'altrum']);
 
@@ -131,7 +131,27 @@ const FriaStigar = (() => {
     return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
-  function t6() { return slumpInt(1, 6); }
+  function t6() {
+    if (state && state.lastSlumpT6) {
+      const v = state.lastSlumpT6;
+      state.lastSlumpT6 = null;
+      visaToast(`Använde ditt slumptabellsslag: ${v}`, 'gold');
+      return v;
+    }
+    return slumpInt(1, 6);
+  }
+
+  function hamtaArstidNu() {
+    if (typeof ExpeditionMotor !== 'undefined') {
+      return ExpeditionMotor.hamtaArstid(state ? state.dag : 1);
+    }
+    return { id: 'host', namn: 'Höst', underrubrik: '', effektText: '', vaderExtra: [], skordBonus: 0, fiskeBonus: 0, jaktBonus: 0, mattnadMod: 0, isVagar: false };
+  }
+
+  function arIsledNu(franId, tillId, vagTyp) {
+    if (vagTyp !== 'sjo') return false;
+    return typeof ExpeditionMotor !== 'undefined' && ExpeditionMotor.arFrusenIsled(franId, tillId, state ? state.dag : 1);
+  }
 
   function viktatVal(lista) {
     if (!lista || !lista.length) return null;
@@ -169,6 +189,9 @@ const FriaStigar = (() => {
     if (!s.npcGavaDag || typeof s.npcGavaDag !== 'object') s.npcGavaDag = {};
     if (!s.npcSamtalIdx || typeof s.npcSamtalIdx !== 'object') s.npcSamtalIdx = {};
     if (!s.npcSamtalDag || typeof s.npcSamtalDag !== 'object') s.npcSamtalDag = {};
+    if (!s.npcUtlartDag || typeof s.npcUtlartDag !== 'object') s.npcUtlartDag = {};
+    if (!s.npcDelatDag || typeof s.npcDelatDag !== 'object') s.npcDelatDag = {};
+    if (typeof s.lastSlumpT6 === 'undefined') s.lastSlumpT6 = null;
     if (!Array.isArray(s.landmarken)) s.landmarken = [];
     if (!Array.isArray(s.dynamiskaUppdrag)) s.dynamiskaUppdrag = [];
     if (!s.besegrade || typeof s.besegrade !== 'object') s.besegrade = {};
@@ -363,13 +386,19 @@ const FriaStigar = (() => {
 
   function framTid(antalPass = 1, mattnadPerPass = 7) {
     const plats = hamtaPlats(state.platsId);
+    const foreArstid = hamtaArstidNu().id;
     for (let i = 0; i < antalPass; i++) {
       state.passIdx += 1;
       if (state.passIdx >= 4) {
         state.passIdx = 0;
         state.dag += 1;
-        // Nytt väder vid ny dag
-        const vikter = plats.vader_vikter || ['klart', 'dimma', 'regn'];
+        const nyArs = hamtaArstidNu();
+        if (nyArs.id !== foreArstid) {
+          laggLogg(`Årstiden skiftade till ${nyArs.namn}: ${nyArs.underrubrik}.`);
+          visaToast(`✦ Ny årstid över Altrond: ${nyArs.namn}!`, 'gold');
+        }
+        // Nytt väder färgat av både plats och årstid!
+        const vikter = [...(plats.vader_vikter || ['klart', 'dimma', 'regn']), ...(nyArs.vaderExtra || [])];
         state.vader = vikter[slumpInt(0, vikter.length - 1)];
         // Ny världshändelse var 5:e dag (Världspulsen!)
         if (typeof Varldsvavare !== 'undefined' && state.dag % 5 === 1) {
@@ -379,8 +408,10 @@ const FriaStigar = (() => {
           visaToast(`Nytt rykte över Altrond: ${nyVh.rubrik}`, 'gold');
         }
       }
+      const ars = hamtaArstidNu();
       const extraFrost = (state.frusenSjal && (state.vader === 'snoyra' || state.vader === 'storm')) ? 3 : 0;
-      state.mattnad = Math.max(0, state.mattnad - (mattnadPerPass + extraFrost));
+      const effMattnad = Math.max(2, mattnadPerPass + (ars.mattnadMod || 0) + extraFrost);
+      state.mattnad = Math.max(0, state.mattnad - effMattnad);
       if (state.mattnad === 0) {
         state.kp = Math.max(1, state.kp - 2);
       }
@@ -409,6 +440,13 @@ const FriaStigar = (() => {
     const vh = aktivVarldshandelse();
     if (vh && vh.platser.includes(plats.id) && vh.prisMod && def.tagg && vh.prisMod[def.tagg]) {
       mod *= vh.prisMod[def.tagg];
+    }
+    const ars = hamtaArstidNu();
+    if (ars.id === 'vinter' && plats.y < 38 && (def.tagg === 'kott' || def.tagg === 'fisk' || def.kategori === 'mat')) {
+      mod *= 1.25;
+    }
+    if (saljerSpelaren && ars.saljBonus) {
+      mod *= ars.saljBonus;
     }
     const handelNiva = hamtaFardighetsTotal('handel');
     const rykte = state.rykte[plats.id] || 0;
@@ -777,6 +815,13 @@ const FriaStigar = (() => {
       faraEl.className = `ow-fara-badge${maxFara >= 4 ? ' fara-hog' : ''}`;
       document.getElementById('ow-plats-namn').textContent = state.resa.rubrik || `På väg mot ${till.namn}`;
       document.getElementById('ow-klocka-dag').textContent = `Dag ${state.dag} · ${manad}`;
+      const ars = hamtaArstidNu();
+      const arsEl = document.getElementById('ow-klocka-arstid');
+      if (arsEl) {
+        arsEl.textContent = ars.namn;
+        arsEl.className = `ow-season-pill s-${ars.id}`;
+        arsEl.title = `${ars.underrubrik} — ${ars.effektText}`;
+      }
       document.getElementById('ow-klocka-tid').textContent = DYGN[state.passIdx];
       document.getElementById('ow-klocka-vader').textContent = VADER_NAMN[state.vader] || state.vader;
 
@@ -815,6 +860,13 @@ const FriaStigar = (() => {
     faraEl.className = `ow-fara-badge${plats.fara >= 4 ? ' fara-hog' : ''}`;
     document.getElementById('ow-plats-namn').textContent = plats.namn;
     document.getElementById('ow-klocka-dag').textContent = `Dag ${state.dag} · ${manad}`;
+    const ars = hamtaArstidNu();
+    const arsEl = document.getElementById('ow-klocka-arstid');
+    if (arsEl) {
+      arsEl.textContent = ars.namn;
+      arsEl.className = `ow-season-pill s-${ars.id}`;
+      arsEl.title = `${ars.underrubrik} — ${ars.effektText}`;
+    }
     document.getElementById('ow-klocka-tid').textContent = DYGN[state.passIdx];
     document.getElementById('ow-klocka-vader').textContent = VADER_NAMN[state.vader] || state.vader;
 
@@ -919,6 +971,20 @@ const FriaStigar = (() => {
       </div>
     `);
 
+    // Djupare 3-skikts-expedition på alla 14 äventyrsplatser (slott, träsk, ruiner, glaciärer, lavafält)!
+    if (plats.typ !== 'stad' && typeof ExpeditionMotor !== 'undefined') {
+      const mall = ExpeditionMotor.hamtaExpeditionMall(plats);
+      kort.push(`
+        <div class="ow-action-card" style="border-color:var(--ink-gold);background:#faf3e2">
+          <div>
+            <h3>✦ ${esc(mall.namn)} (3 skikt)</h3>
+            <p>Träng djupare in i ${esc(plats.namn)} steg för steg. Högre risk för varje kammare — vänd åter med ditt byte eller våga dig ända in i hjärtat!</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-syssla="expedition">✦ Inled expedition</button>
+        </div>
+      `);
+    }
+
     // Kontrollera om ett legendariskt vidunder dväljs i denna region
     const legend = Object.values(varld.varelser).find(v => v.legendarisk && (plats.fiender || []).includes(v.id));
     if (legend) {
@@ -1002,6 +1068,12 @@ const FriaStigar = (() => {
     const plats = hamtaPlats(state.platsId);
     const vh = aktivVarldshandelse();
     const vhLokal = vh && vh.platser.includes(plats.id);
+    const ars = hamtaArstidNu();
+
+    if (typ === 'expedition') {
+      startaExpedition(plats);
+      return;
+    }
 
     if (typ === 'legend' && extraId && varld.varelser[extraId]) {
       framTid(1, 9);
@@ -1011,7 +1083,7 @@ const FriaStigar = (() => {
 
     if (typ === 'fiska') {
       const tidNamn = DYGN[state.passIdx];
-      const bonus = hamtaFardighetsTotal('fiske') + ((state.passIdx === 0 || state.passIdx === 2) ? 1 : 0) + (vhLokal && vh.fiskeBonus ? vh.fiskeBonus : 0) + (state.slagBonus || 0);
+      const bonus = hamtaFardighetsTotal('fiske') + ((state.passIdx === 0 || state.passIdx === 2) ? 1 : 0) + (ars.fiskeBonus || 0) + (vhLokal && vh.fiskeBonus ? vh.fiskeBonus : 0) + (state.slagBonus || 0);
       state.slagBonus = 0;
       framTid(1, 7);
       const slag = t6() + bonus;
@@ -1039,7 +1111,7 @@ const FriaStigar = (() => {
 
     if (typ === 'jaga') {
       const tidNamn = DYGN[state.passIdx];
-      const bonus = hamtaFardighetsTotal('jakt') + (vhLokal && vh.jaktBonus ? vh.jaktBonus : 0) + (state.slagBonus || 0);
+      const bonus = hamtaFardighetsTotal('jakt') + (ars.jaktBonus || 0) + (vhLokal && vh.jaktBonus ? vh.jaktBonus : 0) + (state.slagBonus || 0);
       state.slagBonus = 0;
       framTid(1, 9);
       geXP('jakt', 1);
@@ -1074,7 +1146,7 @@ const FriaStigar = (() => {
 
     if (typ === 'skorda') {
       const tidNamn = DYGN[state.passIdx];
-      const bonus = hamtaFardighetsTotal('orter') + (vhLokal && vh.skordBonus ? vh.skordBonus : 0) + (state.slagBonus || 0);
+      const bonus = hamtaFardighetsTotal('orter') + (ars.skordBonus || 0) + (vhLokal && vh.skordBonus ? vh.skordBonus : 0) + (state.slagBonus || 0);
       state.slagBonus = 0;
       const arNatt = state.passIdx === 3;
       framTid(1, 6);
@@ -1127,15 +1199,18 @@ const FriaStigar = (() => {
         }
       }
 
-      // 35% handskriven händelse, 40% nyvävd prosedurell scen, 25% varelsemöte
+      // 20% slumpmässigt vägfararmöte på platsen, 35% handskriven händelse, 25% prosedurell scen, 20% varelsemöte
       const r = Math.random();
       const handelser = (varld.handelser || []).filter(h => h.typ === 'utforska' && (h.platser.includes(plats.id) || h.platser.includes('alla')));
       const fiender = (plats.fiender || []).map(id => varld.varelser[id]).filter(v => v && !v.legendarisk);
 
-      if (r < 0.35 && handelser.length > 0) {
+      if (r < 0.22 && typeof SamtalsMotor !== 'undefined') {
+        const biom = typeof Varldsvavare !== 'undefined' ? Varldsvavare.hamtaBiom(plats.id) : 'flod';
+        oppnaVagfararePaPlats(SamtalsMotor.slumpaVagfarare(biom), plats);
+      } else if (r < 0.58 && handelser.length > 0) {
         const h = handelser[slumpInt(0, handelser.length - 1)];
         visaInteraktivHandelse(h);
-      } else if (r < 0.75 && typeof Varldsvavare !== 'undefined') {
+      } else if (r < 0.80 && typeof Varldsvavare !== 'undefined') {
         const gen = Varldsvavare.genereraScen(plats, state, varld, 'utforska');
         visaInteraktivHandelse(gen);
       } else if (fiender.length > 0) {
@@ -1514,6 +1589,11 @@ const FriaStigar = (() => {
     const introStycken = String(npc.intro_text || '').split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
     const kanTrana = (state.dag - ((state.npcTranadDag || {})[npc.id] || -99)) >= 3;
     const kanGeGava = (state.dag - ((state.npcGavaDag || {})[npc.id] || -99)) >= 2;
+    const kanDela = (state.dag - ((state.npcDelatDag || {})[npc.id] || -99)) >= 3;
+    const kanUtlara = (state.dag - ((state.npcUtlartDag || {})[npc.id] || -99)) >= 4;
+    const villLara = (typeof SamtalsMotor !== 'undefined' && SamtalsMotor.NPC_VILL_LARA) ? SamtalsMotor.NPC_VILL_LARA[npc.id] : null;
+    const spelarUtlNiva = villLara ? hamtaFardighetsTotal(villLara.fardighet) : 0;
+    const harUtlNiva = villLara && spelarUtlNiva >= villLara.minNiva;
     const gavaVal = (npc.favorit_foremal || []).filter(fid => antalAv(fid) > 0);
     const fNamn = FARDIGHET_NAMN[npc.fardighet] || npc.fardighet;
 
@@ -1540,10 +1620,22 @@ const FriaStigar = (() => {
       <div class="para-text">${extraSvarHtml || introStycken}</div>
       ${markeReaktionHtml}
       <div class="ow-npc-actions">
-        <button type="button" class="btn btn-sm" id="ow-npc-prata">Samtala om vägarna &amp; Altrond</button>
-        <button type="button" class="btn btn-sm" id="ow-npc-trana" ${kanTrana ? '' : 'disabled'}>
-          ${kanTrana ? `Be om lärdom i ${esc(fNamn)} (${npc.tranings_pris} Ag)` : `Lärdom vilande (åter om ${3 - (state.dag - ((state.npcTranadDag || {})[npc.id] || 0))} d)`}
+        <button type="button" class="btn btn-sm" id="ow-npc-prata">Prata om rykten &amp; handelstips</button>
+        <button type="button" class="btn btn-sm" id="ow-npc-dela" ${kanDela ? '' : 'disabled'}>
+          ${kanDela ? 'Dela med dig av dina upplevelser' : 'Redan berättat nyligen'}
         </button>
+        <button type="button" class="btn btn-sm" id="ow-npc-trana" ${kanTrana ? '' : 'disabled'}>
+          ${kanTrana ? `Lär dig ${esc(fNamn)} (${npc.tranings_pris} Ag)` : `Lärdom vilande (${3 - (state.dag - ((state.npcTranadDag || {})[npc.id] || 0))} d)`}
+        </button>
+        ${villLara ? `
+          <button type="button" class="btn btn-sm${harUtlNiva && kanUtlara ? ' btn-primary' : ''}" id="ow-npc-utlara" ${harUtlNiva && kanUtlara ? '' : 'disabled'} title="${esc(villLara.anledning)}">
+            ${!kanUtlara
+              ? `Redan undervisat (${4 - (state.dag - ((state.npcUtlartDag || {})[npc.id] || 0))} d)`
+              : (harUtlNiva
+                ? `✦ Lär ut ${esc(FARDIGHET_NAMN[villLara.fardighet] || villLara.fardighet)} (+${villLara.lon} Ag)`
+                : `Lär ut ${esc(FARDIGHET_NAMN[villLara.fardighet] || villLara.fardighet)} (kräver nivå ${villLara.minNiva}, du har ${spelarUtlNiva})`)}
+          </button>
+        ` : ''}
         ${gavaVal.map(fid => {
           const def = hamtaForemalDef(fid);
           return `<button type="button" class="btn btn-sm" data-npc-gava="${fid}" ${kanGeGava ? '' : 'disabled'}>Skänk ${esc(def?.namn || fid)}</button>`;
@@ -1571,8 +1663,48 @@ const FriaStigar = (() => {
         state.npcSamtalDag[npc.id] = state.dag;
         andraRelation(npc.id, 1);
       }
+      const tips = typeof SamtalsMotor !== 'undefined'
+        ? SamtalsMotor.skapaRykteOchTips(hamtaPlats(state.platsId), state, varld, kronikaData)
+        : [];
+      const tipsHtml = tips.length ? tips.map(t => `<p>${esc(t)}</p>`).join('') : '';
       spara();
-      oppnaKaraktarSamtal(npc.id, `<p><em>${esc(npc.namn)} lutar sig närmare och talar stilla:</em></p><p>”${esc(lista[idx])}”</p>`);
+      oppnaKaraktarSamtal(npc.id, `<p><em>${esc(npc.namn)} lutar sig närmare och talar stilla:</em></p><p>”${esc(lista[idx])}”</p>${tipsHtml}`);
+    });
+
+    panel.querySelector('#ow-npc-dela')?.addEventListener('click', () => {
+      if (typeof SamtalsMotor === 'undefined') return;
+      state.npcDelatDag[npc.id] = state.dag;
+      const upp = SamtalsMotor.skapaUpplevelseBerattelse(state, varld, markeMap);
+      const relGain = upp.niv >= 2 ? 2 : 1;
+      andraRelation(npc.id, relGain);
+      geXP('handel', 1);
+      let bonusRad = '';
+      if (upp.niv >= 3) {
+        const mynt = slumpInt(6, 11);
+        state.silver += mynt;
+        bonusRad = `<p><em>Djupt gripen av din berättelse insisterar ${esc(npc.namn)} på att bjuda på ett krus och lägga <strong>${mynt} silvermynt</strong> i din hand som tack för nyheter som få levande kan vittna om.</em></p>`;
+      } else if (upp.niv >= 2) {
+        geForemal('proviant', 1);
+        bonusRad = `<p><em>${esc(npc.namn)} lyssnar uppmärksamt och sticker tacksamt till dig <strong>1 proviant</strong> inför dina kommande vägar.</em></p>`;
+      }
+      spara();
+      oppnaKaraktarSamtal(npc.id, `<p><strong>${esc(upp.rubrik)}</strong></p><p>${esc(upp.berattelse)}</p>${bonusRad}`);
+      renderaSidebar();
+    });
+
+    panel.querySelector('#ow-npc-utlara')?.addEventListener('click', () => {
+      if (!villLara || !harUtlNiva || !kanUtlara || typeof SamtalsMotor === 'undefined') return;
+      state.npcUtlartDag[npc.id] = state.dag;
+      state.silver += villLara.lon;
+      geXP(villLara.fardighet, 1);
+      andraRelation(npc.id, 2);
+      framTid(1, 5);
+      const scen = SamtalsMotor.skapaUtlarningsScen(villLara.fardighet, npc.namn, villLara.lon);
+      laggLogg(`Undervisade ${npc.namn} i ${FARDIGHET_NAMN[villLara.fardighet]} och tjänade ${villLara.lon} silver.`);
+      visaToast(`Undervisade ${npc.namn} (+${villLara.lon} Ag)!`, 'gold');
+      spara();
+      oppnaKaraktarSamtal(npc.id, `<p>${esc(scen)}</p>`);
+      renderaSidebar();
     });
 
     panel.querySelector('#ow-npc-trana')?.addEventListener('click', () => {
@@ -2043,6 +2175,7 @@ const FriaStigar = (() => {
       <span class="ow-legend-item"><span class="ow-legend-dot leg-mal"></span>På väg hit</span>
       <span class="ow-legend-item"><span class="ow-legend-line"></span>Landled</span>
       <span class="ow-legend-item"><span class="ow-legend-line leg-sjo"></span>Sjöled</span>
+      <span class="ow-legend-item"><span class="ow-legend-line leg-is"></span>Vinter-isled</span>
       <span class="ow-legend-item"><span class="ow-legend-dot leg-besokt"></span>Besökt</span>
       <span class="ow-legend-item"><span class="ow-legend-dot leg-obesokt"></span>Obesökt</span>
       <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.stad}</span>Stad</span>
@@ -2145,10 +2278,11 @@ const FriaStigar = (() => {
           (aPlats.id === resaTillId && bPlats.id === resaFranId)
         );
         const arSjo = (g.typ === 'sjo' || g.vag === 'sjo' || kurvInfo?.vag === 'sjo');
+        const arIs = arSjo && arIsledNu(aPlats.id, bPlats.id, 'sjo');
         const aktiv = !state.resa && (aPlats.id === plats.id || bPlats.id === plats.id);
         const cls = arResa
           ? 'map-route-resa'
-          : `${arSjo ? 'map-route-sjo' : 'map-route-land'}${aktiv ? ' is-aktiv' : ''}`;
+          : (arIs ? 'map-route-isled' : `${arSjo ? 'map-route-sjo' : 'map-route-land'}${aktiv ? ' is-aktiv' : ''}`);
         linesHtml += `<path d="${dPath}" class="${cls}" />`;
       });
     });
@@ -2170,8 +2304,10 @@ const FriaStigar = (() => {
       const besokt = (state.besokta || []).includes(p.id);
       const granne = !state.resa ? (plats.grannar || []).find(g => g.id === p.id) : null;
       const arSjo = granne && granne.typ === 'sjo';
-      const kostnad = (granne && arSjo && !harSnipa) ? (granne.farja_pris || 5) : 0;
-      const dagar = granne ? ((arSjo && harSnipa) ? Math.max(2, granne.dagar - 1) : granne.dagar) : 0;
+      const arIs = granne && arIsledNu(plats.id, p.id, granne.typ);
+      const effVag = arIs ? 'isled' : (granne ? granne.typ : 'land');
+      const kostnad = (granne && arSjo && !arIs && !harSnipa) ? (granne.farja_pris || 5) : 0;
+      const dagar = granne ? ((arSjo && !arIs && harSnipa) ? Math.max(2, granne.dagar - 1) : granne.dagar) : 0;
       const folkHar = (kronikaData.karaktarer || []).filter(n => hamtaKaraktarPlats(n) === p.id).map(n => n.namn);
       const harKr = harKronikaPaPlats(p.id);
 
@@ -2191,14 +2327,14 @@ const FriaStigar = (() => {
         ${granne ? `
           <div style="margin-top:0.65rem;display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap">
             <button type="button" class="btn btn-primary btn-sm" id="${prefix}-go-btn">
-              ${arSjo ? '⛵' : '🥾'} Ge dig av mot ${esc(p.namn)} (${dagar} dagar${kostnad > 0 ? ` · ${kostnad} Ag` : ''})
+              ${arIs ? '❄' : (arSjo ? '⛵' : '🥾')} Ge dig av mot ${esc(p.namn)} (${dagar} dagar${arIs ? ' · Frusen isled, 0 Ag' : (kostnad > 0 ? ` · ${kostnad} Ag` : '')})
             </button>
           </div>
         ` : ''}
       `;
       infoEl.querySelector(`#${prefix}-go-btn`)?.addEventListener('click', () => {
         if (isDialog) document.getElementById('ow-dialog-karta')?.close();
-        resaTill(p.id, dagar, granne.typ, kostnad);
+        resaTill(p.id, dagar, effVag, kostnad);
       });
     }
 
@@ -2294,16 +2430,18 @@ const FriaStigar = (() => {
       routesEl.innerHTML = (plats.grannar || []).map(g => {
         const mal = hamtaPlats(g.id);
         const arSjo = g.typ === 'sjo';
-        const kostnad = (arSjo && !harSnipa) ? (g.farja_pris || 5) : 0;
-        const faktiskaDagar = (arSjo && harSnipa) ? Math.max(2, g.dagar - 1) : g.dagar;
+        const arIs = arIsledNu(plats.id, mal.id, g.typ);
+        const effVag = arIs ? 'isled' : g.typ;
+        const kostnad = (arSjo && !arIs && !harSnipa) ? (g.farja_pris || 5) : 0;
+        const faktiskaDagar = (arSjo && !arIs && harSnipa) ? Math.max(2, g.dagar - 1) : g.dagar;
         const besokt = (state.besokta || []).includes(mal.id);
         return `
           <div class="ow-route-card">
-            <h4>${arSjo ? '⛵' : '🥾'} ${esc(mal.namn)} ${besokt ? '' : '<small style="color:var(--ink-gold);font-weight:400">(ny plats)</small>'}</h4>
+            <h4>${arIs ? '❄' : (arSjo ? '⛵' : '🥾')} ${esc(mal.namn)} ${besokt ? '' : '<small style="color:var(--ink-gold);font-weight:400">(ny plats)</small>'}</h4>
             <div class="ow-route-meta">
-              Fara ${mal.fara}/5 &bull; ${faktiskaDagar} ${faktiskaDagar === 1 ? 'dag' : 'dagar'} (dag för dag)${kostnad > 0 ? ` &bull; Färja ${kostnad} Ag` : (arSjo ? ' &bull; Egen snipa!' : (harAsna ? ' &bull; Packåsna sparar ranson' : ''))}
+              Fara ${mal.fara}/5 &bull; ${faktiskaDagar} ${faktiskaDagar === 1 ? 'dag' : 'dagar'} (dag för dag)${arIs ? ' &bull; Frusen vinter-isled (0 Ag!)' : (kostnad > 0 ? ` &bull; Färja ${kostnad} Ag` : (arSjo ? ' &bull; Egen snipa!' : (harAsna ? ' &bull; Packåsna sparar ranson' : '')))}
             </div>
-            <button type="button" class="btn btn-primary btn-sm" data-resa="${g.id}" data-dagar="${faktiskaDagar}" data-typ="${g.typ}" data-pris="${kostnad}">
+            <button type="button" class="btn btn-primary btn-sm" data-resa="${g.id}" data-dagar="${faktiskaDagar}" data-typ="${effVag}" data-pris="${kostnad}">
               ✦ Ge dig av mot ${esc(mal.namn)}
             </button>
           </div>
@@ -2361,14 +2499,15 @@ const FriaStigar = (() => {
     const fran = hamtaPlats(state.resa.franId);
     const till = hamtaPlats(state.resa.tillId);
     const aktivPlats = (state.resa.dagNu <= Math.ceil(state.resa.totalDagar / 2)) ? fran : till;
+    const ars = hamtaArstidNu();
 
-    // Skiftande väder för varje resdag baserat på området man vandrar igenom!
-    const vikter = aktivPlats.vader_vikter || ['klart', 'dimma', 'regn'];
+    // Skiftande väder för varje resdag baserat på område + årstid!
+    const vikter = [...(aktivPlats.vader_vikter || ['klart', 'dimma', 'regn']), ...(ars.vaderExtra || [])];
     state.vader = vikter[slumpInt(0, vikter.length - 1)];
     state.passIdx = 0; // Gryning/morgon på nya resdagen
 
     const skildring = typeof Reseskildring !== 'undefined'
-      ? Reseskildring.skapaResedagText(fran, till, state.resa.dagNu, state.resa.totalDagar, state.resa.vagTyp, state.vader, antalAv('packasna') > 0, antalAv('segelsnipa') > 0)
+      ? Reseskildring.skapaResedagText(fran, till, state.resa.dagNu, state.resa.totalDagar, state.resa.vagTyp, state.vader, antalAv('packasna') > 0, antalAv('segelsnipa') > 0, ars)
       : { rubrik: `Dag ${state.resa.dagNu} av ${state.resa.totalDagar}`, underplats: aktivPlats.namn, text: `Du vandrar vidare mot ${till.namn}.` };
 
     state.resa.rubrik = skildring.rubrik;
@@ -2376,25 +2515,326 @@ const FriaStigar = (() => {
     state.resa.text = skildring.text;
     state.resa.dagensRastGjord = false;
     state.resa.handelse = null;
+    state.resa.vagmote = null;
 
-    // Majoriteten (~62%) av resdagarna är långa, stilla vandringar genom väder och landskap;
-    // Ibland (~38%, lite högre i farliga trakter) bryts stillheten av en områdesbaserad slumpad händelse!
-    const handelseChans = Math.min(0.48, 0.28 + aktivPlats.fara * 0.04);
+    // ~55% stilla, händelselösa vandringar genom väder, årstid och landskap;
+    // ~45% områdesbaserade slumpade händelser ELLER rika samtal med resenärer längs vägen!
+    const handelseChans = Math.min(0.55, 0.36 + aktivPlats.fara * 0.04);
     if (Math.random() < handelseChans) {
-      const omradesIds = [fran.id, till.id, 'alla'];
-      const handskrivna = (varld.handelser || []).filter(h =>
-        h.typ === 'resa' && h.platser.some(pid => omradesIds.includes(pid))
-      );
-      if (handskrivna.length > 0 && Math.random() < 0.62) {
-        state.resa.handelse = handskrivna[slumpInt(0, handskrivna.length - 1)];
-      } else if (typeof Varldsvavare !== 'undefined') {
-        state.resa.handelse = Varldsvavare.genereraScen(aktivPlats, state, varld, 'resa');
+      // 42% chans att möta en vägfarare för rikt samtal (rykten, dela upplevelser, lära sig, lära ut!)
+      if (typeof SamtalsMotor !== 'undefined' && Math.random() < 0.42) {
+        const biom = typeof Varldsvavare !== 'undefined' ? Varldsvavare.hamtaBiom(aktivPlats.id) : 'flod';
+        const vf = SamtalsMotor.slumpaVagfarare(biom);
+        state.resa.vagmote = {
+          vfId: vf.id,
+          svarHtml: '',
+          rykteGjort: false,
+          delatGjort: false,
+          lartSig: false,
+          utlart: false,
+          kopt: false
+        };
+        state.resa.skede = 'vagmote';
+      } else {
+        const omradesIds = [fran.id, till.id, 'alla'];
+        const handskrivna = (varld.handelser || []).filter(h =>
+          h.typ === 'resa' && h.platser.some(pid => omradesIds.includes(pid))
+        );
+        if (handskrivna.length > 0 && Math.random() < 0.62) {
+          state.resa.handelse = handskrivna[slumpInt(0, handskrivna.length - 1)];
+        } else if (typeof Varldsvavare !== 'undefined') {
+          state.resa.handelse = Varldsvavare.genereraScen(aktivPlats, state, varld, 'resa');
+        }
+        state.resa.skede = state.resa.handelse ? 'handelse' : 'dag';
       }
-      state.resa.skede = state.resa.handelse ? 'handelse' : 'dag';
     } else {
       state.resa.skede = 'dag';
     }
     spara();
+  }
+
+  function renderaVagfarareInnehall(container, vf, vmState, aktivPlats, onDone, onUpdate) {
+    const vill = vf.vill_lara;
+    const kanLara = vf.kan_lara_ut;
+    const spelarNiva = vill ? hamtaFardighetsTotal(vill.fardighet) : 0;
+    const kanUtlara = vill && spelarNiva >= vill.minNiva && !vmState.utlart;
+
+    const saljbara = Object.entries(state.inv).filter(([fid]) => {
+      const d = hamtaForemalDef(fid);
+      return d && d.kategori !== 'fardmedel' && (d.tagg === vf.koper_tagg || d.tagg === 'fisk' || d.tagg === 'kott');
+    }).slice(0, 2);
+
+    const kopDef = vf.saljer_id ? hamtaForemalDef(vf.saljer_id) : null;
+    const introHtml = String(vf.intro || '').split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
+
+    container.innerHTML = `
+      <div class="ow-vagmote-box">
+        <div class="ow-journey-phase-tag">✦ Möte längs vägen &bull; ${esc(vf.titel)}</div>
+        <h3>${esc(vf.namn)}</h3>
+        <div class="ow-story-sub">${esc(vf.utseende)}</div>
+        <div class="para-text" style="margin-top:0.7rem">${vmState.svarHtml || introHtml}</div>
+        <div class="ow-npc-actions">
+          <button type="button" class="btn btn-sm" data-vm="rykte" ${vmState.rykteGjort ? 'disabled' : ''}>
+            ${vmState.rykteGjort ? 'Hört rykten' : 'Prata om rykten &amp; handelstips'}
+          </button>
+          <button type="button" class="btn btn-sm" data-vm="dela" ${vmState.delatGjort ? 'disabled' : ''}>
+            ${vmState.delatGjort ? 'Redan berättat' : 'Dela med dig av dina upplevelser'}
+          </button>
+          ${kanLara ? `
+            <button type="button" class="btn btn-sm" data-vm="lara" ${vmState.lartSig ? 'disabled' : ''}>
+              ${vmState.lartSig ? 'Redan tagit lärdom' : `Lär dig ${esc(FARDIGHET_NAMN[kanLara.fardighet] || kanLara.fardighet)} (${kanLara.pris} Ag)`}
+            </button>
+          ` : ''}
+          ${vill ? `
+            <button type="button" class="btn btn-sm${kanUtlara ? ' btn-primary' : ''}" data-vm="utlara" ${kanUtlara ? '' : 'disabled'}>
+              ${vmState.utlart
+                ? 'Redan undervisat'
+                : (spelarNiva >= vill.minNiva
+                  ? `✦ Lär ut ${esc(FARDIGHET_NAMN[vill.fardighet] || vill.fardighet)} (+${vill.lon} Ag)`
+                  : `Lär ut ${esc(FARDIGHET_NAMN[vill.fardighet] || vill.fardighet)} (kräver nivå ${vill.minNiva}, du har ${spelarNiva})`)}
+            </button>
+          ` : ''}
+          ${kopDef && !vmState.kopt ? `
+            <button type="button" class="btn btn-sm" data-vm="kopa">Köp ${esc(kopDef.namn)} (${vf.saljer_pris} Ag)</button>
+          ` : ''}
+          ${saljbara.map(([fid]) => {
+            const def = hamtaForemalDef(fid);
+            const bud = Math.max(2, Math.round((def.pris || 4) * 0.85));
+            return `<button type="button" class="btn btn-sm" data-vm-salj="${fid}" data-vm-bud="${bud}">Sälj 1 ${esc(def.namn)} (${bud} Ag)</button>`;
+          }).join('')}
+          <button type="button" class="btn btn-primary btn-sm" data-vm="klar">✦ Ta farväl och fortsätt</button>
+        </div>
+      </div>
+    `;
+
+    container.querySelector('[data-vm="rykte"]')?.addEventListener('click', () => {
+      vmState.rykteGjort = true;
+      const rLista = vf.rykten || [];
+      const r1 = rLista.length ? rLista[slumpInt(0, rLista.length - 1)] : '';
+      const tips = SamtalsMotor.skapaRykteOchTips(aktivPlats, state, varld, kronikaData);
+      vmState.svarHtml = `<p><em>${esc(vf.namn)} sänker rösten och delar med sig av nyheterna längs vägarna:</em></p>`
+        + (r1 ? `<p>”${esc(r1)}”</p>` : '')
+        + tips.map(t => `<p>${esc(t)}</p>`).join('');
+      geXP('handel', 1);
+      spara();
+      onUpdate();
+    });
+
+    container.querySelector('[data-vm="dela"]')?.addEventListener('click', () => {
+      vmState.delatGjort = true;
+      const upp = SamtalsMotor.skapaUpplevelseBerattelse(state, varld, markeMap);
+      const mynt = upp.niv >= 3 ? slumpInt(8, 14) : (upp.niv >= 2 ? slumpInt(4, 8) : slumpInt(2, 4));
+      state.silver += mynt;
+      geXP('handel', 1);
+      let extra = '';
+      if (upp.niv >= 2) {
+        geForemal('proviant', 1);
+        extra = ' samt <strong>1 proviant</strong> för vägen';
+      }
+      vmState.svarHtml = `<p><strong>${esc(upp.rubrik)}</strong></p><p>${esc(upp.berattelse)}</p><p><em>Tacksam för din historia skänker ${esc(vf.namn)} dig <strong>${mynt} silvermynt</strong>${extra} innan ni dricker ur era muggar.</em></p>`;
+      visaToast(`Delade din berättelse (+${mynt} Ag)!`, 'gold');
+      spara();
+      onUpdate();
+    });
+
+    container.querySelector('[data-vm="lara"]')?.addEventListener('click', () => {
+      if (!kanLara) return;
+      if (state.silver < kanLara.pris) return visaToast('Inte tillräckligt med silver.', 'danger');
+      state.silver -= kanLara.pris;
+      vmState.lartSig = true;
+      geXP(kanLara.fardighet, 3);
+      state.slagBonus = (state.slagBonus || 0) + 1;
+      vmState.svarHtml = `<p>${esc(kanLara.text)}</p><p><em>Du märker hur greppen sätter sig i händerna (+3 XP i ${esc(FARDIGHET_NAMN[kanLara.fardighet])} och +1 på ditt nästa prov).</em></p>`;
+      visaToast(`Lärde dig nya knep i ${FARDIGHET_NAMN[kanLara.fardighet]}!`, 'gold');
+      spara();
+      onUpdate();
+    });
+
+    container.querySelector('[data-vm="utlara"]')?.addEventListener('click', () => {
+      if (!vill || !kanUtlara) return;
+      vmState.utlart = true;
+      state.silver += vill.lon;
+      geXP(vill.fardighet, 1);
+      const scen = SamtalsMotor.skapaUtlarningsScen(vill.fardighet, vf.namn, vill.lon);
+      vmState.svarHtml = `<p>${esc(scen)}</p>`;
+      laggLogg(`Undervisade ${vf.namn} längs vägen i ${FARDIGHET_NAMN[vill.fardighet]} (+${vill.lon} silver).`);
+      visaToast(`Undervisade ${vf.namn} (+${vill.lon} Ag)!`, 'gold');
+      spara();
+      onUpdate();
+    });
+
+    container.querySelector('[data-vm="kopa"]')?.addEventListener('click', () => {
+      if (!kopDef) return;
+      if (state.silver < vf.saljer_pris) return visaToast('Inte tillräckligt med silver.', 'danger');
+      state.silver -= vf.saljer_pris;
+      geForemal(vf.saljer_id, 1);
+      vmState.kopt = true;
+      vmState.svarHtml = `<p>Du byter ${vf.saljer_pris} silvermynt mot <strong>${esc(kopDef.namn)}</strong> ur ${esc(vf.namn)}s packning. ”Må det göra nytta innan nästa värdshus,” ler hen.</p>`;
+      visaToast(`Köpte ${kopDef.namn}!`, 'gold');
+      spara();
+      onUpdate();
+    });
+
+    container.querySelectorAll('[data-vm-salj]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const fid = btn.dataset.vmSalj;
+        const bud = parseInt(btn.dataset.vmBud, 10);
+        if (!taForemal(fid, 1)) return;
+        state.silver += bud;
+        geXP('handel', 1);
+        vmState.svarHtml = `<p>${esc(vf.namn)} väger din <strong>${esc(hamtaForemalDef(fid)?.namn || fid)}</strong> i handen, nickar belåtet och betalar dig <strong>${bud} silvermynt</strong> direkt vid vägkanten.</p>`;
+        visaToast(`Sålde för ${bud} Ag!`, 'gold');
+        spara();
+        onUpdate();
+      });
+    });
+
+    container.querySelector('[data-vm="klar"]')?.addEventListener('click', onDone);
+  }
+
+  function oppnaVagfararePaPlats(vf, plats) {
+    const panel = document.getElementById('ow-story-panel');
+    if (!panel || !vf) return;
+    stangHandelse();
+    const vmState = { vfId: vf.id, svarHtml: '', rykteGjort: false, delatGjort: false, lartSig: false, utlart: false, kopt: false };
+    panel.style.display = 'block';
+    const redraw = () => {
+      renderaVagfarareInnehall(panel, vf, vmState, plats, () => {
+        stangStoryPanel();
+        renderaAllt();
+      }, () => {
+        redraw();
+        renderaSidebar();
+      });
+    };
+    redraw();
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ============================================================
+  // 3-SKIKTS-EXPEDITIONER PÅ ÄVENTYRSPLATSER (v4.0)
+  // ============================================================
+  function startaExpedition(plats) {
+    if (typeof ExpeditionMotor === 'undefined') return;
+    const panel = document.getElementById('ow-story-panel');
+    if (!panel) return;
+    stangHandelse();
+    const mall = ExpeditionMotor.hamtaExpeditionMall(plats);
+    const exp = { skiktIdx: 0, silverSamlat: 0, foremalSamlat: [] };
+
+    function visaSkikt() {
+      const sk = mall.skikt[exp.skiktIdx];
+      const stycken = sk.text(plats).split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
+      const byteRad = (exp.silverSamlat > 0 || exp.foremalSamlat.length > 0)
+        ? `<div class="ow-exp-loot-bar"><strong>Bärgat hittills:</strong> ${exp.silverSamlat} silver${exp.foremalSamlat.length ? ` &bull; ${exp.foremalSamlat.map(id => esc(hamtaForemalDef(id)?.namn || id)).join(', ')}` : ''}</div>`
+        : '';
+
+      panel.style.display = 'block';
+      panel.innerHTML = `
+        <div class="ow-story-panel-header">
+          <div>
+            <div class="ow-chronicle-eyebrow">✦ Expedition i ${esc(plats.namn)} &bull; Skikt ${exp.skiktIdx + 1} av 3</div>
+            <h2>${esc(sk.rubrik)}</h2>
+          </div>
+          <button type="button" class="btn btn-sm" id="ow-exp-exit">Vänd ut till ljuset</button>
+        </div>
+        ${byteRad}
+        <div class="para-text">${stycken}</div>
+        <div class="ow-event-choices" style="margin-top:1rem">
+          ${sk.val.map((v, i) => `
+            <button type="button" class="val-knapp" data-exp-val="${i}">
+              ${esc(v.text)} <em>(${FARDIGHET_NAMN[v.fardighet] || v.fardighet} · svårighet ${v.svarighet})</em>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      panel.querySelector('#ow-exp-exit')?.addEventListener('click', () => avslutaExpedition(true));
+      panel.querySelectorAll('[data-exp-val]').forEach(btn => {
+        btn.addEventListener('click', () => utforSkiktVal(sk, sk.val[parseInt(btn.dataset.expVal, 10)]));
+      });
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function utforSkiktVal(sk, v) {
+      framTid(1, 7);
+      const t = t6();
+      const fTot = hamtaFardighetsTotal(v.fardighet);
+      const bonus = state.slagBonus || 0;
+      state.slagBonus = 0;
+      const tot = t + fTot + bonus;
+      geXP(v.fardighet, 2);
+
+      let utfallHtml = '';
+      let bakhall = null;
+
+      if (tot >= v.svarighet) {
+        const mynt = slumpInt(sk.beloningSilver[0], sk.beloningSilver[1]);
+        exp.silverSamlat += mynt;
+        const giltiga = (sk.byten || []).filter(id => varld.foremal[id]);
+        let fyndNamn = '';
+        if (giltiga.length > 0) {
+          const fid = giltiga[slumpInt(0, giltiga.length - 1)];
+          exp.foremalSamlat.push(fid);
+          fyndNamn = hamtaForemalDef(fid)?.namn || fid;
+        }
+        utfallHtml = `<p>Med lugn hand och stadigt omdöme bemästrar du prövningen i ${esc(sk.rubrik.toLowerCase())}. Du bärgar <strong>${mynt} silvermynt</strong>${fyndNamn ? ` och finner <strong>${esc(fyndNamn)}</strong>` : ''} i skuggan av valvet.</p><div class="ow-event-result">Slag: ${t} + ${fTot}${bonus ? ` + ${bonus}` : ''} = ${tot} (krav ${v.svarighet})</div>`;
+      } else {
+        const skada = slumpInt(2, 3 + exp.skiktIdx);
+        state.kp = Math.max(1, state.kp - skada);
+        utfallHtml = `<p>Ett löst stenblock och dolda hinder ställer sig i vägen i mörkret — du skrapar dig illa (−${skada} KP) och tvingas kämpa för fotfästet innan du återfår balansen.</p><div class="ow-event-result">Slag: ${t} + ${fTot}${bonus ? ` + ${bonus}` : ''} = ${tot} (krav ${v.svarighet})</div>`;
+        const fiender = (plats.fiender || []).map(id => varld.varelser[id]).filter(x => x && !x.legendarisk);
+        if (exp.skiktIdx >= 1 && fiender.length > 0 && Math.random() < 0.65) {
+          bakhall = fiender[slumpInt(0, fiender.length - 1)];
+        }
+      }
+
+      const arSista = exp.skiktIdx >= mall.skikt.length - 1;
+      const byteRad = `<div class="ow-exp-loot-bar"><strong>I din expeditionssäck:</strong> ${exp.silverSamlat} silver${exp.foremalSamlat.length ? ` &bull; ${exp.foremalSamlat.map(id => esc(hamtaForemalDef(id)?.namn || id)).join(', ')}` : ''}</div>`;
+
+      panel.innerHTML = `
+        <div class="ow-story-panel-header">
+          <div>
+            <div class="ow-chronicle-eyebrow">✦ Expedition i ${esc(plats.namn)} &bull; Skikt ${exp.skiktIdx + 1} av 3</div>
+            <h2>${tot >= v.svarighet ? 'Skiktet bemästrat!' : 'Motstånd i djupet'}</h2>
+          </div>
+        </div>
+        ${byteRad}
+        <div class="para-text">${utfallHtml}</div>
+        <div class="ow-event-choices" style="margin-top:0.9rem">
+          ${!arSista ? `<button type="button" class="val-knapp" id="ow-exp-deeper">⚔ Träng djupare in mot Skikt ${exp.skiktIdx + 2} av 3 (större skatter, men högre fara)</button>` : ''}
+          <button type="button" class="val-knapp" id="ow-exp-cashout">✦ ${arSista ? 'Bär hem hela skatten till dagsljuset!' : 'Vänd säkert tillbaka till dagsljuset med det du redan bärgat'}</button>
+        </div>
+      `;
+
+      panel.querySelector('#ow-exp-deeper')?.addEventListener('click', () => {
+        exp.skiktIdx += 1;
+        visaSkikt();
+      });
+      panel.querySelector('#ow-exp-cashout')?.addEventListener('click', () => avslutaExpedition(false));
+      renderaSidebar();
+
+      if (bakhall) {
+        visaToast(`Något vaknar i djupet: ${bakhall.namn}!`, 'danger');
+        startaStrid(bakhall);
+      }
+    }
+
+    function avslutaExpedition(tidigt) {
+      if (exp.silverSamlat > 0) state.silver += exp.silverSamlat;
+      exp.foremalSamlat.forEach(fid => geForemal(fid, 1));
+      if (exp.silverSamlat > 0 || exp.foremalSamlat.length > 0) {
+        laggLogg(`Fullbordade expedition i ${plats.namn} (nådde skikt ${exp.skiktIdx + 1}) och bärgade ${exp.silverSamlat} silver${exp.foremalSamlat.length ? ' samt sällsynta fynd' : ''}.`);
+        visaToast(`Expedition avslutad! +${exp.silverSamlat} Ag${exp.foremalSamlat.length ? ` och ${exp.foremalSamlat.length} fynd` : ''}.`, 'gold');
+      } else if (tidigt) {
+        visaToast(`Du drar dig säkert tillbaka ur ${plats.namn}.`, 'gold');
+      }
+      spara();
+      stangStoryPanel();
+      renderaAllt();
+    }
+
+    visaSkikt();
   }
 
   function renderaFardPanel(panel, fran, till) {
@@ -2405,7 +2845,9 @@ const FriaStigar = (() => {
 
     let fasHtml = '';
 
-    if (r.skede === 'handelse' && r.handelse) {
+    if (r.skede === 'vagmote' && r.vagmote && typeof SamtalsMotor !== 'undefined') {
+      fasHtml = `<div id="ow-journey-vagmote-mount"></div>`;
+    } else if (r.skede === 'handelse' && r.handelse) {
       const h = r.handelse;
       const hStycken = String(h.text || '').split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
       fasHtml = `
@@ -2494,6 +2936,23 @@ const FriaStigar = (() => {
     `;
 
     panel.querySelector('#ow-journey-open-map')?.addEventListener('click', oppnaKartaModal);
+
+    // Mounta rika vägsamtal om vi stött på en resenär idag!
+    if (r.skede === 'vagmote' && r.vagmote && typeof SamtalsMotor !== 'undefined') {
+      const mount = panel.querySelector('#ow-journey-vagmote-mount');
+      const vf = SamtalsMotor.VAGFARARE.find(x => x.id === r.vagmote.vfId) || SamtalsMotor.VAGFARARE[0];
+      if (mount && vf) {
+        renderaVagfarareInnehall(mount, vf, r.vagmote, aktivPlats, () => {
+          r.vagmote = null;
+          r.skede = 'dag';
+          r.dagensRastGjord = true;
+          spara();
+          renderaAllt();
+        }, () => {
+          renderaAllt();
+        });
+      }
+    }
 
     // Bind händelseval under färd
     panel.querySelectorAll('[data-jval]').forEach(btn => {
@@ -2700,7 +3159,7 @@ const FriaStigar = (() => {
   }
 
   // ============================================================
-  // TAKTISK NÄRSTRID
+  // BERÄTTANDE TAKTISK NÄRSTRID (4 TAKTIKER + PROSARADER)
   // ============================================================
   function startaStrid(varelse) {
     if (!state.upptacktVarelser.includes(varelse.id)) {
@@ -2712,16 +3171,21 @@ const FriaStigar = (() => {
     if (!modal) return;
     let fiKP = varelse.kp;
     let runda = 1;
+    let lasBonus = 0;
+    let avslutad = false;
     const spelarKS = hamtaKampstyrka();
     const vapenSk = hamtaVapenSkada();
     const skydd = hamtaSkydd();
+    const taktiker = (typeof ExpeditionMotor !== 'undefined' && ExpeditionMotor.STRID_TAKTIKER)
+      ? ExpeditionMotor.STRID_TAKTIKER
+      : [{ id: 'fast', namn: '⚔ Slå stridsrunda', info: 'Balanserat anfall.', ksMod: 0, skadaMod: 0, skyddMod: 0 }];
 
     modal.style.display = 'flex';
     modal.innerHTML = `
       <div class="strid-kort">
         <div class="dialog-eyebrow">${varelse.legendarisk ? '✦ LEGENDARISKT VIDUNDER' : 'Möte i vildmarken'} &bull; ${esc(varelse.rike)}</div>
         <h2 style="font-family:var(--font-title);margin:0.2rem 0 0.4rem">${esc(varelse.namn)}</h2>
-        <p style="font-style:italic;margin:0 0 0.9rem;color:var(--ink-muted)">${esc(varelse.beskrivning)}</p>
+        <p style="font-style:italic;margin:0 0 0.85rem;color:var(--ink-muted)">${esc(varelse.beskrivning)}</p>
         <div class="strid-bars">
           <div>
             <strong>${esc(state.namn)}</strong> (KS ${spelarKS}${vapenSk ? `, +${vapenSk} vapen` : ''}${skydd ? `, ${skydd} skydd` : ''})
@@ -2734,10 +3198,17 @@ const FriaStigar = (() => {
             <small id="ow-strid-fi-kp">KP ${fiKP} / ${varelse.kp}</small>
           </div>
         </div>
-        <div class="strid-log" id="ow-strid-log" style="max-height:180px;overflow-y:auto;margin:0.85rem 0"></div>
-        <div style="display:flex;gap:0.55rem;flex-wrap:wrap" id="ow-strid-knappar">
-          <button type="button" class="btn btn-primary" id="ow-btn-anfall">⚔ Slå stridsrunda</button>
-          <button type="button" class="btn btn-sm" id="ow-btn-laka">Använd läkeört</button>
+        <div class="strid-log" id="ow-strid-log" style="max-height:190px;overflow-y:auto;margin:0.75rem 0"></div>
+        <div class="ow-strid-taktiker" id="ow-strid-taktiker">
+          ${taktiker.map(tk => `
+            <button type="button" class="btn btn-sm ow-taktik-btn" data-taktik="${tk.id}">
+              <span>${esc(tk.namn)}</span>
+              <small>${esc(tk.info)}</small>
+            </button>
+          `).join('')}
+        </div>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:0.65rem">
+          <button type="button" class="btn btn-sm" id="ow-btn-laka">Använd läkeört / mat</button>
           <button type="button" class="btn btn-sm" id="ow-btn-fly">Fly ur striden</button>
         </div>
       </div>
@@ -2760,17 +3231,20 @@ const FriaStigar = (() => {
     }
 
     modal.querySelector('#ow-btn-laka').addEventListener('click', () => {
+      if (avslutad) return;
       const lakande = Object.keys(state.inv).find(id => {
         const d = hamtaForemalDef(id);
-        return d && d.effekt && d.effekt.kp > 0 && (d.kategori === 'ort' || d.kategori === 'mat');
+        return d && d.effekt && d.effekt.kp > 0 && (d.kategori === 'ort' || d.kategori === 'mat' || d.kategori === 'ravara');
       });
       if (!lakande) return logga('Du har inga läkeörter eller mat kvar i ränseln.');
       anvandForemal(lakande);
-      logga(`Använde ${hamtaForemalDef(lakande).namn} (KP nu ${state.kp}/${state.kpMax}).`, 'special');
+      logga(`Du sväljer snabbt ${hamtaForemalDef(lakande).namn} mitt i andhämtningen (KP nu ${state.kp}/${state.kpMax}).`, 'special');
       synkaBars();
     });
 
     modal.querySelector('#ow-btn-fly').addEventListener('click', () => {
+      if (avslutad) return;
+      avslutad = true;
       const sk = Math.max(1, varelse.skada - skydd);
       state.kp = Math.max(1, state.kp - sk);
       spara();
@@ -2779,81 +3253,166 @@ const FriaStigar = (() => {
       renderaAllt();
     });
 
-    modal.querySelector('#ow-btn-anfall').addEventListener('click', () => {
-      const st = t6();
-      const ft = t6();
-      const extraBonus = state.slagBonus || 0;
-      state.slagBonus = 0;
-      const gift = state.vapengift || 0;
-      state.vapengift = 0;
+    modal.querySelectorAll('[data-taktik]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (avslutad) return;
+        const tk = taktiker.find(x => x.id === btn.dataset.taktik) || taktiker[0];
+        const st = t6();
+        const ft = t6();
+        const extraBonus = (state.slagBonus || 0) + lasBonus;
+        state.slagBonus = 0;
+        lasBonus = 0;
+        const gift = state.vapengift || 0;
+        state.vapengift = 0;
 
-      const sTot = st + spelarKS + extraBonus;
-      const fTot = ft + varelse.ks;
-      logga(`— Runda ${runda++} (Du ${sTot} mot ${fTot}) —`, 'special');
+        const sTot = st + spelarKS + (tk.ksMod || 0) + extraBonus;
+        const fTot = ft + varelse.ks;
+        logga(`— Runda ${runda++} · ${tk.namn.replace(/^[^A-Za-zÅÄÖåäö]+\s*/, '')} (Du ${sTot} mot ${fTot}) —`, 'special');
 
-      if (sTot > fTot) {
-        const sk = Math.max(1, Math.floor((sTot - fTot) / 2) + 1) + vapenSk + gift;
-        fiKP -= sk;
-        logga(`Träff! ${varelse.namn} förlorar ${sk} KP${gift ? ' (inkl. vapengift!)' : ''}.`, 'fiende-skada');
-      } else if (fTot > sTot) {
-        const sk = Math.max(1, varelse.skada + Math.floor((fTot - sTot) / 3) - skydd);
-        state.kp = Math.max(0, state.kp - sk);
-        logga(`${varelse.namn} slår in — du förlorar ${sk} KP.`, 'spelare-skada');
-      } else {
-        const skF = 1 + vapenSk + gift;
-        fiKP -= skF;
-        state.kp = Math.max(0, state.kp - 1);
-        logga(`Jämn drabbning! Du gör ${skF} skada och tar 1 skada.`);
-      }
-
-      synkaBars();
-      spara();
-
-      if (fiKP <= 0) {
-        state.besegrade[varelse.id] = (state.besegrade[varelse.id] || 0) + 1;
-        geXP('strid', varelse.legendarisk ? 6 : 2);
-        const byten = [];
-        (varelse.byten || []).forEach(b => {
-          if (Math.random() <= (b.chans || 1)) {
-            geForemal(b.id, 1);
-            byten.push(hamtaForemalDef(b.id)?.namn || b.id);
-          }
-        });
-        const mynt = varelse.silver ? slumpInt(varelse.silver[0], varelse.silver[1]) : 0;
-        if (mynt > 0) state.silver += mynt;
-        if (varelse.legendarisk) {
-          state.rykte[state.platsId] = (state.rykte[state.platsId] || 0) + 5;
-          laggLogg(`Fällde det legendariska vidundret ${varelse.namn}!`);
-        } else {
-          laggLogg(`Besegrade ${varelse.namn} i trakten av ${hamtaPlats(state.platsId).namn}.`);
+        if (tk.geNastaBonus) {
+          lasBonus = tk.geNastaBonus;
         }
-        spara();
-        setTimeout(() => {
-          modal.style.display = 'none';
-          visaHandelseResultat(`Seger över ${varelse.namn}!`,
-            `Du står segrande kvar över den fallna ${esc(varelse.namn)}.${mynt ? ` Du bärgar <strong>${mynt} silver</strong>.` : ''}${byten.length ? ` Byte: <strong>${esc(byten.join(', '))}</strong>.` : ''}`
-          );
-          renderaAllt();
-        }, 700);
-        return;
-      }
 
-      if (state.kp <= 0) {
-        const forlust = Math.min(state.silver, Math.max(2, Math.floor(state.silver * 0.2)));
-        state.silver -= forlust;
-        state.kp = Math.ceil(state.kpMax * 0.5);
-        state.mattnad = 60;
-        laggLogg(`Föll medvetslös mot ${varelse.namn} men räddades tillbaka (förlorade ${forlust} silver).`);
+        if (sTot > fTot) {
+          const sk = Math.max(1, Math.floor((sTot - fTot) / 2) + 1 + vapenSk + (tk.skadaMod || 0) + gift);
+          fiKP -= sk;
+          const rad = typeof ExpeditionMotor !== 'undefined' ? ExpeditionMotor.skapaStridRad(tk.id, 'traff', varelse.namn) : 'Träff!';
+          logga(`${rad} (${varelse.namn} −${sk} KP${gift ? ', inkl. vapengift' : ''})`, 'fiende-skada');
+        } else if (fTot > sTot) {
+          const effSkydd = skydd + (tk.skyddMod || 0);
+          const sk = Math.max(1, varelse.skada + Math.floor((fTot - sTot) / 3) - effSkydd);
+          state.kp = Math.max(0, state.kp - sk);
+          const rad = typeof ExpeditionMotor !== 'undefined' ? ExpeditionMotor.skapaStridRad(tk.id, 'skada', varelse.namn) : 'Motståndaren träffar!';
+          logga(`${rad} (Du −${sk} KP)`, 'spelare-skada');
+        } else {
+          const skF = Math.max(1, 1 + vapenSk + (tk.skadaMod || 0) + gift);
+          fiKP -= skF;
+          state.kp = Math.max(0, state.kp - 1);
+          const rad = typeof ExpeditionMotor !== 'undefined' ? ExpeditionMotor.skapaStridRad(tk.id, 'jamn', varelse.namn) : 'Jämn drabbning!';
+          logga(`${rad} (${varelse.namn} −${skF} KP, Du −1 KP)`);
+        }
+
+        if (lasBonus > 0 && fiKP > 0 && state.kp > 0) {
+          logga(`✦ Du har läst motståndarens rörelse (+${lasBonus} i nästa runda!).`, 'special');
+        }
+
+        synkaBars();
         spara();
-        setTimeout(() => {
-          modal.style.display = 'none';
-          visaHandelseResultat('Omplåstrad efter nederlag',
-            `Dina ben vek sig mot ${esc(varelse.namn)}, men förbipasserande vägfarare drog dig i säkerhet. Du vaknar mörbultad i lä (förlorade ${forlust} silver i vårdkostnad).`
-          );
-          renderaAllt();
-        }, 700);
-      }
+
+        if (fiKP <= 0) {
+          avslutad = true;
+          state.besegrade[varelse.id] = (state.besegrade[varelse.id] || 0) + 1;
+          geXP('strid', varelse.legendarisk ? 6 : 2);
+          const byten = [];
+          (varelse.byten || []).forEach(b => {
+            if (Math.random() <= (b.chans || 1)) {
+              geForemal(b.id, 1);
+              byten.push(hamtaForemalDef(b.id)?.namn || b.id);
+            }
+          });
+          const mynt = varelse.silver ? slumpInt(varelse.silver[0], varelse.silver[1]) : 0;
+          if (mynt > 0) state.silver += mynt;
+          if (varelse.legendarisk) {
+            state.rykte[state.platsId] = (state.rykte[state.platsId] || 0) + 5;
+            laggLogg(`Fällde det legendariska vidundret ${varelse.namn}!`);
+          } else {
+            laggLogg(`Besegrade ${varelse.namn} i trakten av ${hamtaPlats(state.platsId).namn}.`);
+          }
+          kontrolleraAutoMarken();
+          spara();
+          setTimeout(() => {
+            modal.style.display = 'none';
+            visaHandelseResultat(`Seger över ${varelse.namn}!`,
+              `Du står segrande kvar över den fallna ${esc(varelse.namn)}.${mynt ? ` Du bärgar <strong>${mynt} silver</strong>.` : ''}${byten.length ? ` Byte: <strong>${esc(byten.join(', '))}</strong>.` : ''}`
+            );
+            renderaAllt();
+          }, 750);
+          return;
+        }
+
+        if (state.kp <= 0) {
+          avslutad = true;
+          const forlust = Math.min(state.silver, Math.max(2, Math.floor(state.silver * 0.2)));
+          state.silver -= forlust;
+          state.kp = Math.ceil(state.kpMax * 0.5);
+          state.mattnad = 60;
+          laggLogg(`Föll medvetslös mot ${varelse.namn} men räddades tillbaka (förlorade ${forlust} silver).`);
+          spara();
+          setTimeout(() => {
+            modal.style.display = 'none';
+            visaHandelseResultat('Omplåstrad efter nederlag',
+              `Dina ben vek sig mot ${esc(varelse.namn)}, men förbipasserande vägfarare drog dig i säkerhet. Du vaknar mörbultad i lä (förlorade ${forlust} silver i vårdkostnad).`
+            );
+            renderaAllt();
+          }, 750);
+        }
+      });
     });
+  }
+
+  // ============================================================
+  // TAKTIL SLUMPTABELL (0–9 · ENSAMMA VARGEN-STIL)
+  // ============================================================
+  let slumpValdT6 = null;
+  function oppnaSlumptabell() {
+    document.getElementById('ow-sidebar')?.classList.remove('mobile-open');
+    const dlg = document.getElementById('ow-dialog-slumptabell');
+    const grid = document.getElementById('ow-slump-grid');
+    const resEl = document.getElementById('ow-slump-resultat');
+    const lasBtn = document.getElementById('ow-btn-slump-las');
+    if (!dlg || !grid) return;
+
+    const tal = [];
+    for (let i = 0; i < 100; i++) tal.push(i % 10);
+    for (let i = tal.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [tal[i], tal[j]] = [tal[j], tal[i]];
+    }
+
+    function valjRuta(btn, n) {
+      grid.querySelectorAll('.slump-cell').forEach(c => c.classList.remove('vald'));
+      btn.classList.add('vald');
+      // Skala 0-9 klassiskt till 1-6 (0 = 6!)
+      const mapp = { 0: 6, 1: 1, 2: 2, 3: 2, 4: 3, 5: 3, 6: 4, 7: 4, 8: 5, 9: 6 };
+      slumpValdT6 = mapp[n];
+      if (resEl) {
+        resEl.style.display = 'block';
+        resEl.innerHTML = `Du pekade på <strong>${n}</strong> i Slumptabellen — det motsvarar tärningsslaget <strong>${slumpValdT6} av 6</strong>.`;
+      }
+      if (lasBtn) lasBtn.style.display = 'inline-flex';
+    }
+
+    grid.innerHTML = '';
+    tal.forEach(n => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'slump-cell';
+      b.textContent = String(n);
+      b.addEventListener('click', () => valjRuta(b, n));
+      grid.appendChild(b);
+    });
+    if (resEl) resEl.style.display = 'none';
+    if (lasBtn) lasBtn.style.display = 'none';
+    slumpValdT6 = null;
+
+    const draBtn = document.getElementById('ow-btn-slump-dra');
+    if (draBtn) {
+      draBtn.onclick = () => {
+        const cells = grid.querySelectorAll('.slump-cell');
+        const idx = slumpInt(0, cells.length - 1);
+        valjRuta(cells[idx], parseInt(cells[idx].textContent, 10));
+      };
+    }
+    if (lasBtn) {
+      lasBtn.onclick = () => {
+        if (!slumpValdT6 || !state) return;
+        state.lastSlumpT6 = slumpValdT6;
+        spara();
+        dlg.close();
+        visaToast(`Slumptabellsslaget (${slumpValdT6}) är låst till ditt nästa prov eller stridsrunda!`, 'gold');
+      };
+    }
+    dlg.showModal();
   }
 
   // ============================================================
@@ -3312,6 +3871,7 @@ const FriaStigar = (() => {
     document.getElementById('ow-btn-faltbok')?.addEventListener('click', oppnaFaltbok);
     document.getElementById('ow-btn-karta-modal')?.addEventListener('click', oppnaKartaModal);
     document.getElementById('ow-btn-mob-karta')?.addEventListener('click', oppnaKartaModal);
+    document.getElementById('ow-btn-slumptabell')?.addEventListener('click', oppnaSlumptabell);
     document.getElementById('ow-btn-sparfil')?.addEventListener('click', () => document.getElementById('ow-dialog-sparfil')?.showModal());
     document.getElementById('ow-btn-import-start')?.addEventListener('click', () => document.getElementById('ow-dialog-sparfil')?.showModal());
 

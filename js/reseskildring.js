@@ -136,17 +136,21 @@ const Reseskildring = (() => {
     return `Du befinner dig nu mitt i ödemarken mellan ${fran.namn} och ${till.namn}, lika långt från gårdagens härd som från morgondagens mål.${fardmedelRad} Medan skuggorna långsamt sträcker sig över landskapet infinner sig den lugna, vakna trötthet som bara en lång dags vandring skänker.`;
   }
 
-  function skapaResedagText(fran, till, dagNu, totalDagar, vagTyp, vader, harAsna, harSnipa) {
+  function skapaResedagText(fran, till, dagNu, totalDagar, vagTyp, vader, harAsna, harSnipa, arstidObj = null) {
     // Byt biom gradvis längs resan: första halvan = avgångsbiomet, andra halvan = målbiomet!
     const aktivPlats = (dagNu <= Math.ceil(totalDagar / 2)) ? fran : till;
     const biom = typeof Varldsvavare !== 'undefined' ? Varldsvavare.hamtaBiom(aktivPlats.id) : 'flod';
     const bObj = BIOM_ETAPP[biom] || BIOM_ETAPP.flod;
     const terrangLista = (vagTyp === 'sjo' && bObj.sjo && bObj.sjo.length) ? bObj.sjo : bObj.land;
     const st1 = slump(terrangLista);
-    const st2 = slump(VADER_STYCKE[vader] || VADER_STYCKE.klart);
+    const arstidMen = (arstidObj && arstidObj.resedagMeningsDel && arstidObj.resedagMeningsDel.length)
+      ? ' ' + slump(arstidObj.resedagMeningsDel)
+      : '';
+    const st2 = slump(VADER_STYCKE[vader] || VADER_STYCKE.klart) + arstidMen;
     const st3 = etappAvslutning(fran, till, dagNu, totalDagar, vagTyp, harAsna, harSnipa);
+    const typOrd = vagTyp === 'isled' ? 'Över frusen isled' : (vagTyp === 'sjo' ? 'Till sjöss' : 'På vandring');
     return {
-      rubrik: `Dag ${dagNu} av ${totalDagar} · ${vagTyp === 'sjo' ? 'Till sjöss' : 'På vandring'} mot ${till.namn}`,
+      rubrik: `Dag ${dagNu} av ${totalDagar} · ${typOrd} mot ${till.namn}`,
       underplats: aktivPlats.rike || aktivPlats.namn,
       text: `${st1}\n\n${st2}\n\n${st3}`
     };

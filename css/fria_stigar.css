@@ -1257,6 +1257,15 @@
   stroke-dasharray: 1.0 0.75;
 }
 
+.ow-map-stage .map-route-isled {
+  fill: none;
+  stroke: rgba(175, 232, 250, 0.92);
+  stroke-width: 0.5;
+  stroke-dasharray: 0.5 0.65;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px #10202b);
+}
+
 .ow-map-stage .map-route-resa {
   fill: none;
   stroke: #f0b949;
@@ -1449,6 +1458,99 @@
   vertical-align: middle;
 }
 .ow-legend-line.leg-sjo { border-top-color: #187698; }
+.ow-legend-line.leg-is { border-top-color: #88cbe3; }
+
+/* Årstidspiller, taktiska stridsval & expeditionsbanner (v4.0) */
+.ow-season-pill {
+  font-style: normal;
+  font-family: var(--font-title);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  padding: 0.08rem 0.45rem;
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-card);
+  color: var(--ink-black);
+  cursor: help;
+}
+
+.ow-season-pill.s-vinter {
+  background: #e9f2f7;
+  border-color: #5b8da8;
+  color: #1c445c;
+}
+
+.ow-season-pill.s-var {
+  background: #ebf4e7;
+  border-color: #5b8751;
+  color: #264a1f;
+}
+
+.ow-season-pill.s-sommar {
+  background: #faf1da;
+  border-color: #c29132;
+  color: #5c400b;
+}
+
+.ow-season-pill.s-host {
+  background: #f5ebe1;
+  border-color: #9e5c3a;
+  color: #5e2e16;
+}
+
+.ow-strid-taktiker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+
+.ow-taktik-btn {
+  text-align: left;
+  padding: 0.55rem 0.7rem !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  white-space: normal;
+}
+
+.ow-taktik-btn small {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.77rem;
+  opacity: 0.82;
+  line-height: 1.25;
+}
+
+.ow-exp-loot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 0.8rem;
+  margin: 0.75rem 0;
+  background: #f8efd7;
+  border: 1px solid var(--ink-gold);
+  font-size: 0.86rem;
+}
+
+.ow-vagmote-box {
+  border: 1px solid var(--rule-dark);
+  border-top: 3px solid var(--ink-gold);
+  background: var(--paper-card);
+  padding: 1.15rem 1.25rem;
+  margin-top: 1.1rem;
+}
+
+.ow-vagmote-box h3 {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  margin: 0.15rem 0 0.25rem;
+}
+
+@media (max-width: 600px) {
+  .ow-strid-taktiker {
+    grid-template-columns: 1fr;
+  }
+}
 
 .ow-legend-svg {
   width: 13px;

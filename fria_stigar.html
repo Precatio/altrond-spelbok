@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f4ecdc">
   <title>ALTROND · Fria stigar — Den öppna världen</title>
   <meta name="description" content="En öppen sandlådevärld i Altronds nya tidsålder. Vandra fritt mellan fjorton riken, fiska, jaga, skörda örter, handla, bygg eget hem och utmana legendariska vidunder.">
-  <link rel="stylesheet" href="css/style.css?v=36">
-  <link rel="stylesheet" href="css/fria_stigar.css?v=36">
+  <link rel="stylesheet" href="css/style.css?v=37">
+  <link rel="stylesheet" href="css/fria_stigar.css?v=37">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -166,6 +166,8 @@
           <h1 class="para-titel ow-place-title" id="ow-plats-namn">Umbryt</h1>
           <div class="ow-clock-strip">
             <span id="ow-klocka-dag">Dag 1 · Första höstmånaden</span>
+            <span>&bull;</span>
+            <span id="ow-klocka-arstid" class="ow-season-pill" title="Årstidens påverkan på Altrond">Höst</span>
             <span>&bull;</span>
             <span id="ow-klocka-tid">Morgon</span>
             <span>&bull;</span>
@@ -330,7 +332,8 @@
             <div class="bokverktyg-grid">
               <button type="button" class="btn btn-primary btn-sm" id="ow-btn-karta-modal" style="grid-column:1 / -1">✦ Karta över Altrond</button>
               <button type="button" class="btn btn-sm" id="ow-btn-faltbok">Fältbok <span id="ow-badge-uppdrag" class="badge-pill">0</span></button>
-              <button type="button" class="btn btn-sm" id="ow-btn-sparfil">Sparfil</button>
+              <button type="button" class="btn btn-sm" id="ow-btn-slumptabell">Slumptabell</button>
+              <button type="button" class="btn btn-sm" id="ow-btn-sparfil" style="grid-column:1 / -1">Sparfil (Exportera / Importera)</button>
             </div>
             <div class="sidebar-bottom-btns" style="margin-top:0.5rem">
               <a href="index.html" class="btn btn-sm" style="text-align:center;text-decoration:none">‹ Till sexboks-krönikan</a>
@@ -402,6 +405,28 @@
 </dialog>
 
 <!-- ============================================================
+     DIALOG: SLUMPTABELL (0–9 · ENSAMMA VARGEN-STIL)
+     ============================================================ -->
+<dialog id="ow-dialog-slumptabell" class="book-dialog" closedby="any" aria-labelledby="ow-slump-titel">
+  <div class="dialog-header">
+    <div>
+      <div class="dialog-eyebrow">ALTROND · Taktil Slumptabell</div>
+      <h1 id="ow-slump-titel">Slumptabell (0–9)</h1>
+    </div>
+    <form method="dialog"><button type="submit" class="dialog-close-btn">✕</button></form>
+  </div>
+  <div class="dialog-body">
+    <p class="slump-intro">Blunda och peka med fingret på en ruta i tabellen — eller dra ett slumptal. Resultatet (0–9, där 0 räknas som 6 och 1–9 skalas till 1–6) kan låsas som ditt nästa tärningsslag vid färdighetsprov eller strid!</p>
+    <div id="ow-slump-grid" class="slumptabell-grid"></div>
+    <div id="ow-slump-resultat" class="ow-mark-reaction" style="display:none"></div>
+    <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:0.75rem">
+      <button type="button" class="btn btn-primary btn-sm" id="ow-btn-slump-dra">✦ Peka på måfå</button>
+      <button type="button" class="btn btn-sm" id="ow-btn-slump-las" style="display:none">Använd som mitt nästa slag</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============================================================
      DIALOG: SPARFIL (EXPORT / IMPORT)
      ============================================================ -->
 <dialog id="ow-dialog-sparfil" class="book-dialog" closedby="any" aria-labelledby="ow-spar-titel">
@@ -429,8 +454,10 @@
 
 <div class="toast" id="toast-global"></div>
 
-<script src="js/varldsvavare.js?v=36"></script>
-<script src="js/reseskildring.js?v=36"></script>
-<script src="js/fria_stigar.js?v=36"></script>
+<script src="js/varldsvavare.js?v=37"></script>
+<script src="js/reseskildring.js?v=37"></script>
+<script src="js/samtal.js?v=37"></script>
+<script src="js/expedition.js?v=37"></script>
+<script src="js/fria_stigar.js?v=37"></script>
 </body>
 </html>
