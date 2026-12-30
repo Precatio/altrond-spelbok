@@ -6,8 +6,8 @@
 
 const FriaStigar = (() => {
   const SAVE_KEY = 'altrond_fria_stigar_v1';
-  const DATA_URL = 'data/fria_stigar_varld.json?v=35';
-  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=35';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=36';
+  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=36';
 
   const MAJOR_STADER = new Set(['umbryt', 'nedrynn', 'bragenor', 'taravoss', 'sundvar', 'skarntal', 'veyrdhal', 'askravel', 'eryndral', 'isvaldrim', 'altrum']);
 
@@ -2041,6 +2041,8 @@ const FriaStigar = (() => {
     el.innerHTML = `
       <span class="ow-legend-item"><span class="ow-legend-dot leg-aktiv"></span>Du är här</span>
       <span class="ow-legend-item"><span class="ow-legend-dot leg-mal"></span>På väg hit</span>
+      <span class="ow-legend-item"><span class="ow-legend-line"></span>Landled</span>
+      <span class="ow-legend-item"><span class="ow-legend-line leg-sjo"></span>Sjöled</span>
       <span class="ow-legend-item"><span class="ow-legend-dot leg-besokt"></span>Besökt</span>
       <span class="ow-legend-item"><span class="ow-legend-dot leg-obesokt"></span>Obesökt</span>
       <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.stad}</span>Stad</span>
@@ -2055,6 +2057,27 @@ const FriaStigar = (() => {
       <span class="ow-legend-item"><strong>✦</strong> Sidokrönika</span>
       <span class="ow-legend-item"><span class="ow-legend-dot leg-lm"></span>Landmärke</span>
     `;
+  }
+
+  function skapaKurvaSvgPath(pts) {
+    if (!pts || pts.length < 2) return '';
+    if (pts.length === 2) {
+      return `M ${pts[0][0]} ${pts[0][1]} L ${pts[1][0]} ${pts[1][1]}`;
+    }
+    // Mjuk Catmull-Rom -> kubisk Bézier genom alla kust-/passpunkter
+    let d = `M ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += ` C ${cp1x.toFixed(2)} ${cp1y.toFixed(2)}, ${cp2x.toFixed(2)} ${cp2y.toFixed(2)}, ${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
+    }
+    return d;
   }
 
   function centreraKarta(scrollId, stageId, targetPlats) {
@@ -2103,19 +2126,30 @@ const FriaStigar = (() => {
 
     const ritade = new Set();
     let linesHtml = '';
+    const kurvor = varld.rutt_kurvor || {};
     varld.platser.forEach(p => {
       (p.grannar || []).forEach(g => {
-        const key = [p.id, g.id].sort().join('--');
+        const sortedIds = [p.id, g.id].sort();
+        const key = sortedIds.join('--');
         if (ritade.has(key)) return;
         ritade.add(key);
-        const m = hamtaPlats(g.id);
+        const aPlats = hamtaPlats(sortedIds[0]);
+        const bPlats = hamtaPlats(sortedIds[1]);
+        const kurvInfo = kurvor[key];
+        const wps = (kurvInfo && Array.isArray(kurvInfo.punkter)) ? kurvInfo.punkter : [];
+        const pts = [[aPlats.x, aPlats.y], ...wps, [bPlats.x, bPlats.y]];
+        const dPath = skapaKurvaSvgPath(pts);
+
         const arResa = resaFranId && resaTillId && (
-          (p.id === resaFranId && m.id === resaTillId) ||
-          (p.id === resaTillId && m.id === resaFranId)
+          (aPlats.id === resaFranId && bPlats.id === resaTillId) ||
+          (aPlats.id === resaTillId && bPlats.id === resaFranId)
         );
-        const aktiv = !state.resa && (p.id === plats.id || m.id === plats.id);
-        const cls = arResa ? 'map-route-resa' : (aktiv ? 'map-route-bok1' : 'map-route-vidare');
-        linesHtml += `<line x1="${p.x}" y1="${p.y}" x2="${m.x}" y2="${m.y}" class="${cls}" />`;
+        const arSjo = (g.typ === 'sjo' || g.vag === 'sjo' || kurvInfo?.vag === 'sjo');
+        const aktiv = !state.resa && (aPlats.id === plats.id || bPlats.id === plats.id);
+        const cls = arResa
+          ? 'map-route-resa'
+          : `${arSjo ? 'map-route-sjo' : 'map-route-land'}${aktiv ? ' is-aktiv' : ''}`;
+        linesHtml += `<path d="${dPath}" class="${cls}" />`;
       });
     });
     svgEl.innerHTML = linesHtml;

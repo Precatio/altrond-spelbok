@@ -334,8 +334,8 @@
       "id": "umbryt",
       "namn": "Umbryt",
       "rike": "Umbryt · Kuststaden",
-      "x": 68,
-      "y": 81,
+      "x": 72,
+      "y": 77,
       "fara": 1,
       "typ": "stad",
       "bild": "assets/bilder/precatio5592_fantasy_landscape_portray_the_sacred_temple_of_D_206dc1a8-9a09-4582-b1ed-b9fe6f48afb1_0.jpg",
@@ -371,14 +371,8 @@
           "farja_pris": 0
         },
         {
-          "till": "sundvar",
-          "dagar": 3,
-          "vag": "sjo",
-          "farja_pris": 6
-        },
-        {
-          "till": "askravel",
-          "dagar": 4,
+          "till": "sorgvassen",
+          "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         },
@@ -389,10 +383,10 @@
           "farja_pris": 4
         },
         {
-          "till": "sorgvassen",
-          "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
+          "till": "sundvar",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 5
         }
       ],
       "fiske": [
@@ -479,7 +473,7 @@
       "id": "nedrynn",
       "namn": "Nedrynn · Slussvar",
       "rike": "Nedrynn · Flodlandet",
-      "x": 61,
+      "x": 70,
       "y": 61,
       "fara": 1,
       "typ": "stad",
@@ -511,18 +505,6 @@
           "farja_pris": 0
         },
         {
-          "till": "bragenor",
-          "dagar": 4,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "askravel",
-          "dagar": 3,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
           "till": "dalviren",
           "dagar": 4,
           "vag": "land",
@@ -537,6 +519,24 @@
         {
           "till": "kvarnbacken",
           "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "sorgvassen",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "askravel",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "bragenor",
+          "dagar": 4,
           "vag": "land",
           "farja_pris": 0
         }
@@ -624,8 +624,8 @@
       "id": "bragenor",
       "namn": "Bragenor · Bragi-häll",
       "rike": "Bragenor · Skaldernas korsväg",
-      "x": 58,
-      "y": 39,
+      "x": 54,
+      "y": 46,
       "fara": 1,
       "typ": "stad",
       "bild": "assets/bilder/precatio5592_A_fantasy_landscape_sunny_medieval_city_--sref_h_3930a8e2-2d8a-4e4c-b455-6f3873648970_1.jpg",
@@ -654,31 +654,13 @@
       ],
       "grannar": [
         {
-          "till": "nedrynn",
-          "dagar": 4,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "altarg",
-          "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "altrum",
-          "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "eryndral",
-          "dagar": 4,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
           "till": "taravoss",
+          "dagar": 4,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "nedrynn",
           "dagar": 4,
           "vag": "land",
           "farja_pris": 0
@@ -696,8 +678,26 @@
           "farja_pris": 0
         },
         {
+          "till": "altarg",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "altrum",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
           "till": "timravars_ring",
           "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "eryndral",
+          "dagar": 4,
           "vag": "land",
           "farja_pris": 0
         }
@@ -787,8 +787,8 @@
       "id": "taravoss",
       "namn": "Taravoss · Tarahavn",
       "rike": "Taravoss · Fjordarnas sjörepublik",
-      "x": 38,
-      "y": 56,
+      "x": 36,
+      "y": 58,
       "fara": 2,
       "typ": "stad",
       "bild": "assets/bilder/precatio5592_A_rugged_coastal_landscape_with_deep_fjords_and__4b769fad-a584-44a5-9ba5-10b1e3dd693c_3.jpg",
@@ -824,26 +824,32 @@
           "farja_pris": 5
         },
         {
-          "till": "cavrallon",
-          "dagar": 3,
+          "till": "skarhamn",
+          "dagar": 2,
           "vag": "sjo",
-          "farja_pris": 6
+          "farja_pris": 4
         },
         {
           "till": "veyrdhal",
           "dagar": 2,
-          "vag": "sjo",
-          "farja_pris": 5
+          "vag": "land",
+          "farja_pris": 0
         },
         {
-          "till": "bragenor",
-          "dagar": 4,
+          "till": "cavrallon",
+          "dagar": 3,
           "vag": "land",
           "farja_pris": 0
         },
         {
           "till": "skuggvakten",
           "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "bragenor",
+          "dagar": 4,
           "vag": "land",
           "farja_pris": 0
         }
@@ -937,8 +943,8 @@
       "id": "sundvar",
       "namn": "Sundvar · Fyrbåksön",
       "rike": "Sundvar · Basaltsundets fyrar",
-      "x": 49,
-      "y": 72,
+      "x": 51,
+      "y": 71,
       "fara": 2,
       "typ": "stad",
       "bild": "assets/bilder/precatio5592_A_dramatic_seascape_of_narrow_straits_and_stormy_dde6c8c2-ad8b-41d2-997a-7967f001ed33_2.jpg",
@@ -964,22 +970,10 @@
       ],
       "grannar": [
         {
-          "till": "taravoss",
-          "dagar": 3,
-          "vag": "sjo",
-          "farja_pris": 5
-        },
-        {
           "till": "umbryt",
           "dagar": 3,
           "vag": "sjo",
-          "farja_pris": 6
-        },
-        {
-          "till": "dalviren",
-          "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
+          "farja_pris": 5
         },
         {
           "till": "sjoborg",
@@ -988,10 +982,10 @@
           "farja_pris": 4
         },
         {
-          "till": "gramyren",
+          "till": "vindtemplet",
           "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
+          "vag": "sjo",
+          "farja_pris": 4
         },
         {
           "till": "skarhamn",
@@ -1000,10 +994,22 @@
           "farja_pris": 5
         },
         {
-          "till": "vindtemplet",
-          "dagar": 2,
+          "till": "taravoss",
+          "dagar": 3,
           "vag": "sjo",
-          "farja_pris": 4
+          "farja_pris": 5
+        },
+        {
+          "till": "gramyren",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "dalviren",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
         }
       ],
       "fiske": [
@@ -1084,7 +1090,7 @@
       "id": "skarntal",
       "namn": "Skarntal · Malgurd",
       "rike": "Skarntal · Trimfjälls klanhallar",
-      "x": 24,
+      "x": 42,
       "y": 34,
       "fara": 3,
       "typ": "stad",
@@ -1121,24 +1127,6 @@
           "farja_pris": 0
         },
         {
-          "till": "isvaldrim",
-          "dagar": 3,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "eryndral",
-          "dagar": 3,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "dimmon",
-          "dagar": 2,
-          "vag": "sjo",
-          "farja_pris": 6
-        },
-        {
           "till": "skuggvakten",
           "dagar": 2,
           "vag": "land",
@@ -1149,6 +1137,24 @@
           "dagar": 2,
           "vag": "land",
           "farja_pris": 0
+        },
+        {
+          "till": "eryndral",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "altrum",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "isvaldrim",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 6
         }
       ],
       "fiske": [
@@ -1237,8 +1243,8 @@
       "id": "cavrallon",
       "namn": "Cavrallon · Cavrennis",
       "rike": "Cavrallon · Grotthamnen",
-      "x": 20,
-      "y": 50,
+      "x": 23,
+      "y": 47,
       "fara": 3,
       "typ": "stad",
       "bild": "assets/bilder/precatio5592_A_fantasy_landscape_in_the_chasm_of_rocky_stones_b7a44d55-8397-4410-a33c-68daf481b149_3.jpg",
@@ -1263,20 +1269,26 @@
       ],
       "grannar": [
         {
-          "till": "skarntal",
-          "dagar": 3,
+          "till": "tystlunden",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "veyrdhal",
+          "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         },
         {
           "till": "taravoss",
           "dagar": 3,
-          "vag": "sjo",
-          "farja_pris": 6
+          "vag": "land",
+          "farja_pris": 0
         },
         {
-          "till": "veyrdhal",
-          "dagar": 2,
+          "till": "skuggvakten",
+          "dagar": 3,
           "vag": "land",
           "farja_pris": 0
         },
@@ -1287,14 +1299,8 @@
           "farja_pris": 6
         },
         {
-          "till": "skuggvakten",
+          "till": "skarntal",
           "dagar": 3,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "tystlunden",
-          "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         }
@@ -1377,7 +1383,7 @@
       "id": "veyrdhal",
       "namn": "Veyrdhal · Rieldhavr",
       "rike": "Veyrdhal · Vedrasils kronbyar",
-      "x": 25,
+      "x": 27,
       "y": 61,
       "fara": 3,
       "typ": "stad",
@@ -1407,6 +1413,18 @@
       ],
       "grannar": [
         {
+          "till": "skarhamn",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "tystlunden",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
           "till": "cavrallon",
           "dagar": 2,
           "vag": "land",
@@ -1415,23 +1433,11 @@
         {
           "till": "taravoss",
           "dagar": 2,
-          "vag": "sjo",
-          "farja_pris": 5
+          "vag": "land",
+          "farja_pris": 0
         },
         {
           "till": "dalviren",
-          "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "skarhamn",
-          "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "tystlunden",
           "dagar": 2,
           "vag": "land",
           "farja_pris": 0
@@ -1521,8 +1527,8 @@
       "id": "dalviren",
       "namn": "Dalviren · Myrkveden",
       "rike": "Dalviren · Skuggdalarna",
-      "x": 39,
-      "y": 64,
+      "x": 41,
+      "y": 66,
       "fara": 4,
       "typ": "vildmark",
       "bild": "assets/bilder/precatio5592_A_fantasy_landscape_dark_woods_big_tree_houses_-_bfcf2b2e-6545-4c4e-88f4-f4967181bc99_0.jpg",
@@ -1538,20 +1544,20 @@
       ],
       "grannar": [
         {
-          "till": "veyrdhal",
-          "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
           "till": "sundvar",
           "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         },
         {
-          "till": "nedrynn",
-          "dagar": 4,
+          "till": "skarhamn",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "veyrdhal",
+          "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         },
@@ -1562,8 +1568,8 @@
           "farja_pris": 0
         },
         {
-          "till": "skarhamn",
-          "dagar": 2,
+          "till": "nedrynn",
+          "dagar": 4,
           "vag": "land",
           "farja_pris": 0
         }
@@ -1645,8 +1651,8 @@
       "id": "askravel",
       "namn": "Askravel · Glodvar",
       "rike": "Askravel · Basaltfästningen",
-      "x": 78,
-      "y": 61,
+      "x": 80,
+      "y": 48,
       "fara": 4,
       "typ": "stad",
       "bild": "assets/bilder/precatio5592_Fantasy_landscape_a_barren_land_of_burnt_ember_a_94e8a064-b08f-4861-ae81-d5653f370598_0.jpg",
@@ -1676,26 +1682,20 @@
       ],
       "grannar": [
         {
-          "till": "umbryt",
-          "dagar": 4,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
           "till": "nedrynn",
           "dagar": 3,
           "vag": "land",
           "farja_pris": 0
         },
         {
-          "till": "altarg",
-          "dagar": 4,
+          "till": "sorgvassen",
+          "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         },
         {
-          "till": "sorgvassen",
-          "dagar": 2,
+          "till": "altarg",
+          "dagar": 3,
           "vag": "land",
           "farja_pris": 0
         },
@@ -1707,7 +1707,7 @@
         },
         {
           "till": "brakkos_gap",
-          "dagar": 3,
+          "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         }
@@ -1782,7 +1782,7 @@
       "id": "altarg",
       "namn": "Altarg · Höglandsplatån",
       "rike": "Altarg · Stenläsarnas högland",
-      "x": 70,
+      "x": 71,
       "y": 45,
       "fara": 4,
       "typ": "vildmark",
@@ -1800,8 +1800,8 @@
       ],
       "grannar": [
         {
-          "till": "askravel",
-          "dagar": 4,
+          "till": "kvarnbacken",
+          "dagar": 3,
           "vag": "land",
           "farja_pris": 0
         },
@@ -1812,19 +1812,19 @@
           "farja_pris": 0
         },
         {
-          "till": "altrum",
-          "dagar": 5,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "kvarnbacken",
+          "till": "askravel",
           "dagar": 3,
           "vag": "land",
           "farja_pris": 0
         },
         {
           "till": "brakkos_gap",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "altrum",
           "dagar": 3,
           "vag": "land",
           "farja_pris": 0
@@ -1907,8 +1907,8 @@
       "id": "eryndral",
       "namn": "Eryndral · Vosstemplet",
       "rike": "Eryndral · Klockbergen",
-      "x": 42,
-      "y": 23,
+      "x": 59,
+      "y": 25,
       "fara": 4,
       "typ": "stad",
       "bild": "assets/bilder/precatio5592_A_fantasy_landscape_castles_floating_in_the_sky__36f920c2-7d87-4ac0-9ef6-2600f3e4a002_2.jpg",
@@ -1946,19 +1946,19 @@
           "farja_pris": 0
         },
         {
-          "till": "isvaldrim",
-          "dagar": 4,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
           "till": "altrum",
           "dagar": 3,
           "vag": "land",
           "farja_pris": 0
         },
         {
-          "till": "koppargapet",
+          "till": "isvaldrim",
+          "dagar": 4,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "vitglaciaren",
           "dagar": 2,
           "vag": "land",
           "farja_pris": 0
@@ -1966,12 +1966,6 @@
         {
           "till": "rimfastet",
           "dagar": 3,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "vitglaciaren",
-          "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         }
@@ -2044,8 +2038,8 @@
       "id": "isvaldrim",
       "namn": "Isvaldrim · Frim-hall",
       "rike": "Isvaldrim · Den sprickande isens kust",
-      "x": 26,
-      "y": 16,
+      "x": 44,
+      "y": 15,
       "fara": 5,
       "typ": "stad",
       "bild": "assets/bilder/precatio5592_A_castle_made_of_ice_shimmering_ice_blue_halls_c_41ea5300-2c2d-497a-a943-03ed48a82006_1.jpg",
@@ -2075,8 +2069,26 @@
       ],
       "grannar": [
         {
+          "till": "dimmon",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 7
+        },
+        {
+          "till": "koppargapet",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 6
+        },
+        {
           "till": "skarntal",
           "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 6
+        },
+        {
+          "till": "altrum",
+          "dagar": 5,
           "vag": "land",
           "farja_pris": 0
         },
@@ -2087,20 +2099,8 @@
           "farja_pris": 0
         },
         {
-          "till": "altrum",
-          "dagar": 6,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "dimmon",
-          "dagar": 3,
-          "vag": "sjo",
-          "farja_pris": 7
-        },
-        {
           "till": "vitglaciaren",
-          "dagar": 3,
+          "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         }
@@ -2188,8 +2188,8 @@
       "id": "altrum",
       "namn": "Altrum & Timravars Ruiner",
       "rike": "Altrum · Kontinentens hjärta",
-      "x": 52,
-      "y": 31,
+      "x": 55,
+      "y": 35,
       "fara": 5,
       "typ": "vildmark",
       "bild": "assets/bilder/precatio5592_fantasy_landscape_portray_the_sacred_temple_of_D_206dc1a8-9a09-4582-b1ed-b9fe6f48afb1_2.jpg",
@@ -2212,8 +2212,20 @@
           "farja_pris": 0
         },
         {
+          "till": "skarntal",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
           "till": "altarg",
-          "dagar": 5,
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "timravars_ring",
+          "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         },
@@ -2225,13 +2237,7 @@
         },
         {
           "till": "isvaldrim",
-          "dagar": 6,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "timravars_ring",
-          "dagar": 2,
+          "dagar": 5,
           "vag": "land",
           "farja_pris": 0
         }
@@ -2310,7 +2316,7 @@
       "rike": "Södra arkipelagen · Sjunkna borgen",
       "typ": "vildmark",
       "ikon": "borg",
-      "x": 57,
+      "x": 62,
       "y": 79,
       "fara": 3,
       "bild": "assets/bilder/precatio5592_fantasy_landscape_melancholy_large_castles_built_13ab3499-b14e-42ef-b664-f05950f7eaca_2.jpg",
@@ -2339,16 +2345,16 @@
           "farja_pris": 4
         },
         {
-          "till": "sorgvassen",
-          "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
           "till": "vindtemplet",
           "dagar": 2,
           "vag": "sjo",
           "farja_pris": 4
+        },
+        {
+          "till": "sorgvassen",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 5
         }
       ],
       "fiske": [
@@ -2553,7 +2559,7 @@
       "rike": "Västerhavet · Skeppsvrakens ö",
       "typ": "vildmark",
       "ikon": "hamn",
-      "x": 17,
+      "x": 18,
       "y": 27,
       "fara": 4,
       "bild": "assets/bilder/precatio5592_A_seascape_of_narrow_straits_and_channels_black__64083764-7de0-46cb-997b-0469410441ce_0.jpg",
@@ -2570,16 +2576,16 @@
       ],
       "grannar": [
         {
-          "till": "skarntal",
-          "dagar": 2,
-          "vag": "sjo",
-          "farja_pris": 6
-        },
-        {
           "till": "cavrallon",
           "dagar": 3,
           "vag": "sjo",
           "farja_pris": 6
+        },
+        {
+          "till": "koppargapet",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 5
         },
         {
           "till": "isvaldrim",
@@ -2677,8 +2683,8 @@
       "rike": "Nedrynns utmark · Kvarnbyn",
       "typ": "stad",
       "ikon": "by",
-      "x": 54,
-      "y": 51,
+      "x": 60,
+      "y": 56,
       "fara": 1,
       "bild": "assets/bilder/precatio5592_A_sweeping_river_landscape_with_broad_fast-flowi_1931a842-0c8e-462b-b3cc-cb5044c35965_2.jpg",
       "musik": "assets/musik/To_Atrium_and_beoynd.mp3",
@@ -2706,6 +2712,12 @@
       ],
       "grannar": [
         {
+          "till": "gramyren",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
           "till": "nedrynn",
           "dagar": 2,
           "vag": "land",
@@ -2713,12 +2725,6 @@
         },
         {
           "till": "bragenor",
-          "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "gramyren",
           "dagar": 2,
           "vag": "land",
           "farja_pris": 0
@@ -2804,8 +2810,8 @@
       "rike": "Västra bergsryggen · Övergivna fästet",
       "typ": "vildmark",
       "ikon": "borg",
-      "x": 35,
-      "y": 44,
+      "x": 38,
+      "y": 45,
       "fara": 4,
       "bild": "assets/bilder/precatio5592_fantasy_landscape_melancholy_medieval_large_cast_ff56a723-8732-484d-9ac8-dcce7667e327_1.jpg",
       "musik": "assets/musik/Skarnhelm.mp3",
@@ -2827,8 +2833,8 @@
           "farja_pris": 0
         },
         {
-          "till": "skarntal",
-          "dagar": 2,
+          "till": "bragenor",
+          "dagar": 3,
           "vag": "land",
           "farja_pris": 0
         },
@@ -2839,8 +2845,8 @@
           "farja_pris": 0
         },
         {
-          "till": "bragenor",
-          "dagar": 3,
+          "till": "skarntal",
+          "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         },
@@ -2925,7 +2931,7 @@
       "typ": "stad",
       "ikon": "hamn",
       "x": 33,
-      "y": 74,
+      "y": 73,
       "fara": 2,
       "bild": "assets/bilder/precatio5592_fantasy_medieval_city_harbour_area_medieval_sail_4523e0c9-613a-419f-8a95-4546e0456f54_3.jpg",
       "musik": "assets/musik/Sunnarith.mp3",
@@ -2954,10 +2960,10 @@
       ],
       "grannar": [
         {
-          "till": "veyrdhal",
+          "till": "vindtemplet",
           "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
+          "vag": "sjo",
+          "farja_pris": 4
         },
         {
           "till": "sundvar",
@@ -2966,13 +2972,19 @@
           "farja_pris": 5
         },
         {
-          "till": "vindtemplet",
+          "till": "taravoss",
           "dagar": 2,
           "vag": "sjo",
           "farja_pris": 4
         },
         {
           "till": "dalviren",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "veyrdhal",
           "dagar": 2,
           "vag": "land",
           "farja_pris": 0
@@ -3070,7 +3082,7 @@
       "rike": "Veyrdhals västkant · Urskogen",
       "typ": "vildmark",
       "ikon": "skog",
-      "x": 15,
+      "x": 16,
       "y": 61,
       "fara": 3,
       "bild": "assets/bilder/precatio5592_A_vast_dark_ancient_forest_landscape_towering_pi_454242f5-147a-4a1c-8a45-519240ab49a9_0.jpg",
@@ -3086,6 +3098,12 @@
       ],
       "grannar": [
         {
+          "till": "skarhamn",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
           "till": "veyrdhal",
           "dagar": 2,
           "vag": "land",
@@ -3094,12 +3112,6 @@
         {
           "till": "cavrallon",
           "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "skarhamn",
-          "dagar": 3,
           "vag": "land",
           "farja_pris": 0
         }
@@ -3188,8 +3200,8 @@
       "rike": "Södra udden · Sjunkna pelarna",
       "typ": "vildmark",
       "ikon": "ruin",
-      "x": 45,
-      "y": 81,
+      "x": 55,
+      "y": 84,
       "fara": 3,
       "bild": "assets/bilder/precatio5592_fantasy_landscape_portray_the_god_of_Dreams_and__3b5c4dc2-b80a-41cf-b977-842555b2b2e8_3.jpg",
       "musik": "assets/musik/Enter_Atrium_2.mp3",
@@ -3205,6 +3217,12 @@
       ],
       "grannar": [
         {
+          "till": "sjoborg",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 4
+        },
+        {
           "till": "sundvar",
           "dagar": 2,
           "vag": "sjo",
@@ -3212,12 +3230,6 @@
         },
         {
           "till": "skarhamn",
-          "dagar": 2,
-          "vag": "sjo",
-          "farja_pris": 4
-        },
-        {
-          "till": "sjoborg",
           "dagar": 2,
           "vag": "sjo",
           "farja_pris": 4
@@ -3307,8 +3319,8 @@
       "rike": "Sydöstra låglandet · Torvmossarna",
       "typ": "vildmark",
       "ikon": "trask",
-      "x": 73,
-      "y": 74,
+      "x": 81,
+      "y": 68,
       "fara": 3,
       "bild": "assets/bilder/precatio5592_A_fantasy_landscape_dark_nighttime_twillight_gre_361561dc-2093-458b-be4a-8b40555532eb_3.jpg",
       "musik": "assets/musik/Myrkvidr.mp3",
@@ -3330,13 +3342,19 @@
           "farja_pris": 0
         },
         {
-          "till": "askravel",
+          "till": "sjoborg",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 5
+        },
+        {
+          "till": "nedrynn",
           "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         },
         {
-          "till": "sjoborg",
+          "till": "askravel",
           "dagar": 2,
           "vag": "land",
           "farja_pris": 0
@@ -3431,8 +3449,8 @@
       "rike": "Östra basaltkusten · Fyrbyn",
       "typ": "stad",
       "ikon": "hamn",
-      "x": 86,
-      "y": 54,
+      "x": 90,
+      "y": 49,
       "fara": 3,
       "bild": "assets/bilder/precatio5592_A_rugged_coastal_landscape_with_deep_fjords_and__ac1f38dc-83e4-40b1-a258-117392b0ebdb_2.jpg",
       "musik": "assets/musik/Askravel.mp3",
@@ -3461,6 +3479,12 @@
       ],
       "grannar": [
         {
+          "till": "sorgvassen",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 6
+        },
+        {
           "till": "askravel",
           "dagar": 2,
           "vag": "land",
@@ -3473,10 +3497,10 @@
           "farja_pris": 0
         },
         {
-          "till": "sorgvassen",
-          "dagar": 3,
+          "till": "norrhamn",
+          "dagar": 4,
           "vag": "sjo",
-          "farja_pris": 6
+          "farja_pris": 8
         }
       ],
       "fiske": [
@@ -3565,8 +3589,8 @@
       "rike": "Vulkanens norra flank · Lavaslätten",
       "typ": "vildmark",
       "ikon": "vulkan",
-      "x": 84,
-      "y": 42,
+      "x": 86,
+      "y": 41,
       "fara": 5,
       "bild": "assets/bilder/precatio5592_Fantasy_landscape_a_barren_land_of_burnt_ember_a_175bcb47-2cd0-40d1-ab21-65f4f4133f39_2.jpg",
       "musik": "assets/musik/Askravel.mp3",
@@ -3583,7 +3607,7 @@
       "grannar": [
         {
           "till": "askravel",
-          "dagar": 3,
+          "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         },
@@ -3603,7 +3627,7 @@
           "till": "norrhamn",
           "dagar": 4,
           "vag": "sjo",
-          "farja_pris": 8
+          "farja_pris": 7
         }
       ],
       "fiske": [],
@@ -3674,8 +3698,8 @@
       "rike": "Norra högslätten · Minneskretsen",
       "typ": "vildmark",
       "ikon": "ruin",
-      "x": 62,
-      "y": 34,
+      "x": 65,
+      "y": 35,
       "fara": 5,
       "bild": "assets/bilder/precatio5592_A_dark_mysterious_highland_landscape_with_black__82f18adc-a85b-4825-9219-ab93c57eb9b1_0.jpg",
       "musik": "assets/musik/Altum.mp3",
@@ -3691,6 +3715,12 @@
       ],
       "grannar": [
         {
+          "till": "bragenor",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
           "till": "altrum",
           "dagar": 2,
           "vag": "land",
@@ -3698,12 +3728,6 @@
         },
         {
           "till": "altarg",
-          "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "bragenor",
           "dagar": 2,
           "vag": "land",
           "farja_pris": 0
@@ -3788,8 +3812,8 @@
       "rike": "Trimfjälls pass · Smältugnsbyn",
       "typ": "stad",
       "ikon": "gruva",
-      "x": 31,
-      "y": 30,
+      "x": 35,
+      "y": 29,
       "fara": 3,
       "bild": "assets/bilder/precatio5592_Underground_halls_glowing_with_forge_fires_mole-_71304c7b-7ce1-420e-87bf-dbd6e9db41a3_3.jpg",
       "musik": "assets/musik/Skarnhelm.mp3",
@@ -3818,22 +3842,28 @@
       ],
       "grannar": [
         {
+          "till": "skuggvakten",
+          "dagar": 2,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
+          "till": "dimmon",
+          "dagar": 2,
+          "vag": "sjo",
+          "farja_pris": 5
+        },
+        {
           "till": "skarntal",
           "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         },
         {
-          "till": "eryndral",
-          "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "skuggvakten",
-          "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
+          "till": "isvaldrim",
+          "dagar": 3,
+          "vag": "sjo",
+          "farja_pris": 6
         }
       ],
       "fiske": [
@@ -3922,8 +3952,8 @@
       "rike": "Nordöstra glaciärmassivet · Isborgen",
       "typ": "vildmark",
       "ikon": "borg",
-      "x": 64,
-      "y": 21,
+      "x": 68,
+      "y": 20,
       "fara": 5,
       "bild": "assets/bilder/precatio5592_A_castle_made_of_ice_shimmering_ice_blue_halls_c_cc736c91-36cb-4e59-9fd3-b100a1ceb0e9_2.jpg",
       "musik": "assets/musik/Isvaldrim.mp3",
@@ -3939,6 +3969,12 @@
       ],
       "grannar": [
         {
+          "till": "timravars_ring",
+          "dagar": 3,
+          "vag": "land",
+          "farja_pris": 0
+        },
+        {
           "till": "eryndral",
           "dagar": 3,
           "vag": "land",
@@ -3953,12 +3989,6 @@
         {
           "till": "norrhamn",
           "dagar": 2,
-          "vag": "land",
-          "farja_pris": 0
-        },
-        {
-          "till": "timravars_ring",
-          "dagar": 3,
           "vag": "land",
           "farja_pris": 0
         }
@@ -4036,8 +4066,8 @@
       "rike": "Nordöstra iskusten · Fångstutposten",
       "typ": "stad",
       "ikon": "is",
-      "x": 76,
-      "y": 26,
+      "x": 79,
+      "y": 24,
       "fara": 4,
       "bild": "assets/bilder/precatio5592_A_fantasy_landscape_dark_mountain_village_wolf_p_1986d243-4747-419c-8efc-355b85854542_3.jpg",
       "musik": "assets/musik/Isvaldrim.mp3",
@@ -4066,6 +4096,18 @@
       ],
       "grannar": [
         {
+          "till": "askudden",
+          "dagar": 4,
+          "vag": "sjo",
+          "farja_pris": 8
+        },
+        {
+          "till": "brakkos_gap",
+          "dagar": 4,
+          "vag": "sjo",
+          "farja_pris": 7
+        },
+        {
           "till": "rimfastet",
           "dagar": 2,
           "vag": "land",
@@ -4076,12 +4118,6 @@
           "dagar": 4,
           "vag": "land",
           "farja_pris": 0
-        },
-        {
-          "till": "brakkos_gap",
-          "dagar": 4,
-          "vag": "sjo",
-          "farja_pris": 8
         }
       ],
       "fiske": [
@@ -4174,7 +4210,7 @@
       "rike": "Yttersta norr · Blåisens rike",
       "typ": "vildmark",
       "ikon": "is",
-      "x": 49,
+      "x": 53,
       "y": 15,
       "fara": 5,
       "bild": "assets/bilder/precatio5592_A_fantasy_landscape_heavy_snow_camera_perspectiv_baf59b1a-83ee-4cdc-b929-7b7d4a52df47_0.jpg",
@@ -4191,13 +4227,13 @@
       ],
       "grannar": [
         {
-          "till": "isvaldrim",
-          "dagar": 3,
+          "till": "eryndral",
+          "dagar": 2,
           "vag": "land",
           "farja_pris": 0
         },
         {
-          "till": "eryndral",
+          "till": "isvaldrim",
           "dagar": 2,
           "vag": "land",
           "farja_pris": 0
@@ -8477,5 +8513,781 @@
         }
       ]
     }
-  ]
+  ],
+  "rutt_kurvor": {
+    "nedrynn--umbryt": {
+      "vag": "land",
+      "punkter": [
+        [
+          71,
+          65
+        ],
+        [
+          72,
+          70
+        ]
+      ]
+    },
+    "sorgvassen--umbryt": {
+      "vag": "land",
+      "punkter": [
+        [
+          76,
+          74
+        ]
+      ]
+    },
+    "sjoborg--umbryt": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          67,
+          81
+        ]
+      ]
+    },
+    "sundvar--umbryt": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          58,
+          76
+        ],
+        [
+          65,
+          79
+        ]
+      ]
+    },
+    "sjoborg--sundvar": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          56,
+          75
+        ]
+      ]
+    },
+    "sjoborg--vindtemplet": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          59,
+          84
+        ]
+      ]
+    },
+    "sjoborg--sorgvassen": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          68,
+          84
+        ],
+        [
+          78,
+          83
+        ],
+        [
+          86,
+          76
+        ],
+        [
+          85,
+          70
+        ]
+      ]
+    },
+    "sundvar--vindtemplet": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          50,
+          75
+        ],
+        [
+          51,
+          80
+        ]
+      ]
+    },
+    "skarhamn--vindtemplet": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          39,
+          79
+        ],
+        [
+          47,
+          84
+        ]
+      ]
+    },
+    "skarhamn--sundvar": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          38,
+          76
+        ],
+        [
+          45,
+          75
+        ]
+      ]
+    },
+    "sundvar--taravoss": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          45,
+          76
+        ],
+        [
+          37,
+          75
+        ],
+        [
+          34,
+          66
+        ]
+      ]
+    },
+    "gramyren--sundvar": {
+      "vag": "land",
+      "punkter": [
+        [
+          49,
+          67
+        ]
+      ]
+    },
+    "dalviren--sundvar": {
+      "vag": "land",
+      "punkter": [
+        [
+          46,
+          69
+        ]
+      ]
+    },
+    "skarhamn--taravoss": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          34,
+          67
+        ],
+        [
+          35,
+          63
+        ]
+      ]
+    },
+    "dalviren--skarhamn": {
+      "vag": "land",
+      "punkter": [
+        [
+          37,
+          70
+        ]
+      ]
+    },
+    "skarhamn--veyrdhal": {
+      "vag": "land",
+      "punkter": [
+        [
+          29,
+          67
+        ]
+      ]
+    },
+    "skarhamn--tystlunden": {
+      "vag": "land",
+      "punkter": [
+        [
+          24,
+          69
+        ],
+        [
+          19,
+          65
+        ]
+      ]
+    },
+    "tystlunden--veyrdhal": {
+      "vag": "land",
+      "punkter": [
+        [
+          21,
+          61
+        ]
+      ]
+    },
+    "cavrallon--tystlunden": {
+      "vag": "land",
+      "punkter": [
+        [
+          18,
+          54
+        ]
+      ]
+    },
+    "cavrallon--veyrdhal": {
+      "vag": "land",
+      "punkter": [
+        [
+          24,
+          54
+        ]
+      ]
+    },
+    "taravoss--veyrdhal": {
+      "vag": "land",
+      "punkter": [
+        [
+          31,
+          60
+        ]
+      ]
+    },
+    "dalviren--veyrdhal": {
+      "vag": "land",
+      "punkter": [
+        [
+          34,
+          64
+        ]
+      ]
+    },
+    "dalviren--gramyren": {
+      "vag": "land",
+      "punkter": [
+        [
+          45,
+          65
+        ]
+      ]
+    },
+    "dalviren--nedrynn": {
+      "vag": "land",
+      "punkter": [
+        [
+          53,
+          66
+        ],
+        [
+          62,
+          64
+        ]
+      ]
+    },
+    "cavrallon--taravoss": {
+      "vag": "land",
+      "punkter": [
+        [
+          30,
+          52
+        ]
+      ]
+    },
+    "skuggvakten--taravoss": {
+      "vag": "land",
+      "punkter": [
+        [
+          37,
+          51
+        ]
+      ]
+    },
+    "bragenor--taravoss": {
+      "vag": "land",
+      "punkter": [
+        [
+          49,
+          49
+        ],
+        [
+          44,
+          53
+        ]
+      ]
+    },
+    "gramyren--nedrynn": {
+      "vag": "land",
+      "punkter": [
+        [
+          59,
+          63
+        ]
+      ]
+    },
+    "gramyren--kvarnbacken": {
+      "vag": "land",
+      "punkter": [
+        [
+          54,
+          60
+        ]
+      ]
+    },
+    "kvarnbacken--nedrynn": {
+      "vag": "land",
+      "punkter": [
+        [
+          65,
+          58
+        ]
+      ]
+    },
+    "nedrynn--sorgvassen": {
+      "vag": "land",
+      "punkter": [
+        [
+          75,
+          65
+        ]
+      ]
+    },
+    "askravel--nedrynn": {
+      "vag": "land",
+      "punkter": [
+        [
+          75,
+          54
+        ]
+      ]
+    },
+    "bragenor--nedrynn": {
+      "vag": "land",
+      "punkter": [
+        [
+          62,
+          52
+        ]
+      ]
+    },
+    "bragenor--kvarnbacken": {
+      "vag": "land",
+      "punkter": [
+        [
+          57,
+          51
+        ]
+      ]
+    },
+    "altarg--kvarnbacken": {
+      "vag": "land",
+      "punkter": [
+        [
+          66,
+          50
+        ]
+      ]
+    },
+    "bragenor--skuggvakten": {
+      "vag": "land",
+      "punkter": [
+        [
+          46,
+          46
+        ]
+      ]
+    },
+    "altarg--bragenor": {
+      "vag": "land",
+      "punkter": [
+        [
+          63,
+          45
+        ]
+      ]
+    },
+    "altrum--bragenor": {
+      "vag": "land",
+      "punkter": [
+        [
+          55,
+          40
+        ]
+      ]
+    },
+    "bragenor--timravars_ring": {
+      "vag": "land",
+      "punkter": [
+        [
+          60,
+          41
+        ]
+      ]
+    },
+    "bragenor--eryndral": {
+      "vag": "land",
+      "punkter": [
+        [
+          57,
+          36
+        ],
+        [
+          58,
+          30
+        ]
+      ]
+    },
+    "askravel--sorgvassen": {
+      "vag": "land",
+      "punkter": [
+        [
+          79,
+          59
+        ]
+      ]
+    },
+    "askudden--sorgvassen": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          93,
+          56
+        ],
+        [
+          89,
+          64
+        ]
+      ]
+    },
+    "altarg--askravel": {
+      "vag": "land",
+      "punkter": [
+        [
+          76,
+          46
+        ]
+      ]
+    },
+    "askravel--askudden": {
+      "vag": "land",
+      "punkter": [
+        [
+          85,
+          49
+        ]
+      ]
+    },
+    "askravel--brakkos_gap": {
+      "vag": "land",
+      "punkter": [
+        [
+          83,
+          44
+        ]
+      ]
+    },
+    "askudden--brakkos_gap": {
+      "vag": "land",
+      "punkter": [
+        [
+          89,
+          45
+        ]
+      ]
+    },
+    "askudden--norrhamn": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          93,
+          41
+        ],
+        [
+          90,
+          31
+        ],
+        [
+          84,
+          26
+        ]
+      ]
+    },
+    "altarg--brakkos_gap": {
+      "vag": "land",
+      "punkter": [
+        [
+          79,
+          43
+        ]
+      ]
+    },
+    "brakkos_gap--norrhamn": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          91,
+          35
+        ],
+        [
+          85,
+          28
+        ]
+      ]
+    },
+    "cavrallon--skuggvakten": {
+      "vag": "land",
+      "punkter": [
+        [
+          31,
+          46
+        ]
+      ]
+    },
+    "cavrallon--dimmon": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          16,
+          42
+        ],
+        [
+          14,
+          34
+        ]
+      ]
+    },
+    "cavrallon--skarntal": {
+      "vag": "land",
+      "punkter": [
+        [
+          31,
+          41
+        ],
+        [
+          37,
+          37
+        ]
+      ]
+    },
+    "skarntal--skuggvakten": {
+      "vag": "land",
+      "punkter": [
+        [
+          40,
+          39
+        ]
+      ]
+    },
+    "koppargapet--skuggvakten": {
+      "vag": "land",
+      "punkter": [
+        [
+          36,
+          37
+        ]
+      ]
+    },
+    "dimmon--koppargapet": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          26,
+          26
+        ]
+      ]
+    },
+    "dimmon--isvaldrim": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          24,
+          19
+        ],
+        [
+          34,
+          15
+        ]
+      ]
+    },
+    "koppargapet--skarntal": {
+      "vag": "land",
+      "punkter": [
+        [
+          38,
+          32
+        ]
+      ]
+    },
+    "isvaldrim--koppargapet": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          41,
+          21
+        ],
+        [
+          38,
+          25
+        ]
+      ]
+    },
+    "eryndral--skarntal": {
+      "vag": "land",
+      "punkter": [
+        [
+          54,
+          28
+        ],
+        [
+          49,
+          31
+        ]
+      ]
+    },
+    "altrum--skarntal": {
+      "vag": "land",
+      "punkter": [
+        [
+          49,
+          35
+        ]
+      ]
+    },
+    "isvaldrim--skarntal": {
+      "vag": "sjo",
+      "punkter": [
+        [
+          42,
+          24
+        ]
+      ]
+    },
+    "altarg--altrum": {
+      "vag": "land",
+      "punkter": [
+        [
+          63,
+          40
+        ]
+      ]
+    },
+    "altrum--timravars_ring": {
+      "vag": "land",
+      "punkter": [
+        [
+          60,
+          35
+        ]
+      ]
+    },
+    "altrum--eryndral": {
+      "vag": "land",
+      "punkter": [
+        [
+          57,
+          30
+        ]
+      ]
+    },
+    "altrum--isvaldrim": {
+      "vag": "land",
+      "punkter": [
+        [
+          53,
+          27
+        ],
+        [
+          51,
+          18
+        ]
+      ]
+    },
+    "altarg--timravars_ring": {
+      "vag": "land",
+      "punkter": [
+        [
+          68,
+          40
+        ]
+      ]
+    },
+    "rimfastet--timravars_ring": {
+      "vag": "land",
+      "punkter": [
+        [
+          67,
+          27
+        ]
+      ]
+    },
+    "eryndral--isvaldrim": {
+      "vag": "land",
+      "punkter": [
+        [
+          55,
+          21
+        ],
+        [
+          50,
+          17
+        ]
+      ]
+    },
+    "eryndral--vitglaciaren": {
+      "vag": "land",
+      "punkter": [
+        [
+          56,
+          20
+        ]
+      ]
+    },
+    "eryndral--rimfastet": {
+      "vag": "land",
+      "punkter": [
+        [
+          64,
+          22
+        ]
+      ]
+    },
+    "isvaldrim--vitglaciaren": {
+      "vag": "land",
+      "punkter": [
+        [
+          48,
+          13
+        ]
+      ]
+    },
+    "rimfastet--vitglaciaren": {
+      "vag": "land",
+      "punkter": [
+        [
+          61,
+          17
+        ]
+      ]
+    },
+    "norrhamn--rimfastet": {
+      "vag": "land",
+      "punkter": [
+        [
+          74,
+          22
+        ]
+      ]
+    },
+    "altarg--norrhamn": {
+      "vag": "land",
+      "punkter": [
+        [
+          74,
+          40
+        ],
+        [
+          76,
+          34
+        ]
+      ]
+    }
+  }
 }
