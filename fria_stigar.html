@@ -177,8 +177,14 @@
 
         <div class="para-text ow-place-desc" id="ow-plats-beskrivning"></div>
 
+        <!-- SIDOKRÖNIKOR & MÄNNISKOR HÄR JUST NU -->
+        <section class="ow-local-stories" id="ow-local-stories" style="display:none"></section>
+
         <!-- FÄRDLÄGE (DAG-FÖR-DAG-RESA MELLAN RIKEN) -->
         <section class="ow-journey-panel" id="ow-journey-panel" style="display:none"></section>
+
+        <!-- Aktiv sidokrönika eller samtal mitt på boksidan -->
+        <section class="ow-story-panel" id="ow-story-panel" style="display:none"></section>
 
         <!-- Aktiv händelse / resultatlogg mitt på boksidan -->
         <section class="ow-event-panel" id="ow-event-panel" style="display:none"></section>
@@ -280,6 +286,14 @@
             </div>
 
             <div class="ow-transport-pills" id="ow-sid-fardmedel"></div>
+            <div class="ow-companion-box" id="ow-sid-foljeslagare" style="display:none"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" id="ow-sid-marken-card">
+          <div class="sidebar-card-header">Krönikemärken</div>
+          <div class="sidebar-card-body">
+            <div class="ow-marks-list" id="ow-sid-marken"></div>
           </div>
         </div>
 
@@ -335,10 +349,12 @@
   </div>
   <div class="dialog-body">
     <div class="ow-subtabs" id="ow-faltbok-tabs">
-      <button type="button" class="btn btn-sm active" data-fbtab="uppdrag">Aktiva uppdrag</button>
-      <button type="button" class="btn btn-sm" data-fbtab="bestiarium">Bestiarium &amp; Fynd</button>
+      <button type="button" class="btn btn-sm active" data-fbtab="kronikor">Sidokrönikor</button>
+      <button type="button" class="btn btn-sm" data-fbtab="folk">Folk &amp; Märken</button>
+      <button type="button" class="btn btn-sm" data-fbtab="uppdrag">Uppdrag</button>
+      <button type="button" class="btn btn-sm" data-fbtab="bestiarium">Bestiarium</button>
       <button type="button" class="btn btn-sm" data-fbtab="rykte">Rykte &amp; Hem</button>
-      <button type="button" class="btn btn-sm" data-fbtab="dagbok">Resedagbok</button>
+      <button type="button" class="btn btn-sm" data-fbtab="dagbok">Dagbok</button>
     </div>
     <div id="ow-faltbok-content"></div>
   </div>
@@ -372,8 +388,8 @@
 
 <div class="toast" id="toast-global"></div>
 
-<script src="js/varldsvavare.js?v=32"></script>
-<script src="js/reseskildring.js?v=32"></script>
-<script src="js/fria_stigar.js?v=32"></script>
+<script src="js/varldsvavare.js?v=33"></script>
+<script src="js/reseskildring.js?v=33"></script>
+<script src="js/fria_stigar.js?v=33"></script>
 </body>
 </html>

@@ -1,0 +1,1922 @@
+{
+  "meta": {
+    "version": "3.0",
+    "beskrivning": "Sidokrönikor, namngivna återkommande karaktärer och krönikemärken för ALTROND · Fria stigar."
+  },
+  "kronikemarken": [
+    {
+      "id": "fyrbakens_vaktare",
+      "namn": "Fyrbåkens väktare",
+      "beskrivning": "Du tände på nytt Taravoss bärnstensfyr ovanför de svarta skifferklipporna, och sjöfararna längs hela västkusten minns handen som skingrade skymningens dimma och förde kölarna tryggt mot hamn.",
+      "typ": "ara"
+    },
+    {
+      "id": "smugglarnas_tystnad",
+      "namn": "Smugglarnas tystnad",
+      "beskrivning": "I fjordmörkret utanför Taravoss slöt du en tyst överenskommelse med bärnstenssmugglarna; sedan den natten öppnas låsta källardörrar ljudlöst för dig, men ärliga lotsar sänker blicken när du passerar.",
+      "typ": "skugga"
+    },
+    {
+      "id": "timravars_minne",
+      "namn": "Timravars minne",
+      "beskrivning": "Du bärgade Timravars graverade silverkarta undan skred och glömska och bar den ända till Altrums valv, där lärde och vandrare nu kan läsa forna vägar under Orunvels klara sken.",
+      "typ": "ara"
+    },
+    {
+      "id": "glomskans_besegling",
+      "namn": "Glömskans besegling",
+      "beskrivning": "När Timravars sista silverkarta låg i dina händer lät du den sjunka bort i tystnad och glömska; vissa hemligheter sover tyngre i mörkret, men ett stycke av Altronds historia dog med den.",
+      "typ": "skugga"
+    },
+    {
+      "id": "klockgjutarens_ed",
+      "namn": "Klockgjutarens ed",
+      "beskrivning": "Du vaktade klockgjutarens sällsynta klangkristaller mot giriga händer mellan Eryndral och Skarntal, så att Vosstemplets kvällsklockor ännu bär sin rena, odelade röst över bergens dimhöljda dalar.",
+      "typ": "ara"
+    },
+    {
+      "id": "skraets_skuld",
+      "namn": "Skråets skuld",
+      "beskrivning": "Du sålde hemligheten bakom klockgjutarens klangkristaller till gruvskrået i Skarntal; din börs blev tung av silver, men hantverkarna i bergen minns vem som bytte ett heligt arv mot vinst.",
+      "typ": "skugga"
+    },
+    {
+      "id": "skuggskogens_van",
+      "namn": "Skuggskogens vän",
+      "beskrivning": "Bland Vedrasils urgamla jätteekar i Veyrdhal läkte du de sårade stammarnas savflöde, och ännu viskar kronbyarnas samlare med värme om hur lövverket ljusnade efter ditt tålmodiga arbete.",
+      "typ": "ara"
+    },
+    {
+      "id": "rotternas_skordare",
+      "namn": "Rötternas skördare",
+      "beskrivning": "Du skar loss mörk skuggsvamp djupt inne i Veyrdhals sårade urrötter för sällsynt vinnings skull; skogen överlevde snittet, men dess rotvaktare minns ärren och håller sina stigar stängda för dig.",
+      "typ": "skugga"
+    },
+    {
+      "id": "asksmedens_larling",
+      "namn": "Asksmedens lärling",
+      "beskrivning": "Under vulkanen Brakkos rökslöjor i Askravel blåste du liv i den slocknande glödvask-härden på nytt, så att smedjans gamla bäljor ännu andas och stadens hammare sjunger i takt.",
+      "typ": "ara"
+    },
+    {
+      "id": "vulkanens_skatt",
+      "namn": "Vulkanens skatt",
+      "beskrivning": "Ur Askravels glödvask-härd bärgade du det sällsynta himmelsjärnet trots att lågan slocknade och smedjan föll i aska; metallen lyser kallt, men skulden vilar tung bland Glodvars smeder.",
+      "typ": "skugga"
+    },
+    {
+      "id": "packisens_vittne",
+      "namn": "Packisens vittne",
+      "beskrivning": "Bland Isvaldrims knakande drivisflak förde du fram sanningen om det försvunna harpunskeppet och gav de sörjande familjerna i Frim-hall både namn, visshet och en ärlig vila vid havet.",
+      "typ": "ara"
+    },
+    {
+      "id": "rimradets_tystnad",
+      "namn": "Rimrådets tystnad",
+      "beskrivning": "Vid polarisens gräns valde du att besegla Rimrådets gamla hemlighet bakom stängda läppar; ingen skuld nämns högt i Frim-hall, men isvinden tycks bära en skärpa varje gång du vänder norrut.",
+      "typ": "skugga"
+    },
+    {
+      "id": "boljeormens_baneman",
+      "namn": "Böljeormens baneman",
+      "beskrivning": "I kalla skumvirvlar mötte du Raumas böljeorm och fällde det väldiga havsvidundret med kallt mod; sedan den dagen seglar västkustens skutor över renare vatten och skålar för ditt namn.",
+      "typ": "dad"
+    },
+    {
+      "id": "skogsgripens_baneman",
+      "namn": "Skogsgripens baneman",
+      "beskrivning": "Under Vedrasils höga grenvalv stod du kvar när Vedrasils skogsgrip störtade ur lövskuggan och besegrade skogens fruktade rovfågel, så att jägare och hängbrovakter åter kan vandra utan skräck.",
+      "typ": "dad"
+    },
+    {
+      "id": "skardmaskens_baneman",
+      "namn": "Skärdmaskens baneman",
+      "beskrivning": "I de dånande bergrummen ställde du dig i vägen för Skärdmasken och fällde den bepansrade grävaren innan fler gruvgångar rasade samman, ett stordåd som sjungs i varje hall kring Trimfjäll.",
+      "typ": "dad"
+    },
+    {
+      "id": "urdrakens_baneman",
+      "namn": "Urdrakens baneman",
+      "beskrivning": "I den svindlande nordliga isravinen mötte du Altrimils urdrake och fällde ett väsen äldre än de trettiotvå sättningarna, en bragd som skald efter skald redan ristar in i fredstidens krönika.",
+      "typ": "dad"
+    },
+    {
+      "id": "folkets_van",
+      "namn": "Folkets vän",
+      "beskrivning": "Längs Altronds vägar har du vunnit djup och varaktig vänskap bland både enkla färdfolk och erfarna mästare; vid varma eldar från kust till fjäll finns alltid en plats sparad åt dig.",
+      "typ": "ara"
+    },
+    {
+      "id": "altronds_stigfinnare",
+      "namn": "Altronds stigfinnare",
+      "beskrivning": "Från Taravoss salta skär till Isvaldrims glaciärer har du kartlagt avlägsna riken och gömda landmärken över hela Altrond, och ingen färdväg under Orunvels ljus är längre främmande för dina steg.",
+      "typ": "dad"
+    }
+  ],
+  "karaktarer": [
+    {
+      "id": "halgir",
+      "namn": "Mäster Halgir",
+      "titel": "Pråmskeppare på Vatfloden",
+      "utseende": "En axelbred gubbe med saltstänkt grått skägg, tjärfläckad oljerock och knotiga, väderbitna händer som ännu luktar färsk flodfisk, vått hamprep och rökig enrisglöd.",
+      "rutt": [
+        "umbryt",
+        "nedrynn",
+        "bragenor"
+      ],
+      "bytes_intervall": 3,
+      "fardighet": "fiske",
+      "tranings_pris": 12,
+      "favorit_foremal": [
+        "silvergadda",
+        "halstrad_fisk",
+        "ambertangste"
+      ],
+      "folje_fardighet": "fiske",
+      "folje_bonus_text": "Halgir läser bakvatten och bottenströmmar som en öppen bok och hjälper dig dra upp rikare fångster längs varje vattendrag.",
+      "intro_text": "Långt innan du ser själva pråmen hör du det långsamma knarrandet av vått ekvirke och en låg, brummande nynning som följer Vatflodens ström. På fördäcket sitter en bredaxlad man på en upp-och-nedvänd silltunna och repar en finmaskig ryssja med en blanksliten bennål som flyger mellan tjocka fingrar. När din skugga faller över kajstenen lyfter han blicken, kisar genom rökstrimman från sin korta lerpipa och ler med rynkor som löper ända ut mot tinningarna.\n\n\"Ännu en ny skosula längs flodkanten\", säger Mäster Halgir och knackar pipan lätt mot relingen. \"Vatfloden är lugnare nu sedan sättningarna lade sig, men vattnet glömmer aldrig vem som respekterar dess strömmar. Slå dig ner, vandrare, så ser vi vad dagen fört med sig.\"",
+      "samtal": [
+        "\"Jag minns våren efter den sista sättningen, när Vatfloden bytte lopp på en enda natt och tre av Slussvars kvarnhjul stod torra på morgonen. Folk trodde att handeln längs älven var slut för alltid. Men vatten hittar alltid hem till havet, precis som goda pråmar hittar nya sund. Man får bara sänka lodet, lyssna till bottengruset och aldrig slåss mot strömmen i onödan.\"",
+        "\"Många stadsbor tror att fiske handlar om tur eller dyra krokar från Umbryts smeder. Nonsens, säger jag! Fisken står där skuggan svalkar och där virveln bär föda utan att trötta ut fenorna. Sitter du stilla nog vid vasskanten en dimmig gryning ser du silvergäddan vända redan innan ytan bryts. Tålamod väger alltid tyngre än brådska, både på floden och på landsvägen.\"",
+        "\"Mellan Umbryt och Bragenor har jag fraktat allt från tjärfat och kvarnstenar till bröllopskistor och torkad skugglavendel. Nu under fredsåren fylls lastborden av nya varor varje höst, och barnen springer åter längs korgbroarna i Nedrynn utan att se upp mot himlen i rädsla. När Orunvel blänker i kvällsvattnet tänker jag att den gamla floden äntligen dragit ett djupt andetag.\""
+      ],
+      "marke_reaktioner": {
+        "fyrbakens_vaktare": "Halgir lyfter sin kopparmugg i en långsam, uppriktig hälsning och nickar ut mot väster. \"Skepparna som rundar udden från Taravoss pratar inte om annat än bärnstensfyren som brinner igen. Du vet nog inte hur många trötta rorsmän som får komma hem till varma stugor tack vare den lågan. Sådana händer välkomnar jag alltid ombord.\"",
+        "smugglarnas_tystnad": "Halgirs annars varma leende smalnar till en smal, vaksam strimma medan han skrapar piphuvudet med tumnageln. \"Ryktet går längs bryggorna att Taravoss bärnstenssmugglare skaffat sig nya vänner i skymningen. Jag lägger mig inte i andras affärer, men på min pråm seglar vi med öppna lastluckor. Tänk på vad du binder dig vid när mörkret tätnar.\"",
+        "boljeormens_baneman": "Gamle Halgir lägger ifrån sig bennålen och ger dig en blick full av stilla förundran. \"Raumas böljeorm borta från farvattnen — det trodde jag knappt jag skulle få uppleva innan jag lade årorna i skjulet. Redan i morse sjöng fiskarpojkarna vid Umbryts kaj om din strid. I kväll bjuder jag på nyhalstrad fångst vid elden.\"",
+        "folkets_van": "Halgir skrattar lågt och klappar dig tungt men hjärtligt på axeln så oljerocken frasar. \"Vart min pråm än lägger till, från Slussvars kvarnar till Bragi-hälls värdshus, pratar folk väl om dig. Det är sällsynt att någon vandrar så långt och ändå lämnar bara goda ord efter sig. Sådant värmer mer än brännvin i höstregn.\"",
+        "altronds_stigfinnare": "Halgir lutar sig bakåt mot rorkulten och betraktar dina slitna stövlar med tydlig aktning. \"Du har sett både saltare hav och kallare berg än jag någonsin lär nå med min gamla flodpråm. Sätt dig här en stund när du har tid och berätta om de bortre stränderna — en gammal skeppare tröttnar aldrig på nya farleder.\""
+      },
+      "gava_reaktion": "Halgir tar emot gåvan med båda händerna, lyfter den försiktigt mot näsan och låter ett brett, genuint leende sprida sig i det grå skägget. \"Nej men se på den här — äkta vara, inte något torrt hamnskrap! Det var alldeles för länge sedan någon kom ihåg en gammal pråmskeppare på det viset. Tack, vännen, det här förgyller hela veckans färd.\"",
+      "traning_text": "Under en stilla gryning när dimman ännu ligger tjock över Vatfloden ställer sig Halgir bredvid dig på en hal bryggplanka. Han rättar stillsamt ditt grepp om linan, visar hur handleden ska följa strömmens egen puls och hur man läser de minsta ringarna vid en nedsänkt sten. Inga höga ord, bara lågmälda nickar och timmar av lugn övning — och när morgonsolen bryter igenom känns vattnet plötsligt läsbart ända ner till grusbotten.",
+      "folje_fard_rad": [
+        "Halgir går i jämn, gungande sjömanslunk vid din sida och pekar ut gamla högvattenmärken på stenar och trädstammar längs vägen.",
+        "När regnet strilar ner drar Halgir fram en bit saltad fisk ur rockfickan, delar den tyst i två och nynnar en gammal roddarvisa.",
+        "Vid varje bro och bäck stannar Halgir ett ögonblick, kastar en kvist i strömmen och bedömer vädrets omslag innan ni vandrar vidare."
+      ]
+    },
+    {
+      "id": "svala",
+      "namn": "Svala av Umbriatornet",
+      "titel": "Kringresande kartritare",
+      "utseende": "En smärt kvinna i vaxad reskappa med kopparrör fulla av kartrullar över ryggen, bläckfläckade fingertoppar och snabba, grå ögon som ständigt mäter horisonten.",
+      "rutt": [
+        "umbryt",
+        "bragenor",
+        "altrum",
+        "eryndral"
+      ],
+      "bytes_intervall": 4,
+      "fardighet": "vildmark",
+      "tranings_pris": 14,
+      "favorit_foremal": [
+        "minnesortste",
+        "honungskaka",
+        "blindvavarsilke"
+      ],
+      "folje_fardighet": "vildmark",
+      "folje_bonus_text": "Svala minns varje genväg, källsprång och lägerplats i lä och för dig säkert genom svår terräng och växlande väder.",
+      "intro_text": "Vid en solvärmd stenmur står en kvinna framåtlutad över ett hopfällbart skrivbräde av björk, helt uppslukad av att föra en spetsig mässingspassare över grovt lumppapper. Vindbyarna sliter i hennes korta, mörka hår och försöker lyfta pappershörnen, men hon håller ner dem med små blytyngder utan att bryta linjen hon drar. När hon äntligen sätter korken i bläckhornet och vrider huvudet mot dig glimmar en nyfiken skärpa i blicken.\n\n\"Förlåt, men dina stövlar bär lera som inte finns närmare än tre dagsleder härifrån\", säger Svala och fäller ihop kartrullen med van rörelse. \"Jag ritar om Altronds färdvägar sedan de trettiotvå sättningarna vred om halva kartboken. Den som vandrar långt bär alltid något värt att anteckna.\"",
+      "samtal": [
+        "\"I Umbriatornets arkiv ligger ännu kartor från tiden före sättningarna, vackert kolorerade med ockra och förgyllning — men hälften av passen de visar har rasat igen och två dalar har blivit sjöar. Därför går jag hellre själv än litar på gamla kopior. En ärlig karta föds inte vid en skrivpulpet, utan i stövlar som känt både myr, skiffer och snöskorpa.\"",
+        "\"När stjärnan Orunvel åter tändes på nordhimlen grät de äldsta kartritarna i tornet av ren lättnad. I generationer hade vi fått syfta efter osäkra horisonter och drivande molngluggar. Nu har vi en fast punkt som aldrig sviker, vare sig man står på Altargs hedar eller bland Klockbergens dimmor. Ändå är det markens små tecken — mossans sida och vindens vrakved — som räddar livet på en vandrare.\"",
+        "\"Jag tycker bäst om sträckan mellan Bragenor och Altrum när höstluften är klar som fönsterglas. Där ser man ännu hur de sex stora färdvägarna drogs för tusen år sedan, rakt mot Valvet Altrims svarta båge. Man känner sig liten när man ställer fötterna i så gamla hjulspår, men också underligt trygg — som om världen vill bli funnen på nytt.\""
+      ],
+      "marke_reaktioner": {
+        "timravars_minne": "Svala drar efter andan och lägger handen över sitt kopparrör som om hon rörde vid en helig relik. \"Det var alltså du som förde Timravars silverkarta hela vägen till Altrum! Jag har redan fått se en avskrift av de norra linjerna — det är ren konst, ett helt förlorat rike som plötsligt andas igen. Varje kartritare i Altrond står i skuld till dig.\"",
+        "glomskans_besegling": "Svalas blick mörknar och hennes fingrar sluter sig hårt kring kartrullens läderrem. \"Jag hörde ryktet om Timravars sista karta — att den lät sig slukas av glömskan när den kunde ha räddats. Kanske hade du dina skäl, men för oss som samlar bitarna av en trasig värld känns en förlorad karta som en bok som brunnit innan någon hann läsa den.\"",
+        "klockgjutarens_ed": "Svala ler varmt och skjuter en lös hårslinga bakom örat. \"Senast jag satt på Vosstemplets trappor i Eryndral ringde aftonklockorna så rent att luften stod alldeles stilla. En novis berättade att du vaktade klockgjutarens kristaller när andra ville plundra dem. Vackra ting överlever bara när någon vågar ställa sig framför dem.\"",
+        "altronds_stigfinnare": "Svalas ögon lyser upp av oförställd glädje när hon ser dig. \"Äntligen en jämlike på vägarna! Folk talar om dig från kustens fyrar till polarisens rand som om du ägde dubbla par vingar. Om du någonsin vill sitta en hel kväll vid min lykta och jämföra rutter lovar jag att bjuda på både bläck och nybryggt örtte.\"",
+        "urdrakens_baneman": "Svala stannar mitt i steget och låter blicken vila länge på dig. \"Altrimils urdrake, i den norra ravinen... På mina äldsta skisser står bara ett varnande kors och tre tomma ord vid den klyftan. Att du gick dit och kom tillbaka levande innebär att jag äntligen måste rita in vad som döljer sig bortom isväggen.\""
+      },
+      "gava_reaktion": "Svala spärrar upp ögonen och stryker försiktigt över gåvan med sina bläckfläckade fingrar innan hon tackar med ett varmt, lättat skratt. \"Hur visste du vad jag längtat efter hela veckan? Efter kalla nätter under bar himmel finns knappt något som gör sinnet klarare. Det här lägger jag genast på säkraste platsen i ränseln — stort tack!\"",
+      "traning_text": "Svala breder ut tre skrynkliga fältskisser på en plan berghäll och tynger ner hörnen med gråsten. Med lugn, exakt röst lär hon dig läsa terrängens dolda veck: hur en tunn färgskiftning i ljungen avslöjar källvatten, hur molnens undersida skvallrar om fjällstorm och hur man finner torra sovplatser när skymningen faller hastigt. Efter en eftermiddag i hennes sällskap öppnar sig vildmarken i helt nya linjer.",
+      "folje_fard_rad": [
+        "Svala stannar på krönet, håller upp tummen mot fjärran bergstoppar och ritar snabbt ner en ny krök i sin lilla fältbok.",
+        "När stigen delar sig i tät dimma känner Svala på barken och vinddraget, nickar säkert och leder er rätt utan ett ögonblicks tvekan.",
+        "Vid kvällens lägereld torkar Svala sina leriga stövlar, pekar ut Orunvels klara bäring på natthimlen och skissar omsorgsfullt morgondagens etapp."
+      ]
+    },
+    {
+      "id": "orva",
+      "namn": "Orva Örtkännare",
+      "titel": "Samlare i urskogen",
+      "utseende": "En lågmäld, senig kvinna klädd i mossgrön vadmal, med flätor prydda av torkade frökapslar, korg på ryggen och mörka ögon som ser minsta bladskiftning.",
+      "rutt": [
+        "veyrdhal",
+        "dalviren",
+        "sundvar"
+      ],
+      "bytes_intervall": 3,
+      "fardighet": "orter",
+      "tranings_pris": 12,
+      "favorit_foremal": [
+        "skugglavendel",
+        "stjarnsvamp",
+        "minnesortste"
+      ],
+      "folje_fardighet": "orter",
+      "folje_bonus_text": "Orva urskiljer sällsynta läkeväxter och gömda svampar där andra bara ser mossa och snår, och lär dig skörda utan att skada roten.",
+      "intro_text": "Doften når dig innan hon själv blir synlig: krossad kåda, torkad skugglavendel och fuktig mylla efter nattregn. På knä vid en mossklädd trädstam arbetar en kvinna i grön vadmal med en liten, böjd bronskniv, så tyst att en rödhake hoppar oskrämd bara två famnar bort. Hon lägger tre bleka blad i en linnepåse, stryker jorden mjukt tillbaka runt roten och reser sig med en smidighet som tycks höra själva skogen till.\n\n\"Du har lättare steg än de flesta vägfarare\", säger Orva lågt och borstar barr från knäna. \"Skogen talar alltid om när någon kommer med ovänligt sinne, men nu håller till och med skatorna tyst. Säg mig vad du söker bland bladen, så får vi se vad marken vill dela med sig av.\"",
+      "samtal": [
+        "\"Folk från stenstäderna tror ofta att Dalvirens skuggdalar är farliga bara för att solen knappt når marken. Men skuggan är inte ond, den är bara tålmodig. Under de djupa granvalven växer läkeörter som aldrig skulle tåla kustens starka vindar. Den som böjer knä och ser efter vad som lever i halvdunklet finner bot för mer än trötta leder.\"",
+        "\"Jag reser ibland ända ut till Sundvars svarta basaltklippor fast jag är barn av Vedrasils kronor. Saltstänkta klippskrevor gömmer en egen sorts styrka — ambertång och sträva strandörter som rensar lungor tunga av gruvdamm och vinterrök. En riktig samlare nöjer sig aldrig med en enda skog; man måste lära sig lyssna på både barrträd och havsskum.\"",
+        "\"Under de trettiotvå sättningarna skälvde till och med jätteekarnas djupa rötter i Veyrdhal, och många gamla skogskällor bytte plats under marken utan förvarning. Nu i fredstiden har savflödet återfunnit sin lugna gång genom stammarna, och på hösten lyser stjärnsvampen blåare än på femtio år. Skogen läker långsammare än människor, men när den väl gör det är läkningen hel.\""
+      ],
+      "marke_reaktioner": {
+        "skuggskogens_van": "Orvas stilla ansikte mjuknar helt, och hon böjer huvudet i en djup, uppriktig hälsning. \"I Rieldhavr pratar de äldsta rotvaktarna ännu om hur du räddade urträdens sav när rötan hotade kronorna. Jag kände skillnaden redan i barkens värme i våras. Så länge du går under Vedrasils löv bär du skogens tacksamhet med dig.\"",
+        "rotternas_skordare": "Orvas ögon blir kalla som djup skogstjärn, och hon sluter sin lilla bronskniv med ett torrt knäpp. \"Jag vet vad som hände vid Veyrdhals sårade rötter. Du skar djupt för att bärga mörk svamp medan träden blödde. Jag vägrar inte en vandrare samtal, men vänta dig ingen värme innan du visat att du också kan ge tillbaka till jorden.\"",
+        "skogsgripens_baneman": "Orva drar en långsam, eftertänksam suck och blickar upp mot trädkronorna. \"Vedrasils skogsgrip var både praktfull och fruktansvärd — ingen kunde korsa de högre hängbroarna i fred medan den jagade där. Jag sörjer alltid när ett uråldrigt skogsdjur faller, men du gjorde vad som krävdes för att byarna skulle kunna andas igen. Du har min aktning.\"",
+        "fyrbakens_vaktare": "Orva ler svagt medan hon ordnar sina små linnepåsar. \"När jag plockade strandörter ute på Sundvars klippor såg jag skenet från Taravoss bärnstensfyr rakt över vattnet igen. Även en kvinna från djupa skogen känner trygghet när gamla eldar vaknar på nytt. Det var ett gott verk du gjorde vid kusten.\"",
+        "folkets_van": "Orva ler med en stillsam värme som får hela hennes ansikte att lysa upp. \"Man märker på hur människor sänker axlarna när ditt namn nämns runt eldarna. Örter kan hela sår i huden, men ärlig vänskap helar ett helt landskap efter tunga tider. Det är skönt att veta att någon som du vandrar Altronds stigar.\""
+      },
+      "gava_reaktion": "Orva tar emot gåvan med varliga händer, som om den vore levande, och håller den en stund nära ansiktet för att dra in doften. \"Så ren, och så varsamt hanterad — det är inte många som förstår skillnaden. Det här räcker till dekokter åt halva vinterns resande. Tack av hela mitt hjärta, vandrare.\"",
+      "traning_text": "Orva tar dig med bort från allfarvägen in under svala ormbunkar och fallna björkstammar. Hon visar hur du känner igen läkeväxters blad redan på doften när du gnuggar dem mellan tummen och pekfingret, hur svamparnas skivor avslöjar både kraft och gift, och hur ett enda rent snitt låter roten skjuta nya skott nästa vår. När ni återvänder till stigen känns varje dikesren full av skatter.",
+      "folje_fard_rad": [
+        "Orva böjer sig ljudlöst ner vid en mossig stubbe, plockar tre små blad och lägger dem varsamt i sin vävda ryggkorg.",
+        "I skymningen kokar Orva ett väldoftande avkok på torkad barr och rot som jagar bort både fukt och trötthet ur benen.",
+        "Orva lägger handflatan mot en gammal ekgren, lyssnar ett kort ögonblick och leder dig runt ett sargat snår utan ett ord."
+      ]
+    },
+    {
+      "id": "bram",
+      "namn": "Bram Malmvägare",
+      "titel": "Gruvprovare och klangkännare",
+      "utseende": "En satt, starkt byggd man med sotiga ögonbryn, läderförkläde fyllt av små bronsvikter och en finstämd stämgaffel av silver alltid hängande vid bältet.",
+      "rutt": [
+        "skarntal",
+        "cavrallon",
+        "eryndral"
+      ],
+      "bytes_intervall": 4,
+      "fardighet": "hantverk",
+      "tranings_pris": 14,
+      "favorit_foremal": [
+        "klangkristall",
+        "urkol",
+        "rokt_vilt"
+      ],
+      "folje_fardighet": "hantverk",
+      "folje_bonus_text": "Bram synar fogar, metaller och ådror i berget med tränat öga och hjälper dig både reparera utrustning och finna rena fynd.",
+      "intro_text": "Kling! En klar, lång ton svävar ut från portvalvet innan du ens hinner se mannen som slog an den. På en låg träbänk sitter Bram Malmvägare med en mörk malmklump i vänstra handen och en liten mässingshammare i den högra; han lutar örat tätt intill stenen som om den viskade hemligheter tillbaka. Kring hans bälte klirrar vågskålar, syraflaskor och skjutvikter i blanksliten brons när han reser sig.\n\n\"Inte ett enda sprickfel i den ådran\", mumlar han nöjt och stoppar provet i en läderpåse innan han granskar dig från axlar till bälte. \"Du bär redskap som använts på riktigt, inte prydnadssmide från marknadsstånd. Bram heter jag — väger malm från Malgurd till Vosstemplets klockgårdar.\"",
+      "samtal": [
+        "\"En skojare kan lura ögat med blänkande yta och nyputsad brons, men ingen kan lura vågen eller tonen. Slår du lätt mot en ren klangkristall eller ett äkta stycke urkol svarar materialet utan darr, rakt från kärnan. I Skarntal lär vi lärlingarna att lyssna med fingrarna redan innan de får röra en riktig bälg. Är råvaran oren spelar skickligheten ingen roll.\"",
+        "\"Cavrennis grotthamn är en märklig plats för en bergsbo som jag. Man tror att man lämnat havet när man går under hundra alnar granit, men där inne luktar luften både tång och våt kalksten under lysmossans kalla blå sken. Ändå finns inga bättre kajstenar i hela Altrond — klanernas gamla stenhuggare gjorde verk som stod pall genom samtliga trettiotvå sättningar.\"",
+        "\"Jag reser upp till Eryndral två gånger om året bara för att kontrollera bronset och upphängningen i Vosstemplets största klockor. Efter år av bitande fjällfrost och slagregn kan en hårfin, dold spricka börja växa vid kronan om ingen lyssnar i tid. Hantverk handlar lika mycket om att vårda det som redan finns som att gjuta nytt.\""
+      ],
+      "marke_reaktioner": {
+        "klockgjutarens_ed": "Bram rätar på ryggen och knackar knogen stolt mot bröstet i Malgurds gamla hedershälsning. \"Du skyddade klockgjutarens kristaller när andra såg bara silvermynt! I bergen glömmer vi inte sådan ryggrad. Vosstemplets klockor sjunger ännu rent tack vare dig, och så länge jag har en våg i bältet ska ditt namn vägas högt.\"",
+        "skraets_skuld": "Brams käke hårdnar och han knäpper igen sin väska med onödig kraft. \"Så du sålde klangkristallens hemlighet till gruvskråets girigaste rådsherrar i Skarntal. Silver rinner fort mellan fingrarna, men ett svek mot hantverket stannar i minnet som rost i gott järn. Handel kan vi sköta sakligt, men kalla mig inte vän.\"",
+        "skardmaskens_baneman": "Bram visslar lågt mellan tänderna och mäter dig med ny, djup respekt. \"Skärdmasken har tvingat oss att mura igen tre goda schakt under de senaste åren, och så kommer du och fäller bestens pansar mitt i mörkret! Gruvfolket i Malgurd har redan rest en skål i ölhallen för din skull — helt välförtjänt.\"",
+        "asksmedens_larling": "Bram ler brett så de sotiga ögonbrynen höjs. \"Jag hörde att glödvask-härden i Askravel brinner klart igen och att du hade fingrarna i det arbetet. En gammal härd som hålls vid liv är värd tio nya skattkammare. Bra folk känner igen gott hantverk när de ser det.\"",
+        "vulkanens_skatt": "Bram skakar långsamt på huvudet och trummar med tummen mot sin stämgaffel. \"Himmelsjärn är sällsynt nog att göra vilken smed som helst yr i huvudet, det vet jag. Ändå gör det ont i bröstet att höra att Glodvars gamla härd fick slockna för att metallen skulle bärgas. Ibland kostar en skatt mer än den väger.\""
+      },
+      "gava_reaktion": "Bram väger gåvan lätt i handflatan, granskar den från varje vinkel mot ljuset och ger ifrån sig ett belåtet, mullrande skratt. \"Kvalitet rätt igenom — inget fusk, ingen utblandning! Du har bättre blick för goda varor än hälften av mästarna i Malgurd. Tack ska du ha, det här kommer till ypperlig nytta i min verkstad.\"",
+      "traning_text": "Bram ställer fram en liten smältdegel, brynstenar och tre skilda metallprover på en stadig träkubbe. Med tålmodiga, exakta grepp lär han dig hur man känner igen äkta ådring i sten, hur en egg ska brynas utan att bränna stålet och hur enkla lagningar håller genom månader av regn och slag. När ni torkar sotet från händerna känns dina egna verktyg dubbelt så pålitliga.",
+      "folje_fard_rad": [
+        "Bram knackar lätt med sin lilla hammare mot en blottad klipphylla längs vägen, lyssnar nöjt och antecknar fyndplatsen i minnet.",
+        "Vid rasten ser Bram över dina spännen och eggar, rättar en sned nit med två snabba slag och nickar tyst.",
+        "Bram går stadigt uppför även de brantaste stenrösen och håller en jämn, tålmodig takt som bär ända fram till kvällslägret."
+      ]
+    },
+    {
+      "id": "tove",
+      "namn": "Tove Sjöväktare",
+      "titel": "Fyrvakt och lots vid västkusten",
+      "utseende": "En rakryggad, väderbiten kvinna med vindrufsigt ljust hår, tjock vadmalskavaj knäppt mot halsen, mässingskikare i rem och lugna, havsblå ögon.",
+      "rutt": [
+        "taravoss",
+        "sundvar",
+        "umbryt"
+      ],
+      "bytes_intervall": 3,
+      "fardighet": "handel",
+      "tranings_pris": 12,
+      "favorit_foremal": [
+        "ambertang",
+        "salt",
+        "ambertangste"
+      ],
+      "folje_fardighet": "fiske",
+      "folje_bonus_text": "Tove känner varje tidvattenvirvel, skär och stim längs kusten och leder dig till säkra och rika fiskeplatser vid vattnet.",
+      "intro_text": "Uppe på den saltstänkta kajmuren står en kvinna med benen lätt isär mot blåsten och kikaren lyft mot skären långt ute i sundet. Hon rör sig inte när skummet slår upp över stenarna och fuktar fållen på hennes tunga vadmalskavaj; bara då och då mumlar hon en kort kursräkning för sig själv. När en kustskuta glider klart förbi yttersta grynnan fäller hon ihop mässingsröret med ett tillfredsställt klick och vänder sig mot dig.\n\n\"Tre alnar till styrbord så slapp han skrapa kölen\", säger Tove Sjöväktare med klar, bärande röst. \"Sjön ger ingen rabatt till den som gissar. Jag sköter fyrar och lotsning mellan Taravoss, Sundvar och Umbryt — och den som handlar ärligt i hamnarna har alltid god vind hos mig.\"",
+      "samtal": [
+        "\"På Sundvars Fyrbåksö blåser det så sällan stiltje att man vaknar av tystnaden när vinden någon gång lägger sig. Tre torn att hålla klara från skymning till gryning, och varje natt en ny ström genom Skärs-grynnorna. Ändå skulle jag aldrig byta bort den utsikten. När man ser en lanterna svara där ute ur regntjockan vet man varför man bär oljekannorna uppför trehundra trappsteg.\"",
+        "\"I Tarahavn prutar köpmännen från De Sju Fjordhusen så hårt att man kunde tro deras egna skepp gick på luft. Hemligheten med god handel vid kusten är att veta vad skepparna faktiskt saknar nästa vecka, inte vad som glänser på marknadsbordet i dag. Salt, torkad ambertång och torrt tågvirke sviker aldrig när höststormarna drar in.\"",
+        "\"Farfar berättade alltid hur havet drog sig undan tre hela båtlängder före var och en av sättningarna, som om fjordarna höll andan i mörkret. Nu under fredsåren följer tidvattnet äntligen månen och årstiderna igen, och nya ekbryggor växer ut i varje vik. Men havet kräver fortfarande respekt — glömmer man vakta horisonten straffar det sig förr eller senare.\""
+      ],
+      "marke_reaktioner": {
+        "fyrbakens_vaktare": "Toves annars strama min mjuknar till ett stolt, strålande leende och hon sträcker fram handen i ett fast sjömansgrepp. \"Bärnstensfyren över Taravoss lyser igen — och hela kusten vet vem som såg till att lågan fick nytt liv! Det finns ingen större tjänst man kan göra sjöfolket än att ge dem ett ärligt märke i mörkret.\"",
+        "smugglarnas_tystnad": "Toves blick blir hård som våt skiffer och hon lägger armarna i kors över kavajen. \"Jag vet mycket väl vilka båtar som glider in utan lanternor förbi Taravoss udde, och jag har hört att du slöt pakt med dem. Släckta ljus dödar hederliga sjömän. Räkna inte med mer än kylig artighet från en fyrvakt.\"",
+        "boljeormens_baneman": "Tove skrattar kort och slår lätt med kikaren mot handflatan av ren lättnad. \"Raumas böljeorm var den enda fasa som fick även gamla lotsar att vägra utsegling i höstdiset. Att du fällde vidundret har öppnat hela ytterleden igen. Kommer du förbi Fyrbåksön står tekannan alltid varm för din skull.\"",
+        "packisens_vittne": "Tove ser länge ut mot norrhimlen och nickar allvarligt. \"Vi som lever vid havet bär samma sorg oavsett om isen ligger tjock som i Isvaldrim eller om vågorna bryts mot Sundvars basalt. Att du avslöjade sanningen om det försvunna harpunskeppet hedrar dig. Döda sjömän förtjänar sanning, aldrig mörkläggning.\"",
+        "altronds_stigfinnare": "Tove kisar uppskattande mot dig som om hon bedömde en skicklig rorsman. \"Du känner tydligen lika många kuster och inre vägar som våra bästa sjökort. En fyrvakt ser världens skepp komma och gå, men sällan någon som själv gått hela vägen bortom horisonten. Håll kursen rak, stigfinnare.\""
+      },
+      "gava_reaktion": "Tove tar emot gåvan med en rapp, förvånad nick och låter ett varmt leende bryta igenom det väderbitna allvaret. \"Det här värmer bättre än en dubbel oljerock under nattskiftet i tornet! Sällan man möter någon som vet exakt vad en fyrvakt behöver efter en rå blåst. Tack, vandrare — jag minns vem som kom med god last.\"",
+      "traning_text": "Tove tar dig med ner längs Tarahavns sorlande kajer och låter dig lyssna på tre olika köpmän innan ni ens säger ett ord. Hon visar hur tonfallet avslöjar vem som har bråttom att lasta av, hur man läser kvaliteten på salt, tång och kryddor i ett enda grepp och när tystnad är det skarpaste budet av alla. Efter en dag vid hennes sida ser du marknaden med nya, vakna ögon.",
+      "folje_fard_rad": [
+        "Tove skuggar ögonen med sin väderbitna hand, läser den mörka molnbanken i väster och meddelar lugnt när vinden kommer att vända.",
+        "När ni passerar en lugn vik eller bred älvmynning visar Tove med en kort gest var fiskstimmen går in med kvällsvattnet.",
+        "Tove går rakryggad rakt mot motvinden, med vadmalskavajen tätt knäppt om halsen, och håller humöret uppe med torra historier om hamnfogdar."
+      ]
+    },
+    {
+      "id": "keld",
+      "namn": "Keld Askmästare",
+      "titel": "Vapensmed under vulkanen Brakko",
+      "utseende": "En lång, senig man med brännmärkta underarmar, sotigt svart hår bundet med läderrem och tunga, stadiga rörelser präglade av ett helt liv vid städet.",
+      "rutt": [
+        "askravel",
+        "altarg",
+        "nedrynn"
+      ],
+      "bytes_intervall": 4,
+      "fardighet": "strid",
+      "tranings_pris": 16,
+      "favorit_foremal": [
+        "urkol",
+        "eldslilja",
+        "rokt_vilt"
+      ],
+      "folje_fardighet": "strid",
+      "folje_bonus_text": "Keld vakar över din flank med stålhård ro, läser motståndarens rörelser i förväg och ger dina hugg bättre tyngd och skärpa.",
+      "intro_text": "Även långt från Glodvars smedjor bär mannen med sig lukten av varmt järn, torr basaltaska och härdolja. Han står vid en låg mur och drar en smal brynsten i långsamma, exakta drag längs en dolkklinga; rörelsen är så lugn och behärskad att eggen nästan sjunger i den svala luften. När du närmar dig sänker han klingan i slidan med ett dovt, rent ljud och ser på dig med ögon mörka som slocknad lava.\n\n\"Den som bär stål utan att känna dess balans bär bara extra vikt\", säger Keld Askmästare med låg, raspig röst. \"Under Brakko lär man sig att eld inte förlåter slarv, och det gör inte en strid heller. Vill du veta vad ett vapen verkligen tål, då har du kommit till rätt man.\"",
+      "samtal": [
+        "\"Under Brakkos rök har min släkt smitt i sju led, både före och efter de trettiotvå sättningarna. När berget skälvde stod farfar kvar vid härden med tången i hand tills lågan var säkrad. Stål och människor liknar varandra: för mycket hetta utan tålamod gör dem spröda, men rätt härdning tål hela livets slag utan att brista.\"",
+        "\"Folk frågar ibland varför en smed från Askravel drar ner över Altargs blåsthedar ända till Nedrynns lugna flodkrök. Svaret är enkelt: gott stål måste prövas utanför smedjan. I Altarg byter jag till mig kalla brynstenar som skär bättre än något annat i Altrond, och i Slussvar svalkar jag lungorna när svavelröken blivit för tät under vulkanen.\"",
+        "\"Många unga kämpar tror att styrka sitter i vilda hugg, höga skrik och tunga klingor som väger ner armen. Det är så man mister både andan och huvudet innan striden ens vänt. Rätt fotarbete, en stadig axel och lugnet att vänta ett halvt hjärtslag längre än motståndaren — där avgörs varje verklig kamp. Vapnet är bara förlängningen av en klar vilja.\""
+      ],
+      "marke_reaktioner": {
+        "asksmedens_larling": "Keld lägger en tung, ärrad hand över ditt skulderblad och en sällsynt värme tänds i hans mörka blick. \"Du blåste liv i glödvask-härden när andra redan räknat ut den som kall aska. I Glodvar finns ingen högre heder än att hålla elden levande. Behöver du någon gång ett handtag eller ett rakt råd, då står jag vid din sida.\"",
+        "vulkanens_skatt": "Kelds röst sjunker till ett lågt, glödande morrande och hans fingrar knyts långsamt om vapenbältet. \"Du tog himmelsjärnet och lät glödvask-härden dö bakom dig. Kall metall i en tom smedja är inget att skryta med. Jag håller mitt ord om affärer och träning, men jag glömmer inte vad som slocknade under Brakko.\"",
+        "skardmaskens_baneman": "Keld nickar långsamt med en smeds djupa, kärva uppskattning. \"Skärdmaskens skal slöar sämre klingor på första hugget — jag har själv smitt om trasiga spjutspetsar efter de bestarna. Att du stod kvar i mörkret och fällde den visar att du har både ryggrad och rätt handlag. Det var ett rent verk.\"",
+        "urdrakens_baneman": "Keld blir tyst ett helt andetag och granskar dig som man synar ett sällsynt mästerstycke. \"Altrimils urdrake... Jag trodde knappt stål smitt av människohänder bet på en sådan forntida hud. Du har gått genom en eld som få ens vågar nämna vid namn. Skulle jag smida en klinga åt dig en dag vore det en ära.\"",
+        "skraets_skuld": "Keld spottar kort åt sidan på stenläggningen med tydligt förakt. \"Gruvskrået i Skarntal har alltid velat äga andras konst utan att bränna händerna vid härden. Att du sålde klockgjutarens hemlighet till dem lämnar en besk eftersmak. Hantverkets heder säljs bara en gång — sen är den borta.\""
+      },
+      "gava_reaktion": "Keld tar emot gåvan med båda händerna, synar den med koncentrerat allvar och låter en kort, äkta skrattryckning mjuka upp mungiporna. \"Här finns riktig kraft — inte lättvindigt skräp från kusten. Det här kommer väl till pass både vid härden och på långa marscher över heden. Tack, kamrat, det där glömmer jag inte.\"",
+      "traning_text": "På en jämn, grusad plan utanför murarna ställer sig Keld mitt emot dig med en tung övningsstav av järnbeskodd ask. Utan krusiduller rättar han din ställning, lär dig möta anfall med höften i stället för bara armarna och visar hur man slår tillbaka i samma ögonblick som fienden tappar balansen. När svetten svalnar i kvällsvinden känner du ny stadga i varje steg.",
+      "folje_fard_rad": [
+        "Keld går tyst ett halvt steg bakom din axel genom trånga pass och har redan valt ut stenar och flankskydd innan du hunnit se dem.",
+        "Vid aftonelden gnider Keld olja längs sin klinga med lugna rörelser, och bara närheten till hans vakna ro gör natten tryggare.",
+        "När ett skrapande ljud hörs ur mörkret reser sig Keld ljudlöst i ett enda smidigt drag, färdig att stå mellan dig och faran."
+      ]
+    },
+    {
+      "id": "yrsa",
+      "namn": "Yrsa Harpunerare",
+      "titel": "Isvandrerska från norra polarisen",
+      "utseende": "En högrest, härdad kvinna i vitskiftande sälskinnspäls med snidad benharpun över axeln, frostbitna kinder och kalla, skarpa ögon vana vid bländande isvidd.",
+      "rutt": [
+        "isvaldrim",
+        "eryndral",
+        "skarntal"
+      ],
+      "bytes_intervall": 4,
+      "fardighet": "jakt",
+      "tranings_pris": 15,
+      "favorit_foremal": [
+        "isroding",
+        "frimspack",
+        "fjallripa"
+      ],
+      "folje_fardighet": "jakt",
+      "folje_bonus_text": "Yrsa spårar byte genom både snödrev och brant stenmark och lär dig vänta ut rätt ögonblick för ett rent och säkert skott.",
+      "intro_text": "Hon står helt orörlig mot den grå klippväggen, nästan omöjlig att skilja från frost och skiffer tills vinden rufsar pälskanten runt hennes huva. Över axeln vilar en lång, blanksliten harpun av valben och härdat järn, lindad med seg senstråd som aldrig fryser stel. När hon märker din blick vänder hon huvudet sakta, utan brådska, och synar dina kläder och rörelser som en jägare bedömer ett okänt spår i nysnön.\n\n\"Du fryser inte lika lätt som folk söderut\", säger Yrsa Harpunerare med en kort, torr nick. \"Jag kommer ner från Isvaldrim för att byta späck och skinn mot gott järn. Den som kan hålla sig tyst i vinden är alltid välkommen bredvid mitt spår.\"",
+      "samtal": [
+        "\"Längst uppe vid Frim-hall lär man sig tidigt att isen aldrig är död. Den knakar, sjunger och glider undan under fötterna på den som kliver utan att lyssna. Jag kan höra på ett enda dovt skrap om ett flak bär tre slädar eller om svartvattnet väntar två steg längre fram. Respekterar du kylan håller hon dig vaken; underskattar du henne somnar du för alltid.\"",
+        "\"Söder om Klockbergen klagar folk så fort första rimfrosten biter i kinderna, men i den klara fjälluften kring Eryndral och Skarntal känner jag mig nästan hemma igen. Där uppe ligger spåren knivskarpa och rena efter nattens snöfall — fjällripa, fjällvarg och stenget skriver hela sin berättelse i snöskorpan för den som har tålamod och ögon att läsa den.\"",
+        "\"När stjärnan Orunvel slocknade under sättningarnas sista, mörka år blev polarnatten så tung att även våra mest erfarna harpunerare tappade riktningen bland drivisens råkar. Den klara natt hon åter tändes över norr stod hela Frim-hall ute på skifferudden i fullständig, vördnadsfull tystnad. Det kändes som om en förlorad fyr återvänt till själva himlen och givit oss vägen åter.\""
+      ],
+      "marke_reaktioner": {
+        "packisens_vittne": "Yrsa lägger sin behandskade hand lätt mot ditt underarmsskydd och ser dig rakt i ögonen med oförställd värme. \"Du bar fram sanningen om det försvunna harpunskeppet i Isvaldrim. Min farbrors pojke var med ombord den vintern, och nu vet familjen äntligen var havet tog honom. Mellan dig och mig råder klar is för alltid.\"",
+        "rimradets_tystnad": "Yrsas ansikte stelnar som nattfrost på en fönsterruta och hon drar pälsbrämet tätare om hakan. \"Rimrådet älskar sin tystnad, och du valde att bära deras hemlighet åt dem. Kanske fick du lugn på köpet, men ute på packisen ruttnar allt som göms undan för länge. Vi håller oss till jakt och spår — inget mer.\"",
+        "urdrakens_baneman": "Yrsas skarpa blick vidgas ett kort ögonblick innan ett stolt, varglikt leende bryter fram. \"Du gick in i den norra isravinen och lade Altrimils urdrake till vila! På Frim-halls långbänkar skålar jägarna redan för ett byte större än något våra harpuner någonsin känt. Det vore en ära att gå i spår tillsammans med dig.\"",
+        "skogsgripens_baneman": "Yrsa nickar gillande och testar spetsen på sin benharpun med tummen. \"En fiende som anfaller uppifrån skymningen är svårare än tio på marken — det vet varje jägare. Att du fällde Vedrasils skogsgrip utan att vika visar kallt blod och säkra ögon. Jag skulle gärna haft dig med ut mot isråkarna.\"",
+        "boljeormens_baneman": "Yrsa brister ut i ett kort, klirrande skratt och skakar på huvudet i ren beundran. \"Raumas böljeorm! En harpunerare kan inte drömma om ett stoltare havsbyte, och så tar du ner den nere vid västkusten. Säg till nästa gång du möter något med fjäll och skum kring käften — jag tar med extra lina.\""
+      },
+      "gava_reaktion": "Yrsa väger gåvan i händerna, luktar snabbt på den och ger dig en sällsynt, rak och hjärtlig blick. \"Äkta föda för kallt väder — precis vad man saknar när man varit veckor söder om isgränsen. Du har god känsla för vad som håller liv i både kropp och skärpa. Tack, kamrat, den här tar jag med stolthet.\"",
+      "traning_text": "Yrsa leder dig tyst ut i motvinden längs en hög, vindpinad bergsrygg. Hon visar hur du smyger utan att knäcka frusen ljung, hur du läser vindkantringar på ett enda grässtrå och hur andningen stillas till en låg punkt precis innan kastet eller skottet släpps. När mörkret faller känns båge, spjut och blick plötsligt samlade i ett enda rent nu.",
+      "folje_fard_rad": [
+        "Yrsa höjer två fingrar i tyst varning, pekar mot färska klövavtryck i det stela frostgräset och visar lugnt vilken väg flocken dragit.",
+        "I bitande blåst reser Yrsa ett snabbt vindskydd av sten och granris med säkra händer innan kylan ens hunnit bita sig in.",
+        "Yrsa rör sig så ljudlöst bredvid dig att bara det svaga knarret av snö under hennes skinnskor skvallrar om att hon följer hack i häl."
+      ]
+    },
+    {
+      "id": "rurik",
+      "namn": "Rurik Vägfarare",
+      "titel": "Kringresande sagoberättare och rykteskännare",
+      "utseende": "En mager, livlig man i lappad resmantel av mörkblått ylle, med silvergrå lockar, snidad vandringsstav full av små minneshack och varma, ständigt nyfikna ögon.",
+      "rutt": [
+        "umbryt",
+        "taravoss",
+        "bragenor",
+        "skarntal",
+        "askravel",
+        "veyrdhal",
+        "eryndral"
+      ],
+      "bytes_intervall": 3,
+      "fardighet": "handel",
+      "tranings_pris": 14,
+      "favorit_foremal": [
+        "honungskaka",
+        "proviant",
+        "ambertangste"
+      ],
+      "folje_fardighet": "vildmark",
+      "folje_bonus_text": "Rurik känner genvägar, värdshus och berättelser i vartenda rike och gör långa marscher både lättare och rikare på upptäckter.",
+      "intro_text": "Vid värdshusets öppna härd sitter en man i mörkblå, väderblekt mantel och skär ett nytt, litet hack i sin blankslitna vandringsstav medan tre nyfikna gesäller hänger över bordskanten för att höra slutet på hans visa. När lågan fladdrar till över hans leende ansikte får han syn på dig i dörröppningen, höjer staven i en lekfull hälsning och klappar på bänken bredvid sig.\n\n\"Ah, ett nytt kapitel kliver just in ur kvällsregnet!\" utropar Rurik Vägfarare med en röst som låter byggd för eldar och vägskäl. \"Jag samlar visor, sanningar och goda rykten mellan alla Altronds riken. Sätt dig en stund — en bra historia kostar bara en lyssnande själ.\"",
+      "samtal": [
+        "\"Jag har vandrat mellan Bragenor och vartenda rike från västkusten till bergen sedan den allra första fredssommaren efter sättningarna. Det märkligaste var inte hur fort hus och stenbroar byggdes upp igen, utan hur snabbt sångerna återvände till värdshusen. Människor behöver bröd för att orka gå, men de behöver berättelser för att minnas vart de är på väg.\"",
+        "\"Vill du göra en god affär i en främmande stad ska du aldrig börja på torget — börja i skänkrummet kvällen innan. Där får du veta vilken skuta som försenats i motvind, vilken gruva som just tömt sitt lager av urkol och vilken värdshusvärd som betalar dubbel silverpeng för nybryggt te. Kunskap väger ingenting i ränseln men betalar alltid sin egen vikt.\"",
+        "\"Varje litet hack i min vandringsstav står för en dal, en hamn eller en oväntad vän jag mött under Orunvels klara, vägledande sken. Skulle jag en dag bli för gammal för att kliva över Trimfjälls höga pass sätter jag mig vid Bragi-hälls korsväg och berättar för nästa kull vandrare. Vägen tar aldrig slut — den byter bara fötter.\""
+      ],
+      "marke_reaktioner": {
+        "timravars_minne": "Ruriks ögon lyser upp som eldkol och han klappar förtjust i händerna. \"Så du är verkligen den som förde Timravars silverkarta till Altrum! Redan i Bragenor sjunger skalderna tre olika versioner av den färden — och nu får jag höra den äkta av hjälten själv. Den berättelsen kommer att överleva oss båda!\"",
+        "glomskans_besegling": "Rurik sänker sin vandringsstav långsamt och ser på dig med ovanligt, melankoliskt allvar. \"Det viskas längs vägarna att Timravars sista karta fick sjunka i glömska. En sagoberättare bär alltid sorg när en gammal röst tystnar för gott. Kanske ville du skydda de levande, men ett tomt blad i krönikan värker alltid en smula.\"",
+        "rotternas_skordare": "Rurik lutar sig fram med dämpad röst och en skarp, prövande glimt i blicken. \"Även ända ut till kustens värdshus har viskningarna nått om hur mörk skuggsvamp skars ur Veyrdhals sårade rötter. Folk talar med blandad rädsla och nyfikenhet om ditt namn nu. En mörk visa lockar alltid lyssnare, men var varsam med vilket rykte du ger vingar.\"",
+        "rimradets_tystnad": "Rurik höjer ett silvergrått ögonbryn och ler ett smalt, vetande leende. \"Rimrådet i Isvaldrim tror alltid att deras hemligheter stannar i isen, men ingen tystnad är så tät att den inte läcker en liten viskning söderut. Du valde att vakta deras munlås — ett tungt val som kastar lång skugga även i varmare länder.\"",
+        "folkets_van": "Rurik reser sig halvvägs upp och skålar muntert mot dig med sin träbägare. \"Vart jag än drar från Taravoss till Eryndral möter jag folk som ler bara ditt namn kommer på tal! Det är den finaste krönikan en vandrare någonsin kan skriva — inte i bläck eller sten, utan i varma hjärtan längs varje färdväg.\"",
+        "altronds_stigfinnare": "Rurik skrattar hjärtligt och knackar sin hackmärkta stav i golvet. \"Nu blir jag nästan avundsjuk, kamrat! Jag trodde jag kände var minsta krök i Altrond, och så kommer du och kartlägger platser jag knappt hört talas om i gamla visor. Slå följe med mig en bit så byter vi hemliga stigar!\""
+      },
+      "gava_reaktion": "Rurik tar emot gåvan med en teatermässig men varmt menad bugning och packar ner den varsamt i sin blå mantel. \"Se där — en vandrare som vet att man aldrig låter en sagoberättare gå hungrig eller torr i halsen! För sådan generositet förtjänar du både mina bästa visor och de sannaste ryktena längs kusten. Stort tack!\"",
+      "traning_text": "Över två rykande muggar vid ett hörnbord inviger Rurik dig i vägfararens och handelsmannens finaste konst. Han lär dig ställa frågor utan att väcka misstänksamhet, känna av stämningen i en främmande marknadshall och vända ett stelt samtal till ett fruktbart byte med ett väl valt ord. När ni bryter upp känns varje stad i Altrond lite mer öppen och läsbar.",
+      "folje_fard_rad": [
+        "Rurik förkortar långa uppförsbackar med en dråplig skröna om Bragenors skalder och får till och med en grå regndag att lätta.",
+        "Vid varje vägskäl vet Rurik vilken gård som har varmt bröd, vilken bro som lagats i vår och var man sover torrt i lä.",
+        "På kvällen nynnar Rurik en låg, gammal färdvisa vid glöden medan han pekar ut Orunvel och berättar om forna resenärer."
+      ]
+    }
+  ],
+  "kronikor": [
+    {
+      "id": "k_taravoss_fyrbak",
+      "titel": "Den slocknade fyrbåken vid Taravoss",
+      "underrubrik": "En sidokrönika i 4 kapitel · Västra kusten",
+      "karaktar_id": "tove",
+      "start_plats": "taravoss",
+      "kapitel": [
+        {
+          "nr": 1,
+          "plats": "taravoss",
+          "rubrik": "Kapitel I · Svart bärnsten i dimman",
+          "ledtrad": "Följ spåret av oljefläckar och förseglade fraktmärken söderut över det skummande sundet till de svarta saltmagasinen i Sundvar.",
+          "text": "När höstdimman rullar in över Tarahavns mörka skifferklippor brukar bärnstensfyren ute på ytterudden glöda som en varm droppe honung genom det salta diset. I kväll gapar tornet svart mot skymningen. Nedanför De Sju Fjordhusens vimplar slår bränningen tungt mot bryggpålarna, och ute i inloppet hörs redan en fraktjakts varningshorn treva sig fram i blindo genom den kalla blåsten.\n\nUppe i tornets vindpinade lyktkammare möter du Tove med sot över kindbenet och en trasig veke i näven. Det luktar skarpt av rå sälolja, saltvatten och något sötaktigt som inte hör hemma i en ren bärnstenslampa. Hon håller fram en sprucken lerskärva som låg inkilad i luftspjället — bränd med en liten halvmåne av järn, ett märke som inte hör till något av fjordhusen.\n\nTove ser ut över mörkret med sammanbitna käkar. En fyr slocknar inte av sig själv tre nätter i rad under stilla högvatten. Någon vill se handeln stanna eller skepp driva på grund mot skären, och spåret pekar rakt mot vrakbärgarna i Sundvar.",
+          "val": [
+            {
+              "text": "Undersök lyktkammarens brännare, oljekärl och spjäll tillsammans med Tove för att finna dolda spår",
+              "krav_marke": null,
+              "fardighet": "hantverk",
+              "svarighet": 9,
+              "lyckad_text": "Du torkar av mässingsskålen med en trasa och känner genast en kornig beläggning under fingertopparna. Någon har rört ned finmalen gips i bärnstensoljan så att veken sakta förstenats just när dimman tätnat. På insidan av luckans järnhaspe hittar du dessutom en avsliten tråd av rödfärgat hamptåg — samma slag som bara lindas på saltkaggarna nere vid Sundvars ytterkajer. Tove nickar bistert och sveper oljerocken tätare om axlarna.",
+              "lyckad_effekt": {
+                "silver": 6,
+                "xp": {
+                  "hantverk": 2
+                },
+                "relation": {
+                  "tove": 2
+                },
+                "rykte": 1
+              },
+              "misslyckad_text": "Du granskar mässingsskålen i det fladdrande skenet från en handlykta, men vinden sliter upp träluckan och skvätter rå, kall olja över dina ärmar medan skärvorna krasar under stövlarna. Något i oljan skär sig visserligen mot luften, men själva blandningen går förlorad i mörkret. Ändå räcker lerskärvans järnmärke för att ge er riktning söderut, även om Tove muttrar tungt över den spillda tiden.",
+              "misslyckad_effekt": {
+                "kp": -1,
+                "xp": {
+                  "hantverk": 1
+                },
+                "relation": {
+                  "tove": 1
+                }
+              },
+              "nasta_kapitel": 2
+            },
+            {
+              "text": "Stig ned till de tjärade ekbryggorna och fråga ut nattskiftets fiskare och lotsar om främmande båtar",
+              "krav_marke": null,
+              "fardighet": "fiske",
+              "svarighet": 8,
+              "lyckad_text": "Nere vid den yttersta bryggan sitter två gamla fjordfiskare och skrapar sjögräs från sina garn. När du talar med lugn sjömansstämma och nämner den slocknade bärnstenslågan lättar den äldre på tungan. Två timmar före skymningen såg han en låg, svarttjärad snipa utan lanterna glida ut ur skuggan under fyrklippan med fören ställd rakt mot Sundvars basaltsund. Du delar en näve salt fisk med männen och för nyheten åter till Tove.",
+              "lyckad_effekt": {
+                "foremal": "halstrad_fisk",
+                "xp": {
+                  "fiske": 2
+                },
+                "relation": {
+                  "tove": 2
+                },
+                "rykte": 1
+              },
+              "misslyckad_text": "Fiskarna vid kajen drar ned sina ylleluvor över öronen och svarar bara med korta, misstänksamma grymtningar. Ingen vill blanda sig i fjordhusens tvister eller peka ut båtar som går utan ljus om natten. Efter en lång stund i snålblåsten får du bara ett enda halvkvävt råd från en ung skeppsgosse: fråga vid saltmagasinen i Sundvar om någon köpt gips och frimspäck i hemlighet.",
+              "misslyckad_effekt": {
+                "mattnad": -6,
+                "relation": {
+                  "tove": 1
+                }
+              },
+              "nasta_kapitel": 2
+            },
+            {
+              "text": "Lova Tove att bära lerskärvan direkt till Sundvar och tänd en tillfällig nödeld av drivved på udden innan du ger dig av",
+              "krav_marke": null,
+              "resultat_text": "Tillsammans släpar ni torra granribbor och späckdränkta trasor ut på klippkrönet tills en knotig, sprakande eldtunga slår upp mot dimman. Lågan når inte långt som den stora bärnstensfyren, men nere i sundet svarar fraktjakten med två lättade stötar i sitt mässingshorn. Tove lägger lerskärvan i din handflata och ser dig stadigt i ögonen innan hon ber dig söka upp Sundvars saltbodar så snart tidvattnet vänder.",
+              "effekt": {
+                "xp": {
+                  "vildmark": 1
+                },
+                "relation": {
+                  "tove": 2
+                },
+                "rykte": 1
+              },
+              "nasta_kapitel": 2
+            }
+          ]
+        },
+        {
+          "nr": 2,
+          "plats": "sundvar",
+          "rubrik": "Kapitel II · Saltmagasinens skuggor",
+          "ledtrad": "Spåren av falska lotsbrev och en kapad optisk spegel leder vidare längs kusten till Umbryts sjätte pir.",
+          "text": "På Fyrbåksön kokar Skärs-grynnorna vita mot den svarta basalten, och vinden bär ständigt ett fint duggregn av havsskum mellan Sundvars tre höga fyrtorn. Nedanför Trefyrens Lotskrog hukar de långa, tjärsvarta saltmagasinen tätt intill den tunga vågbrytaren, där vågorna kluckar dovt mot gröna timmerpålar. Det är här vrakbärgarna väger upp bärgat virke, skadade kaggar och blytackor när höststormarna har krävt sin tull av det smala sundet.\n\nLängst in i en trång, saltfuktig gränd mellan två bodar ser du tunnor märkta med samma lilla halvmåne av järn som satt på skärvan från Taravoss. Två grovbyggda män i oljiga sjörockar lastar om tunga ekkistor under spänd tystnad, medan en mager skrivare med bläck på knogarna prickar av rader i en skinnbunden bok. Mellan två lösa brädor i den översta kistan skymtar ett kallt, slipat skimmer — inte råsalt, utan en svängd optisk mässingsspegel av det slag som brukar sitta i de stora kustfyrarna.",
+          "val": [
+            {
+              "text": "Stig fram som en skarp köpman och pressa skrivaren på fraktsedlar och avsändarhamn",
+              "krav_marke": null,
+              "fardighet": "handel",
+              "svarighet": 10,
+              "lyckad_text": "Du kliver in i gränden med rak rygg och frågar med iskall myndighet efter hamnens stämpel på spegelkistan. Skrivaren bleknar vid åsynen av ditt lugn och fumlar med sina papper. Medan de båda bärgarna tvekar hinner du läsa av raden längst upp på fraktsedeln: leveransen ska skeppas med nattbåt till Sjätte Piren i Umbryt under falska lotsbrev. Skrivaren pressar några silvermynt i din hand för att köpa din tystnad och drar sig hastigt undan i saltdimman.",
+              "lyckad_effekt": {
+                "silver": 10,
+                "xp": {
+                  "handel": 2
+                },
+                "relation": {
+                  "tove": 2
+                }
+              },
+              "misslyckad_text": "Skrivaren kisar skarpt genom sina smala ögon och ser genast att du saknar Sundvars tullsigill. Innan du hinner vända om slår han igen boken och ropar till bärgarna. Den ene kastar en tjärad båtshake mot dina ben och kliver fram med knuten näve. Under kalabaliken hinner du ändå uppfatta namnet Umbryt och orden sjätte piren skrikas ut innan kistan bärs ned mot vattnet.",
+              "misslyckad_effekt": {
+                "kp": -2,
+                "strid_varelse": "hamnbuse",
+                "xp": {
+                  "handel": 1
+                }
+              },
+              "nasta_kapitel": 3
+            },
+            {
+              "text": "Smyg över de våta basalttaken och avlyssna bärgarnas samtal bakom saltmagasinets taknock",
+              "krav_marke": null,
+              "fardighet": "vildmark",
+              "svarighet": 9,
+              "lyckad_text": "Du tar fäste i de salta stenfogarna och glider ljudlöst upp i skuggan av en skorsten. Nedanför dig pratar männen utan försiktighet. De skrattar lågt åt hur lätt det var att släcka Taravoss fyrbåk och sälja reservspegeln vidare — en mörk kust ger rika vrak och höga lotsavgifter. Skrivaren nämner att de falska lotsbreven redan väntar vid Umbryts sjätte pir. Du finner dessutom en kvarglömd påse grovt sjösalt på takkanten och glider osedd ned igen.",
+              "lyckad_effekt": {
+                "foremal": "salt",
+                "xp": {
+                  "vildmark": 2
+                },
+                "relation": {
+                  "tove": 2
+                }
+              },
+              "misslyckad_text": "En hal, mossbevuxen skifferplatta ger vika under din stövel och rasar med en vass skräll ned i gränden. Männen rycker till och kastar en sten som träffar dig över axeln när du kastar dig bakåt ned mot grändens baksida. Du kommer undan med ett blåmärke, men i det korta ropet mellan bärgarna hörde du ändå destinationshamnen: Sjätte Piren i Umbryt.",
+              "misslyckad_effekt": {
+                "kp": -2,
+                "xp": {
+                  "vildmark": 1
+                }
+              },
+              "nasta_kapitel": 3
+            },
+            {
+              "text": "Köp en sejdel varmt öl åt en pensionerad lots inne på Trefyrens Lotskrog och lirka fram sanningen",
+              "krav_marke": null,
+              "resultat_text": "Inne i det rökiga krogvärmet mjuknar den gamle lotsen efter några varma klunkar och ett par blanka mynt på bordsskivan. Han har sett samma halvmånemärke i månader och spottar föraktfullt i eldstaden. Smugglarna använder en gammal mässingsspegel för att tända falska lockeldar på skären, och deras bulvan i Umbryt tar emot alla stämplade lotsbrev ute vid Sjätte Piren så snart månen går i nedan.",
+              "effekt": {
+                "silver": -4,
+                "xp": {
+                  "handel": 1
+                },
+                "relation": {
+                  "tove": 1
+                },
+                "rykte": 1
+              },
+              "nasta_kapitel": 3
+            }
+          ]
+        },
+        {
+          "nr": 3,
+          "plats": "umbryt",
+          "rubrik": "Kapitel III · Spegeln vid sjätte piren",
+          "ledtrad": "Återvänd nu med bevisen och spegeln till fyrbåken på ytterudden i Taravoss innan stormen slår till.",
+          "text": "Umbryts vitkalkade trappor glänser fuktiga i det bleka morgonljuset ovanför Vatflodens vida mynning, och längst nere vid Sjätte Pirens Krog gungar dussintals kustskutor mot tunga fendrar av flätat tågvirke. Här luktar luften fränt av nykokt tjära, nystekt fjordfisk och våt kalksten medan måsarna kretsar högt kring Umbriatornets ärggröna kopparkupol. Uppe på en tjärad pollare sitter Halgir och ser ut över Isfjordens grå skumvirvlar med sitt skarpa, väderbitna sjömansöga — han har märkt den ovanliga nattsjöfarten redan före gryningen.\n\nBara ett stenkast längre ut på piren ligger en smal, mörkmålad smugglarskuta förtöjd bakom en hög trave med tomma silltunnor. På däck står ekkistan från Sundvar, halvt täckt av en våt segelduk, och bredvid den skymtar en vaxförseglad läderportfölj full av förfalskade lotsbrev utställda i Taravoss namn. Om de breven når sjöfarten kommer flera fullastade handelsskepp att luras rakt mot de mörka skären redan i kväll.",
+          "val": [
+            {
+              "text": "Åberopa ditt rykte bland hamnfolket och be Halgir öppna vägen ombord utan uppståndelse",
+              "krav_marke": "folkets_van",
+              "resultat_text": "När Halgir känner igen dig lyser det gamla ärret över hans bryn upp i ett torrt leende. Utan ett onödigt ord vinkar han till två stadiga bryggkarlar som genast ställer en tung lastvagn tvärs över landgången och uppehåller skepparen med högljutt gnabb om kajavgifter. I lugn och ro lyfter du iland den slipade mässingsspegeln och knyter läderportföljen med de falska lotsbreven innanför rocken. Halgir ger dig en stadig handtryckning och lovar att hålla hamnvakten redo.",
+              "effekt": {
+                "silver": 12,
+                "foremal": "ambertangste",
+                "xp": {
+                  "handel": 2
+                },
+                "relation": {
+                  "halgir": 3,
+                  "tove": 2
+                },
+                "rykte": 2
+              },
+              "nasta_kapitel": 4
+            },
+            {
+              "text": "Avled vakten med hjälp av Halgir och beslagta både spegeln och lotsbreven från däck",
+              "krav_marke": null,
+              "fardighet": "fiske",
+              "svarighet": 10,
+              "lyckad_text": "Du läser av dyningens rytm och glider ljudlöst ned i en förtöjd jolle som driver in under smugglarskutans läsida just när Halgir ropar ut en skarp fråga om skeppets kölvatten från kajkanten. Medan vakten lutar sig ut över relingen på styrbordssidan häver du dig upp på fördäcket, säkrar den optiska mässingsspegeln i din ränsel och snappar åt dig buntar av falska lotsbrev. När du når kajen igen nickar Halgir gillande.",
+              "lyckad_effekt": {
+                "silver": 8,
+                "xp": {
+                  "fiske": 2
+                },
+                "relation": {
+                  "halgir": 2,
+                  "tove": 2
+                }
+              },
+              "misslyckad_text": "En knarrande förtöjningslina avslöjar dig just när du når kistan. Skepparen rusar fram med en tung kofot och tvingar dig baklänges över relingen medan Halgir ropar på hamnvakten. I tumultet sliter du med dig buntarna av falska lotsbrev och en sprucken del av spegelramen, men skepparen hinner kasta loss i dimman efter att ha utdelat ett svidande slag över din axel.",
+              "misslyckad_effekt": {
+                "kp": -2,
+                "xp": {
+                  "fiske": 1
+                },
+                "relation": {
+                  "halgir": 1
+                }
+              },
+              "nasta_kapitel": 4
+            },
+            {
+              "text": "Tvinga fram ett öppet uppgörelsemöte på piren och ställ smugglarskutan mot väggen med kraft",
+              "krav_marke": null,
+              "fardighet": "strid",
+              "svarighet": 10,
+              "lyckad_text": "Du kliver rakt över landgången och slår näven i kistlocket så däcket dånar. När två knivbeväpnade rorsmän kastar sig fram möter du den förste med en hård axeltackling som skickar honom i silltunnorna och avväpnar den andre med ett rappt slag över handleden. Skepparen slänger ifrån sig sin båtshake och ger upp spegeln samt alla falska lotsbrev. Halgir blåser i sin visselpipa och ser belåtet på när hamnfolket samlas.",
+              "lyckad_effekt": {
+                "silver": 10,
+                "xp": {
+                  "strid": 2
+                },
+                "relation": {
+                  "halgir": 2,
+                  "tove": 1
+                },
+                "rykte": 1
+              },
+              "misslyckad_text": "Rorsmännen är snabba på det våta däcket och tränger in dig mellan masten och relingen. Du lyckas slita åt dig portföljen med lotsbreven och välta spegelkistan ned mot bryggan där Halgir fångar upp den, men inte förrän en tung järnkedja har piskat över ditt revben. Smugglarna flyr över aktertoften i tumultet och lämnar efter sig svidande sår och ett hett löfte om hämnd i Taravoss.",
+              "misslyckad_effekt": {
+                "kp": -3,
+                "xp": {
+                  "strid": 2
+                },
+                "relation": {
+                  "halgir": 1
+                }
+              },
+              "nasta_kapitel": 4
+            }
+          ]
+        },
+        {
+          "nr": 4,
+          "plats": "taravoss",
+          "rubrik": "Kapitel IV · Stormen kring fyrbåken",
+          "ledtrad": "Uppe i den stormpiskade fyrbåken i Taravoss avgörs nu hela kustens öde mellan ljus och tystnad.",
+          "text": "En svart höststorm piskar Tarahavns fjord när du klättrar uppför de hala stentrapporna till ytteruddens fyrbåk. Regnet står vågrätt mot skiffermuren, och långt ute i det kokande mörkret gungar tre handelsskepp farligt nära Skärs-grynnorna utan ett enda riktmärke i sikte. Uppe i lyktkammaren står inte bara Tove, bunden vid en takbjälke med ett svidande sår över pannan, utan också smugglarnas ledare — en finlemmad faktor från ett av de mindre fjordhusen, med en tung skinnpung full av blankt silver i ena handen och en sänkt lykta i den andra.\n\nFaktorn erbjuder dig en stilla uppgörelse över stormens dån. Låt lågan förbli död denna enda natt, bränn lotsbreven i spjället och gå härifrån med en förmögenhet i silver. Tove lyfter blicken, blöt av regn och blod, och viskar att hennes far byggde detta torn för att ingen sjöman någonsin skulle gå under i blindo vid Taravoss.",
+          "val": [
+            {
+              "text": "Skär loss Tove, sätt spegeln på plats och tänd bärnstenselden så hela fjorden ser smugglarnas svek",
+              "krav_marke": null,
+              "resultat_text": "Du slår undan faktorns silverpung så mynten rullar över stengolvet och kastar dig fram för att skära loss Toves rep. Innan faktorn hinner nå trappan har du fäst mässingsspegeln i hållaren och fört elddonet mot den rena bärnstensoljan. Ett mäktigt, gyllene sken flödar ut över den svarta fjorden och skär rakt genom regnväggen. Nere i vattnet vänder de tre handelsskeppen bort från skären, och vid gryningen leder Tove och hamnvakten faktorn i bojor. Ditt namn sjungs länge i Sju Fjordars Källare.",
+              "effekt": {
+                "silver": 24,
+                "foremal": "ambertang",
+                "antal": 2,
+                "xp": {
+                  "fiske": 2,
+                  "hantverk": 2
+                },
+                "relation": {
+                  "tove": 4,
+                  "halgir": 2
+                },
+                "rykte": 4,
+                "marke": "fyrbakens_vaktare"
+              },
+              "slutar_kronika": true
+            },
+            {
+              "text": "Ta smugglarnas silver, förstör lotsbreven och lova tystnad medan natten gör sitt",
+              "krav_marke": null,
+              "resultat_text": "Du tar den tunga skinnpungen ur faktorns hand och låter de falska lotsbreven förtäras i en liten, kvävd glöd innan du sätter igen spjället. Tove stirrar på dig i stum avsky när du lossar hennes rep först efter att faktorn hunnit ut i stormen. Utifrån fjorden hörs ett avlägset, utdraget krasande av ekvirke mot klippa, dämpat av vinden. Silvret väger kallt mot din höft när du stiger ned i mörkret, men bland kustens skumma bakgårdar öppnas nu dörrar som annars förblir låsta.",
+              "effekt": {
+                "silver": 55,
+                "foremal": "jaktdolk",
+                "xp": {
+                  "handel": 3
+                },
+                "relation": {
+                  "tove": -4,
+                  "halgir": -2
+                },
+                "rykte": -3,
+                "marke": "smugglarnas_tystnad"
+              },
+              "slutar_kronika": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k_timravars_karta",
+      "titel": "Timravars försvunna silverkarta",
+      "underrubrik": "En sidokrönika i 4 kapitel · Från arkivet till Altrum",
+      "karaktar_id": "svala",
+      "start_plats": "umbryt",
+      "kapitel": [
+        {
+          "nr": 1,
+          "plats": "umbryt",
+          "rubrik": "Kapitel I · Kopparcylindern i tornet",
+          "ledtrad": "Res inåt landet till hästmarknaden i Bragenor där en gråhårig handelsman bjuder ut oxiderat silverpergament.",
+          "text": "Högt uppe under Umbriatornets ärggröna kopparkupol vilar en sval, torr tystnad som doftar av bivax, gammalt kalvskinn och pressad lavendel. Utanför de höga fönsterbågarna kurar fyrögda klippuvar längs sandstensgesimsen i det låga kvällsljuset medan Svala böjer sig över ett smalt ekbord belamrat med förseglade rullar från tiden före de trettiotvå sättningarna. Hennes fingrar, svagt bläckfläckade kring knogarna, vilar varsamt kring en halvbränd kopparcylinder stor som en underarm, nyss framtagen ur källarvalvets äldsta hylla.\n\nCylindern är tom, men längs locket löper Timravars urgamla sigill — sex skärande linjer kring en öppen båge — och i den sotiga falsen sitter ännu flagor av ett sällsynt, tunt hamrat silverpergament. Svala viskar att cylindern en gång rymde namnkartan över Timravars sista fredsväktare, försvunnen i århundraden. En resande bokhandlare berättade i går vid kajen att en bit oxiderat silverpergament just nu bjuds ut vid hästmarknaden i Bragenor.",
+          "val": [
+            {
+              "text": "Granska kopparcylinderns inre räfflor och sigillspår i lupp tillsammans med Svala",
+              "krav_marke": null,
+              "fardighet": "hantverk",
+              "svarighet": 9,
+              "lyckad_text": "Genom Svalas slipade glaslins framträder mikroskopiska märken inristade längs botten: tre små stjärnpunkter som visar hur pergamentet en gång låstes fast med en silverstift. Du antecknar måtten och den exakta lutningen på sigilllinjerna så att ingen förfalskare i Bragenor kan lura dig med hamrat tenn. Svala ler lättat, tackar för din noggrannhet och lägger en liten påse minnesört i din packning för resan inåt landet.",
+              "lyckad_effekt": {
+                "foremal": "minnesort",
+                "xp": {
+                  "hantverk": 2
+                },
+                "relation": {
+                  "svala": 2
+                },
+                "rykte": 1
+              },
+              "misslyckad_text": "Du försöker bända loss en fastbränd sotkaka ur cylinderns fals för att se bättre, men kopparen är skör av gammal hetta och en tunn flisa faller loss med ett vasst klick. Svala drar hastigt efter andan men lugnar sig när hon ser att själva sigillet klarat sig oskatt. Ni får nöja er med en avritning på grovt papper innan du beger dig mot Bragenor.",
+              "misslyckad_effekt": {
+                "xp": {
+                  "hantverk": 1
+                },
+                "relation": {
+                  "svala": -1
+                }
+              },
+              "nasta_kapitel": 2
+            },
+            {
+              "text": "Sök i arkivets tullängder efter karavaner som nyligen fört fornsaker från ruindalarna till Bragenor",
+              "krav_marke": null,
+              "fardighet": "handel",
+              "svarighet": 8,
+              "lyckad_text": "Efter en timme bland dammiga fraktböcker finner du en anteckning från förra nymånen: en gråhårig hästhandlare vid namn Jorund betalade vägtull för ett låst ekskrin märkt med gamla ruinfynd på väg mot Bragi-häll. Nu vet du inte bara vad du letar efter utan också vem som håller skatten i sin hand. Svala belönar din skärpa med resesilver ur arkivets kassa.",
+              "lyckad_effekt": {
+                "silver": 10,
+                "xp": {
+                  "handel": 2
+                },
+                "relation": {
+                  "svala": 2
+                }
+              },
+              "misslyckad_text": "Tullängderna är förda med slarvig handstil och halvt utsuddade av fuktig havsluft som letat sig in genom gluggarna. Efter långa timmar i skymningsljuset har dina ögon blivit grusiga utan att du hittat något tydligt namn. Svala skänker dig ändå en varm kopp örtte och ber dig lyssna noga kring Urlutans Gästgivargård när du når Bragenors livliga marknad.",
+              "misslyckad_effekt": {
+                "mattnad": -5,
+                "xp": {
+                  "handel": 1
+                },
+                "relation": {
+                  "svala": 1
+                }
+              },
+              "nasta_kapitel": 2
+            },
+            {
+              "text": "Ta emot Svalas förseglade intyg och ge dig av direkt längs landsvägen mot Bragenor",
+              "krav_marke": null,
+              "resultat_text": "Svala trycker Umbriatornets lilla vaxsigill på ett introduktionsbrev och sveper kopparcylindern i mjukt, rent linne så att den inte ska skavas i din packning längs landsvägen. Hon följer dig nedför de vitkalkade kalkstenstrapporna till stadsporten, lägger färdkost i din väska och påminner lågt om att fredstiden under Orunvel ännu är ung: många minnen från Timravar vill hellre förbli glömda än lästa högt.",
+              "effekt": {
+                "foremal": "proviant",
+                "relation": {
+                  "svala": 1
+                }
+              },
+              "nasta_kapitel": 2
+            }
+          ]
+        },
+        {
+          "nr": 2,
+          "plats": "bragenor",
+          "rubrik": "Kapitel II · Silverpergamentet på hästmarknaden",
+          "ledtrad": "Kartans linjer pekar upp mot de trettiotvå minnesblocken och en dold klyfta på Altargs höglandsplatå.",
+          "text": "Bragi-häll sjuder av liv och röster där Altronds fem stora färdvägar möts kring den lummiga flodkröken. Över de kullerstensbelagda gatorna svävar doften av nybakat honungsbröd, nyrökt hästläder och mörkviolett skugglavendel från gavelhusens snidade blomsterlådor, medan hölass och vagnar rullar ut under det mjuka dagsljuset. Vid hästmarknadens södra utkant, strax i skuggan av Urlutans Gästgivargård, står en gråhårig handelsman i sliten fårskinnsväst vid ett lågt fällbord täckt av tunga beslag, ridspännen och ärgade gamla mynt.\n\nPå en mörk filtlapp mitt bland sadelspännena ligger ett handflatsstort stycke oxiderat silverpergament. Ytan är matt och sotfläckad efter gamla eldar, men när du lyfter kopparcylindern ur din väska ser du genast att den tandade brottkanten stämmer på håret mot flagorna i cylinderns fals. Handelsmannen drar åt sig blicken som en gammal räv; han förstår genast att detta inte är vanligt skrot utan ett ovärderligt stycke av Altronds äldsta minne.",
+          "val": [
+            {
+              "text": "Visa ditt goda namn från Taravoss fyrbåk — köpmannen själv har seglat förbi kusten i höstdimma",
+              "krav_marke": "fyrbakens_vaktare",
+              "resultat_text": "När handelsmannen hör ditt namn stannar hans hand mitt över pergamentet. Han har själv fraktat ull över Taravoss mörka fjord och vet vad en levande fyrbåk betyder för en sjömans liv. Hans rävaktiga min mjuknar genast. Han vägrar ta mer än ett symboliskt tack, sveper silverpergamentet i mjukt skinn och berättar i förtroende att han fann det hos en fåraherde som vågat sig nära milstenarna på Altargs högland.",
+              "effekt": {
+                "foremal": "honungskaka",
+                "xp": {
+                  "handel": 2
+                },
+                "relation": {
+                  "svala": 2
+                },
+                "rykte": 1
+              },
+              "nasta_kapitel": 3
+            },
+            {
+              "text": "Köpslå skarpt och avslöja att stycket är värdelöst utan Umbriatornets cylinder",
+              "krav_marke": null,
+              "fardighet": "handel",
+              "svarighet": 9,
+              "lyckad_text": "Du lägger upp ett kallt, sakligt resonemang: utan nyckelcylindern är silverbladet bara oxiderad metall som ingen smed vågar smälta ned av fruktan för forna eder. Handelsmannen skrockar roat, slår sin grova näve i din och nöjer sig med en blygsam summa. När du lägger pergamentet intill cylindern framträder i sned belysning en rad tunna streck som leder rakt upp mot Altargs milstenar.",
+              "lyckad_effekt": {
+                "silver": -6,
+                "xp": {
+                  "handel": 2
+                },
+                "relation": {
+                  "svala": 2
+                }
+              },
+              "misslyckad_text": "Handelsmannen genomskådar din iver redan vid andra meningen och lutar sig belåtet tillbaka. Två andra samlare stannar vid bordet och driver snabbt upp priset tills du tvingas lägga ut en tung handfull silver för att inte förlora spåret. Pergamentet är ditt och pekar mot Altargs högland, men din pung har blivit smärtsamt lättare.",
+              "misslyckad_effekt": {
+                "silver": -16,
+                "xp": {
+                  "handel": 1
+                },
+                "relation": {
+                  "svala": 1
+                }
+              },
+              "nasta_kapitel": 3
+            },
+            {
+              "text": "Erbjud dig att laga hans spruckna hästsele och smida nya söljor i utbyte mot pergamentet",
+              "krav_marke": null,
+              "fardighet": "hantverk",
+              "svarighet": 9,
+              "lyckad_text": "Du arbetar koncentrerat vid ett lånat städ bredvid vagnsmakarens bod tills remmarna sitter hårt spända och de nya, hamrade järnsöljorna blänker stadigt i solen. Handelsmannen drar med kraft i det nysydda lädret, nickar med äkta uppskattning och lämnar över silverpergamentet utan ett enda krav på mynt. När du putsar bort den värsta oxiden skymtar tydliga stigar ristade mot Altargs blåsiga skifferryggar.",
+              "lyckad_effekt": {
+                "xp": {
+                  "hantverk": 2
+                },
+                "relation": {
+                  "svala": 2
+                },
+                "rykte": 1
+              },
+              "misslyckad_text": "Smedjans kol är surt och fuktigt, och en av de nysmidda järnsöljorna spricker med en skarp smäll just vid det sista hammarslaget så gnistorna svider mot dina knogar. Handelsmannen muttrar besviket över din brådska, tar emot det halvfärdiga läderarbetet och kräver ändå några silvermynt i mellanskillnad innan han lämnar ifrån sig pergamentet som pekar upp mot Altarg.",
+              "misslyckad_effekt": {
+                "silver": -8,
+                "kp": -1,
+                "xp": {
+                  "hantverk": 1
+                }
+              },
+              "nasta_kapitel": 3
+            }
+          ]
+        },
+        {
+          "nr": 3,
+          "plats": "altarg",
+          "rubrik": "Kapitel III · Klyftan bakom milstenarna",
+          "ledtrad": "Med hela silverkartan samlad leder den sista vägen in till Valvet Altrim bland Timravars ruiner i Altrum.",
+          "text": "På Altargs höglandsplatå blåser vinden ren, torr och vass över ändlösa ljunghedar och grå, vittrade skifferryggar under en skyhög himmel där molnen driver i långa stråk. Du följer silverpergamentets fint ristade linjer förbi de gamla milstenarna och stenläsarnas tysta minnesblock tills marken plötsligt sjunker ned i en trång, skuggig klyfta där dagsljuset bara når ned som ett blekt, kallt band. Mellan två fallna granitpelare ligger den saknade delen av silverkartan skyddad i en urgröpt stenficka, omgiven av torkade kvistar av vild skarnros.\n\nMen klyftan är inte övergiven. Ur den djupaste skuggan vid stenfickan lösgör sig en hög, ljudlös gestalt vävd av grå dimma och kalla askflagor — en timravarskugga som ännu vaktar det fallna rikets namn med en sprucken bronslans i sitt skälvande grepp. Luften fryser kring dina lungor, och det tycks som om skuggan känner av kopparcylindern som vilar mot ditt bröst.",
+          "val": [
+            {
+              "text": "Håll fram kopparcylindern och läs högt de gamla vägvisarorden i respekt för de fallna",
+              "krav_marke": null,
+              "fardighet": "vildmark",
+              "svarighet": 10,
+              "lyckad_text": "Du sänker vapnet, stiger ett halvt steg närmare med stadiga fötter på den kalla skiffern och låter dina ord eka lågt mellan klippväggarna. Timravarskuggan hejdar sin lyfta lans. Dess dimmiga konturer darrar i vinden som rök över en slocknad härd innan den långsamt viker åt sidan. Du lyfter den andra halvan av silverkartan ur stenfickan och känner hur båda delarna passar ihop utan en enda skarv.",
+              "lyckad_effekt": {
+                "foremal": "skarnros",
+                "xp": {
+                  "vildmark": 2
+                },
+                "relation": {
+                  "svala": 2
+                },
+                "rykte": 1
+              },
+              "misslyckad_text": "Din röst bryts av det isande korsdraget i klyftan, och skuggan tar din tvekan för gravplundring. Med ett torrt väsande som av fallande grus rusar den fram med bronslansen sänkt! Du hinner slita åt dig den andra silverhalvan ur stenfickan men tvingas möta väktarens kalla vrede i den trånga ravinen.",
+              "misslyckad_effekt": {
+                "kp": -2,
+                "strid_varelse": "timravar_skugga",
+                "xp": {
+                  "vildmark": 1
+                }
+              },
+              "nasta_kapitel": 4
+            },
+            {
+              "text": "Möt timravarskuggan med blankt stål och bryt dess vakt över stenfickan",
+              "krav_marke": null,
+              "fardighet": "strid",
+              "svarighet": 11,
+              "lyckad_text": "Du kastar dig åt sidan när den isande spetsen skär genom luften, använder klippväggen som stöd och slår med full kraft genom skuggans skulderparti. Gestalten flämtar till likt blåst aska, löses upp i en skur av torra flagor och lämnar stenfickan öppen. Dina fingrar domnar av kylan när du lägger den återfunna silverhalvan i cylindern, men vägen mot Altrum ligger nu fri.",
+              "lyckad_effekt": {
+                "silver": 12,
+                "xp": {
+                  "strid": 3
+                },
+                "relation": {
+                  "svala": 1
+                }
+              },
+              "misslyckad_text": "Kylan från skuggans lans biter rakt igenom kläderna och gör din arm stel just när du parerar. Skuggan pressar dig bakåt över lösa stenar innan du lyckas slita till dig silverbladet och störta upp mot ljungheden. Hjärtat bultar hårt och kylan sitter kvar i märgen, men skuggan vågar inte följa dig ut i det öppna höglandsljuset.",
+              "misslyckad_effekt": {
+                "kp": -3,
+                "strid_varelse": "timravar_skugga",
+                "xp": {
+                  "strid": 2
+                }
+              },
+              "nasta_kapitel": 4
+            },
+            {
+              "text": "Strö krossad minnesört över tröskelstenen och vänta tills skymningsvinden skingrar skuggan",
+              "krav_marke": null,
+              "resultat_text": "Du sätter dig på knä vid klyftans kant, gnuggar torkade blad mellan handflatorna och låter doften driva in med höglandsvinden. Det tar timmar medan ljuset gulnar över ljunghedarna, men till sist sjunker timravarskuggan sakta ned i sprickan som om den äntligen känt igen ett fredligt offer. I det sista dagsljuset hämtar du ostört kartans andra halva och styr kosan mot Altrum.",
+              "effekt": {
+                "mattnad": -8,
+                "xp": {
+                  "orter": 2
+                },
+                "relation": {
+                  "svala": 2
+                }
+              },
+              "nasta_kapitel": 4
+            }
+          ]
+        },
+        {
+          "nr": 4,
+          "plats": "altrum",
+          "rubrik": "Kapitel IV · Framför den svarta stenbågen",
+          "ledtrad": "Under Valvet Altrim i Altrum avgör du om Timravars namn ska bäras ut i ljuset eller skänkas vila.",
+          "text": "I kontinentens tysta hjärta reser sig Valvet Altrim, trettio meter hög och huggen i ett enda sömlöst spann av svart sten där Altronds sex urgamla färdvägar möts. Runt omkring vilar Timravars spruckna kolonner och sjunkna tempelgårdar i en askgrå stillhet som tycks andas med långsamma sekel. Svala har färdats i förväg och står redan vid bågens fot med sin tunna schal dragen tätt om axlarna.\n\nNär ni lägger de båda halvorna av silverkartan på altarets plana sten tänds de fint ristade namnen svagt i ljuset från Orunvel — hundratals vanliga människor, byggare, barn och väktare från det fallna riket. Samtidigt stiger en låg, sörjande suck ur ruinerna omkring er. Svala ser på dig med blanka ögon: bär ni kartan åter till Umbriatornet ska deras namn aldrig glömmas, men sänker ni cylindern i stenbågens tysta brunn får de osaliga skuggorna till sist frid.",
+          "val": [
+            {
+              "text": "Bär fram silverkartan till Svala och arkivet så att Timravars namn bevaras för kommande släkten",
+              "krav_marke": null,
+              "resultat_text": "Du sluter kopparcylindern varsamt kring den hela silverkartan och lägger den i Svalas händer. Vinden över ruinerna reser sig ett kort ögonblick, inte i vrede utan som en stilla hälsning från dem som en gång gick dessa vägar. Svala lovar att varje namn ska skrivas in i Umbriatornets främsta krönika och läsas högt vid varje nyårsdag under Orunvel. Som tack skänker hon dig både arkivets silver och en sällsynt örtbrygd från Altrums utkant.",
+              "effekt": {
+                "silver": 28,
+                "foremal": "minnesortste",
+                "antal": 2,
+                "xp": {
+                  "vildmark": 2,
+                  "handel": 2
+                },
+                "relation": {
+                  "svala": 4
+                },
+                "rykte": 4,
+                "marke": "timravars_minne"
+              },
+              "slutar_kronika": true
+            },
+            {
+              "text": "Sänk kopparcylindern i Valvets tysta brunn för att lösa de osaliga skuggorna från sin vakt",
+              "krav_marke": null,
+              "resultat_text": "Med Svalas tysta samtycke lutar du dig över den smala stenbrunnen vid Valvets fot och låter kopparcylindern glida ned i det klara, bottenlösa djupet. Ett mjukt, djupt eko stiger genom mörkret och dör bort. Kring kolonnerna lägger sig vinden helt, och den tunga kyla som länge dröjt över Timravars gårdar lättar som morgondimma. Svala torkar en tår och säger att vissa historier hedras bäst med vila. Vid brunnens kant finner ni en orörd bit valvmossa och ett gammalt silverspänne.",
+              "effekt": {
+                "silver": 20,
+                "foremal": "valvmossa",
+                "antal": 2,
+                "xp": {
+                  "orter": 2,
+                  "vildmark": 2
+                },
+                "relation": {
+                  "svala": 3
+                },
+                "rykte": 3,
+                "marke": "glomskans_besegling"
+              },
+              "slutar_kronika": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k_klockgjutarens_skuld",
+      "titel": "Klockgjutarens skuld i Eryndral",
+      "underrubrik": "En sidokrönika i 4 kapitel · Klockbergen och djupgruvorna",
+      "karaktar_id": "bram",
+      "start_plats": "eryndral",
+      "kapitel": [
+        {
+          "nr": 1,
+          "plats": "eryndral",
+          "rubrik": "Kapitel I · Den spruckna vaktklockan",
+          "ledtrad": "Sök spåret efter den stulna klangkristallen och blindvävarsilket nere i Cavrallons kalla, lysmossupplysta djupgruvor vid kusten.",
+          "text": "Högt över Klockbergens långsamt drivande, bomullsvita molnband ligger en ovanlig, tryckande tystnad över Vosstemplets öppna pelargårdar och smala valvbroar. I går natt slog den första hårda bergsfrosten till, och vid gryningens ringning gav en av de stora vaktklockorna ifrån sig en dov, sprucken skälvning istället för sin rena, klara aftonstämma. Nere i det sotiga gjuteriet bakom pilgrimsvalven sitter Bram på en upp- och nedvänd smältdegel med grå aska i sitt sträva skägg och brända fingrar knutna kring en hammare.\n\nBram leder dig fram till den öppna lerformen där en ny legering skulle hällas före vintern. I den sammetsklädda nischen i murväggen gapar en tom fördjupning. Den sällsynta klangkristall som binder bronsens ton mot bergsfrosten har brutits loss under natten. På fönsterblecket hänger en enda silvergrå tråd av blindvävarsilke och luktar svagt av kallt kalkvatten — en säker hälsning från djupgruvorna nere i Cavrallon.",
+          "val": [
+            {
+              "text": "Granska brottet i vaktklockans brons och den tomma kristallnischen med hantverkarens öga",
+              "krav_marke": null,
+              "fardighet": "hantverk",
+              "svarighet": 9,
+              "lyckad_text": "Du drar tumnageln längs de fina brytmärkena i stenramen och ser genast att tjuven använt en kil av hårt gruvstål, smidd på samma sätt som man bryter skiffer i Cavrallons undre schakt. Än viktigare: en flisa av klangkristallen sitter ännu fast i vaxet. Du visar Bram hur sprickan i klockan kan gjutas om så snart resten av kristallen återfinns, och den gamle gjutaren rätar äntligen på ryggen.",
+              "lyckad_effekt": {
+                "xp": {
+                  "hantverk": 2
+                },
+                "relation": {
+                  "bram": 2
+                },
+                "rykte": 1
+              },
+              "misslyckad_text": "Du böjer dig över gjutformen och slår lätt med en träklubba mot den spruckna bronsen, men ett vasst metallflis lossnar och skär upp din handflata. Bram skakar sorgset på huvudet och lindar en ren linnetrasa kring ditt sår. Ändå kvarstår spåret på fönsterblecket — blindvävarsilket leder obönhörligt ned mot Cavrallon.",
+              "misslyckad_effekt": {
+                "kp": -1,
+                "xp": {
+                  "hantverk": 1
+                },
+                "relation": {
+                  "bram": 1
+                }
+              },
+              "nasta_kapitel": 2
+            },
+            {
+              "text": "Följ tjuvens spår längs bergsstigen nedanför klippvalven innan frosten tinar",
+              "krav_marke": null,
+              "fardighet": "jakt",
+              "svarighet": 9,
+              "lyckad_text": "På den smala åsnestigen söder om Vosstemplet hittar du två klara, djupa spår efter en tungt lastad malmkärra med järnskodda hjul och en avbruten kvist där silketråden fastnat på nytt. Du följer hjulspåren ned till vägskälet där foran vikt av rakt mot grotthamnen i Cavrallon, och på en sten ligger en tappad skinnpåse med proviant från forkarlen.",
+              "lyckad_effekt": {
+                "foremal": "rokt_vilt",
+                "xp": {
+                  "jakt": 2
+                },
+                "relation": {
+                  "bram": 2
+                }
+              },
+              "misslyckad_text": "Morgonsolen värmer bergsstigen snabbare än du räknat med, och den tunna rimfrosten smälter till mörk, hal lera innan du hunnit mer än halva vägen nedför sluttningen. Hjulspåren suddas ut bland färska pilgrimskängor, men en vedhuggare längre ned i dalen bekräftar att en övertäckt malmkärra rullade i rask fart mot Cavrallon redan före gryningen.",
+              "misslyckad_effekt": {
+                "mattnad": -6,
+                "xp": {
+                  "jakt": 1
+                },
+                "relation": {
+                  "bram": 1
+                }
+              },
+              "nasta_kapitel": 2
+            },
+            {
+              "text": "Ge Bram ditt handslag på att föra tillbaka kristallen och be honom förbereda gjutugnen",
+              "krav_marke": null,
+              "resultat_text": "Bram griper din underarm med sina sotsvärtade, seniga händer. Han berättar lågt att hans släkt har gjutit Klockordens klockor i fyra led — misslyckas han före midvinter förlorar gjuteriet både sitt hedersmärke och sin skuld till orden. Han skickar med dig en slant ur sin egen sparask och ber dig skynda ned till Cavrallons djupgruvor.",
+              "effekt": {
+                "silver": 8,
+                "relation": {
+                  "bram": 2
+                }
+              },
+              "nasta_kapitel": 2
+            }
+          ]
+        },
+        {
+          "nr": 2,
+          "plats": "cavrallon",
+          "rubrik": "Kapitel II · Malmforan i blått sken",
+          "ledtrad": "Spåret av den omärkta malmforan leder upp genom de branta bergspassen till gruvskråets råd i Skarntal.",
+          "text": "Hundra alnar under kustbergets massiva granittak badar grotthamnen Cavrennis i det kalla, blåvita skenet från väldiga sjok av självlysande lysmossa som klär varje valvbåge och kajpelare. Bortom kajernas tjärade tågvirke, knarrande båtskrov och det lågmälda sorlet från Blå Valvets Kajkrog öppnar sig de gamla sidogruvorna, där fuktiga kalkpelare droppar i jämn, sövande takt ned i svarta, spegelblanka vattensamlingar långt från sol och vind.\n\nLängst inne i det tredje galleriet står en omärkt malmfora övergiven vid ett rasat sidospår där luften smakar kalk och fuktig malm. Hjulen är nystrukna med mörkt axelfett, och på det skrapade flaket ligger tomma packlådor fodrade med mjukt, silvergrått blindvävarsilke för att skydda något ömtåligt mot hårda stötar. Under en lös planka skymtar en bränd fraktbricka med Skarntals gruvskrås korslagda hakar — men i takets blå skuggor ovanför vagnen rör sig tysta, långbenta silhuetter som vaktar det färska silket.",
+          "val": [
+            {
+              "text": "Skörda blindvävarsilket och bärga fraktbrickan ljudlöst utan att störa takets väktare",
+              "krav_marke": null,
+              "fardighet": "jakt",
+              "svarighet": 10,
+              "lyckad_text": "Du dämpar andningen, glider fram över den fuktiga kalkstenen och lyfter den brända fraktbrickan ur vagnsbottnen utan att en enda planka gnisslar. Samtidigt rullar du varsamt ihop en hel härva oskadat blindvävarsilke. Ovanför dig darrar de långa skuggorna bara lätt mot lysmossan innan du backar ut i det trygga blå ljuset med tydligt bevis på att kristallen förts vidare till Skarntal.",
+              "lyckad_effekt": {
+                "foremal": "blindvavarsilke",
+                "xp": {
+                  "jakt": 2
+                },
+                "relation": {
+                  "bram": 2
+                }
+              },
+              "misslyckad_text": "En lös järnbult rullar ned från flaket och klirrar skarpt mot det våta stengolvet så ekot studsar mellan kalkpelarna. I samma ögonblick släpper en ilsken blindvävare sitt grepp i takvalvet och faller ljudlöst ned mellan dig och galleriets utgång! Du hinner gripa Skarntals brända fraktbricka innan du tvingas värja dig i det skarpa blå ljuset.",
+              "misslyckad_effekt": {
+                "kp": -2,
+                "strid_varelse": "blindvavare",
+                "xp": {
+                  "jakt": 1
+                }
+              },
+              "nasta_kapitel": 3
+            },
+            {
+              "text": "Följ de färska hovspåren och fråga ut gruvlotsarna vid Blå Valvets Kajkrog",
+              "krav_marke": null,
+              "fardighet": "handel",
+              "svarighet": 9,
+              "lyckad_text": "Över ett krus varmt kryddat vin berättar en skäggig grottlots att två män i Skarntals mörka gruvkappor lastade om en sjungande, ljusskimrande låda till packmulor redan i gryningen. Han skrattar snett och säger att Skarntals gruvskrå sedan länge velat ha en äkta klangkristall för att mäta bärigheten i sina djupaste malmschakt. Du tackar för upplysningen och får även ett stycke lysmossa till färden.",
+              "lyckad_effekt": {
+                "foremal": "lysmossa",
+                "xp": {
+                  "handel": 2
+                },
+                "relation": {
+                  "bram": 2
+                }
+              },
+              "misslyckad_text": "Gruvlotsarna vid det rökiga hörnbordet är fåordiga inför främlingar och låter dig betala dyrt för runda efter runda innan någon ens medger att en malmfora kommit ned från Klockbergen i gryningen. Till sist slänger värden ändå fram en sliten fraktbricka som en forkarl tappat vid krogdörren — tydligt märkt med Skarntals korslagda klanhakar.",
+              "misslyckad_effekt": {
+                "silver": -8,
+                "xp": {
+                  "handel": 1
+                }
+              },
+              "nasta_kapitel": 3
+            },
+            {
+              "text": "Lämna galleriet i tystnad så snart du memorerat Skarntals brännmärke på vagnsaxeln",
+              "krav_marke": null,
+              "resultat_text": "Du ser ingen mening i att väcka grottans varelser i onödan. Med blicken skarp i det blå mosskenet läser du av skråets märke på axeln och räknar ut att packmulorna inte kan ha mer än en dags försprång uppför bergspasset. Innan du lämnar Cavrennis sköljer du kalkdammet ur halsen vid en färsk källa och ställer stegen mot Skarntals sju klanportar.",
+              "effekt": {
+                "kp": 1,
+                "xp": {
+                  "vildmark": 1
+                }
+              },
+              "nasta_kapitel": 3
+            }
+          ]
+        },
+        {
+          "nr": 3,
+          "plats": "skarntal",
+          "rubrik": "Kapitel III · Gruvskråets råd i Malgurd",
+          "ledtrad": "Återvänd nu över de snöklara bergspassen till Brams glödande gjuteri i Eryndral för att fälla avgörandet vid gjutformen.",
+          "text": "Bakom Malgurds sju väldiga bronsportar slår värmen från brinnande björkved och vitglödande urkol emot dig som ett djupt, stadigt andetag ur själva urberget. I en välvd sidohall högt ovanför Städets & Gruvans Hall samlas tre äldste ur gruvskråets råd kring ett långt bord av mörk, polerad granit, omgivna av hängande bronslampor. Mitt på stenskivan vilar Brams stulna klangkristall i en klyka av svart järn; dess blekgyllene kärna skiftar stilla varje gång tunga hammarslag ekar upp genom bergshallarna.\n\nRådets talman, en bredaxlad man med silverflätat skägg och ärrade smideshänder, nekar inte till att skrået köpt kristallen av en ljusskygg mellanhand. Men han lutar sig fram med tung röst: Malgurds djupaste schakt hotas av sättningssprickor, och denna kristall kan varna hundratals gruvarbetare innan ett tak ger vika. Rådet lägger fram en tung säck silver och ett förseglat skråbrev — lämna kristallen hos dem, eller ta striden för Eryndrals klockgjutare.",
+          "val": [
+            {
+              "text": "Visa ditt märke från Askravels smedja och tala med de äldste som en smedkunnig jämlike",
+              "krav_marke": "asksmedens_larling",
+              "resultat_text": "När de äldste ser Askravels sotstämpel och hör dig tala sakkunnigt om sprickor, härdning och klangsten tystnar det hårdnackade mumlet runt bordet. Talmannen slår upp sin breda näve i motvillig respekt. Du påminner dem om att en stulen sten bara drar vanära över ett hederligt skrå, och rådet låter dig pröva kristallen ensam samt ger dig ett rättvist löfte: du får bära hem kristallen till Eryndral mot att Bram senare delar med sig av sin legeringskonst — eller acceptera deras silver vid gjutformen.",
+              "effekt": {
+                "silver": 14,
+                "foremal": "urkol",
+                "xp": {
+                  "hantverk": 2,
+                  "handel": 1
+                },
+                "relation": {
+                  "bram": 3
+                },
+                "rykte": 2
+              },
+              "nasta_kapitel": 4
+            },
+            {
+              "text": "Tala skarpt inför rådet om klanheder och kräv att stöldgodset lämnas ut mot skälig lösen",
+              "krav_marke": null,
+              "fardighet": "handel",
+              "svarighet": 10,
+              "lyckad_text": "Du väger varje ord med samma kyla som en gammal klanmedlare och frågar hur Malgurds portar ska se ut när ryktet når hela Altrond om att gruvskrået hälar stulna tempelstenar. En av de yngre rådsmedlemmarna slår näven i bordet och ger dig rätt. Efter en het överläggning lägger talmannen både kristallen i ditt förvar och skråets skriftliga anbud i din ficka — nu är det upp till dig vad du gör när du står framför Bram.",
+              "lyckad_effekt": {
+                "silver": 10,
+                "xp": {
+                  "handel": 2
+                },
+                "relation": {
+                  "bram": 2
+                },
+                "rykte": 1
+              },
+              "misslyckad_text": "Talmannen skrattar torrt och påminner om att det är gruvornas malm som håller hela kontinenten med järn. Först när du lovar att personligen föra skråets skriftliga villkor tillbaka till Eryndral går de med på att låta dig bära med en förseglad väska med kristallen under uppsikt av en skråväktare till bergspasset — och de kräver ersättning för omaket.",
+              "misslyckad_effekt": {
+                "silver": -8,
+                "xp": {
+                  "handel": 1
+                }
+              },
+              "nasta_kapitel": 4
+            },
+            {
+              "text": "Bär med dig både kristallen i förtroende och skråets förseglade bud för att se Brams gjuteri med egna ögon",
+              "krav_marke": null,
+              "resultat_text": "Du vägrar fälla dom i skuggan av främmande gruvhallar. Efter långsamt betänkande går rådet med på en sällsynt hederspant: du får föra kristallen tillbaka till Eryndral tillsammans med skråets silveranbud och deras förbundsbrev, på ditt eget ord att ett slutgiltigt besked ska ges innan ugnen tänds. Kristallen vilar tung och sval i din packning när du vandrar ut i Trimfjälls snöklara luft.",
+              "effekt": {
+                "xp": {
+                  "vildmark": 1
+                },
+                "relation": {
+                  "bram": 1
+                }
+              },
+              "nasta_kapitel": 4
+            }
+          ]
+        },
+        {
+          "nr": 4,
+          "plats": "eryndral",
+          "rubrik": "Kapitel IV · Avgörandet vid gjutformen",
+          "ledtrad": "Vid den glödande gjutugnen i Vosstemplet i Eryndral väljer du mellan klockgjutarens ed och Skarntals silver.",
+          "text": "Gjutugnen i Vosstemplet dånar redan med vitglödande, flimrande hetta när du kliver in i det sotiga stenvalvet. Ute över Klockbergen sänker sig kvällsmolnen mörklila mot topparna medan bergsvinden viner kring pelargårdarna, och nere i gjutgropen väntar den stora lerformen färdigputsad på sin flytande brons. Bram står lutad mot skänkstången med läderförklädet knutet om livet, trött intill benen men med en okuvlig glöd i sina sotkantade ögon. Vid valvdörren väntar också ett ombud från Skarntals gruvskrå i mörk ulster, redo att räkna upp tungt klangsilver i din hand och bära kristallen tillbaka mot Malgurd om du bara nickar.\n\nBram lägger handen på den varma lerformen och ser stadigt på dig. Utan klangkristallen kommer den nya vaktklockan att spricka vid nästa hårda frostnatt och hans släkts namn slockna i Vosstemplet. Gruvombudet viskar samtidigt att Skarntals skrå aldrig glömmer den som räddar deras djupaste schakt och betalar rikeligt därefter.",
+          "val": [
+            {
+              "text": "Lägg klangkristallen i Brams gjutform och hjälp honom gjuta vaktklockan på nytt",
+              "krav_marke": null,
+              "resultat_text": "Du visar bort Skarntals ombud med en bestämd handrörelse och lägger den lysande klangkristallen i Brams öppna händer. Tillsammans tippar ni smältdegeln så den gyllene bronsen rinner i en ren, flammande stråle ned i lerformen. När klockan dagar senare lyfts upp i bågen och slås an första gången rullar en djup, kristallklar ton ut över molnhavet. Bram svär klockgjutarens ed av vänskap och skänker dig både sin bästa sparade klangkristall och silver ur gjuteriets kassa.",
+              "effekt": {
+                "silver": 24,
+                "foremal": "klangkristall",
+                "xp": {
+                  "hantverk": 3,
+                  "handel": 1
+                },
+                "relation": {
+                  "bram": 4
+                },
+                "rykte": 4,
+                "marke": "klockgjutarens_ed"
+              },
+              "slutar_kronika": true
+            },
+            {
+              "text": "Slut förbund med Skarntals gruvskrå, lämna kristallen till ombudet och ta skråets silver",
+              "krav_marke": null,
+              "resultat_text": "Du vänder dig mot dörren och överräcker kristallen till Skarntals ombud, som genast lägger en tung börs av präglat gruvsilver och ett stycke rent urkol i din hand. Bram säger inte ett enda ord; han bara sänker skänkstången och låter elden i gjutugnen sjunka ned till grå aska medan han vänder dig ryggen. Vaktklockan förblir stum över Klockbergen denna vinter, men i Skarntals djupa hallar nämns ditt namn nu som en mäktig och pålitlig förbundsvän.",
+              "effekt": {
+                "silver": 52,
+                "foremal": "urkol",
+                "antal": 2,
+                "xp": {
+                  "handel": 3
+                },
+                "relation": {
+                  "bram": -4
+                },
+                "rykte": -2,
+                "marke": "skraets_skuld"
+              },
+              "slutar_kronika": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k_skuggskogens_rotter",
+      "titel": "Skuggskogens tysta rötter",
+      "underrubrik": "En sidokrönika i 3 kapitel · Vedrasil och skuggdalarna",
+      "karaktar_id": "orva",
+      "start_plats": "veyrdhal",
+      "kapitel": [
+        {
+          "nr": 1,
+          "plats": "veyrdhal",
+          "rubrik": "Kapitel I · Svart kåda under jätteekarna",
+          "ledtrad": "Följ de svärtade rotsådrorna och det sjuka källvattnet söderut in i Dalvirens mörka mossmarker och skogstjärnar.",
+          "text": "Högt uppe bland Rieldhavrs tätflätade korgstugor och sviktande hängbroar av seg askvidja brukar skymningen fyllas av ekofjärilarnas svaga, blåskimrande surr genom det mäktiga lövverket. Den här aftonen vilar en tung, nästan febrig tystnad över grenterrasserna, och dagsljuset faller blekt mellan stammarna. Nere vid kronbyns äldsta jätteek finner du Orva på knä bland höga ormbunkar med händerna djupt nedstuckna i den svala, fuktiga myllan och en skarp rynka av oro mellan sina klara ögon.\n\nLängs ekens katedralhöga rotben sipprar en trögflytande, kolsvart kåda som luktar beskt av rutten torv och kall dy. Flera ekofjärilar ligger orörliga på den skrovliga barken med hopfällda vingar, och bladen högst upp i kronan har börjat gulna mitt i växttiden. Orva visar dig en snittad rottråd som redan murknat inifrån och viskar att sjukdomen stiger underifrån — hela vägen från de djupa, dunkla mossmarkerna inne i Dalvirens Myrkved.",
+          "val": [
+            {
+              "text": "Undersök den svarta kådan och pröva örtsaft från skugglavendel mot rötan med Orva",
+              "krav_marke": null,
+              "fardighet": "orter",
+              "svarighet": 9,
+              "lyckad_text": "Du krossar några friska blad mellan tummen och pekfingret och gnider saften rakt in i den svarta saven. Kådan fräser svagt och drar sig tillbaka ett fingerbrett från den friska veden — det är inte en vanlig trädsjuka utan gift från ett underjordiskt rotkryparbo som slagit rot i vattenådern. Orva skiner upp av lättnad och binder en frisk bukett skugglavendel åt dig till färden in i Dalviren.",
+              "lyckad_effekt": {
+                "foremal": "skugglavendel",
+                "xp": {
+                  "orter": 2
+                },
+                "relation": {
+                  "orva": 2
+                },
+                "rykte": 1
+              },
+              "misslyckad_text": "Den klibbiga kådan fäster envist vid din hud och bränner till med en oväntat frätande skärpa innan du hinner skölja händerna i regnvatten från en grenklyka. Orva stryker snabbt lugnande salva över dina svedda fingrar och konstaterar tungt att giftet är starkare än hon befarat — källan måste sökas upp inne i Dalviren innan hösten sätter in.",
+              "misslyckad_effekt": {
+                "kp": -1,
+                "xp": {
+                  "orter": 1
+                },
+                "relation": {
+                  "orva": 1
+                }
+              },
+              "nasta_kapitel": 2
+            },
+            {
+              "text": "Spåra vattenådern under rötterna för att avgöra varifrån föroreningen flyter in",
+              "krav_marke": null,
+              "fardighet": "vildmark",
+              "svarighet": 9,
+              "lyckad_text": "Du lägger örat mot den svala mossa som klär ekens sydsida och följer en knappt skönjbar sänka i skogsmarken där barr och ormbunkar vissnat i en rak linje. Vattenådern löper rakt från en gammal skogstjärn i Dalviren där kalla skuggor samlats. Du markerar leden med näverstrimlor och återvänder till Orva, som skänker dig torkad färdkost och ett varmt tack.",
+              "lyckad_effekt": {
+                "foremal": "proviant",
+                "xp": {
+                  "vildmark": 2
+                },
+                "relation": {
+                  "orva": 2
+                }
+              },
+              "misslyckad_text": "Undervegetationen kring Rieldhavrs nedersta rötter är tät och slingrig, och du trasslar in dig i en snårig sänka där taggiga björnbärsrankor river vasst över dina ärmar och händer. Du tappar själva vattenådern ur sikte i det gröna dunklet, men det svarta, beskt doftande dyvattnet på dina stövlar pekar ändå ofelbart söderut mot Dalvirens Myrkved.",
+              "misslyckad_effekt": {
+                "kp": -1,
+                "mattnad": -5,
+                "xp": {
+                  "vildmark": 1
+                }
+              },
+              "nasta_kapitel": 2
+            },
+            {
+              "text": "Fånga försiktigt en tystnad ekofjäril i ett mjukt löv och lova Orva att rädda dess skog",
+              "krav_marke": null,
+              "resultat_text": "Du kupar händerna kring den frusna ekofjärilen tills din egen värme får dess blåskimrande vingar att skälva svagt. Den lyfter inte, men den sluter sig lugnt kring ett torrt lindblad i din väska. Orva betraktar din varsamhet med stilla tacksamhet och ger dig en liten flaska med rent källvatten samt noggranna anvisningar om hur du finner det sjuka träsket i Dalviren.",
+              "effekt": {
+                "foremal": "ekofjaril",
+                "relation": {
+                  "orva": 2
+                },
+                "rykte": 1
+              },
+              "nasta_kapitel": 2
+            }
+          ]
+        },
+        {
+          "nr": 2,
+          "plats": "dalviren",
+          "rubrik": "Kapitel II · Kolonin i Myrkvedens träsk",
+          "ledtrad": "Återvänd nu med svaret från det rensade träsket i Myrkveden till urträdets hjärtrot under kronbyn i Veyrdhal.",
+          "text": "Under Dalvirens dubbla, nästan ogenomträngliga valv av urgamla almar, tunga granar och fotslånga, drivande skägglavar faller dagsljuset bara som smala, grågröna band över en svartglänsande skogstjärn. Den tunga stanken av ruttnande sav och bitter galla slår emot dig redan hundra steg innan du når den mjuka, gungande strandkanten, där vattnet ligger kallt, stilla och blytungt. Här, mellan katedralhöga rotvalv som lutar ut över den tröga dyn, har en hel koloni av sjuka rotkrypare grävt sig djupt in i skogens gemensamma rotnät.\n\nDe knotiga, barkfärgade krypen väller rastlöst ut och in ur ett halvruttet träskbo med torrt rasslande skal, och deras bleka gift droppar i en jämn rännil rätt ned i källådern som förser hela Vedrasil med friskt grundvatten. Längs träskets skuggigaste kant har den förgiftade myllan samtidigt drivit upp stora, sällsynta klasar av glänsande skuggsvamp — eftertraktade av alkemister och köpmän över hela Altrond.",
+          "val": [
+            {
+              "text": "Följ de osynliga skogsstigarna över en torr rotbro rakt förbi svärmen fram till källådern",
+              "krav_marke": "altronds_stigfinnare",
+              "resultat_text": "Med van blick läser du mossans skiftningar och hittar en fast, uråldrig rotbro som välver sig strax ovanför dyn där rotkryparna inte når upp. Helt ljudlöst når du källåderns mynning, rullar ned två tunga skifferstenar som leder bort den förgiftade dyn och skördar dessutom ett rent knippe minnesört från en frisk jordtuva intill. Kolonin tvingas vika tillbaka in i träsket utan att du ens behövt dra vapen.",
+              "effekt": {
+                "foremal": "minnesort",
+                "xp": {
+                  "vildmark": 2,
+                  "orter": 2
+                },
+                "relation": {
+                  "orva": 3
+                },
+                "rykte": 2
+              },
+              "nasta_kapitel": 3
+            },
+            {
+              "text": "Rök ut den sjuka rotkryparkolonin med torkad mossa och rensa källåderns mynning",
+              "krav_marke": null,
+              "fardighet": "orter",
+              "svarighet": 10,
+              "lyckad_text": "Du samlar torra barkflagor, bitter rotkrasse och tjärad granved på en platt sten i lovart och tänder en tjock, skarp rök som driver lågt in i träskboet. De sjuka rotkryparna väser ilsket och drar sig bort från vattenkällan ned i djupare dy. Medan luften klarnar gräver du upp den förgiftade torven ur ådern och finner även en oskadad knippa frisk rotkrasse vid stranden.",
+              "lyckad_effekt": {
+                "foremal": "rotkrasse",
+                "xp": {
+                  "orter": 2
+                },
+                "relation": {
+                  "orva": 2
+                }
+              },
+              "misslyckad_text": "Den fuktiga myrkveden vill inte ta eld ordentligt, och just när en tunn rökslöja stiger mot rotvalvet välter två ilskna rotkrypare fram ur dyn med gnisslande käkar! Du lyckas knuffa undan den värsta dyproppen ur källådern med foten men måste slå dig fri från de sjuka bestarna innan du kan dra dig tillbaka.",
+              "misslyckad_effekt": {
+                "kp": -2,
+                "strid_varelse": "rotkrypare",
+                "xp": {
+                  "orter": 1
+                }
+              },
+              "nasta_kapitel": 3
+            },
+            {
+              "text": "Kliv rakt ned i rotvalvet med draget vapen och krossa kolonins yttersta näste",
+              "krav_marke": null,
+              "fardighet": "strid",
+              "svarighet": 10,
+              "lyckad_text": "Med stadigt grepp om vapnet tar du fäste på en bred rot och möter den första vågen av sjuka rotkrypare med snabba, tunga hugg. Deras spröda skal ger vika under dina slag, och när nästets yttersta vägg rasar samman skingras resten av svärmen i den svarta tjärnen. Vattenådern börjar genast rinna klarare, och bland de krossade rötterna finner du en glimmande skuggsvamp.",
+              "lyckad_effekt": {
+                "foremal": "skuggsvamp",
+                "xp": {
+                  "strid": 2
+                },
+                "relation": {
+                  "orva": 2
+                }
+              },
+              "misslyckad_text": "Den hala, kalla dyn suger fast dina stövlar mitt under ett utfall, och ett av krypen hinner riva ett svidande, giftigt sår över din vad innan du slår det åt sidan med kraft och välter omkull nästet. Kolonin skingras till sist i det svarta vattnet, men du haltar tungt tillbaka upp på fast skogsmark med värkande ben.",
+              "misslyckad_effekt": {
+                "kp": -3,
+                "strid_varelse": "rotkrypare",
+                "xp": {
+                  "strid": 2
+                }
+              },
+              "nasta_kapitel": 3
+            }
+          ]
+        },
+        {
+          "nr": 3,
+          "plats": "veyrdhal",
+          "rubrik": "Kapitel III · Vid urträdets hjärtrot",
+          "ledtrad": "Djupt under Rieldhavrs äldsta jätteek i Veyrdhal väljer du mellan trädets läkning och en dyrbar skörd.",
+          "text": "Tillbaka i Veyrdhal möter Orva dig nere i den svala, dunkla rotkammaren under Rieldhavrs äldsta urträd — en pelare av sekelgammal ek lika bred som ett helt långhus, vars krona bär halva byns hängbroar. Nu när källådern från Dalviren rensats har den svarta kådan äntligen slutat stiga, men skadan sitter ännu djupt inne i hjärtroten. Trädets skrovliga bark skälver nästan omärkligt i det silade morgondiset, och kring de blottade rotknölarna har en hel skog av sällsynt, sammetssvart skuggsvamp slagit ut ur den döende saven.\n\nOrva håller fram en lerskål med krossad skugglavendel och minnesört som hon rört samman under hela natten. Lägger ni örtsalvan rakt i hjärtrotens sår och rensar bort svampmycelet kommer urträdet långsamt att hämta kraft igen och ekofjärilarna återvända. Men väljer du istället att skörda de fullvuxna skuggsvamparna innan roten dör ut vinner du en sällsynt rikedom som köpmännen betalar furstligt för.",
+          "val": [
+            {
+              "text": "Rensa bort rötan och läk hjärtroten med skugglavendel och minnesört tillsammans med Orva",
+              "krav_marke": null,
+              "resultat_text": "Utan tvekan knäböjer du intill Orva, skär bort de svartnade svampknölarna och packar in den doftande blandningen av skugglavendel och minnesört djupt i hjärtrotens sår. Redan före middagstid mjuknar den tunga luften under lövverket, och uppe kring Grenstingets Takstuga dansar de första blå ekofjärilarna åter i solljuset. Orva ler med tårar i ögonvrån och skänker dig både färsk skugglavendel, silver ur byns kassa och skogens djupaste vänskap.",
+              "effekt": {
+                "silver": 18,
+                "foremal": "skugglavendel",
+                "antal": 2,
+                "xp": {
+                  "orter": 3,
+                  "vildmark": 2
+                },
+                "relation": {
+                  "orva": 4
+                },
+                "rykte": 4,
+                "marke": "skuggskogens_van"
+              },
+              "slutar_kronika": true
+            },
+            {
+              "text": "Skörda den kostbara skuggsvampen ur det döende rotsystemet innan mycelet försvinner",
+              "krav_marke": null,
+              "resultat_text": "Du tar fram din kniv och skär metodiskt loss de fullvuxna, sammetssvarta skuggsvamparna direkt ur den sargade hjärtroten medan Orva drar sig tillbaka med ett tyst, bittert ansikte. Hon gör inget försök att hindra dig med våld, men när den sista svampen lagts i din säck sluter hon händerna kring det kallnande trädet och säger att skogen aldrig glömmer den som tog dess sista kraft. Svamparna och silvret från samlarna tynger din packning tungt på vägen ut.",
+              "effekt": {
+                "silver": 46,
+                "foremal": "skuggsvamp",
+                "antal": 3,
+                "xp": {
+                  "orter": 2,
+                  "handel": 2
+                },
+                "relation": {
+                  "orva": -4
+                },
+                "rykte": -3,
+                "marke": "rotternas_skordare"
+              },
+              "slutar_kronika": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k_asksmedens_hjarta",
+      "titel": "Asksmedens sista hjärta",
+      "underrubrik": "En sidokrönika i 3 kapitel · Glodvar och höglandet",
+      "karaktar_id": "keld",
+      "start_plats": "askravel",
+      "kapitel": [
+        {
+          "nr": 1,
+          "plats": "askravel",
+          "rubrik": "Kapitel I · Den kallnande glödvaskhärden",
+          "ledtrad": "Sök den gömda fyndigheten av himmelsjärn och blankt urkol uppe bland Altargs vindpiskade och farliga klangklyftor.",
+          "text": "Under vulkanen Brakkos grå, djupt fårade kägla reser sig smidesfästningen Glodvar i skarpkantade basaltmurar där luften alltid är torr, ljummen och mättad av svavel och sträv stenrök. Längst in i en av de gamla sidogångarna bortom Urstädet ligger Kelds urgamla glödvaskhärd — en låg, tjockmurad ugn som enligt smidesrådets äldste hållits brinnande utan ett enda ögonblicks uppehåll i sju mansåldrar. I dag stiger bara en tunn, blåvit låga ur den grå askan, och väggarnas tunga järntänger känns ovanligt svala mot handflatan.\n\nKeld, senig och gråskäggig med armar märkta av tusen gnistregn, rör långsamt om i kolbädden med en kroktång. Den gamla kolådern under gången har brunnit tom, och vanliga träkol når aldrig den hetta som krävs för att väcka en glödvaskhärd på nytt. Endast färskt urkol, torkade eldsliljor och en kärna av rent himmelsjärn från Altargs klangklyftor kan tända ugnens hjärta igen.",
+          "val": [
+            {
+              "text": "Rensa luftkanalerna i ugnens murverk och mät draget tillsammans med Keld",
+              "krav_marke": null,
+              "fardighet": "hantverk",
+              "svarighet": 9,
+              "lyckad_text": "Du kryper in bakom de sotiga blästerbälgarna, skrapar loss stelnad slagg ur basaltkanalerna och tätar en hårfin spricka med våt asklera. Genast suger härden in luft med ett djupare, stadigare sus. Keld grymtar godkännande — det är ett ovanligt stort beröm från hans mun — och lägger en knippa torkad eldslilja samt en handritad skiss över Altargs klangklyftor i din hand.",
+              "lyckad_effekt": {
+                "foremal": "eldslilja",
+                "xp": {
+                  "hantverk": 2
+                },
+                "relation": {
+                  "keld": 2
+                },
+                "rykte": 1
+              },
+              "misslyckad_text": "När du bryter loss en tung slaggklump ur rökkanalen välter en het askskur rakt ned över dina underarmar. Du hostar fram svart damm och får svedda knogar innan Keld drar dig bakåt och sköljer dina händer i härdvattnet. Ugnen klarar sig ändå några dagar till medan du söker ny malm uppe på Altarg.",
+              "misslyckad_effekt": {
+                "kp": -2,
+                "xp": {
+                  "hantverk": 1
+                },
+                "relation": {
+                  "keld": 1
+                }
+              },
+              "nasta_kapitel": 2
+            },
+            {
+              "text": "Skaffa torkade eldsliljor och basaltkrasse från smedernas köpmän kring Urstädets Smideskrog",
+              "krav_marke": null,
+              "fardighet": "handel",
+              "svarighet": 9,
+              "lyckad_text": "Bland rökiga träbord och klirrande ölstop hittar du en gammal vulkanplockare som nyss återvänt ned från Brakkos branta, asktäckta sluttningar. Med god kännedom om smidesrådets gängse priser byter du till dig både torra eldsliljor och ett stycke värmande basaltkrasse till rena inköpspriset. Keld nickar nöjt när du visar fynden och pekar ut leden upp mot Altargs klangklyftor.",
+              "lyckad_effekt": {
+                "foremal": "basaltkrasse",
+                "xp": {
+                  "handel": 2
+                },
+                "relation": {
+                  "keld": 2
+                }
+              },
+              "misslyckad_text": "Köpmännen runt smideskrogen märker genast på din brådska att Kelds ugn är i knipa och driver upp priset på sina torkade eldsliljor utan minsta barmhärtighet. Du får betala surt för några spröda stjälkar som knappt räcker till ett par gnistor, och har nu bara Kelds gamla kolkarta kvar att lita på när du lämnar basaltfästningen.",
+              "misslyckad_effekt": {
+                "silver": -8,
+                "xp": {
+                  "handel": 1
+                }
+              },
+              "nasta_kapitel": 2
+            },
+            {
+              "text": "Ta emot Kelds grova hacka och ge dig genast upp mot Altargs vindpinade klangklyftor",
+              "krav_marke": null,
+              "resultat_text": "Keld slår inte på några stora ord; han bara lyfter sin välbalanserade gruvhacka från väggen, stryker skaftet med linolja och räcker dig den tillsammans med en lädersäck. Han säger att om elden dör helt före din återkomst är hans sista verk slut, och ber dig akta dig för de skarpa fjällrovdjur som nyligen sökt lä bland Altargs klyftor.",
+              "effekt": {
+                "foremal": "eldsliljasalva",
+                "relation": {
+                  "keld": 2
+                }
+              },
+              "nasta_kapitel": 2
+            }
+          ]
+        },
+        {
+          "nr": 2,
+          "plats": "altarg",
+          "rubrik": "Kapitel II · Himmelsjärnets åder på höglandet",
+          "ledtrad": "För tillbaka det brutna urkolet och klumpen av himmelsjärn ned från höglandet till Kelds väntande smedja i Askravel.",
+          "text": "Högst uppe bland Altargs vindkammade ljunghedar och grå, vittrade skifferryggar skär en djup, halvmånformad klangklyfta rakt ned genom den mörka graniten. Här tjuter den salta, kalla höglandsblåsten i klara, sjungande stråk mellan de lodräta klippväggarna, och nere i den djupa skuggan av ett kluvet minnesblock glänser precis den fyndighet Keld beskrev: en bred, spegelblank åder av rent urkol genomskuren av en tung, blåsvart klump äkta himmelsjärn som ännu bär frostens svala skimmer.\n\nMen du är inte ensam i den smala, vindpinade klyftan. På en solvärmd skifferhylla ovanför malmådern trycker en stor, senig fjällpanter med bleka, vaksamma ögon och svansen piskande sakta mot stenen, redo att kasta sig ned vid minsta ljud. Strax intill den gnisslar dessutom en halvt igengrodd gammal glödvaskvakt av mörk brons som vaktat ådern sedan smidesrådets första utposter. Varje slag med hackan kommer att eka som åska genom hela ravinen.",
+          "val": [
+            {
+              "text": "Följ de gamla stenläsarnas lä-led bakom minnesblocket som du känner igen från silverkartan",
+              "krav_marke": "timravars_minne",
+              "resultat_text": "De fint huggna tecknen på minnesblocket bär samma vägvisarspråk som Timravars silverkarta. Du följer en nästan osynlig spricka i skiffern som leder in bakom malmådern helt i lä för både vind och blick. Med en enda tyst kil bryter du loss både blankt urkol och den tunga klumpen himmelsjärn medan fjällpantern dåsar oförstående ovanför dig och den gamla väktaren förblir stilla i sin nisch.",
+              "effekt": {
+                "foremal": "urkol",
+                "antal": 2,
+                "xp": {
+                  "vildmark": 2,
+                  "hantverk": 2
+                },
+                "relation": {
+                  "keld": 3
+                },
+                "rykte": 2
+              },
+              "nasta_kapitel": 3
+            },
+            {
+              "text": "Kila loss himmelsjärnet och urkolet med snabba, tysta grepp och smyg ut i motvind",
+              "krav_marke": null,
+              "fardighet": "jakt",
+              "svarighet": 10,
+              "lyckad_text": "Du väntar in en kraftig vindby som dränker ljudet i klyftan, lindar en bit vadmal runt hackans huvud och bänder loss både urkol och himmelsjärn ur sprickan i tre dämpade ryck. Fjällpantern reser öronen ett ögonblick men fångar ingen vittring i motvinden, och du drar dig säkert uppför skiffern med väskan tung av dyrbar malm.",
+              "lyckad_effekt": {
+                "foremal": "urkol",
+                "xp": {
+                  "jakt": 2
+                },
+                "relation": {
+                  "keld": 2
+                }
+              },
+              "misslyckad_text": "Hackan slinter mot det hårda himmelsjärnet med en skarp, skärande klang som studsar mellan granitväggarna och väcker hela klyftan! Fjällpantern kastar sig ljudlöst ned från sin höga klipphylla med blottade klor och strupen spänd i ett morrläte! Du hinner slänga urkolet och järnklumpen i din ränsel men måste värja dig i det trånga passet.",
+              "misslyckad_effekt": {
+                "kp": -2,
+                "strid_varelse": "fjallpanter",
+                "xp": {
+                  "jakt": 1
+                }
+              },
+              "nasta_kapitel": 3
+            },
+            {
+              "text": "Gå rakt ned i klyftan, slå ned hotet med kraft och bryt ådern öppet",
+              "krav_marke": null,
+              "fardighet": "strid",
+              "svarighet": 11,
+              "lyckad_text": "När fjällpantern kastar sig ned från skiffern möter du språnget med stadigt fotfäste och driver bort rovdjuret med ett tungt, bestämt motanfall innan du välter ned ett löst klippblock som låser fast den gamla bronsväktaren i sin skreva. I lugn och ro bryter du loss både rikligt med urkol och den tunga klumpen himmelsjärn för färden ned till Askravel.",
+              "lyckad_effekt": {
+                "foremal": "urkol",
+                "xp": {
+                  "strid": 3
+                },
+                "relation": {
+                  "keld": 2
+                }
+              },
+              "misslyckad_text": "Den urgamla glödvaskvakten vaknar med ett tungt, metalliskt skrapande just när du svingar hackan, och dess grova bronsarm sveper obevekligt mot dina axlar i ett moln av torrt stendamm! Du rycker åt dig himmelsjärnet och några stycken blankt urkol ur gruset men tvingas utkämpa en hård närstrid innan du kan lämna klyftan bakom dig.",
+              "misslyckad_effekt": {
+                "kp": -3,
+                "strid_varelse": "glodvask_vakt",
+                "xp": {
+                  "strid": 2
+                }
+              },
+              "nasta_kapitel": 3
+            }
+          ]
+        },
+        {
+          "nr": 3,
+          "plats": "askravel",
+          "rubrik": "Kapitel III · Eld eller järn i Glodvar",
+          "ledtrad": "Inne i Kelds mörknande smedja i Askravel avgör du om härden ska leva vidare eller slockna för gott.",
+          "text": "När du kliver tillbaka in i Kelds sotiga sidogång under vulkanen Brakko lyser glödvaskhärden inte längre mer än som en blekröd, tynande rand längst nere i den grå askan. Luften i smedjan känns för första gången på århundraden kall, rå och tung av stelnad slagg. Keld står vid blästerbälgarna med sina ärrade händer vilande på spaken; han ser på tyngden i din lädersäck och vet genast att du har funnit både det rena urkolet och en osedvanligt tung klump himmelsjärn.\n\nDen gamle smeden ser dig stadigt i ögonen. Lägger du urkolet, eldsliljorna och himmelsjärnet i hans härd kan han binda den gamla lågan på nytt och ta dig som sin enda lärling i Glodvars hemliga härdkonst. Men himmelsjärnet i din ränsel är värt en förmögenhet obearbetat — behåller du det själv kommer du ut från berget rik, medan Kelds sjuhundraåriga härd kallnar till död sten.",
+          "val": [
+            {
+              "text": "Mata härden med urkol, eldsliljor och himmelsjärn och ta emot Kelds mästarlära",
+              "krav_marke": null,
+              "resultat_text": "Du tömmer säcken rakt ned i glödbädden medan Keld drar bälgarna med långa, tunga tag. Först stiger bara grå rök, men så fattar eldsliljorna och urkolet eld med ett mäktigt, guldvitt vrål som får hela basaltvalvet att lysa upp. Under de kommande dygnen smider ni sida vid sida tills Keld trycker sin lärlingsstämpel över din hand och räcker dig en nyhärdad glödhammare som bevis på att Askravels eld bärs vidare.",
+              "effekt": {
+                "silver": 20,
+                "foremal": "glodhammare",
+                "xp": {
+                  "hantverk": 4,
+                  "strid": 1
+                },
+                "relation": {
+                  "keld": 4
+                },
+                "rykte": 4,
+                "marke": "asksmedens_larling"
+              },
+              "slutar_kronika": true
+            },
+            {
+              "text": "Behåll himmelsjärnet för egen vinning och låt den gamla ugnen kallna i tystnad",
+              "krav_marke": null,
+              "resultat_text": "Du knyter åter till din lädersäck och säger lugnt att Altargs fyndighet tillhör den som vågade gå ned i klyftan. Keld släpper sakta bälgspaken. Den sista röda randen i askan drar ihop sig och slocknar med ett tunt, torrt knäpp. Utan att höja rösten tackar han dig för ärligheten och vänder sig mot sitt kalla städ. När du lämnar Glodvar väger himmelsjärnet och handlarnas förskott tungt i din packning, men smedjans mörker följer dig ut.",
+              "effekt": {
+                "silver": 45,
+                "foremal": "himmelsjarn",
+                "antal": 2,
+                "xp": {
+                  "handel": 2,
+                  "vildmark": 2
+                },
+                "relation": {
+                  "keld": -4
+                },
+                "rykte": -3,
+                "marke": "vulkanens_skatt"
+              },
+              "slutar_kronika": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "k_packisens_vittne",
+      "titel": "Packisens vittne",
+      "underrubrik": "En sidokrönika i 3 kapitel · Isvaldrim och nordkusten",
+      "karaktar_id": "yrsa",
+      "start_plats": "isvaldrim",
+      "kapitel": [
+        {
+          "nr": 1,
+          "plats": "isvaldrim",
+          "rubrik": "Kapitel I · Det tystade harpunskeppet",
+          "ledtrad": "Res söderut till kustklipporna och bergspasset vid Skarntal där vrakspillror och en frusen loggbok drivit iland.",
+          "text": "Längs Frim-halls skarpa, blåskimrande glaciärväggar ryker kopparkittlarna av sjudande frimbetespäck, och slädhundarna skäller kort i den bitande kustvinden som drar in över den sprickande isen. Men bakom Rimrådets Eldkåta vilar en märklig, frusen tystnad över de upphuggna båtplatserna där fångstbåtarna ligger uppdragna på land. För tre veckor sedan seglade harpunskeppet Nordglimt ut mot ytterisen med tolv erfarna fångstmän ombord — och kom aldrig åter. Sedan två dagar har Rimrådet utfärdat ett strängt påbud: ingen får längre nämna skeppets namn eller sända ut sökbåtar över vattnet.\n\nI den kalla skuggan bakom torkställningarna av drivved drar Yrsa dig hastigt åt sidan med handen hårt knuten om sin harpunstav. Hennes yngre bror var rorsman på Nordglimt. Hon viskar hest att rådet döljer något — en kustfarare har nyss berättat att vrakspillror med Nordglimts inskurna bomärke flutit iland långt söderut, vid den klippiga kustremsan och bergspasset nedanför Skarntal.",
+          "val": [
+            {
+              "text": "Undersök Nordglimts kvarlämnade utrustningslistor och fångstlinor i båthuset med Yrsa",
+              "krav_marke": null,
+              "fardighet": "fiske",
+              "svarighet": 9,
+              "lyckad_text": "Genom att jämföra repknutar, harpunspetsar och proviantlistor märker du något som får Yrsa att stelna till: Nordglimt lastade aldrig nog med vinterspäck för en lång fångstfärd, utan bara lätta mätlinor och två låsta järnskrin märkta med Rimrådets eget sigill. Skeppet skickades inte ut på vanlig jakt — det sändes i hemligt rådsärende. Yrsa packar ned värmande frimspäck åt dig inför färden mot Skarntal.",
+              "lyckad_effekt": {
+                "foremal": "frimspack",
+                "xp": {
+                  "fiske": 2
+                },
+                "relation": {
+                  "yrsa": 2
+                },
+                "rykte": 1
+              },
+              "misslyckad_text": "Just när du och Yrsa öppnar båthusets gamla proviantkista kliver två av Rimrådets tystlåtna vaktkarlar förbi utanför dörren. Ni tvingas släcka lyktan och trycka bakom en stapel sälskinn i den bitande kylan tills stegen drar bort. Ni hinner inte granska listorna i detalj, men Yrsas misstankar har bara blivit starkare.",
+              "misslyckad_effekt": {
+                "mattnad": -6,
+                "xp": {
+                  "fiske": 1
+                },
+                "relation": {
+                  "yrsa": 1
+                }
+              },
+              "nasta_kapitel": 2
+            },
+            {
+              "text": "Tala lågmält med de gamla säljägarna kring Rimrådets Eldkåta för att höra vad de gömmer",
+              "krav_marke": null,
+              "fardighet": "handel",
+              "svarighet": 9,
+              "lyckad_text": "Över rykande muggar med varm buljong mjuknar en ärrad skeppare som suttit tyst hela kvällen. Han lutar sig fram och viskar att Rimrådets talman beordrade Nordglimt att trotsa sprickisen för att bärga en förlist skattkogg innan stormen bröt ut — trots styrmannens varningar. Den frusna loggboken finns i vrakgodset söderut vid Skarntals kust. Han räcker dig några tysta silvermynt för de anhörigas skull.",
+              "lyckad_effekt": {
+                "silver": 10,
+                "xp": {
+                  "handel": 2
+                },
+                "relation": {
+                  "yrsa": 2
+                }
+              },
+              "misslyckad_text": "Så snart du nämner Nordglimt sänker jägarna blicken mot sina knivar och samtalet dör helt. En rådsman vid bordets ände stirrar kallt på dig tills du reser dig och lämnar kåtan. Kylan biter hårt ute på ishällen, men Yrsa väntar vid slädarna och ber dig ändå söka vrakgodset vid Skarntal.",
+              "misslyckad_effekt": {
+                "rykte": -1,
+                "xp": {
+                  "handel": 1
+                },
+                "relation": {
+                  "yrsa": 1
+                }
+              },
+              "nasta_kapitel": 2
+            },
+            {
+              "text": "Ta emot Yrsas ristade bomärke av valben och ge dig genast söderut mot Skarntals kust",
+              "krav_marke": null,
+              "resultat_text": "Yrsa lägger en liten skärva av polerat valben med Nordglimts skurna bomärke i din hand så att du säkert ska känna igen skeppets bordläggning bland annan drivved. Hon berättar lågt att de tolv familjerna i Frim-hall inte ens fått hålla gravöl så länge rådet förnekar förlisningen. Du knyter kappan hårt mot nordanvinden och styr kosan mot bergspasset vid Skarntal.",
+              "effekt": {
+                "foremal": "rokt_vilt",
+                "relation": {
+                  "yrsa": 2
+                }
+              },
+              "nasta_kapitel": 2
+            }
+          ]
+        },
+        {
+          "nr": 2,
+          "plats": "skarntal",
+          "rubrik": "Kapitel II · Den frusna loggboken",
+          "ledtrad": "Bär nu Nordglimts frusna loggbok tillbaka norrut till rådsstugan i Isvaldrim för det sista mötet.",
+          "text": "Nedanför Trimfjälls snökrönta, lodräta granitväggar, där ett smalt och vindpinat bergspass öppnar sig mot den isiga, ödsliga nordkusten utanför Skarntal, ligger skär och djupa stenvikar täckta av krossad drivis och gnistrande rimfrost. Här har den kalla nordströmmen sköljt upp kluvna ekplankor, en knäckt masttopp med frusna repstumpar och en krossad skeppskista som tydligt bär Nordglimts inskurna bomärke. Mellan två svarta skifferblock glänser en vaxduksinlindad loggbok, hårdfrusen av saltstänk men ännu tätt sammanhållen och fullt läsbar.\n\nMen spåren i den djupa nysnön kring vrakgodset är färska, tunga och breda: en utsvulten rimulv med isgrå, sträv päls stryker lågt mellan den infrusna drivveden och morrar djupt i strupen när den kalla nordanblåsten för din lukt rakt emot den. Samtidigt skymtar långt uppe på passets snöiga krön den mörka silhuetten av en ensam, tystlåten ryttare i Rimrådets färger som också spanar ned mot viken.",
+          "val": [
+            {
+              "text": "Låt ditt rykte som djupets besegrare tala och be traktens isjägare leda dig via en dold vik",
+              "krav_marke": "boljeormens_baneman",
+              "resultat_text": "Två kustjägare från Skarntals utposter känner igen ditt namn och stannar vördnadsfullt med sina spjut sänkta. De har redan sett både rimulven och Rimrådets spejare och visar dig en trång, skyddad skreva genom isvallarna som mynnar rakt bakom skeppskistan. Du hämtar loggboken helt ostört, läser rorsmannens sista rader om rådets tvingande order och får dessutom värmande proviant av jägarna inför återtåget.",
+              "effekt": {
+                "foremal": "halstrad_fisk",
+                "xp": {
+                  "vildmark": 2,
+                  "fiske": 2
+                },
+                "relation": {
+                  "yrsa": 3
+                },
+                "rykte": 2
+              },
+              "nasta_kapitel": 3
+            },
+            {
+              "text": "Driv bort rimulven med eld och kalla nerver innan spejaren hinner ned i viken",
+              "krav_marke": null,
+              "fardighet": "jakt",
+              "svarighet": 10,
+              "lyckad_text": "Du slår eld i en bit tjärad drivved och kastar den brinnande facklan i en hög båge precis framför rimulvens nos samtidigt som du kliver fram med fast hållning. Rovdjuret morrar lågt, blottar sina vita tänder men drar sig undan över isflaken. Du lyfter den vaxduksinlindade loggboken ur skrevan och försvinner upp genom ett sidopass långt innan Rimrådets spejare når stranden.",
+              "lyckad_effekt": {
+                "xp": {
+                  "jakt": 2
+                },
+                "relation": {
+                  "yrsa": 2
+                },
+                "rykte": 1
+              },
+              "misslyckad_text": "Facklan slocknar med ett kort fräsande i en våt snödriva, och den utsvultna rimulven kastar sig genast med ett djupt vrål rakt över de hala, frostiga ekplankorna mot dig! Du hinner slita åt dig Nordglimts frusna loggbok med vänsterhanden innan du måste möta det isgrå odjurets vassa käftar bland den knastrande drivisen.",
+              "misslyckad_effekt": {
+                "kp": -2,
+                "strid_varelse": "rimulv",
+                "xp": {
+                  "jakt": 1
+                }
+              },
+              "nasta_kapitel": 3
+            },
+            {
+              "text": "Möt rimulven öga mot öga med draget vapen och säkra både loggboken och vrakets sista fynd",
+              "krav_marke": null,
+              "fardighet": "strid",
+              "svarighet": 11,
+              "lyckad_text": "Du står fast på den skrovliga skiffern när rimulven spränger fram genom snöyrans dimma och möter dess språng med ett rent, kraftfullt hugg. Rovdjuret viker med ett lågt tjut ut över packisen. I lugn och ro öppnar du den krossade kistan, tar Nordglimts frusna loggbok och bärgar en oskadd påse silver som rorsmannen knutit fast under locket.",
+              "lyckad_effekt": {
+                "silver": 14,
+                "xp": {
+                  "strid": 3
+                },
+                "relation": {
+                  "yrsa": 2
+                }
+              },
+              "misslyckad_text": "Den isiga klippan sviker under din stövel i avgörande stund, och rimulven sliter med sina vassa tänder upp både din ylleärm och huden över skuldran innan du lyckas driva tillbaka den med en hård motstöt. Du bärgar den frusna loggboken och drar dig upp mot bergspasset medan kylan biter skarpt i såret.",
+              "misslyckad_effekt": {
+                "kp": -3,
+                "strid_varelse": "rimulv",
+                "xp": {
+                  "strid": 2
+                }
+              },
+              "nasta_kapitel": 3
+            }
+          ]
+        },
+        {
+          "nr": 3,
+          "plats": "isvaldrim",
+          "rubrik": "Kapitel III · Inför rådsstugan i Frim-hall",
+          "ledtrad": "Inne i den sprakande rådsstugan i Isvaldrim väljer du mellan sanningen för de anhöriga och rådets tystnad.",
+          "text": "Röken från späcklampor och björkved hänger tät under de mörka takbjälkarna i Frim-halls rådsstuga. Ute på gårdsplanen har dussintals fiskare, hustrur och barn samlats i gnistrande frost, tysta och förväntansfulla med Yrsa i täten. Inne vid långbordet väntar Rimrådets fem äldste. De vet redan vad du bär innanför rocken: Nordglimts frusna loggbok, där styrmannen med stelnad hand skrivit ned hur rådet tvingade besättningen ut i dödlig sprickis mot deras vilja för att bärga en sjunken guldkogg.\n\nRådets gråhårige talman stiger fram till eldstaden och talar så lågt att bara du hör honom. Lägger du fram loggboken kommer bitter splittring och blodshämnd att riva sönder Frim-hall just när vinterstormarna stänger kusten. Kastar du boken i elden lovar rådet tyst ersättning åt änkorna, fred i fästningen och en rik belöning till dig — medan Yrsa väntar där ute på sanningen om sin bror.",
+          "val": [
+            {
+              "text": "Lägg fram den frusna loggboken öppet på rådsbordet och kräv sanningen för de anhöriga",
+              "krav_marke": null,
+              "resultat_text": "Du kliver förbi talmannens utsträckta hand, slår upp dörrarna mot gårdsplanen så den kalla luften väller in och lägger Nordglimts loggbok mitt på det långa bordet. Ett tungt sus går genom skaran när Yrsa läser sin brors sista ord högt inför hela Frim-hall. Rådets talman böjer till sist nacken och tvingas avgå före nattens inbrott. Sorgen är skarp men ren, och Yrsa överräcker sin brors egna skarpa glaciärharpun till dig som tack från de tolv hemmen.",
+              "effekt": {
+                "silver": 22,
+                "foremal": "glaciarharpun",
+                "xp": {
+                  "fiske": 2,
+                  "vildmark": 2
+                },
+                "relation": {
+                  "yrsa": 4
+                },
+                "rykte": 4,
+                "marke": "packisens_vittne"
+              },
+              "slutar_kronika": true
+            },
+            {
+              "text": "Kasta loggboken i rådsstugans eld på Rimrådets bön för att hindra inbördes splittring",
+              "krav_marke": null,
+              "resultat_text": "Du ser ut mot vintermörkret över glaciären och väger stadens sköra fred mot sanningens pris. Så öppnar du handen och låter den frusna vaxduken och bladen glida ned i eldstadens glöd. Papperet krullar sig och blir till grå aska innan dörrarna öppnas igen. Rimrådet håller sitt tysta löfte om säd och späck till änkorna och lägger både rikt silver och ett tjockt rimulvspansar i dina händer — men när Yrsa möter din blick på trappan förstår hon genast vad som brunnit, och vänder sig bort för alltid.",
+              "effekt": {
+                "silver": 48,
+                "foremal": "rimulvspansar",
+                "xp": {
+                  "handel": 3
+                },
+                "relation": {
+                  "yrsa": -4
+                },
+                "rykte": -2,
+                "marke": "rimradets_tystnad"
+              },
+              "slutar_kronika": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

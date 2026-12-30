@@ -976,6 +976,247 @@
   display: block;
 }
 
+/* ============================================================
+   SIDOKRÖNIKOR, NAMNGIVNA KARAKTÄRER & KRÖNIKEMÄRKEN (v3.0)
+   ============================================================ */
+.ow-local-stories {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0 0 1.25rem;
+}
+
+.ow-local-group-label {
+  font-family: var(--font-title);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0.15rem 0 0.2rem;
+}
+
+.ow-chronicle-banner {
+  border: 1px solid var(--ink-gold);
+  border-left: 4px solid var(--ink-red);
+  background: linear-gradient(135deg, #fbf4e2, #f5ead1);
+  padding: 0.85rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.ow-chronicle-banner-info h4 {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  margin: 0.12rem 0 0.2rem;
+  color: var(--ink-black);
+}
+
+.ow-chronicle-banner-info p {
+  margin: 0;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.ow-chronicle-eyebrow {
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-red);
+}
+
+.ow-npc-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.6rem;
+}
+
+.ow-npc-card {
+  border: 1px solid var(--rule-dark);
+  background: var(--paper-card);
+  padding: 0.72rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.ow-npc-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.ow-npc-card h4 {
+  font-family: var(--font-title);
+  font-size: 0.96rem;
+  margin: 0;
+  color: var(--ink-black);
+}
+
+.ow-rel-pill {
+  font-family: var(--font-title);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  padding: 0.1rem 0.42rem;
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-base);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ow-rel-pill.rel-van {
+  border-color: var(--ink-gold);
+  color: #5e4410;
+  background: #f8efd7;
+}
+
+.ow-rel-pill.rel-fortrogen {
+  border-color: #2f5b2f;
+  color: #234923;
+  background: #e9f3e6;
+}
+
+.ow-rel-pill.rel-misstanksam {
+  border-color: #7d1d18;
+  color: #7d1d18;
+  background: #f9e8e6;
+}
+
+.ow-npc-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+/* Helfokuserad sidokrönike- & samtalspanel */
+.ow-story-panel {
+  border: 1px solid var(--rule-dark);
+  border-top: 3px solid var(--ink-red);
+  background: var(--paper-card);
+  padding: 1.25rem 1.35rem;
+  margin: 0.4rem 0 1.35rem;
+  box-shadow: 0 3px 14px rgba(30, 20, 8, 0.08);
+}
+
+.ow-story-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--rule-mid);
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.ow-story-panel h2 {
+  font-family: var(--font-title);
+  font-size: 1.28rem;
+  margin: 0.15rem 0 0;
+  color: var(--ink-black);
+}
+
+.ow-story-sub {
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin-top: 0.2rem;
+}
+
+.ow-npc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--rule-mid);
+}
+
+.ow-marke-badge-inline {
+  display: inline-block;
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: #5e4410;
+  background: #f8efd7;
+  border: 1px solid var(--ink-gold);
+  padding: 0.06rem 0.4rem;
+  margin-right: 0.35rem;
+}
+
+.ow-mark-reaction {
+  margin: 0.75rem 0;
+  padding: 0.65rem 0.85rem;
+  background: #f6eed9;
+  border-left: 3px solid var(--ink-gold);
+  font-style: italic;
+  font-size: 0.92rem;
+}
+
+/* Handlingstavla: följeslagare & krönikemärken */
+.ow-companion-box {
+  margin-top: 0.55rem;
+  padding: 0.45rem 0.6rem;
+  background: #eef4ea;
+  border: 1px solid #6b8a62;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ow-companion-box strong {
+  display: block;
+  font-family: var(--font-title);
+  color: #234923;
+}
+
+.ow-marks-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ow-mark-chip {
+  font-family: var(--font-title);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.48rem;
+  border: 1px solid var(--ink-gold);
+  background: #f8efd7;
+  color: #4f380b;
+  cursor: help;
+}
+
+.ow-mark-chip.typ-skugga {
+  border-color: #7d1d18;
+  background: #f7e8e6;
+  color: #6b1612;
+}
+
+.ow-mark-chip.typ-dad {
+  border-color: #3d5a73;
+  background: #eaf0f5;
+  color: #20394f;
+}
+
+.ow-folje-quote {
+  margin: 0.85rem 0;
+  padding: 0.55rem 0.85rem;
+  background: #f4f7f1;
+  border-left: 3px solid #4e6e46;
+  font-style: italic;
+  font-size: 0.93rem;
+  color: var(--ink-black);
+}
+
 /* Mobil- & surfplattsanpassning */
 @media (max-width: 960px) {
   #ow-page-spel {

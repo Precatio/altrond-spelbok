@@ -6,7 +6,8 @@
 
 const FriaStigar = (() => {
   const SAVE_KEY = 'altrond_fria_stigar_v1';
-  const DATA_URL = 'data/fria_stigar_varld.json?v=32';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=33';
+  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=33';
 
   const DYGN = ['Morgon', 'Dag', 'Skymning', 'Natt'];
   const MANADER = ['Första höstmånaden', 'Andra höstmånaden', 'Vintermånaden', 'Vårmånaden', 'Sommarmånaden'];
@@ -74,6 +75,10 @@ const FriaStigar = (() => {
   const FRI_POANG_MAX = 4;
 
   let varld = null;
+  let kronikaData = { kronikemarken: [], karaktarer: [], kronikor: [] };
+  let markeMap = {};
+  let karaktarMap = {};
+  let kronikaMap = {};
   let state = null;
   let valdBgId = null;
   let valtUrsprungId = 'umbryt';
@@ -82,7 +87,7 @@ const FriaStigar = (() => {
   let valtNegDrag = null;
   let aktivTab = 'utforska';
   let aktivStadSubtab = 'vardshus';
-  let aktivFaltbokTab = 'uppdrag';
+  let aktivFaltbokTab = 'kronikor';
   let kartZoom = 1;
   let toastTimer = null;
 
@@ -126,12 +131,30 @@ const FriaStigar = (() => {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
+  function migreraState(s) {
+    if (!s) return null;
+    if (!Array.isArray(s.kronikemarken)) s.kronikemarken = [];
+    if (!s.relationer || typeof s.relationer !== 'object') s.relationer = {};
+    if (!Array.isArray(s.mottaKaraktarer)) s.mottaKaraktarer = [];
+    if (!s.kronikaStatus || typeof s.kronikaStatus !== 'object') s.kronikaStatus = {};
+    if (typeof s.foljeslagare === 'undefined') s.foljeslagare = null;
+    if (!s.npcTranadDag || typeof s.npcTranadDag !== 'object') s.npcTranadDag = {};
+    if (!s.npcGavaDag || typeof s.npcGavaDag !== 'object') s.npcGavaDag = {};
+    if (!s.npcSamtalIdx || typeof s.npcSamtalIdx !== 'object') s.npcSamtalIdx = {};
+    if (!s.npcSamtalDag || typeof s.npcSamtalDag !== 'object') s.npcSamtalDag = {};
+    if (!Array.isArray(s.landmarken)) s.landmarken = [];
+    if (!Array.isArray(s.dynamiskaUppdrag)) s.dynamiskaUppdrag = [];
+    if (!s.besegrade || typeof s.besegrade !== 'object') s.besegrade = {};
+    if (!s.rykte || typeof s.rykte !== 'object') s.rykte = {};
+    return s;
+  }
+
   function laddaSparad() {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.namn && parsed.platsId) return parsed;
+      if (parsed && parsed.namn && parsed.platsId) return migreraState(parsed);
     } catch (e) {}
     return null;
   }
@@ -226,7 +249,74 @@ const FriaStigar = (() => {
       }
     });
     if (fardId === 'fiske' && antalAv('segelsnipa') > 0) total += 2;
+    if (state.foljeslagare && karaktarMap[state.foljeslagare]?.folje_fardighet === fardId) {
+      total += 1;
+    }
     return total;
+  }
+
+  // ============================================================
+  // KRÖNIKEMÄRKEN, NAMNGIVNA KARAKTÄRER & RELATIONER (v3.0)
+  // ============================================================
+  function relationEtikett(poang) {
+    if (poang < 0) return { text: 'Misstänksam', cls: 'rel-misstanksam' };
+    if (poang >= 7) return { text: 'Förtrogen', cls: 'rel-fortrogen' };
+    if (poang >= 4) return { text: 'Vän', cls: 'rel-van' };
+    if (poang >= 2) return { text: 'Bekant', cls: '' };
+    return { text: 'Främling', cls: '' };
+  }
+
+  function hamtaKaraktarPlats(npc) {
+    if (!npc || !Array.isArray(npc.rutt) || !npc.rutt.length) return 'umbryt';
+    if (state && state.foljeslagare === npc.id) return state.platsId;
+    const intervall = npc.bytes_intervall || 3;
+    const idx = Math.floor(((state ? state.dag : 1) - 1) / intervall) % npc.rutt.length;
+    return npc.rutt[idx];
+  }
+
+  function geKronikemarke(markeId) {
+    if (!state || !markeId || !markeMap[markeId]) return false;
+    if (!Array.isArray(state.kronikemarken)) state.kronikemarken = [];
+    if (state.kronikemarken.includes(markeId)) return false;
+    state.kronikemarken.push(markeId);
+    const m = markeMap[markeId];
+    laggLogg(`Förtjänade krönikemärket "${m.namn}": ${m.beskrivning}`);
+    visaToast(`✦ Nytt krönikemärke: ${m.namn}!`, 'gold');
+    spara();
+    return true;
+  }
+
+  function andraRelation(npcId, delta) {
+    if (!state || !npcId || !karaktarMap[npcId] || !delta) return;
+    if (!state.relationer) state.relationer = {};
+    if (!state.mottaKaraktarer) state.mottaKaraktarer = [];
+    if (!state.mottaKaraktarer.includes(npcId)) state.mottaKaraktarer.push(npcId);
+    const fore = relationEtikett(state.relationer[npcId] || 0).text;
+    state.relationer[npcId] = (state.relationer[npcId] || 0) + delta;
+    const efter = relationEtikett(state.relationer[npcId]).text;
+    if (fore !== efter) {
+      visaToast(`Din relation till ${karaktarMap[npcId].namn} är nu: ${efter}.`, delta > 0 ? 'gold' : 'danger');
+    }
+    if (state.foljeslagare === npcId && state.relationer[npcId] < 2) {
+      state.foljeslagare = null;
+      visaToast(`${karaktarMap[npcId].namn} väljer att gå sin egen väg.`, 'danger');
+    }
+    kontrolleraAutoMarken();
+    spara();
+  }
+
+  function kontrolleraAutoMarken() {
+    if (!state) return;
+    const b = state.besegrade || {};
+    if (b.raumas_boljeorm > 0) geKronikemarke('boljeormens_baneman');
+    if (b.vedrasils_skogsgrip > 0) geKronikemarke('skogsgripens_baneman');
+    if (b.skardmasken > 0) geKronikemarke('skardmaskens_baneman');
+    if (b.altrimils_urdrake > 0) geKronikemarke('urdrakens_baneman');
+    const vanner = Object.values(state.relationer || {}).filter(v => v >= 4).length;
+    if (vanner >= 3) geKronikemarke('folkets_van');
+    if ((state.besokta || []).length >= 10 || (state.landmarken || []).length >= 6) {
+      geKronikemarke('altronds_stigfinnare');
+    }
   }
 
   function hamtaKampstyrka() {
@@ -335,10 +425,22 @@ const FriaStigar = (() => {
 
   async function init() {
     try {
-      const resp = await fetch(DATA_URL);
-      varld = normaliseraVarld(await resp.json());
+      const [respV, respK] = await Promise.all([
+        fetch(DATA_URL),
+        fetch(KRONIKOR_URL).catch(() => null)
+      ]);
+      varld = normaliseraVarld(await respV.json());
+      if (respK && respK.ok) {
+        kronikaData = await respK.json();
+        markeMap = {};
+        (kronikaData.kronikemarken || []).forEach(m => { markeMap[m.id] = m; });
+        karaktarMap = {};
+        (kronikaData.karaktarer || []).forEach(k => { karaktarMap[k.id] = k; });
+        kronikaMap = {};
+        (kronikaData.kronikor || []).forEach(c => { kronikaMap[c.id] = c; });
+      }
     } catch (e) {
-      console.error('Kunde inte ladda fria_stigar_varld.json:', e);
+      console.error('Kunde inte ladda världsdata:', e);
       return;
     }
 
@@ -588,6 +690,15 @@ const FriaStigar = (() => {
       varldshandelseId: typeof Varldsvavare !== 'undefined' ? Varldsvavare.VARLDSHANDELSER[0].id : null,
       landmarken: [],
       dynamiskaUppdrag: [],
+      kronikemarken: [],
+      relationer: {},
+      mottaKaraktarer: [],
+      kronikaStatus: {},
+      foljeslagare: null,
+      npcTranadDag: {},
+      npcGavaDag: {},
+      npcSamtalIdx: {},
+      npcSamtalDag: {},
       uppdragAktiva: [],
       uppdragKlara: [],
       besegrade: {},
@@ -622,9 +733,12 @@ const FriaStigar = (() => {
 
     const jPanel = document.getElementById('ow-journey-panel');
     const locCtrl = document.getElementById('ow-location-controls');
+    const localStories = document.getElementById('ow-local-stories');
 
     // OM SPELAREN ÄR PÅ EN PÅGÅENDE DAG-FÖR-DAG-FÄRD:
     if (state.resa) {
+      if (localStories) localStories.style.display = 'none';
+      stangStoryPanel();
       const fran = hamtaPlats(state.resa.franId);
       const till = hamtaPlats(state.resa.tillId);
       const synPlats = (state.resa.dagNu <= Math.ceil(state.resa.totalDagar / 2)) ? fran : till;
@@ -645,11 +759,8 @@ const FriaStigar = (() => {
         pulseEl.innerHTML = `<strong>Världspuls:</strong> ${esc(vh.rubrik)} — ${esc(vh.text)}`;
       }
 
-      const imgEl = document.getElementById('ow-plats-bild');
-      if (imgEl && synPlats.bild) {
-        imgEl.src = synPlats.bild;
-        imgEl.alt = synPlats.namn;
-      }
+      const bildWrap = document.getElementById('ow-bild-wrap');
+      if (bildWrap) bildWrap.style.display = 'none';
 
       const descEl = document.getElementById('ow-plats-beskrivning');
       if (descEl) descEl.innerHTML = '';
@@ -667,6 +778,8 @@ const FriaStigar = (() => {
     // NORMAL PLATS-VY
     if (jPanel) jPanel.style.display = 'none';
     if (locCtrl) locCtrl.style.display = 'block';
+    const bildWrap = document.getElementById('ow-bild-wrap');
+    if (bildWrap) bildWrap.style.display = plats.bild ? '' : 'none';
 
     // Plats-huvud
     document.getElementById('ow-plats-rike').textContent = plats.rike || plats.namn;
@@ -705,12 +818,14 @@ const FriaStigar = (() => {
       if (!arStad && aktivTab === 'stad') bytTab('utforska');
     }
 
+    renderaLokalaKronikorOchFolk(plats);
     renderaSysslor(plats);
     if (plats.typ === 'stad') renderaStad(plats);
     renderaHantverk();
     renderaResorOchKarta(plats);
     renderaSidebar();
     kollaLeveransUppdrag(plats);
+    kontrolleraAutoMarken();
   }
 
   function bytTab(tab) {
@@ -1057,8 +1172,17 @@ const FriaStigar = (() => {
     if (eff.silver) state.silver = Math.max(0, state.silver + eff.silver);
     if (eff.mattnad) state.mattnad = Math.max(0, Math.min(100, state.mattnad + eff.mattnad));
     if (eff.foremal) geForemal(eff.foremal, eff.antal || 1);
+    if (eff.rykte) {
+      state.rykte[state.platsId] = (state.rykte[state.platsId] || 0) + eff.rykte;
+    }
     if (eff.xp) {
       Object.entries(eff.xp).forEach(([fid, x]) => geXP(fid, x));
+    }
+    if (eff.relation) {
+      Object.entries(eff.relation).forEach(([nid, d]) => andraRelation(nid, d));
+    }
+    if (eff.marke) {
+      geKronikemarke(eff.marke);
     }
     spara();
   }
@@ -1106,6 +1230,372 @@ const FriaStigar = (() => {
     if (panel) panel.style.display = 'none';
   }
 
+  function stangStoryPanel() {
+    const panel = document.getElementById('ow-story-panel');
+    if (panel) panel.style.display = 'none';
+  }
+
+  // ============================================================
+  // LOKALA SIDOKRÖNIKOR & NAMNGIVNA KARAKTÄRER PÅ PLATSEN
+  // ============================================================
+  function renderaLokalaKronikorOchFolk(plats) {
+    const wrap = document.getElementById('ow-local-stories');
+    if (!wrap) return;
+
+    const tillgangligaKronikor = [];
+    (kronikaData.kronikor || []).forEach(k => {
+      const st = (state.kronikaStatus || {})[k.id];
+      if (st && st.klar) return;
+      if (!st) {
+        if (k.start_plats === plats.id) {
+          tillgangligaKronikor.push({ kronika: k, kapitel: k.kapitel[0], arNy: true });
+        }
+      } else {
+        const kap = k.kapitel.find(c => c.nr === st.kapitel);
+        if (kap && kap.plats === plats.id) {
+          tillgangligaKronikor.push({ kronika: k, kapitel: kap, arNy: false });
+        }
+      }
+    });
+
+    const folkHar = (kronikaData.karaktarer || []).filter(npc => hamtaKaraktarPlats(npc) === plats.id);
+
+    if (tillgangligaKronikor.length === 0 && folkHar.length === 0) {
+      wrap.style.display = 'none';
+      wrap.innerHTML = '';
+      return;
+    }
+
+    let html = '';
+    if (tillgangligaKronikor.length > 0) {
+      html += `<div class="ow-local-group-label">✦ Sidokrönika tillgänglig här</div>`;
+      html += tillgangligaKronikor.map(({ kronika, kapitel, arNy }) => `
+        <div class="ow-chronicle-banner">
+          <div class="ow-chronicle-banner-info">
+            <div class="ow-chronicle-eyebrow">${arNy ? 'Ny sidokrönika' : 'Fortsätt sidokrönika'} &bull; ${esc(kronika.underrubrik || '')}</div>
+            <h4>${esc(kronika.titel)} — ${esc(kapitel.rubrik)}</h4>
+            <p>${esc(kapitel.ledtrad || '')}</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-oppna-kronika="${kronika.id}">
+            ✦ ${arNy ? 'Inled krönikan' : 'Fortsätt kapitel'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    if (folkHar.length > 0) {
+      html += `<div class="ow-local-group-label">Människor i ${esc(plats.namn)} just nu</div>`;
+      html += `<div class="ow-npc-strip">` + folkHar.map(npc => {
+        const rel = relationEtikett((state.relationer || {})[npc.id] || 0);
+        const arFolje = state.foljeslagare === npc.id;
+        return `
+          <div class="ow-npc-card">
+            <div>
+              <div class="ow-npc-card-top">
+                <h4>${esc(npc.namn)}</h4>
+                <span class="ow-rel-pill ${rel.cls}">${arFolje ? '✦ Följeslagare' : rel.text}</span>
+              </div>
+              <p>${esc(npc.titel)}</p>
+            </div>
+            <button type="button" class="btn btn-sm" data-tala-npc="${npc.id}">Tala med ${esc(npc.namn.split(' ')[0])}</button>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    wrap.innerHTML = html;
+    wrap.style.display = 'flex';
+
+    wrap.querySelectorAll('[data-oppna-kronika]').forEach(btn => {
+      btn.addEventListener('click', () => oppnaKronikaKapitel(btn.dataset.oppnaKronika));
+    });
+    wrap.querySelectorAll('[data-tala-npc]').forEach(btn => {
+      btn.addEventListener('click', () => oppnaKaraktarSamtal(btn.dataset.talaNpc));
+    });
+  }
+
+  function oppnaKronikaKapitel(kronikaId) {
+    const k = kronikaMap[kronikaId];
+    const panel = document.getElementById('ow-story-panel');
+    if (!k || !panel) return;
+
+    stangHandelse();
+    const st = (state.kronikaStatus || {})[k.id];
+    const kapNr = st ? st.kapitel : 1;
+    const kap = k.kapitel.find(c => c.nr === kapNr);
+    if (!kap) return;
+
+    const stycken = String(kap.text || '').split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
+    const synligaVal = (kap.val || []).map((v, idx) => ({ v, idx })).filter(({ v }) => {
+      if (!v.krav_marke) return true;
+      return (state.kronikemarken || []).includes(v.krav_marke);
+    });
+
+    panel.style.display = 'block';
+    panel.innerHTML = `
+      <div class="ow-story-panel-header">
+        <div>
+          <div class="ow-chronicle-eyebrow">✦ Sidokrönika &bull; ${esc(k.titel)}</div>
+          <h2>${esc(kap.rubrik)}</h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="ow-story-close">Lägg undan</button>
+      </div>
+      <div class="para-text">${stycken}</div>
+      <div class="ow-event-choices" style="margin-top:1rem">
+        ${synligaVal.map(({ v, idx }) => {
+          const markeTagg = v.krav_marke && markeMap[v.krav_marke]
+            ? `<span class="ow-marke-badge-inline">✦ ${esc(markeMap[v.krav_marke].namn)}</span>`
+            : '';
+          const provTagg = v.fardighet
+            ? ` <em>(${FARDIGHET_NAMN[v.fardighet] || v.fardighet} · svårighet ${v.svarighet})</em>`
+            : '';
+          return `<button type="button" class="val-knapp" data-kval="${idx}">${markeTagg}${esc(v.text)}${provTagg}</button>`;
+        }).join('')}
+      </div>
+    `;
+
+    panel.querySelector('#ow-story-close')?.addEventListener('click', stangStoryPanel);
+    panel.querySelectorAll('[data-kval]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = kap.val[parseInt(btn.dataset.kval, 10)];
+        utforKronikaVal(k, kap, val);
+      });
+    });
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function utforKronikaVal(k, kap, val) {
+    const panel = document.getElementById('ow-story-panel');
+    if (!panel) return;
+    if (!state.kronikaStatus) state.kronikaStatus = {};
+
+    let utfallRubrik = kap.rubrik;
+    let utfallText = '';
+    let slagInfo = '';
+    let triggadeStrid = null;
+
+    if (val.fardighet && val.svarighet) {
+      const fTotal = hamtaFardighetsTotal(val.fardighet);
+      const t = t6();
+      const extra = state.slagBonus || 0;
+      state.slagBonus = 0;
+      const tot = t + fTotal + extra;
+      geXP(val.fardighet, 2);
+      slagInfo = `<div class="ow-event-result">Slag: ${t} + ${fTotal}${extra ? ` + ${extra}` : ''} = ${tot} (krav ${val.svarighet})</div>`;
+      if (tot >= val.svarighet) {
+        utfallRubrik = `${kap.rubrik} — Lyckat`;
+        utfallText = val.lyckad_text || 'Det går vägen.';
+        appliceraHandelseEffekt(val.lyckad_effekt);
+        if (val.lyckad_effekt?.strid_varelse && varld.varelser[val.lyckad_effekt.strid_varelse]) {
+          triggadeStrid = varld.varelser[val.lyckad_effekt.strid_varelse];
+        }
+      } else {
+        utfallRubrik = `${kap.rubrik} — Motstånd`;
+        utfallText = val.misslyckad_text || 'Vägarna bjuder hårdare motstånd än du trodde.';
+        appliceraHandelseEffekt(val.misslyckad_effekt);
+        if (val.misslyckad_effekt?.strid_varelse && varld.varelser[val.misslyckad_effekt.strid_varelse]) {
+          triggadeStrid = varld.varelser[val.misslyckad_effekt.strid_varelse];
+        }
+      }
+    } else {
+      utfallText = val.resultat_text || 'Ditt val formar fortsättningen.';
+      appliceraHandelseEffekt(val.effekt);
+      if (val.strid_varelse && varld.varelser[val.strid_varelse]) {
+        triggadeStrid = varld.varelser[val.strid_varelse];
+      }
+    }
+
+    let nastaHtml = '';
+    if (val.slutar_kronika || !val.nasta_kapitel) {
+      state.kronikaStatus[k.id] = { kapitel: kap.nr, klar: true, utgang: val.text };
+      laggLogg(`Avslutade sidokrönikan "${k.titel}".`);
+      nastaHtml = `<div class="ow-mark-reaction"><strong>✦ Sidokrönika fullbordad:</strong> ${esc(k.titel)} har nått sitt slut. Ditt vägval ger eko över Altrond.</div>`;
+    } else {
+      state.kronikaStatus[k.id] = { kapitel: val.nasta_kapitel, klar: false };
+      const nastaKap = k.kapitel.find(c => c.nr === val.nasta_kapitel);
+      if (nastaKap) {
+        const malNamn = hamtaPlats(nastaKap.plats).namn;
+        laggLogg(`${k.titel} (${kap.rubrik}): Nästa spår pekar mot ${malNamn}.`);
+        nastaHtml = `<div class="ow-mark-reaction"><strong>Nästa spår i krönikan (${esc(malNamn)}):</strong> ${esc(nastaKap.ledtrad || '')}</div>`;
+      }
+    }
+
+    framTid(1, 5);
+    spara();
+
+    const utfallStycken = String(utfallText).split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
+    panel.style.display = 'block';
+    panel.innerHTML = `
+      <div class="ow-story-panel-header">
+        <div>
+          <div class="ow-chronicle-eyebrow">✦ Sidokrönika &bull; ${esc(k.titel)}</div>
+          <h2>${esc(utfallRubrik)}</h2>
+        </div>
+      </div>
+      <div class="para-text">${utfallStycken}</div>
+      ${slagInfo}
+      ${nastaHtml}
+      <div style="margin-top:0.85rem">
+        <button type="button" class="btn btn-primary btn-sm" id="ow-story-done">Fortsätt vandringen</button>
+      </div>
+    `;
+    panel.querySelector('#ow-story-done')?.addEventListener('click', () => {
+      stangStoryPanel();
+      renderaAllt();
+    });
+
+    renderaSidebar();
+    if (triggadeStrid) {
+      startaStrid(triggadeStrid);
+    }
+  }
+
+  function oppnaKaraktarSamtal(npcId, extraSvarHtml = '') {
+    const npc = karaktarMap[npcId];
+    const panel = document.getElementById('ow-story-panel');
+    if (!npc || !panel) return;
+
+    stangHandelse();
+    if (!state.mottaKaraktarer) state.mottaKaraktarer = [];
+    const arForsta = !state.mottaKaraktarer.includes(npc.id);
+    if (arForsta) {
+      state.mottaKaraktarer.push(npc.id);
+      if (!state.relationer[npc.id]) state.relationer[npc.id] = 1;
+      laggLogg(`Mötte ${npc.namn} (${npc.titel}) i ${hamtaPlats(state.platsId).namn}.`);
+      spara();
+    }
+
+    const relPoang = (state.relationer || {})[npc.id] || 0;
+    const rel = relationEtikett(relPoang);
+    const arFolje = state.foljeslagare === npc.id;
+
+    // Kontrollera om karaktären reagerar på något av spelarens Krönikemärken!
+    let markeReaktionHtml = '';
+    if (npc.marke_reaktioner && (state.kronikemarken || []).length > 0) {
+      const matchId = (state.kronikemarken || []).find(mid => npc.marke_reaktioner[mid]);
+      if (matchId) {
+        const mNamn = markeMap[matchId]?.namn || matchId;
+        markeReaktionHtml = `
+          <div class="ow-mark-reaction">
+            <strong>✦ ${esc(npc.namn)} känner igen ditt rykte (${esc(mNamn)}):</strong><br>
+            ”${esc(npc.marke_reaktioner[matchId])}”
+          </div>
+        `;
+      }
+    }
+
+    const introStycken = String(npc.intro_text || '').split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
+    const kanTrana = (state.dag - ((state.npcTranadDag || {})[npc.id] || -99)) >= 3;
+    const kanGeGava = (state.dag - ((state.npcGavaDag || {})[npc.id] || -99)) >= 2;
+    const gavaVal = (npc.favorit_foremal || []).filter(fid => antalAv(fid) > 0);
+    const fNamn = FARDIGHET_NAMN[npc.fardighet] || npc.fardighet;
+
+    // Finns en sidokrönika knuten till denna karaktär på denna plats just nu?
+    const koppladKronika = (kronikaData.kronikor || []).find(k => {
+      if (k.karaktar_id !== npc.id) return false;
+      const st = (state.kronikaStatus || {})[k.id];
+      if (st && st.klar) return false;
+      if (!st) return k.start_plats === state.platsId;
+      const kap = k.kapitel.find(c => c.nr === st.kapitel);
+      return kap && kap.plats === state.platsId;
+    });
+
+    panel.style.display = 'block';
+    panel.innerHTML = `
+      <div class="ow-story-panel-header">
+        <div>
+          <div class="ow-chronicle-eyebrow">${esc(npc.titel)} &bull; <span class="ow-rel-pill ${rel.cls}">${rel.text}</span></div>
+          <h2>${esc(npc.namn)}</h2>
+          <div class="ow-story-sub">${esc(npc.utseende)}</div>
+        </div>
+        <button type="button" class="btn btn-sm" id="ow-npc-close">Ta farväl</button>
+      </div>
+      <div class="para-text">${extraSvarHtml || introStycken}</div>
+      ${markeReaktionHtml}
+      <div class="ow-npc-actions">
+        <button type="button" class="btn btn-sm" id="ow-npc-prata">Samtala om vägarna &amp; Altrond</button>
+        <button type="button" class="btn btn-sm" id="ow-npc-trana" ${kanTrana ? '' : 'disabled'}>
+          ${kanTrana ? `Be om lärdom i ${esc(fNamn)} (${npc.tranings_pris} Ag)` : `Lärdom vilande (åter om ${3 - (state.dag - ((state.npcTranadDag || {})[npc.id] || 0))} d)`}
+        </button>
+        ${gavaVal.map(fid => {
+          const def = hamtaForemalDef(fid);
+          return `<button type="button" class="btn btn-sm" data-npc-gava="${fid}" ${kanGeGava ? '' : 'disabled'}>Skänk ${esc(def?.namn || fid)}</button>`;
+        }).join('')}
+        ${arFolje
+          ? `<button type="button" class="btn btn-sm" id="ow-npc-skilj">Skiljs åt för nu</button>`
+          : (relPoang >= 4
+            ? `<button type="button" class="btn btn-primary btn-sm" id="ow-npc-folj">✦ Be ${esc(npc.namn.split(' ')[0])} slå följe (+1 ${esc(FARDIGHET_NAMN[npc.folje_fardighet] || npc.folje_fardighet)})</button>`
+            : `<button type="button" class="btn btn-sm" disabled title="Bli Vän för att resa tillsammans">Slå följe (kräver Vän)</button>`)}
+        ${koppladKronika ? `<button type="button" class="btn btn-primary btn-sm" id="ow-npc-kronika">✦ ${esc(koppladKronika.titel)}</button>` : ''}
+      </div>
+    `;
+
+    panel.querySelector('#ow-npc-close')?.addEventListener('click', () => {
+      stangStoryPanel();
+      renderaAllt();
+    });
+
+    panel.querySelector('#ow-npc-prata')?.addEventListener('click', () => {
+      const lista = npc.samtal || [];
+      if (!lista.length) return;
+      const idx = (state.npcSamtalIdx[npc.id] || 0) % lista.length;
+      state.npcSamtalIdx[npc.id] = idx + 1;
+      if ((state.dag - (state.npcSamtalDag[npc.id] || -99)) >= 2) {
+        state.npcSamtalDag[npc.id] = state.dag;
+        andraRelation(npc.id, 1);
+      }
+      spara();
+      oppnaKaraktarSamtal(npc.id, `<p><em>${esc(npc.namn)} lutar sig närmare och talar stilla:</em></p><p>”${esc(lista[idx])}”</p>`);
+    });
+
+    panel.querySelector('#ow-npc-trana')?.addEventListener('click', () => {
+      if (state.silver < npc.tranings_pris) return visaToast('Du saknar tillräckligt med silver för lärdomen.', 'danger');
+      state.silver -= npc.tranings_pris;
+      state.npcTranadDag[npc.id] = state.dag;
+      geXP(npc.fardighet, 3);
+      andraRelation(npc.id, 1);
+      framTid(1, 5);
+      spara();
+      oppnaKaraktarSamtal(npc.id, `<p>${esc(npc.traning_text)}</p>`);
+      renderaSidebar();
+    });
+
+    panel.querySelectorAll('[data-npc-gava]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const fid = btn.dataset.npcGava;
+        if (!taForemal(fid, 1)) return;
+        state.npcGavaDag[npc.id] = state.dag;
+        andraRelation(npc.id, 2);
+        spara();
+        oppnaKaraktarSamtal(npc.id, `<p>${esc(npc.gava_reaktion)}</p>`);
+        renderaSidebar();
+      });
+    });
+
+    panel.querySelector('#ow-npc-folj')?.addEventListener('click', () => {
+      state.foljeslagare = npc.id;
+      laggLogg(`${npc.namn} slog följe med dig för den fortsatta färden.`);
+      visaToast(`${npc.namn} slår följe med dig!`, 'gold');
+      spara();
+      oppnaKaraktarSamtal(npc.id, `<p>${esc(npc.namn)} slänger sin packning över axeln med en nick. ”${esc(npc.folje_bonus_text)} Då går vi tillsammans tills våra vägar åter skiljs.”</p>`);
+      renderaSidebar();
+    });
+
+    panel.querySelector('#ow-npc-skilj')?.addEventListener('click', () => {
+      state.foljeslagare = null;
+      visaToast(`Du och ${npc.namn} skiljs åt som vänner.`, 'gold');
+      spara();
+      stangStoryPanel();
+      renderaAllt();
+    });
+
+    panel.querySelector('#ow-npc-kronika')?.addEventListener('click', () => {
+      if (koppladKronika) oppnaKronikaKapitel(koppladKronika.id);
+    });
+
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   // ============================================================
   // FLIK 2: STAD (VÄRDSHUS, MARKNAD, ANSLAGSTAVLA, EGET HEM)
   // ============================================================
@@ -1128,13 +1618,20 @@ const FriaStigar = (() => {
 
     if (aktivStadSubtab === 'vardshus' && plats.vardshus) {
       const v = plats.vardshus;
+      const harAra = (state.kronikemarken || []).some(id => markeMap[id]?.typ === 'ara' || markeMap[id]?.typ === 'dad');
+      const matPris = harAra ? Math.max(1, Math.round(v.mat_pris * 0.8)) : v.mat_pris;
+      const senasteMarke = (state.kronikemarken || []).length > 0 ? markeMap[state.kronikemarken[state.kronikemarken.length - 1]] : null;
+      const rykteRad = senasteMarke
+        ? `<div class="ow-mark-reaction" style="margin:0.45rem 0 0.65rem">Vid borden tystnar sorlet ett ögonblick när värdshusvärden känner igen dig — ryktet om <strong>${esc(senasteMarke.namn)}</strong> har redan nått ${esc(plats.namn)}.${harAra ? ' Du bjuds på ett lägre pris vid grytan.' : ''}</div>`
+        : '';
       const ryktenHtml = (v.rykten || []).map(r => `<li><em>”${esc(r)}”</em></li>`).join('');
       box.innerHTML = `
         <div class="ow-action-card" style="margin-bottom:0.85rem">
           <h3>${esc(v.namn)}</h3>
           <p>Härden knastrar, grytan sjuder och resande från hela Altrond byter nyheter över trätallrikarna.</p>
+          ${rykteRad}
           <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:0.5rem">
-            <button type="button" class="btn btn-primary btn-sm" id="ow-inn-mat">Ät varm måltid (${v.mat_pris} Ag → +5 KP, full mättnad)</button>
+            <button type="button" class="btn btn-primary btn-sm" id="ow-inn-mat">Ät varm måltid (${matPris} Ag → +5 KP, full mättnad)</button>
             <button type="button" class="btn btn-sm" id="ow-inn-sov">Hyr rum till gryningen (${v.rum_pris} Ag → full KP)</button>
           </div>
         </div>
@@ -1142,8 +1639,8 @@ const FriaStigar = (() => {
         <ul style="padding-left:1.25rem;line-height:1.6">${ryktenHtml}</ul>
       `;
       box.querySelector('#ow-inn-mat')?.addEventListener('click', () => {
-        if (state.silver < v.mat_pris) return visaToast('Inte tillräckligt med silver.', 'danger');
-        state.silver -= v.mat_pris;
+        if (state.silver < matPris) return visaToast('Inte tillräckligt med silver.', 'danger');
+        state.silver -= matPris;
         state.kp = Math.min(state.kpMax, state.kp + 5);
         state.mattnad = 100;
         spara();
@@ -1716,6 +2213,12 @@ const FriaStigar = (() => {
       `;
     }
 
+    const foljeNpc = state.foljeslagare ? karaktarMap[state.foljeslagare] : null;
+    const foljeRader = foljeNpc?.folje_fard_rad || [];
+    const foljeHtml = foljeNpc && foljeRader.length > 0
+      ? `<div class="ow-folje-quote"><strong>${esc(foljeNpc.namn)} vid din sida:</strong> ${esc(foljeRader[(state.dag + r.dagNu) % foljeRader.length])}</div>`
+      : '';
+
     panel.innerHTML = `
       <div class="ow-journey-progress">
         <div class="ow-journey-route-row">
@@ -1725,6 +2228,7 @@ const FriaStigar = (() => {
         <div class="ow-journey-track"><div class="ow-journey-fill" style="width:${Math.min(100, proc)}%"></div></div>
       </div>
       <div class="para-text">${stycken}</div>
+      ${foljeHtml}
       ${fasHtml}
     `;
 
@@ -2151,6 +2655,43 @@ const FriaStigar = (() => {
     if (state.hus.length > 0) pills.push(`<span class="ow-pill-tag">⌂ ${state.hus.length} eget hem</span>`);
     document.getElementById('ow-sid-fardmedel').innerHTML = pills.join('');
 
+    // Följeslagare i Handlingstavlan
+    const foljeBox = document.getElementById('ow-sid-foljeslagare');
+    if (foljeBox) {
+      const fNpc = state.foljeslagare ? karaktarMap[state.foljeslagare] : null;
+      if (fNpc) {
+        foljeBox.style.display = 'flex';
+        foljeBox.innerHTML = `
+          <div>
+            <strong>✦ ${esc(fNpc.namn)}</strong>
+            <span>Följeslagare (+1 ${esc(FARDIGHET_NAMN[fNpc.folje_fardighet] || fNpc.folje_fardighet)})</span>
+          </div>
+          <button type="button" class="mini-use-btn" id="ow-sid-skilj-folje">Skiljs</button>
+        `;
+        foljeBox.querySelector('#ow-sid-skilj-folje')?.addEventListener('click', () => {
+          state.foljeslagare = null;
+          visaToast(`Du och ${fNpc.namn} skiljs åt som vänner.`, 'gold');
+          spara();
+          renderaAllt();
+        });
+      } else {
+        foljeBox.style.display = 'none';
+      }
+    }
+
+    // Krönikemärken i Handlingstavlan
+    const markenEl = document.getElementById('ow-sid-marken');
+    if (markenEl) {
+      const mIds = state.kronikemarken || [];
+      markenEl.innerHTML = mIds.length > 0
+        ? mIds.map(id => {
+            const m = markeMap[id];
+            if (!m) return '';
+            return `<span class="ow-mark-chip typ-${esc(m.typ || 'ara')}" title="${esc(m.beskrivning)}">✦ ${esc(m.namn)}</span>`;
+          }).join('')
+        : '<div class="equip-empty">Inga krönikemärken ännu — dina stora val och dåd präglas här.</div>';
+    }
+
     // Färdigheter
     document.getElementById('ow-sid-fardigheter').innerHTML = Object.entries(FARDIGHET_NAMN).map(([id, namn]) => {
       const bas = state.fardigheter[id] || 1;
@@ -2193,7 +2734,8 @@ const FriaStigar = (() => {
 
     invEl.querySelectorAll('[data-use]').forEach(b => b.addEventListener('click', () => anvandForemal(b.dataset.use)));
 
-    document.getElementById('ow-badge-uppdrag').textContent = String(state.uppdragAktiva.length);
+    const aktivaKronikorAntal = Object.values(state.kronikaStatus || {}).filter(x => !x.klar).length;
+    document.getElementById('ow-badge-uppdrag').textContent = String(state.uppdragAktiva.length + aktivaKronikorAntal);
 
     // Mobilrad
     document.getElementById('ow-mob-plats').textContent = state.resa
@@ -2221,6 +2763,88 @@ const FriaStigar = (() => {
       b.classList.toggle('active', b.dataset.fbtab === aktivFaltbokTab);
       b.onclick = () => { aktivFaltbokTab = b.dataset.fbtab; renderaFaltbokInnehall(); };
     });
+
+    if (aktivFaltbokTab === 'kronikor') {
+      const alla = kronikaData.kronikor || [];
+      const aktiva = alla.filter(k => state.kronikaStatus?.[k.id] && !state.kronikaStatus[k.id].klar);
+      const klara = alla.filter(k => state.kronikaStatus?.[k.id]?.klar);
+      const oupptackta = alla.length - aktiva.length - klara.length;
+      let html = '';
+      if (aktiva.length > 0) {
+        html += `<h3 class="ow-section-sub">Pågående sidokrönikor</h3>`;
+        html += aktiva.map(k => {
+          const st = state.kronikaStatus[k.id];
+          const kap = k.kapitel.find(c => c.nr === st.kapitel);
+          const platsNamn = kap ? hamtaPlats(kap.plats).namn : 'Okänd plats';
+          return `
+            <div class="ledtrad-kort" style="border-left-color:var(--ink-red)">
+              <div class="ledtrad-meta">${esc(k.underrubrik || '')} &bull; Nästa kapitel i ${esc(platsNamn)}</div>
+              <h3>✦ ${esc(k.titel)} — ${esc(kap ? kap.rubrik : '')}</h3>
+              <p>${esc(kap?.ledtrad || '')}</p>
+            </div>
+          `;
+        }).join('');
+      }
+      if (klara.length > 0) {
+        html += `<h3 class="ow-section-sub">Fullbordade sidokrönikor (${klara.length}/${alla.length})</h3>`;
+        html += klara.map(k => `
+          <div class="ledtrad-kort">
+            <div class="ledtrad-meta">Avslutad sidokrönika</div>
+            <h3>✦ ${esc(k.titel)}</h3>
+            <p><em>Ditt avslutande val: ${esc(state.kronikaStatus[k.id].utgang || 'Fullbordad')}</em></p>
+          </div>
+        `).join('');
+      }
+      if (aktiva.length === 0 && klara.length === 0) {
+        html += `<p class="notebook-empty">Du har ännu inte inlett någon sidokrönika. Res mellan städerna och tala med människorna du möter — sex flerkapitels-krönikor väntar runt om i Altrond.</p>`;
+      } else if (oupptackta > 0) {
+        html += `<p class="notebook-hint" style="margin-top:0.8rem">Ytterligare <strong>${oupptackta}</strong> okända sidokrönikor väntar ute i Altronds riken.</p>`;
+      }
+      box.innerHTML = html;
+      return;
+    }
+
+    if (aktivFaltbokTab === 'folk') {
+      const mIds = state.kronikemarken || [];
+      let html = `<h3 class="ow-section-sub">Dina Krönikemärken (${mIds.length}/${(kronikaData.kronikemarken || []).length})</h3>`;
+      if (mIds.length > 0) {
+        html += mIds.map(id => {
+          const m = markeMap[id];
+          if (!m) return '';
+          return `
+            <div class="ledtrad-kort">
+              <div class="ledtrad-meta">${m.typ === 'skugga' ? 'Skuggmärke' : (m.typ === 'dad' ? 'Bragdmärke' : 'Äromärke')}</div>
+              <h3>✦ ${esc(m.namn)}</h3>
+              <p>${esc(m.beskrivning)}</p>
+            </div>
+          `;
+        }).join('');
+      } else {
+        html += `<p class="notebook-empty">Inga krönikemärken ännu. Dina vägval i sidokrönikor, stora bragder och vänskaper präglas här och ger eko i hela världen.</p>`;
+      }
+
+      const motta = (kronikaData.karaktarer || []).filter(n => (state.mottaKaraktarer || []).includes(n.id));
+      html += `<h3 class="ow-section-sub" style="margin-top:1rem">Namngivna människor du mött (${motta.length}/${(kronikaData.karaktarer || []).length})</h3>`;
+      if (motta.length > 0) {
+        html += motta.map(n => {
+          const rel = relationEtikett((state.relationer || {})[n.id] || 0);
+          const nuPlats = hamtaPlats(hamtaKaraktarPlats(n)).namn;
+          return `
+            <div class="ow-list-card">
+              <div class="ow-list-card-info">
+                <h4>${esc(n.namn)} <span class="ow-rel-pill ${rel.cls}">${rel.text}</span></h4>
+                <p>${esc(n.titel)} &bull; <em>Befinner sig just nu i ${esc(nuPlats)}</em></p>
+              </div>
+              <div class="ow-price-tag">${esc(FARDIGHET_NAMN[n.fardighet] || n.fardighet)}</div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        html += `<p class="notebook-empty">Du har ännu inte lärt känna några av Altronds kända vandrare och mästare.</p>`;
+      }
+      box.innerHTML = html;
+      return;
+    }
 
     if (aktivFaltbokTab === 'uppdrag') {
       const aktiva = state.uppdragAktiva.map(id => hamtaUppdragById(id)).filter(Boolean);
@@ -2397,7 +3021,7 @@ const FriaStigar = (() => {
         try {
           const parsed = JSON.parse(reader.result);
           if (!parsed || !parsed.namn || !parsed.platsId) throw new Error('Ogiltig fil');
-          state = parsed;
+          state = migreraState(parsed);
           spara();
           document.getElementById('ow-dialog-sparfil')?.close();
           oppnaSpelVy();
