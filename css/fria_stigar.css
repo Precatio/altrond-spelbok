@@ -1546,6 +1546,70 @@
   margin: 0.15rem 0 0.25rem;
 }
 
+/* Regionala marknadsvaror & interaktiv plundring (v4.1) */
+.ow-list-card.is-regional {
+  border-color: var(--ink-gold);
+  background: linear-gradient(135deg, #fbf5e4, #f5ead1);
+}
+
+.ow-regional-tag {
+  display: inline-block;
+  font-family: var(--font-title);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: #5e4410;
+  background: #f8efd7;
+  border: 1px solid var(--ink-gold);
+  padding: 0.04rem 0.38rem;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+
+.ow-item-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.2rem 0 0.25rem;
+}
+
+.ow-item-stats span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.06rem 0.38rem;
+  background: var(--paper-base);
+  border: 1px solid var(--rule-mid);
+  color: var(--ink-black);
+}
+
+.ow-loot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.ow-loot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--rule-dark);
+  background: var(--paper-base);
+}
+
+.ow-loot-row.is-taken {
+  opacity: 0.58;
+  background: var(--paper-tint);
+}
+
+.ow-loot-sub {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 0.12rem;
+}
+
 @media (max-width: 600px) {
   .ow-strid-taktiker {
     grid-template-columns: 1fr;

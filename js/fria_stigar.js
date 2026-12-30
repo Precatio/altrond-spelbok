@@ -6,8 +6,8 @@
 
 const FriaStigar = (() => {
   const SAVE_KEY = 'altrond_fria_stigar_v1';
-  const DATA_URL = 'data/fria_stigar_varld.json?v=37';
-  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=37';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=38';
+  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=38';
 
   const MAJOR_STADER = new Set(['umbryt', 'nedrynn', 'bragenor', 'taravoss', 'sundvar', 'skarntal', 'veyrdhal', 'askravel', 'eryndral', 'isvaldrim', 'altrum']);
 
@@ -1823,20 +1823,33 @@ const FriaStigar = (() => {
     }
 
     if (aktivStadSubtab === 'marknad') {
-      const kopLista = (plats.marknad_saljer || []).map(id => {
+      const sorteradeKop = [...(plats.marknad_saljer || [])].sort((a, b) => {
+        const da = hamtaForemalDef(a), db = hamtaForemalDef(b);
+        return (db?.regional ? 1 : 0) - (da?.regional ? 1 : 0);
+      });
+      const kopLista = sorteradeKop.map(id => {
         const def = hamtaForemalDef(id);
         if (!def) return '';
         const pris = beraknaPris(id, plats, false);
         const redanAgdFardmedel = def.kategori === 'fardmedel' && antalAv(id) > 0;
+        const statBadges = [];
+        if (def.skada) statBadges.push(`⚔ +${def.skada} skada`);
+        if (def.skydd) statBadges.push(`🛡 +${def.skydd} skydd`);
+        if (def.verktyg_bonus) {
+          Object.entries(def.verktyg_bonus).forEach(([fk, bv]) => statBadges.push(`+${bv} ${FARDIGHET_NAMN[fk]?.split(' ')[0] || fk}`));
+        }
+        const regBadge = def.regional ? `<span class="ow-regional-tag">✦ Regionalt · ${esc(def.regional)}</span>` : '';
+        const statHtml = statBadges.length ? `<div class="ow-item-stats">${statBadges.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : '';
         return `
-          <div class="ow-list-card">
+          <div class="ow-list-card${def.regional ? ' is-regional' : ''}">
             <div class="ow-list-card-info">
-              <h4>${esc(def.namn)}</h4>
+              <h4>${esc(def.namn)} ${regBadge}</h4>
+              ${statHtml}
               <p>${esc(def.info)}</p>
             </div>
             <div style="text-align:right">
               <div class="ow-price-tag">${pris} Ag</div>
-              <button type="button" class="btn btn-sm" data-kop="${id}" ${redanAgdFardmedel ? 'disabled' : ''}>${redanAgdFardmedel ? 'Ägs' : 'Köp'}</button>
+              <button type="button" class="btn btn-sm${def.regional ? ' btn-primary' : ''}" data-kop="${id}" ${redanAgdFardmedel ? 'disabled' : ''}>${redanAgdFardmedel ? 'Ägs' : 'Köp'}</button>
             </div>
           </div>
         `;
@@ -3303,15 +3316,6 @@ const FriaStigar = (() => {
           avslutad = true;
           state.besegrade[varelse.id] = (state.besegrade[varelse.id] || 0) + 1;
           geXP('strid', varelse.legendarisk ? 6 : 2);
-          const byten = [];
-          (varelse.byten || []).forEach(b => {
-            if (Math.random() <= (b.chans || 1)) {
-              geForemal(b.id, 1);
-              byten.push(hamtaForemalDef(b.id)?.namn || b.id);
-            }
-          });
-          const mynt = varelse.silver ? slumpInt(varelse.silver[0], varelse.silver[1]) : 0;
-          if (mynt > 0) state.silver += mynt;
           if (varelse.legendarisk) {
             state.rykte[state.platsId] = (state.rykte[state.platsId] || 0) + 5;
             laggLogg(`Fällde det legendariska vidundret ${varelse.namn}!`);
@@ -3320,13 +3324,7 @@ const FriaStigar = (() => {
           }
           kontrolleraAutoMarken();
           spara();
-          setTimeout(() => {
-            modal.style.display = 'none';
-            visaHandelseResultat(`Seger över ${varelse.namn}!`,
-              `Du står segrande kvar över den fallna ${esc(varelse.namn)}.${mynt ? ` Du bärgar <strong>${mynt} silver</strong>.` : ''}${byten.length ? ` Byte: <strong>${esc(byten.join(', '))}</strong>.` : ''}`
-            );
-            renderaAllt();
-          }, 750);
+          setTimeout(() => visaPlundring(modal, varelse), 550);
           return;
         }
 
@@ -3348,6 +3346,157 @@ const FriaStigar = (() => {
         }
       });
     });
+  }
+
+  // ============================================================
+  // INTERAKTIV PLUNDRING (LOOT) EFTER VUNNEN STRID (v4.1)
+  // ============================================================
+  function visaPlundring(modal, varelse) {
+    let silverKvar = varelse.silver ? slumpInt(varelse.silver[0], varelse.silver[1]) : 0;
+    const lootPoster = [];
+    (varelse.byten || []).forEach(b => {
+      if (Math.random() <= (b.chans || 1) && varld.foremal[b.id]) {
+        lootPoster.push({ id: b.id, tagen: false });
+      }
+    });
+    // Säkerställ minst 1 föremål om listan blev tom så plundring alltid ger fynd!
+    if (lootPoster.length === 0 && (varelse.byten || []).length > 0) {
+      const forsta = varelse.byten[0].id;
+      if (varld.foremal[forsta]) lootPoster.push({ id: forsta, tagen: false });
+    }
+
+    const arGenomsok = varelse.plundring_typ === 'genomsok';
+    let extraGjord = false;
+    let extraMeddelande = '';
+    const tagnaNamn = [];
+    let tagetSilver = 0;
+
+    function renderaLoot() {
+      const finnsKvar = silverKvar > 0 || lootPoster.some(x => !x.tagen);
+      const rader = [];
+
+      if (silverKvar > 0) {
+        rader.push(`
+          <div class="ow-loot-row">
+            <div>
+              <strong>Silvermynt &amp; myntpung</strong>
+              <div class="ow-loot-sub">${silverKvar} silvermynt (Ag)</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="ow-loot-ta-silver">Ta ${silverKvar} Ag</button>
+          </div>
+        `);
+      }
+
+      lootPoster.forEach((p, idx) => {
+        const def = hamtaForemalDef(p.id);
+        if (!def) return;
+        const stat = def.skada ? `⚔ +${def.skada} skada` : (def.skydd ? `🛡 +${def.skydd} skydd` : `värd ~${def.pris} Ag`);
+        rader.push(`
+          <div class="ow-loot-row${p.tagen ? ' is-taken' : ''}">
+            <div>
+              <strong>${esc(def.namn)}</strong> <small>(${esc(stat)})</small>
+              <div class="ow-loot-sub">${esc(def.info)}</div>
+            </div>
+            <button type="button" class="btn btn-sm" data-ta-loot="${idx}" ${p.tagen ? 'disabled' : ''}>${p.tagen ? 'Taget ✓' : 'Ta'}</button>
+          </div>
+        `);
+      });
+
+      const fardId = arGenomsok ? 'vildmark' : 'jakt';
+      const extraKnappText = arGenomsok
+        ? `🔍 Genomsök packning &amp; dolda fickor (Vildmark · svårighet 8)`
+        : `🔪 Flå &amp; skär tillvara på bytet (Jakt · svårighet 8)`;
+
+      modal.innerHTML = `
+        <div class="strid-kort">
+          <div class="dialog-eyebrow">✦ SEGER &bull; PLUNDRA DEN FALLNE</div>
+          <h2 style="font-family:var(--font-title);margin:0.2rem 0 0.35rem">${esc(varelse.namn)} ligger fallen</h2>
+          <p style="font-style:italic;margin:0 0 0.85rem;color:var(--ink-muted)">Stillheten sänker sig efter striden. Du böjer dig ned för att bärga vad som kan tas tillvara innan du drar vidare.</p>
+          ${extraMeddelande ? `<div class="ow-mark-reaction" style="margin:0 0 0.75rem">${extraMeddelande}</div>` : ''}
+          <div class="ow-loot-list">${rader.join('') || '<p class="notebook-empty">Inget mer att bärga här.</p>'}</div>
+          <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:0.85rem">
+            ${finnsKvar ? `<button type="button" class="btn btn-primary btn-sm" id="ow-loot-ta-allt">✦ Ta allt byte</button>` : ''}
+            ${!extraGjord ? `<button type="button" class="btn btn-sm" id="ow-loot-extra">${extraKnappText}</button>` : ''}
+            <button type="button" class="btn btn-sm" id="ow-loot-klar">${finnsKvar ? 'Lämna resten och gå vidare ›' : 'Fortsätt vandringen ›'}</button>
+          </div>
+        </div>
+      `;
+
+      modal.querySelector('#ow-loot-ta-silver')?.addEventListener('click', () => {
+        state.silver += silverKvar;
+        tagetSilver += silverKvar;
+        silverKvar = 0;
+        spara();
+        renderaSidebar();
+        renderaLoot();
+      });
+
+      modal.querySelectorAll('[data-ta-loot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = lootPoster[parseInt(btn.dataset.taLoot, 10)];
+          if (!item || item.tagen) return;
+          item.tagen = true;
+          geForemal(item.id, 1);
+          tagnaNamn.push(hamtaForemalDef(item.id)?.namn || item.id);
+          renderaSidebar();
+          renderaLoot();
+        });
+      });
+
+      modal.querySelector('#ow-loot-ta-allt')?.addEventListener('click', () => {
+        if (silverKvar > 0) {
+          state.silver += silverKvar;
+          tagetSilver += silverKvar;
+          silverKvar = 0;
+        }
+        lootPoster.forEach(item => {
+          if (!item.tagen) {
+            item.tagen = true;
+            geForemal(item.id, 1);
+            tagnaNamn.push(hamtaForemalDef(item.id)?.namn || item.id);
+          }
+        });
+        spara();
+        visaToast('Allt byte packades ned i din ränsel!', 'gold');
+        renderaSidebar();
+        renderaLoot();
+      });
+
+      modal.querySelector('#ow-loot-extra')?.addEventListener('click', () => {
+        extraGjord = true;
+        const tot = t6() + hamtaFardighetsTotal(fardId);
+        geXP(fardId, 1);
+        if (tot >= 8) {
+          if (arGenomsok) {
+            const extraMynt = slumpInt(4, 10);
+            silverKvar += extraMynt;
+            const bonusPool = ['proviant', 'ambertangste', 'eldsliljasalva', 'salt', 'umbryts_stjarnvin'].filter(id => varld.foremal[id]);
+            const extraId = bonusPool[slumpInt(0, bonusPool.length - 1)];
+            if (extraId) lootPoster.push({ id: extraId, tagen: false });
+            extraMeddelande = `<strong>Skarp blick (${tot} mot krav 8)!</strong> I en dold ficka finner du ytterligare <strong>${extraMynt} silver</strong> samt <strong>${esc(hamtaForemalDef(extraId)?.namn || '')}</strong>!`;
+          } else {
+            const pool = (varelse.byten || []).map(b => b.id).filter(id => varld.foremal[id]);
+            const extraId = pool.length ? pool[slumpInt(0, pool.length - 1)] : 'viltkott';
+            lootPoster.push({ id: extraId, tagen: false });
+            extraMeddelande = `<strong>Skicklig hand (${tot} mot krav 8)!</strong> Du skär rent tillvara på ytterligare <strong>${esc(hamtaForemalDef(extraId)?.namn || extraId)}</strong> utan att skada bytet.`;
+          }
+        } else {
+          extraMeddelande = `<strong>Inget mer att finna (${tot} mot krav 8).</strong> Du söker noggrant igenom den fallne, men inget ytterligare av värde går att rädda.`;
+        }
+        renderaLoot();
+      });
+
+      modal.querySelector('#ow-loot-klar')?.addEventListener('click', () => {
+        modal.style.display = 'none';
+        if (tagetSilver > 0 || tagnaNamn.length > 0) {
+          laggLogg(`Plundrade ${varelse.namn}: ${tagetSilver ? `${tagetSilver} Ag` : ''}${tagetSilver && tagnaNamn.length ? ', ' : ''}${tagnaNamn.join(', ')}.`);
+        }
+        spara();
+        renderaAllt();
+      });
+    }
+
+    renderaLoot();
   }
 
   // ============================================================

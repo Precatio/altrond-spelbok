@@ -3,7 +3,7 @@
     "titel": "ALTROND · Fria stigar",
     "undertitel": "En öppen värld i Altronds nya tidsålder",
     "intro": "Trettiotvå sättningar har stillnat och stjärnan Orunvel lyser åter klart i norrhimlen. Vägarna mellan Altronds riken står åter öppna — fiska vid Vatflodens mynning, handla mellan hamnarna, brygg örter vid din egen lägereld eller vandra långt upp i norr mot okända vidunder.",
-    "version": "4.0"
+    "version": "4.1"
   },
   "bakgrunder": [
     {
@@ -456,7 +456,11 @@
         "fiskenat",
         "batkniv",
         "tjarad_rock",
-        "segelsnipa"
+        "segelsnipa",
+        "umbryts_astrolabiedolk",
+        "umbryts_kartmantel",
+        "umbryts_massingskompass",
+        "umbryts_stjarnvin"
       ],
       "pris_mod": {
         "fisk": 0.75,
@@ -607,7 +611,10 @@
         "metspo",
         "skordekniv",
         "resestav",
-        "packasna"
+        "packasna",
+        "nedrynns_pramhake",
+        "nedrynns_flodkarta",
+        "kvarnbackens_surdegsbrod"
       ],
       "pris_mod": {
         "fisk": 0.9,
@@ -770,7 +777,10 @@
         "resestav",
         "jaktbage",
         "vargfallsmantel",
-        "packasna"
+        "packasna",
+        "bragenors_skaldesvard",
+        "bragenors_skaldeluta",
+        "umbryts_stjarnvin"
       ],
       "pris_mod": {
         "fisk": 1.2,
@@ -926,7 +936,10 @@
         "jaktbage",
         "jaktdolk",
         "tjarad_rock",
-        "segelsnipa"
+        "segelsnipa",
+        "taravoss_antringshuggare",
+        "taravoss_salkyrass",
+        "taravoss_barnstenslykta"
       ],
       "pris_mod": {
         "fisk": 0.7,
@@ -1073,7 +1086,9 @@
         "ambertangste",
         "metspo",
         "jaktdolk",
-        "tjarad_rock"
+        "tjarad_rock",
+        "sundvars_fyrspjut",
+        "taravoss_barnstenslykta"
       ],
       "pris_mod": {
         "fisk": 0.75,
@@ -1226,7 +1241,9 @@
         "smedsforlade",
         "malgurds_brynja",
         "glaciarhacka",
-        "himmelsjarn"
+        "himmelsjarn",
+        "skarntals_klanyxa",
+        "skarntals_klanghammare"
       ],
       "pris_mod": {
         "fisk": 1.55,
@@ -1366,7 +1383,9 @@
         "stromrocksgift",
         "jaktdolk",
         "fiskenat",
-        "vargfallsmantel"
+        "vargfallsmantel",
+        "cavrallons_klyftspjut",
+        "cavrallons_silkeslina"
       ],
       "pris_mod": {
         "fisk": 1.15,
@@ -1510,7 +1529,10 @@
         "rotkrypargift",
         "jaktbage",
         "skordekniv",
-        "vargfallsmantel"
+        "vargfallsmantel",
+        "veyrdhals_ekbage",
+        "veyrdhals_lackbrynja",
+        "veyrdhals_ortsax"
       ],
       "pris_mod": {
         "fisk": 1.15,
@@ -1765,7 +1787,10 @@
         "basaltklinga",
         "glodhammare",
         "smedsforlade",
-        "malgurds_brynja"
+        "malgurds_brynja",
+        "askravels_obsidianspyd",
+        "askravels_basaltskold",
+        "askuddens_svavelbalsam"
       ],
       "pris_mod": {
         "fisk": 1.6,
@@ -2021,7 +2046,9 @@
         "stjarnsvamp",
         "glaciarhacka",
         "himmelsjarnsklinga",
-        "vargfallsmantel"
+        "vargfallsmantel",
+        "eryndrals_klockklinga",
+        "eryndrals_klockpansar"
       ],
       "pris_mod": {
         "fisk": 1.6,
@@ -2171,7 +2198,9 @@
         "glaciarhacka",
         "glaciarharpun",
         "vargfallsmantel",
-        "rimulvspansar"
+        "rimulvspansar",
+        "isvaldrims_bensladar",
+        "norrhamns_isbjornspals"
       ],
       "pris_mod": {
         "fisk": 0.9,
@@ -2792,7 +2821,9 @@
         "salt",
         "metspo",
         "skordekniv",
-        "jaktdolk"
+        "jaktdolk",
+        "nedrynns_pramhake",
+        "kvarnbackens_surdegsbrod"
       ],
       "pris_mod": {
         "fisk": 0.95,
@@ -3064,7 +3095,9 @@
         "metspo",
         "fiskenat",
         "batkniv",
-        "tjarad_rock"
+        "tjarad_rock",
+        "taravoss_antringshuggare",
+        "taravoss_salkyrass"
       ],
       "pris_mod": {
         "fisk": 0.7,
@@ -3571,7 +3604,9 @@
         "ambertangste",
         "eldsliljasalva",
         "basaltklinga",
-        "smedsforlade"
+        "smedsforlade",
+        "askravels_obsidianspyd",
+        "askuddens_svavelbalsam"
       ],
       "pris_mod": {
         "fisk": 0.75,
@@ -3934,7 +3969,9 @@
         "glodhammare",
         "glaciarhacka",
         "smedsforlade",
-        "malgurds_brynja"
+        "malgurds_brynja",
+        "skarntals_klanyxa",
+        "skarntals_klanghammare"
       ],
       "pris_mod": {
         "fisk": 1.5,
@@ -4192,7 +4229,10 @@
         "salt",
         "glaciarhacka",
         "glaciarharpun",
-        "vargfallsmantel"
+        "vargfallsmantel",
+        "norrhamns_isbjornspals",
+        "norrhamns_tranlykta",
+        "isvaldrims_bensladar"
       ],
       "pris_mod": {
         "fisk": 0.85,
@@ -5002,6 +5042,346 @@
       "tagg": "lyx",
       "pris": 120,
       "info": "Ett oskadat bröstfjäll från Altronds yttersta fasa — gnistrar svagt av norrsken och urtidens kyla."
+    },
+    {
+      "id": "umbryts_astrolabiedolk",
+      "namn": "Umbryts kopparstickare",
+      "kategori": "vapen",
+      "tagg": "lyx",
+      "pris": 26,
+      "skada": 2,
+      "verktyg_bonus": {
+        "handel": 1
+      },
+      "regional": "Umbryt",
+      "info": "Slank sjömans- och kartritardolk smidd i stjärnkoppar från Umbryt (+2 skada, +1 Handel)."
+    },
+    {
+      "id": "nedrynns_pramhake",
+      "namn": "Nedrynns järnpråmhake",
+      "kategori": "vapen",
+      "tagg": "malm",
+      "pris": 24,
+      "skada": 2,
+      "verktyg_bonus": {
+        "fiske": 1
+      },
+      "regional": "Nedrynn",
+      "info": "Långskaftad flodpråmhake med vass spets — lika duglig i strid som vid fiske och flodfart (+2 skada, +1 Fiske)."
+    },
+    {
+      "id": "taravoss_antringshuggare",
+      "namn": "Taravoss äntringshuggare",
+      "kategori": "vapen",
+      "tagg": "malm",
+      "pris": 46,
+      "skada": 3,
+      "regional": "Taravoss",
+      "info": "Bred, lättböjd sjömansklinga med korgfäste smidd i Taravoss varv (+3 skada)."
+    },
+    {
+      "id": "sundvars_fyrspjut",
+      "namn": "Sundvars båkspjut",
+      "kategori": "vapen",
+      "tagg": "malm",
+      "pris": 44,
+      "skada": 3,
+      "verktyg_bonus": {
+        "fiske": 1
+      },
+      "regional": "Sundvar",
+      "info": "Tungt kustspjut med hullingar av härdat järn, buret av Sundvars vågbrytarvakter (+3 skada, +1 Fiske)."
+    },
+    {
+      "id": "veyrdhals_ekbage",
+      "namn": "Veyrdhals kärneksbåge",
+      "kategori": "vapen",
+      "tagg": "lyx",
+      "pris": 54,
+      "skada": 3,
+      "verktyg_bonus": {
+        "jakt": 2
+      },
+      "regional": "Veyrdhal",
+      "info": "Mästerligt böjd långbåge i seg kärnek och blindvävarsilke från kronbyarna (+3 skada, +2 Jakt)."
+    },
+    {
+      "id": "skarntals_klanyxa",
+      "namn": "Skarntals tvåeggade klanyxa",
+      "kategori": "vapen",
+      "tagg": "malm",
+      "pris": 86,
+      "skada": 4,
+      "regional": "Skarntal",
+      "info": "Tung bergsyxa smidd i djupgruvornas bästa malm, balanserad för förödande hugg (+4 skada)."
+    },
+    {
+      "id": "cavrallons_klyftspjut",
+      "namn": "Cavrallons grottspjut",
+      "kategori": "vapen",
+      "tagg": "malm",
+      "pris": 50,
+      "skada": 3,
+      "verktyg_bonus": {
+        "vildmark": 1
+      },
+      "regional": "Cavrallon",
+      "info": "Kort, smidigt stötspjut gjort för trånga bergsgångar och mörka schakt (+3 skada, +1 Vildmark)."
+    },
+    {
+      "id": "bragenors_skaldesvard",
+      "namn": "Bragenors resesvärd",
+      "kategori": "vapen",
+      "tagg": "lyx",
+      "pris": 58,
+      "skada": 3,
+      "verktyg_bonus": {
+        "handel": 1
+      },
+      "regional": "Bragenor",
+      "info": "Välbalanserat långsvärd med silverlindat hjalt — inger respekt vid varje korsväg (+3 skada, +1 Handel)."
+    },
+    {
+      "id": "eryndrals_klockklinga",
+      "namn": "Eryndrals klangstålssvärd",
+      "kategori": "vapen",
+      "tagg": "lyx",
+      "pris": 98,
+      "skada": 4,
+      "regional": "Eryndral",
+      "info": "Smidet i klockgjutarnas sällsynta klangstål; bladet sjunger svagt när det skär luften (+4 skada)."
+    },
+    {
+      "id": "askravels_obsidianspyd",
+      "namn": "Askravels vulkanspjut",
+      "kategori": "vapen",
+      "tagg": "malm",
+      "pris": 92,
+      "skada": 4,
+      "regional": "Askravel",
+      "info": "Glashårt spjut i skiktad basalt och järn härdat över Brakkos glöd (+4 skada)."
+    },
+    {
+      "id": "umbryts_kartmantel",
+      "namn": "Umbryts vaxade kartmantel",
+      "kategori": "rustning",
+      "tagg": "skinn",
+      "pris": 26,
+      "skydd": 1,
+      "verktyg_bonus": {
+        "vildmark": 1
+      },
+      "regional": "Umbryt",
+      "info": "Regntät, dubbelsydd resekappa i tung vadmal med dolda fickor (+1 skydd, +1 Vildmark)."
+    },
+    {
+      "id": "veyrdhals_lackbrynja",
+      "namn": "Veyrdhals rotkrypar-kyrass",
+      "kategori": "rustning",
+      "tagg": "skinn",
+      "pris": 52,
+      "skydd": 2,
+      "verktyg_bonus": {
+        "orter": 1
+      },
+      "regional": "Veyrdhal",
+      "info": "Fjäderlätt men segt skydd bestruket med skogsfolkets svarta lack (+2 skydd, +1 Örtkunskap)."
+    },
+    {
+      "id": "taravoss_salkyrass",
+      "namn": "Taravoss sälskinnskyrass",
+      "kategori": "rustning",
+      "tagg": "skinn",
+      "pris": 48,
+      "skydd": 2,
+      "verktyg_bonus": {
+        "fiske": 1
+      },
+      "regional": "Taravoss",
+      "info": "Vattentätt, tjockt läderskydd från västkustens sjöfarare (+2 skydd, +1 Fiske)."
+    },
+    {
+      "id": "eryndrals_klockpansar",
+      "namn": "Eryndrals klangbrons-pansar",
+      "kategori": "rustning",
+      "tagg": "malm",
+      "pris": 92,
+      "skydd": 3,
+      "regional": "Eryndral",
+      "info": "Överlappande fjäll av hård klockbrons sydda på fodrat läder (+3 skydd)."
+    },
+    {
+      "id": "askravels_basaltskold",
+      "namn": "Askravels basaltplåt-rustning",
+      "kategori": "rustning",
+      "tagg": "malm",
+      "pris": 132,
+      "skydd": 4,
+      "regional": "Askravel",
+      "info": "Mästerligt smidd plåtrustning som står emot både eld, klor och tunga slag (+4 skydd)."
+    },
+    {
+      "id": "norrhamns_isbjornspals",
+      "namn": "Norrhamns vita vinterfäll",
+      "kategori": "rustning",
+      "tagg": "skinn",
+      "pris": 88,
+      "skydd": 3,
+      "verktyg_bonus": {
+        "vildmark": 1
+      },
+      "regional": "Norrhamn",
+      "info": "Tjock, dubbel pälsrustning som dämpar hårda hugg och stänger ute polarisens kyla (+3 skydd, +1 Vildmark)."
+    },
+    {
+      "id": "umbryts_massingskompass",
+      "namn": "Umbriatornets mässingskompass",
+      "kategori": "verktyg",
+      "tagg": "lyx",
+      "pris": 38,
+      "verktyg_bonus": {
+        "vildmark": 2
+      },
+      "regional": "Umbryt",
+      "info": "Precisionsinstrument från kartritargillet som alltid finner rätt bäring i dimma (+2 Vildmark)."
+    },
+    {
+      "id": "nedrynns_flodkarta",
+      "namn": "Nedrynns tull- & prisbok",
+      "kategori": "verktyg",
+      "tagg": "lyx",
+      "pris": 34,
+      "verktyg_bonus": {
+        "handel": 2
+      },
+      "regional": "Nedrynn",
+      "info": "Flodskepparnas inbundna förteckning över tullar och marknadskurser (+2 Handel)."
+    },
+    {
+      "id": "bragenors_skaldeluta",
+      "namn": "Bragenors reseluta",
+      "kategori": "verktyg",
+      "tagg": "lyx",
+      "pris": 42,
+      "verktyg_bonus": {
+        "handel": 2
+      },
+      "regional": "Bragenor",
+      "info": "Välljudande luta i flammig björk som öppnar dörrar och hjärtan vid varje värdshus (+2 Handel)."
+    },
+    {
+      "id": "taravoss_barnstenslykta",
+      "namn": "Taravoss bärnstenslykta",
+      "kategori": "verktyg",
+      "tagg": "lyx",
+      "pris": 30,
+      "verktyg_bonus": {
+        "vildmark": 1,
+        "fiske": 1
+      },
+      "regional": "Taravoss",
+      "info": "Stormsäker skeppslykta med bärnstensglas som lockar nattfisk och lyser upp dimman (+1 Vildmark, +1 Fiske)."
+    },
+    {
+      "id": "skarntals_klanghammare",
+      "namn": "Skarntals mästarhammare",
+      "kategori": "verktyg",
+      "tagg": "malm",
+      "pris": 48,
+      "verktyg_bonus": {
+        "hantverk": 3
+      },
+      "regional": "Skarntal",
+      "info": "Smedjemästarnas finaste verktygshammare för hantverk och reparationer (+3 Hantverk)."
+    },
+    {
+      "id": "veyrdhals_ortsax",
+      "namn": "Veyrdhals silver-örtsax",
+      "kategori": "verktyg",
+      "tagg": "lyx",
+      "pris": 44,
+      "verktyg_bonus": {
+        "orter": 3
+      },
+      "regional": "Veyrdhal",
+      "info": "Skarp, fintandad skördesax som skär sällsynta rötter utan att spilla en droppe sav (+3 Örtkunskap)."
+    },
+    {
+      "id": "cavrallons_silkeslina",
+      "namn": "Cavrallons blindvävarlina",
+      "kategori": "verktyg",
+      "tagg": "lyx",
+      "pris": 40,
+      "verktyg_bonus": {
+        "vildmark": 2,
+        "jakt": 1
+      },
+      "regional": "Cavrallon",
+      "info": "Fjäderlätt men oförstörbar klätter- och fällina tvinnad av grottsilke (+2 Vildmark, +1 Jakt)."
+    },
+    {
+      "id": "isvaldrims_bensladar",
+      "namn": "Isvaldrims rimsnidade skidor",
+      "kategori": "verktyg",
+      "tagg": "skinn",
+      "pris": 46,
+      "verktyg_bonus": {
+        "vildmark": 2,
+        "jakt": 1
+      },
+      "regional": "Isvaldrim",
+      "info": "Breda askskidor fodrade med sälskinn för snabba jaktfärder över snö och packis (+2 Vildmark, +1 Jakt)."
+    },
+    {
+      "id": "norrhamns_tranlykta",
+      "namn": "Norrhamns späcklykta",
+      "kategori": "verktyg",
+      "tagg": "skinn",
+      "pris": 36,
+      "verktyg_bonus": {
+        "jakt": 2
+      },
+      "regional": "Norrhamn",
+      "info": "Varmt lysande jaktlykta som aldrig fryser igen i polarnatten (+2 Jakt)."
+    },
+    {
+      "id": "umbryts_stjarnvin",
+      "namn": "Umbryts bärnstensmjöd",
+      "kategori": "mat",
+      "tagg": "lyx",
+      "pris": 12,
+      "effekt": {
+        "kp": 6,
+        "mattnad": 30,
+        "slag_bonus": 1
+      },
+      "regional": "Umbryt",
+      "info": "Kryddat kustmjöd bryggt med honung och havsört — värmer märgen och ger ny skärpa (+6 KP, +30 % mättnad, +1 nästa slag)."
+    },
+    {
+      "id": "kvarnbackens_surdegsbrod",
+      "namn": "Kvarnbackens råglimpa",
+      "kategori": "mat",
+      "tagg": "kott",
+      "pris": 6,
+      "effekt": {
+        "kp": 5,
+        "mattnad": 50
+      },
+      "regional": "Kvarnbacken",
+      "info": "Tung, kraftig och långhållbar råglimpa från vattenkvarnarna (+5 KP, +50 % mättnad)."
+    },
+    {
+      "id": "askuddens_svavelbalsam",
+      "namn": "Askuddens glödbalsam",
+      "kategori": "ort",
+      "tagg": "orter",
+      "pris": 16,
+      "effekt": {
+        "kp": 10
+      },
+      "regional": "Askudden",
+      "info": "Värmande läkesalva kokad på eldslilja och vulkanmineraler — sluter djupa sår (+10 KP)."
     }
   ],
   "recept": [
@@ -5328,12 +5708,25 @@
         {
           "id": "salt",
           "chans": 0.6
+        },
+        {
+          "id": "batkniv",
+          "chans": 0.35
+        },
+        {
+          "id": "umbryts_stjarnvin",
+          "chans": 0.35
+        },
+        {
+          "id": "tjarad_rock",
+          "chans": 0.18
         }
       ],
       "silver": [
         3,
         8
-      ]
+      ],
+      "plundring_typ": "genomsok"
     },
     {
       "id": "dyvaltare",
@@ -5358,7 +5751,8 @@
       "silver": [
         1,
         4
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "vild_gravarg",
@@ -5378,12 +5772,17 @@
         {
           "id": "viltkott",
           "chans": 0.7
+        },
+        {
+          "id": "proviant",
+          "chans": 0.25
         }
       ],
       "silver": [
         0,
         2
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "tidvattenvarg",
@@ -5403,12 +5802,17 @@
         {
           "id": "ambertang",
           "chans": 0.7
+        },
+        {
+          "id": "ambertangste",
+          "chans": 0.35
         }
       ],
       "silver": [
         2,
         6
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "stromrocka",
@@ -5433,7 +5837,8 @@
       "silver": [
         2,
         5
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "flodvaltare",
@@ -5458,7 +5863,8 @@
       "silver": [
         3,
         9
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "klyftvavare",
@@ -5483,7 +5889,8 @@
       "silver": [
         4,
         10
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "vitpanter",
@@ -5508,7 +5915,8 @@
       "silver": [
         2,
         6
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "jarnvaktare",
@@ -5528,12 +5936,25 @@
         {
           "id": "urkol",
           "chans": 0.75
+        },
+        {
+          "id": "glodhammare",
+          "chans": 0.3
+        },
+        {
+          "id": "smedsforlade",
+          "chans": 0.25
+        },
+        {
+          "id": "himmelsjarn",
+          "chans": 0.35
         }
       ],
       "silver": [
         8,
         16
-      ]
+      ],
+      "plundring_typ": "genomsok"
     },
     {
       "id": "blindvavare",
@@ -5558,7 +5979,8 @@
       "silver": [
         5,
         11
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "rotkrypare",
@@ -5583,7 +6005,8 @@
       "silver": [
         4,
         10
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "tradslukare",
@@ -5608,7 +6031,8 @@
       "silver": [
         6,
         14
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "glodvask_vakt",
@@ -5628,12 +6052,21 @@
         {
           "id": "eldslilja",
           "chans": 0.7
+        },
+        {
+          "id": "basaltklinga",
+          "chans": 0.25
+        },
+        {
+          "id": "askuddens_svavelbalsam",
+          "chans": 0.45
         }
       ],
       "silver": [
         10,
         18
-      ]
+      ],
+      "plundring_typ": "genomsok"
     },
     {
       "id": "glodbock",
@@ -5658,7 +6091,8 @@
       "silver": [
         5,
         12
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "fjallpanter",
@@ -5683,7 +6117,8 @@
       "silver": [
         4,
         10
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "urvaktare_sten",
@@ -5703,12 +6138,21 @@
         {
           "id": "himmelsjarn",
           "chans": 0.6
+        },
+        {
+          "id": "klangkristall",
+          "chans": 0.45
+        },
+        {
+          "id": "eryndrals_klockklinga",
+          "chans": 0.15
         }
       ],
       "silver": [
         10,
         20
-      ]
+      ],
+      "plundring_typ": "genomsok"
     },
     {
       "id": "arkivmal_svarm",
@@ -5733,7 +6177,8 @@
       "silver": [
         6,
         15
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "rimulv",
@@ -5753,12 +6198,17 @@
         {
           "id": "viltkott",
           "chans": 0.7
+        },
+        {
+          "id": "frimspack",
+          "chans": 0.45
         }
       ],
       "silver": [
         6,
         14
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "frimbete_tjur",
@@ -5778,12 +6228,17 @@
         {
           "id": "renhorn",
           "chans": 0.75
+        },
+        {
+          "id": "rokt_vilt",
+          "chans": 0.5
         }
       ],
       "silver": [
         8,
         16
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "minnesatare",
@@ -5803,12 +6258,21 @@
         {
           "id": "valvmossa",
           "chans": 0.7
+        },
+        {
+          "id": "stjarnsvamp_brygd",
+          "chans": 0.45
+        },
+        {
+          "id": "klangkristall",
+          "chans": 0.45
         }
       ],
       "silver": [
         12,
         22
-      ]
+      ],
+      "plundring_typ": "genomsok"
     },
     {
       "id": "timravar_skugga",
@@ -5828,12 +6292,21 @@
         {
           "id": "obsidianlilja",
           "chans": 0.75
+        },
+        {
+          "id": "minnesortste",
+          "chans": 0.45
+        },
+        {
+          "id": "umbryts_massingskompass",
+          "chans": 0.2
         }
       ],
       "silver": [
         14,
         26
-      ]
+      ],
+      "plundring_typ": "genomsok"
     },
     {
       "id": "raumas_boljeorm",
@@ -5853,12 +6326,21 @@
         {
           "id": "ambertang",
           "chans": 1.0
+        },
+        {
+          "id": "taravoss_antringshuggare",
+          "chans": 0.65
+        },
+        {
+          "id": "umbryts_stjarnvin",
+          "chans": 1.0
         }
       ],
       "silver": [
         35,
         55
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "vedrasils_skogsgrip",
@@ -5878,12 +6360,21 @@
         {
           "id": "veraukada",
           "chans": 1.0
+        },
+        {
+          "id": "veyrdhals_ekbage",
+          "chans": 0.65
+        },
+        {
+          "id": "minnesortste",
+          "chans": 1.0
         }
       ],
       "silver": [
         32,
         50
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "skardmasken",
@@ -5903,12 +6394,21 @@
         {
           "id": "himmelsjarn",
           "chans": 1.0
+        },
+        {
+          "id": "skarntals_klanyxa",
+          "chans": 0.65
+        },
+        {
+          "id": "askuddens_svavelbalsam",
+          "chans": 1.0
         }
       ],
       "silver": [
         40,
         62
-      ]
+      ],
+      "plundring_typ": "fla"
     },
     {
       "id": "altrimils_urdrake",
@@ -5928,12 +6428,21 @@
         {
           "id": "stjarnsvamp",
           "chans": 1.0
+        },
+        {
+          "id": "urdrakens_tandklinga",
+          "chans": 0.75
+        },
+        {
+          "id": "stjarnsvamp_brygd",
+          "chans": 1.0
         }
       ],
       "silver": [
         55,
         80
-      ]
+      ],
+      "plundring_typ": "fla"
     }
   ],
   "uppdrag": [
