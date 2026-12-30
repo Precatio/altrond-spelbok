@@ -4133,7 +4133,7 @@
           "text": "Klättra längs den vittrade stenlisten och skörda tuvan",
           "fardighet": "orter",
           "svarighet": 10,
-          "lyckad_text": "Du prövar varje kalkstensfog med fingertopparna innan du lägger din tyngd på den och tar dig säkert upp längs den smala listen under valvbågen. Högst uppe i det silade solljuset skär du varsamt loss hela den yppiga tuvan av skugglavendel, knyter den hårt om stjälkarna och klättrar ned igen medan den svala, rena krydddoften dröjer kvar kring dina händer.",
+          "lyckad_text": "Du prövar varje kalkstensfog med fingertopparna innan du lägger din tyngd på den och tar dig säkert upp längs den smala listen under valvbågen. Högst uppe i det silade solljuset skär du varsamt loss hela den yppiga tuvan av skugglavendel, knyter den hårt om stjälkarna och klättrar ned igen medan den svala, rena kryddoften dröjer kvar kring dina händer.",
           "lyckad_effekt": {
             "foremal": "skugglavendel",
             "xp": {
@@ -4933,7 +4933,7 @@
       ],
       "typ": "utforska",
       "rubrik": "En skrinlagd krönika i ruinerna",
-      "text": "Bland Timravars rasade, frostsprängda marmortrappor, där årtionden av kyla och gammalt askregn brutit sönder de forna arkivhallarnas stolta pelare, får du plötsligt syn på en tjock, handsmidd blytub som kilat fast djupt under en knäckt portbåge. Dess tunga vax- och blysigill har motstått både trettiotvå sättningar och otaliga vintrar av is, storm och snö, och på den mörka metallen skymtar ännu det gamla skrivargillets nötta märken från en tid då hela dalen ännu sjöd av liv.\n\nAlldeles bredvid den dammiga tuben har en sällsynt klunga femuddiga, blekt skimrande stjärnsvampar skjutit upp ur det svala skugggruset mellan två trasiga trappsteg. Men den klanglösa tystnaden i ruinen är inte helt tom: ett svagt, torrt skrapande dröjer sig kvar mellan de spruckna pelarna, som om en bortglömd väktare i sten ännu håller noggrann räkning på varje fotsteg över de fallna gårdarna.",
+      "text": "Bland Timravars rasade, frostsprängda marmortrappor, där årtionden av kyla och gammalt askregn brutit sönder de forna arkivhallarnas stolta pelare, får du plötsligt syn på en tjock, handsmidd blytub som kilat fast djupt under en knäckt portbåge. Dess tunga vax- och blysigill har motstått både trettiotvå sättningar och otaliga vintrar av is, storm och snö, och på den mörka metallen skymtar ännu det gamla skrivargillets nötta märken från en tid då hela dalen ännu sjöd av liv.\n\nAlldeles bredvid den dammiga tuben har en sällsynt klunga femuddiga, blekt skimrande stjärnsvampar skjutit upp ur det svala skuggruset mellan två trasiga trappsteg. Men den klanglösa tystnaden i ruinen är inte helt tom: ett svagt, torrt skrapande dröjer sig kvar mellan de spruckna pelarna, som om en bortglömd väktare i sten ännu håller noggrann räkning på varje fotsteg över de fallna gårdarna.",
       "val": [
         {
           "text": "Bryt blysigillet och bärga skatterna inuti",
@@ -5013,7 +5013,7 @@
       ],
       "typ": "resa",
       "rubrik": "Hastigt omslag i vädret",
-      "text": "På mindre än en timme förvandlas himlavalvet från blekt resegrått till tungt, blysvart mörker, och vinden vänder med en kylig susning som luktar våt sten och fjärran åska. Strax rullar en tät, piskande regnvägg in över leden. Hjulspåren fylls på några minuter av lerigt, skummande vatten, och regndiset krymper sikten över landskapet till knappt trettio steg medan kappan snabbt suger åt sig kyla och tyngd.\n\nEtt stycke upp från stigen, halvt dold bakom en ridå av vindpiskade hasselbuskar, skymtar en djup, överhängande klipphäll som bildar en torr nisch i lä för stormbyarna. Dit upp leder emellertid bara en brant, uppblött jordslänt täckt av sliriga höstlöv och våta rötter där ett enda slarvigt fotsteg lätt kan skicka en vandrare huvudstupa ned i diket.",
+      "text": "På mindre än en timme förvandlas himlavalvet över färdvägen från blekt resegrått till tungt, blysvart mörker, och vinden vänder plötsligt med en kylig, vass susning som luktar våt sten och fjärran åska. Strax rullar en tät, piskande regnvägg in över den öppna leden. Hjulspåren fylls på några minuter av lerigt, skummande vatten, och det grå regndiset krymper sikten över landskapet till knappt trettio steg medan yllemanteln snabbt suger åt sig både kyla och tung väta.\n\nEtt stycke upp från stigen, halvt dold bakom en svajande ridå av vindpiskade hasselbuskar, skymtar en djup, överhängande klipphäll som bildar en torr och skyddad nisch i lä för stormbyarna. Dit upp leder emellertid bara en brant, uppblött jordslänt täckt av sliriga höstlöv och våta rötter där ett enda slarvigt fotsteg lätt kan skicka en vandrare huvudstupa ned i diket.",
       "val": [
         {
           "text": "Läs terrängen och ta dig torrskodd upp under klipphällen",
@@ -5051,7 +5051,7 @@
       ],
       "typ": "resa",
       "rubrik": "Örtslänten vid milstenen",
-      "text": "Intill en sned, djupt mossbelupen milsten från Grundäldern — vars inristade milmått länge sedan nötts bort av vind och frost — vänder landsvägen runt en solbelyst, vindskyddad sydsluttning. Här står eftermiddagsluften varm och stilla, tung av den klara, kryddiga doften från vilda läkeörter som frodas ostört mellan vittrade stenblock. Stigen sträcker sig tyst och öde åt båda håll, och bara tröga, ludna humlor brummar mjukt mellan blomaxen.\n\nBland högt gräs och låg en har både kraftiga, mörkvioletta spiror av skugglavendel och friskt gröna tuvor av pepprig rotkrasse skjutit höga, saftiga skott som ingen vandrare eller örtplockare ännu har rört sedan våren. Det finns gott om tid för ett noggrant urval, om handen bara förmår skilja de starkaste kronorna från de torra fjolårsstjälkarna.",
+      "text": "Intill en sned, djupt mossbelupen milsten från Grundäldern — vars inristade, gamla milmått länge sedan nötts bort av hårda vindar och vinterfrost — vänder landsvägen i en mjuk båge runt en solbelyst, vindskyddad sydsluttning. Här står eftermiddagsluften egendomligt varm och stilla, tung av den klara, kryddiga doften från vilda läkeörter som frodas ostört mellan grå, vittrade stenblock. Stigen sträcker sig tyst och öde åt båda håll, och bara tröga, ludna humlor brummar mjukt mellan blomaxen.\n\nBland högt sommargräs och låga, krokiga enbuskar har både kraftiga, mörkvioletta spiror av skugglavendel och friskt gröna tuvor av pepprig rotkrasse skjutit höga, saftiga skott som ingen vandrare eller örtplockare ännu har rört sedan våren. Det finns gott om tid för ett noggrant urval, om handen bara förmår skilja de starkaste kronorna från de torra fjolårsstjälkarna.",
       "val": [
         {
           "text": "Skörda bara de finaste topparna med skärpt blick",
@@ -5089,7 +5089,7 @@
       ],
       "typ": "resa",
       "rubrik": "Gula ögon i skogsbrynet",
-      "text": "När kvällssolen sjunker bakom trädtopparna och skuggorna drar sig långa och kalla tvärs över den öde landsvägen prasslar det plötsligt i det torra gräset nere i vänstra diket. Ut på hjulspåret kliver en mager, raggig gråvarg med lågt sänkt huvud, resta nackhår och ett par blekgula ögon som aldrig släpper din gestalt. Vinden ligger rakt från dig mot skogsbrynet och bär doften av proviant ur din ränsel rakt emot rovdjuret.\n\nBara ett par ögonblick senare anar du hur två andra låga, mörka skuggor glider ljudlöst fram mellan alstammarna längre in i snåret. De stannar i tyst halvcirkel och inväntar ledarens minsta tecken. Tystnaden över vägen tätnar tills bara vindens rassel i de torra löven och vargens låga, skrovliga morrande hörs i skymningen.",
+      "text": "När den låga kvällssolen sjunker bakom mörka trädtoppar och skuggorna drar sig långa, smala och kalla tvärs över den öde landsvägen prasslar det plötsligt skarpt i det torra gräset nere i vänstra diket. Ut på det dammiga hjulspåret kliver en mager, raggig gråvarg med lågt sänkt huvud, resta nackhår och ett par blekgula ögon som inte släpper din gestalt ur sikte. Kvällsvinden ligger rakt från dig mot skogsbrynet och bär doften av saltad proviant ur din ränsel rakt emot rovdjuret.\n\nBara ett par korta ögonblick senare anar du hur två andra låga, smidiga skuggor glider ljudlöst fram mellan alstammarna längre in i snåret. De stannar i tyst halvcirkel och inväntar ledarens minsta tecken. Tystnaden över vägen tätnar tills bara vindens rassel i de torra löven och vargens låga, skrovliga morrande hörs genom skymningen.",
       "val": [
         {
           "text": "Slå gnistor och håll blicken stadigt för att driva bort djuret",
@@ -5124,7 +5124,7 @@
       ],
       "typ": "resa",
       "rubrik": "Sjöfåglar över drivande vrakgods",
-      "text": "Halvvägs ute över den vida, blågrå fjärden mojnar sjövinden till en lätt, salt bris som knappt fyller det tjärade råseglet. Skrovet glider långsamt fram genom mjuka dyningar med ett stilla, rogivande kluckande mot ekbogen, medan en sval mjölkvit bank av sjödimma långsamt reser sig borta vid horisonten. Luften luktar skarpt av tång, vått segelduk och kyligt hav.\n\nBara ett stycke om styrbord kretsar en högljudd skock trutar och måsar tätt över en klunga tjärade fiskekorgar som bundits samman med grov hampa och nu driver fritt med tidvattenströmmen. Rorsmannen lutar sig lätt mot styråran, kisar mot det guppande vrakgodset och frågar om du vill lova upp mot korgarna med båtshaken innan dimbanken sluter sig kring fjärden.",
+      "text": "Halvvägs ute över den vida, blygrå och speglade fjärden mojnar sjövinden plötsligt till en lätt, salt bris som knappt längre förmår fylla det tjärade råseglet. Det klinkbyggda skrovet glider långsamt fram genom långa, mjuka dyningar med ett stilla, rogivande kluckande mot ekbogen, medan en sval, mjölkvit bank av tät sjödimma sakta reser sig borta vid den yttre horisonten. Havsluften luktar skarpt av våt tång, tjärad segelduk och kyligt djup.\n\nBara ett kort stycke om styrbord kretsar en högljudd skock skränande trutar och måsar tätt över en klunga tjärade fiskekorgar som bundits samman med grov hampalina och nu driver fritt med den vändande tidvattenströmmen. Rorsmannen lutar sig lätt mot den slitna styråran, kisar mot det guppande vrakgodset och frågar om du vill lova upp mot korgarna med båtshaken innan dimbanken sluter sig kring hela fjärden.",
       "val": [
         {
           "text": "Ta båtshaken och bärga korgarna i ett rent grepp",
@@ -5165,7 +5165,7 @@
       ],
       "typ": "resa",
       "rubrik": "Byig nordan över sundet",
-      "text": "Utan mer förvarning än en mörk, skummande skugga över vattenytan slår en isande nordanby ned från kustens branta bergssidor och träffar seglet med full kraft. På ett ögonblick lägger sig skrovet hårt på sidan tills relingen skär djupt ned i det kokande, mörkgröna sundet. Kallt saltstänk piskar tvärs över däcket, och i samma stund kilar storseglets grova skot fast sig i det våta träblocket så att vinden inte längre kan släppas ut.\n\nFramför bogen reser sig redan en ny, skumkrönt våg som hotar att bryta rakt in över durken. Skepparen spjärnar med båda fötterna mot spanten för att hålla roderkulten och ropar hest genom vindtjutet efter en stadig hand framme vid tågvirket innan seglet sliter båten runt.",
+      "text": "Utan mer förvarning än en mörk, snabbt skummande skugga över den annars jämna vattenytan slår en isande, våldsam nordanby ned från kustens branta bergssidor och träffar seglet med full kraft. På ett enda ögonblick lägger sig skrovet hårt på sidan tills den tjärade relingen skär djupt ned i det kokande, mörkgröna sundet. Kallt saltstänk piskar blint tvärs över däcket och slår mot dina kinder, och i samma stund kilar storseglets grova hampaskot fast sig i det våta träblocket så att vinden inte längre kan släppas ut.\n\nAlldeles framför den sjunkande bogen reser sig redan en ny, brant och skumkrönt våg som hotar att bryta tungt rakt in över durken. Skepparen spjärnar med båda fötterna mot spanten för att hålla roderkulten och ropar hest genom vindtjutet efter en stadig hand framme vid tågvirket innan seglet sliter hela båten runt.",
       "val": [
         {
           "text": "Kasta dig fram och slå loss knopen med stadiga sjömansgrepp",
@@ -5204,7 +5204,7 @@
       ],
       "typ": "resa",
       "rubrik": "Hjortspår över den dimmiga ängen",
-      "text": "I den svala, pärlgrå gryningsdisen som ännu svävar knähög över en öppen skogsäng stannar du plötsligt mitt i steget. Knappt femtio alnar framför dig korsar en liten flock slanka skogshjortar stigen i en enda tyst, graciös rad; deras smala klövar lämnar knappt ett ljud mot den daggvåta mossan. Morgonluften är bitande klar och doftar av fuktig ljung, barr och kall jord.\n\nDen bakersta, bredhornade bocken dröjer kvar några andetag vid ett vildvuxet nyponsnår och vädrar lugnt i motvind ned mot dalens sänka. Eftersom draget ligger rakt från djuret emot dig har den ännu inte fått minsta vittring av vandraren som står blick stilla i den djupa skuggan av en gammal, knotig fura.",
+      "text": "I den svala, pärlgrå gryningsdisen som ännu svävar knähög över en öppen och blommande skogsäng stannar du plötsligt mitt i ett steg och håller andan. Knappt femtio alnar framför dig korsar en liten flock slanka, skygga skogshjortar din smala stig i en enda tyst, graciös rad; deras mörka, fina klövar lämnar knappt ett hörbart ljud mot den daggvåta mossan. Den tidiga morgonluften är bitande klar och doftar starkt av fuktig ljung, färska tallbarr och kall jord efter natten.\n\nDen bakersta, bredhornade bocken dröjer kvar några stilla andetag vid ett vildvuxet nyponsnår och vädrar lugnt i motvind ned mot den sovande dalens sänka. Eftersom det lätta luftdraget ligger rakt från djuret emot dig har bocken ännu inte fått minsta vittring av den tysta vandrare som står blick stilla i den djupa skuggan av en gammal, knotig fura.",
       "val": [
         {
           "text": "Smyg i lä och ta ett lugnt, pricksäkert jaktskott",
@@ -5242,7 +5242,7 @@
       ],
       "typ": "resa",
       "rubrik": "Stigen som bytte riktning",
-      "text": "I de djupa, fuktiga skogarna där Veyrdhals jätteekar möter Dalvirens mörka dalar klär den täta mossan trädstammarna lika tjockt åt norr som åt söder och berövar vandraren varje enkel vägvisare. Efter en dryg timmes tyst marsch genom en seg, pärlgrå morgondimma stannar du med en kall känsla i mellangärdet: skogsväktarnas vita yxmärken på barken har upphört utan att du märkt när, och de smala fotspåren du följt rinner plötsligt ut i blank, svart dy.\n\nFramför dig sluttar marken brant ned mot en stillastående, ruttnande skogsmyr där tunga bubblor långsamt bryter ytan. Alldeles vid myrkanten, mellan två vridna alrötter, löper färska, mångfotinglika släpspår rakt in i gyttjan — det omisskännliga märket efter en stor rotkrypare som nyss rört sig under mossmattan.",
+      "text": "I de djupa, våta storskogarna där Veyrdhals väldiga jätteekar möter Dalvirens mörka, dimmiga dalar klär den tjocka mossan trädstammarna lika tätt åt norr som åt söder och berövar vandraren varje enkel och trygg vägvisare. Efter en dryg timmes tyst marsch genom en seg, pärlgrå morgondimma stannar du plötsligt med en kall, krypande känsla i mellangärdet: skogsväktarnas ljusa yxmärken på ekbarken har upphört utan att du märkt när, och de smala fotspåren du troget följt rinner plötsligt ut i blank, svart dy.\n\nRakt framför dina stövlar sluttar den sanka marken brant ned mot en stillastående, ruttnande skogsmyr där tunga bubblor långsamt bryter den oljiga ytan. Alldeles vid myrkanten, mellan två vridna alrötter, löper färska, mångfotinglika släpspår rakt in i gyttjan — det omisskännliga märket efter en stor rotkrypare som nyss rört sig under mossmattan.",
       "val": [
         {
           "text": "Läs vinddraget och barkådrorna för att finna huvudstigen igen",
@@ -5282,7 +5282,7 @@
       ],
       "typ": "resa",
       "rubrik": "Stenras i bergspasset",
-      "text": "Ett nattligt frostskred har slitit loss stora sjok ur bergväggen och vräkt ett kaotiskt täcke av vassa skifferblock och nysprängd grå granit rakt tvärs över det smala fjällpasset. Leden hänger knappt två alnar bred ovanför en brant, vindpinad ravin där dimslöjor driver förbi i djupet. Mellan de färskkluvna stenarna blänker flera breda, koppargröna flagor av ren malmlav som kommit i dagen med raset.\n\nVid kanten av stenmassorna står en uttröttad, grådammmig malmbärare och försöker lugna sin tungt lastade packåsna, vars öron ligger bakåtstrukna i skräck inför de lösa blocken. Mannen vågar varken lämna sin last eller leda det skrämda djuret ensam över branten — samtidigt som en smal, brant djurstig klättrar högt upp längs bergskammen runt hela skredet.",
+      "text": "Ett häftigt, nattligt frostskred har slitit loss stora sjok ur den höga bergväggen och vräkt ett kaotiskt, söndersplittrat täcke av vassa skifferblock och nysprängd grå granit rakt tvärs över det smala fjällpasset. Leden hänger knappt två alnar bred ovanför en brant, vindpinad ravin där kalla dimslöjor driver ljudlöst förbi i djupet. Mellan de färskkluvna, grå stenarna blänker flera breda, koppargröna flagor av ren malmlav som kommit i dagen med raset.\n\nVid kanten av de vassa stenmassorna står en uttröttad, grådammig malmbärare och försöker lugna sin tungt lastade packåsna, vars långa öron ligger bakåtstrukna i skräck inför de vickande blocken. Mannen vågar varken lämna sin värdefulla last eller leda det skrämda djuret ensam över branten — samtidigt som en smal, brant djurstig klättrar högt upp längs den blåsiga bergskammen runt hela skredet.",
       "val": [
         {
           "text": "Röj en säker gång och led åsnan förbi branten",
@@ -5329,7 +5329,7 @@
       ],
       "typ": "resa",
       "rubrik": "Torrt askregn över basaltvägen",
-      "text": "En het, skarp östanvind reser sig plötsligt från vulkanen Brakkos karga sluttningar och sveper en tjock, grå gardin av finmalen aska rakt ut över den mörka basaltvägen. På några ögonblick förvandlas dagsljuset till ett kväljande, svaveldoftande dis där sikten dör bort på tiotalet steg. Det torra askdammet tränger in under kragen, svider i ögonvrårna och knastrar strävt mellan tänderna med varje andetag.\n\nBara ett stenkast vid sidan av de vagnspårade hällarna skymtar den låga silhuetten av en halvt igenblåst vaktkur murad av svart basalt. Genom den smala, dörrlösa öppningen anar du en släckt järnlykta och konturen av en tung, järnbeslagen packlåda i lä — men i det dunkla hörnet bakom muren dröjer en egendomligt tät, orörlig skugga som luktar sot och kall glöd.",
+      "text": "En het, skarp och oförsonlig östanvind reser sig plötsligt från vulkanen Brakkos mörka, karga sluttningar och sveper en tjock, grå gardin av finmalen aska rakt ut över den smala basaltvägen. På bara några få ögonblick förvandlas dagsljuset till ett kväljande, svaveldoftande dis där sikten dör bort på tiotalet steg. Det torra askdammet tränger snabbt in under kappans krage, svider skarpt i ögonvrårna och knastrar strävt mellan tänderna med varje ansträngt andetag.\n\nBara ett stenkast vid sidan av de vagnspårade hällarna skymtar den låga, kantiga silhuetten av en halvt igenblåst gammal vaktkur murad av svart basalt. Genom den smala, dörrlösa öppningen anar du en släckt järnlykta och konturen av en tung, järnbeslagen packlåda i lä — men i det dunkla hörnet bakom den inre muren dröjer en egendomligt tät, orörlig skugga som luktar sot och kall glöd.",
       "val": [
         {
           "text": "Sök skydd i vaktkuren och undersök packlådan",
@@ -5370,7 +5370,7 @@
       ],
       "typ": "resa",
       "rubrik": "Vitt mörker över glaciärleden",
-      "text": "Från de nordligaste isvidderna kastar sig nordanvinden plötsligt över glaciärleden och lyfter ett tjockt, tjutande driv av torr fjällsnö tills himmel, bergssidor och snöslätt smälter samman i ett enda bländande vitt mörker. De blåmålade vägstolparna försvinner ur sikte på ett ögonblick, snökristallerna piskar som vassa nålar mot kinderna och frosten letar sig in genom minsta söm i yllemanteln.\n\nVarje spår blåser igen på sekunder. Mitt i stormens ihållande dån, långt ute på den vita slätten men obehagligt klart över vinden, skär ett utdraget, iskallt yl genom luften — jaktsignalen från en silverblå rimulv som fångat en levande vittring längs leden och nu cirklar närmare i snöröken.",
+      "text": "Från de nordligaste, frusna isvidderna kastar sig en rasande nordanvind utan minsta förvarning tvärs över den öppna glaciärleden och lyfter ett tjockt, tjutande driv av torr fjällsnö tills himmel, klippbranter och snöslätt smälter samman i ett enda bländande vitt mörker. De höga, blåmålade vägstolparna som annars leder vandrarna framåt försvinner ur sikte på ett ögonblick; vassa snökristaller piskar som glödande nålar mot kinderna och den bistra frosten letar sig skoningslöst in genom minsta söm i din tjocka yllemantel.\n\nVarje färskt fotspår i skaren blåser igen på några få sekunder, och kylan drar snabbt värmen ur både fingrar och andedräkt. Mitt i stormens ihållande dån, långt ute på den vita slätten men skärande klart över vinden, stiger ett utdraget, iskallt yl genom snöröken — jaktsignalen från en hungrig, silverblå rimulv som fångat levande vittring längs leden och nu cirklar allt närmare.",
       "val": [
         {
           "text": "Gräv en snabb snögrotta och rid ut stormen varm och osedd",
@@ -5407,7 +5407,7 @@
       ],
       "typ": "resa",
       "rubrik": "En sjungande vandrare vid raststenen",
-      "text": "På en bred, solvärmd raststen invid landsvägens gräskant sitter en barhuvad skald från Bragenor med resdammet ännu grått över sina mjuka stövlar. Över knäet vilar en smäcker, rikt snidad reseluta av ljus lönn vars två högsta strängar sprungit av under den långa färden, men hon låter sig inte nedslås utan knäpper muntert på de kvarvarande strängarna medan hon gnolar på en ny fredsvisa om hur de trettiotvå sättningarna stillnade och stjärnan Orunvel åter tändes i norrhimlen.\n\nVid hennes fötter står en öppen, väldoftande läderväska fylld med torkade skogsbär, varma honungskakor och små bytesvaror från vägarna. Hon lyfter huvudet med ett öppet leende när dina steg hörs i gruset och undrar om en medvandrare råkar bära harts, stark tråd — eller bara har lust till sällskap en stund i solen.",
+      "text": "På en bred, solvärmd och vackert sliten raststen invid landsvägens blommande gräskant sitter en barhuvad skald från Bragenor med det ljusa resdammet ännu grått över sina mjuka stövlar. Över knäet vilar en smäcker, rikt snidad reseluta av ljus lönn vars två högsta strängar sprungit av under den långa färden, men hon låter sig inte nedslås utan knäpper muntert på de kvarvarande strängarna medan hon gnolar på en ny fredsvisa om hur de trettiotvå sättningarna till sist stillnade och stjärnan Orunvel åter tändes i norrhimlen.\n\nVid hennes fötter står en öppen, väldoftande läderväska fylld med torkade skogsbär, varma honungskakor och små bytesvaror från vägarna. Hon lyfter huvudet med ett öppet, varmt leende när dina steg hörs i gruset och undrar om en medvandrare råkar bära harts, stark tråd — eller bara har lust till gott sällskap en stund i solen.",
       "val": [
         {
           "text": "Hjälp henne tvinna nya strängar av stark tråd och harts",
@@ -5447,7 +5447,7 @@
       ],
       "typ": "resa",
       "rubrik": "Ebbvattnets blottade skrov",
-      "text": "Ett ovanligt djupt springebb har dragit havet långt bortom de yttre skären och förvandlat strandremsan längs din färdväg till ett glänsande fält av blöt grå sand, krossade musselskal och svarta tångbankar. Halvvägs ut mot bränningslinjen reser sig de sjögrönfärgade spanten av en gammal kustskuta som legat gömd under ytan i åratal. I skrovets skugga blänker en vaxförseglad lerkruka, och mellan de vassa ekborden skrapar stora rävklo-krabbor i grunt, skummande vatten.\n\nLuften smakar kallt av salt och tång, och över de yttersta sandbankarna stryker redan en låg, mörk rygg med glänsande sälpäls — en revirvaktande tidvattenvarg som vädrar efter strandat byte innan vattnet vänder. Uppe längs högvattenlinjen ligger samtidigt färska, gyllene bälten av ren ambertång helt utom räckhåll för både rovdjur och stigande sjö.",
+      "text": "Ett ovanligt djupt springebb har dragit havets mörka yta långt bortom de yttre skären och förvandlat strandremsan längs din kustväg till ett spegelglänsande fält av blöt grå sand, krossade musselskal och mörka tångbankar. Halvvägs ut mot den avlägsna bränningslinjen reser sig de sjögrönfärgade, saltfrätta spanten av en gammal kustskuta som legat gömd under vågorna i åratal. I skrovets svala skugga blänker en vaxförseglad lerkruka, och mellan de vassa, blöta ekborden skrapar flera stora rävklo-krabbor i grunt, skummande vatten.\n\nLuften smakar skarpt och kallt av salt och tång, och längre ut över de blottade sandbankarna stryker redan en låg, kraftig rygg med glänsande sälpäls — en revirvaktande tidvattenvarg som vädrar efter strandat byte innan tidvattnet vänder. Uppe längs den torra högvattenlinjen ligger samtidigt färska, gyllene bälten av ren ambertång helt utom räckhåll för både rovdjur och stigande sjö.",
       "val": [
         {
           "text": "Smyg ut i motvind och bärga den förseglade krukan ur skrovet",
@@ -5503,7 +5503,7 @@
       ],
       "typ": "resa",
       "rubrik": "Bärnstensletaren i fjorddimman",
-      "text": "Längs den klapperstensklädda kuststigen tätnar sjödimman till en kall, pärlgrå vägg som sväljer både horisonten och skriket från de yttersta sjöfåglarna. Ur det fuktiga diset skymtar plötsligt det mjuka, bärnstensgula skenet av en vindskyddad mässingslykta. Vid vattenbrynet står en gammal, saltstänkt bärnstensletare i tjärad sjörock och spjärnar med båda händerna mot en tjock hampalina som fastnat djupt ute i en grund sandränna.\n\nHan svär lågmält i sitt våta skägg och förklarar att hans dyrbara tångharpa och dagens skörd sitter fast nere bland stenarna — men i det grumliga vattnet alldeles kring linan har ytan nyss krusats av en bred, skiffergrå skugga. Samtidigt dinglar en väldoftande flaska varmt ambertångste och en skinnpung med fin bärnsten vid hans bälte.",
+      "text": "Längs den klapperstensklädda, slingrande kuststigen tätnar den råa sjödimman till en kall, pärlgrå vägg som sväljer både den öppna horisonten och skriken från de yttersta sjöfåglarna över bränningarna. Ur det fuktiga, mjölkvita diset skymtar plötsligt det mjuka, bärnstensgula skenet av en vindskyddad mässingslykta. Nere vid det skvalpande vattenbrynet står en gammal, saltstänkt bärnstensletare i tung, tjärad sjörock och spjärnar med båda sina väderbitna händer mot en tjock hampalina som fastnat djupt ute i en grund sandränna.\n\nHan svär lågmält i sitt våta, grå skägg och förklarar hest att hans dyrbara tångharpa och hela dagens mödosamma skörd sitter fast nere bland de vassa bottenstenarna — men i det grumliga vattnet alldeles kring linan har ytan nyss krusats av en bred, skiffergrå skugga. Samtidigt dinglar en väldoftande flaska varmt ambertångste och en välfylld skinnpung med fin bärnsten vid hans bälte.",
       "val": [
         {
           "text": "Hjälp honom hala loss tångharpan ur den djupa rännan",
@@ -5562,7 +5562,7 @@
       ],
       "typ": "resa",
       "rubrik": "Den brustna korgbron över bakvattnet",
-      "text": "Efter två dygns ihållande höstregn har en av Vatflodens breda bifåror svällt över sina låga pilstränder och forsar nu brun och skummande genom dalgången. Vid det vanliga övergångsstället hänger den flätade korgbron snett över strömmen sedan två tunga bärkablar av tvinnad vide slitits av mot en drivande ekrot. På den smala grusholmen mitt i vattnet står en genomblöt mjölnardräng med sin skakande handkärra full av mjölsäckar och nybakade honungskakor och ropar förtvivlat mot stranden.\n\nVattnet stiger redan runt holmens yttersta stenar, och i det mörka, virvlande bakvattnet nedanför brofästet bryter en låg, slemtäckt rygg skummet innan den ljudlöst glider ned bland vassen igen. Högre upp längs strömmen syns ett bredare, stenigt vadställe där strömmen delar sig — men stenarna under ytan är hala och förrädiska.",
+      "text": "Efter två dygns ihållande, tungt höstregn har en av Vatflodens breda bifåror svällt långt över sina låga pilstränder och forsar nu lerbrun och skummande ned genom dalgången. Vid det vanliga övergångsstället hänger den flätade korgbron farligt snett över strömmen sedan två tunga bärkablar av tvinnad vide slitits av mot en drivande, vattendränkt ekrot. På den smala grusholmen mitt i det rusande vattnet står en genomblöt mjölnardräng med sin skakande handkärra full av mjölsäckar och nybakade honungskakor och ropar förtvivlat in mot stranden.\n\nVattnet stiger redan runt holmens yttersta, hala stenar, och i det mörka, virvlande bakvattnet nedanför det gamla brofästet bryter en låg, slemtäckt rygg skummet innan den ljudlöst glider ned bland vassen igen. Högre upp längs strömmen syns ett bredare, stenigt vadställe där floden delar sig — men bottenstenarna under ytan är förrädiska och strida.",
       "val": [
         {
           "text": "Splitsa ihop de brustna videkablarna och spänn upp korgbron",
@@ -5618,7 +5618,7 @@
       ],
       "typ": "resa",
       "rubrik": "Lutspelarnas vagn och nattfjärilarna",
-      "text": "I den ljumma, violblå skymningen vid en pilkantad krök av landsvägen har en brokigt målad resevagn slagit läger nära en stilla bäck. Två kringresande lutspelare från Bragenor har hängt upp runda hornlyktor längs vagnssidan och sitter nu på dragstången medan de stämmer en tolvsträngad konsertsluta. De klara, dallrande tonerna driver mjukt ut över den daggvåta klöverängen intill — och ur gräset har en hel liten sky av gyllenblå ekofjärilar stigit upp för att kretsa sakta kring vagnens lyktsken.\n\nDen äldre lutspelaren hejdar sig med ett varmt leende när du kliver in i eldens sken och viskar att de gärna delar både nybakad honungskaka och färska rykten med en vägfarare, bara du trampar lätt i gräset så att nattens skimrande lyssnare inte skräms bort före sista ackordet.",
+      "text": "I den ljumma, violblå skymningen vid en pilkantad, stilla krök av landsvägen har en brokigt målad resevagn slagit nattläger nära en kluckande skogsbäck. Två kringresande lutspelare från Bragenor har hängt upp runda, varma hornlyktor längs vagnssidan och sitter nu på dragstången medan de omsorgsfullt stämmer en tolvsträngad konsertsluta. De klara, dallrande strängtonerna driver mjukt ut över den daggvåta klöverängen intill — och ur gräset har en hel liten sky av gyllenblå ekofjärilar sakta stigit upp för att kretsa i skenet kring vagnens lyktor.\n\nDen äldre lutspelaren hejdar sina fingrar med ett varmt, välkomnande leende när du kliver in i eldens milda ljus och viskar att de gärna delar både nybakad honungskaka och färska rykten från korsvägarna med en medvandrare, bara du trampar lätt i det våta gräset så att nattens skimrande lyssnare inte skräms bort före sista ackordet.",
       "val": [
         {
           "text": "Smyg ut i klövern med ett lånat glasrör och fånga en ekofjäril",
@@ -5676,7 +5676,7 @@
       ],
       "typ": "resa",
       "rubrik": "De vridande ekgrenarna",
-      "text": "Djupt under Vedrasils och Myrkvedens sammanslutna krontak smalnar skogsstigen mellan urgamla ekar vars rötter slingrar sig som sovande jättar över den fuktiga jorden. Plötsligt stannar du inför en skarp doft av nysplittrat virke och våt torv: flera unga björkar ligger knäckta som torra strån längs vägkanten, och över ett fallet ekgrenverk där silverådrad veraukada växer tjock i barkskrevorna har något väldigt och tungt nyligen dragit fram.\n\nBara trettio steg längre in i det gröna halvdunklet knakar tjocka grenar långsamt när en lavtäckt trädslukare sänker sin väldiga krona av förvridna grenhorn för att riva loss färsk bark. Ovanför stigen löper dock en hög, mossig rotbåge som bär förbi sänkan för den som har jägarens tysta steg — medan den som bär stål kan pröva att hålla passet.",
+      "text": "Djupt under Vedrasils och Myrkvedens sammanslutna, urgamla krontak smalnar den fuktiga skogsstigen mellan väldiga ekar vars tjocka rötter slingrar sig som sovande jättar över den svarta jorden. Plötsligt stannar du inför en skarp, rå doft av nysplittrat virke och uppriven, våt torv: flera unga björkar ligger knäckta som torra halmstrån längs vägkanten, och över ett fallet ekgrenverk där silverådrad veraukada växer tjock i barkskrevorna har något mäktigt och tungt helt nyligen dragit fram.\n\nBara trettio steg längre in i det gröna, tysta halvdunklet knakar tjocka grenar långsamt när en lavtäckt trädslukare sänker sin väldiga krona av förvridna grenhorn för att riva loss färsk ekbark. Ovanför stigen löper dock en hög, mossig rotbåge som bär förbi sänkan för den som har jägarens tysta steg — medan den som litar till sitt stål kan pröva att hålla passet.",
       "val": [
         {
           "text": "Smyg över den höga rotbågen och skär loss veraukadan i motvind",
@@ -5689,7 +5689,7 @@
               "jakt": 2
             }
           },
-          "misslyckad_text": "En murken ekbark lossnar under din klack och rullar dunsande ned i sänkan. På ett ögonblick vrider sig det väldiga, lavklädda huvudet rakt emot dig; med ett djupt, knakande bröl sänker trädslukaren sina vridna grenhorn och krossar ungskogen mellan er i ett rasande anfall!",
+          "misslyckad_text": "En murken, vattenmättad bit ekbark lossnar plötsligt under din klack och rullar dunsande rakt ned i sänkan nedanför rotbågen. På ett enda ögonblick vrider sig det väldiga, lavklädda huvudet rakt emot dig; med ett djupt, knakande bröl sänker trädslukaren sina vridna grenhorn och krossar ungskogen mellan er i ett ursinnigt anfall!",
           "misslyckad_effekt": {
             "strid_varelse": "tradslukare"
           }
@@ -5705,7 +5705,7 @@
               "strid": 3
             }
           },
-          "misslyckad_text": "Din skarpa utmaning har motsatt verkan på det revslystna odjuret: i stället för att vika reser trädslukaren sig tungt mellan träden, splittrar en manshög hasselbuske i ett enda kast med sina grenhorn och störtar rakt fram över den mossiga stigen emot dig!",
+          "misslyckad_text": "Din skarpa utmaning har motsatt verkan på det revslystna och starka skogsodjuret: i stället för att vika för stålets klang reser trädslukaren sin väldiga kropp mellan stammarna, splittrar en manshög hasselbuske i ett enda rasande kast med sina förvridna grenhorn och störtar tungt rakt fram över den mossiga stigen emot dig!",
           "misslyckad_effekt": {
             "strid_varelse": "tradslukare"
           }
@@ -5730,7 +5730,7 @@
       ],
       "typ": "resa",
       "rubrik": "Skuggsvampens tunga spormoln",
-      "text": "Där skogsleden sänker sig ned i en vindstilla, fuktig gryta mellan mossklädda stenblock ligger ett tjockt, blyviolett dis knähögt över marken. Ett varmt nattregn har fått kolossala kolonier av blåsvart skuggsvamp att brista samtidigt, och deras tunga spormoln svävar nu som stillastående rök över hela sänkan. Luften bär en söt, kvalmig doft av multna löv och bitter svamp som får ögonen att tåras redan på avstånd.\n\nHalvvägs ute i det violetta diset, lutad mot en ihålig almrot, glimmar mässingsspännet på en tappad örtsamlarväska med en halvöppen glasflaska som sticker upp ur locket. Men i den tjocka, våta mossan alldeles invid rotöppningen hörs ett svagt, skrapande rassel — som benen av något mångfotinglikt som trivs just där sporerna bedövar oförsiktiga vandrare.",
+      "text": "Där den fuktiga skogsleden sänker sig djupt ned i en vindstilla, skuggig gryta mellan höga, mossklädda stenblock ligger ett tjockt, blyviolett dis knähögt över den mörka marken. Ett ljummet nattregn har fått kolossala kolonier av blåsvart skuggsvamp att brista samtidigt i morgongryningen, och deras tunga spormoln svävar nu som tjock, stillastående rök över hela sänkan. Luften bär en söt, kvalmig doft av multna höstlöv och bitter svamp som får ögonen att tåras redan på tryggt avstånd.\n\nHalvvägs ute i det violetta diset, halvt lutad mot en väldig, ihålig almrot, glimmar mässingsspännet på en tappad örtsamlarväska med en tätkorkad glasflaska som sticker upp ur locket. Men i den våta mossan alldeles invid rotöppningen hörs ett svagt, skrapande rassel — som benen av något mångfotinglikt som trivs just där sporerna bedövar oförsiktiga vandrare.",
       "val": [
         {
           "text": "Bind en torr duk för munnen och skörda skuggsvampen snabbt",
@@ -5760,7 +5760,7 @@
               "vildmark": 2
             }
           },
-          "misslyckad_text": "Grenen slinter mot den hala almroten och dunkar rakt in i hålrummet under barken. På ett ögonblick bryter det skrapande rasslet ut i fullt raseri — en barkspräcklig rotkrypare skjuter ur det violetta spormolnet och slungar sig uppför slänten rakt emot dig!",
+          "misslyckad_text": "Den kluvna hasselgrenen slinter plötsligt mot den hala almroten och dunkar med en dov, ihålig smäll rakt in i mörkret under den murkna barken. På ett ögonblick bryter det skrapande rasslet ut i fullt raseri — en barkspräcklig rotkrypare skjuter ur det violetta spormolnet och slungar sig uppför slänten rakt emot dig!",
           "misslyckad_effekt": {
             "strid_varelse": "rotkrypare"
           }
@@ -5784,7 +5784,7 @@
       ],
       "typ": "resa",
       "rubrik": "Den övergivna malmforan",
-      "text": "I en smal, skuggig krök av den stenlagda gruvvägen mellan höga granitväggar står en tung, järnskodd malmfora snett inkörd mot rasbranten. Dragdjurens selar hänger avskurna i luften som om någon i vild brådska släppt dem fria för att rädda livhanken. Runt de spruckna ekmedarna ligger krossade kolstycken, koppargröna flagor av färsk malmlav och en stadig, låst verktygslåda spridda över det skarpa skiffergruset.\n\nLuften i klyftan är kylig och rå, och när du höjer blicken mot det skrovliga klippöverhänget ovanför vagnen fångar en sned strimma dagsljus flera knappt synliga, spända silkestrådar som löper rakt tvärs över bergväggen. Något långbent och tålmodigt vakar högt uppe i skuggan över den övergivna lasten.",
+      "text": "I en smal, djup och skuggig krök av den urgamla, stenlagda gruvvägen mellan tvärbranta granitväggar står en tung, järnskodd malmfora snett inkörd mot rasbranten. Dragdjurens grova läderselar hänger tvärt avskurna i kylan som om kusken i plötslig, vild brådska släppt dem fria för att rädda livhanken. Runt de spruckna ekmedarna ligger vassa, svarta kolstycken, koppargröna flagor av färsk malmlav och en stadig, järnlåst verktygslåda spridda huller om buller över det grå skiffergruset.\n\nLuften i den trånga bergsklyftan är bitande kylig, rå och egendomligt stilla. När du långsamt höjer blicken mot det mörka, skrovliga klippöverhänget högt ovanför den välta vagnen fångar en sned strimma blekt dagsljus flera knappt synliga, hårt spända silkestrådar som löper rakt tvärs över bergväggen. Något långbent, tyst och mycket tålmodigt vakar högt uppe i skuggan över den övergivna malmlasten.",
       "val": [
         {
           "text": "Bryt upp verktygslådan och bärga urkolen innan ägaren i skuggan rör sig",
@@ -5821,7 +5821,7 @@
         },
         {
           "text": "Plocka bara de yttersta flagorna av malmlav och gå tyst förbi",
-          "resultat_text": "Du stannar väl utom räckhåll för både silkestrådarna och klippöverhänget, böjer dig ned vid de yttersta hjulspåren och samlar snabbt en handfull ren, koppargrön malmlav som spillts ur foran. Utan att störa tystnaden i den skuggiga kröken smyger du sedan vidare längs bergsvägen.",
+          "resultat_text": "Du håller dig klokt och stadigt utom räckhåll för både de blänkande silkestrådarna och skuggan under klippöverhänget, böjer dig ned vid de yttersta, frusna hjulspåren och samlar snabbt en fin handfull ren, koppargrön malmlav som spillts ur foran. Utan att störa tystnaden i kröken smyger du sedan vidare längs bergsvägen.",
           "effekt": {
             "foremal": "malmlav"
           }
@@ -5836,7 +5836,7 @@
       ],
       "typ": "resa",
       "rubrik": "Hängbron över det sjungande schaktet",
-      "text": "Där fjällstigen dyker in genom en gammal, uthuggen gruvport öppnar sig berget kring ett svindlande, djupt luftschakt där en sval underjordisk ström ständigt stiger upp ur mörkret. Draget stryker förbi skarpa kalkstenskammar och får hela djupet att sjunga i en låg, vemodig ton likt en avlägsen pipa. Över avgrunden spänner sig en smal, lätt svajande hängbro av tjärade rep och smala skifferplankor vars stolpar lindats in i pärlgrått blindvävarsilke.\n\nI det bleka, blåvita skenet från täta band av självlysande lysmossa längs klippväggen skymtar en tappad gruvpung halvvägs ute på brons mittplanka. Men just under det bortersta brofästet rör sig långa, bleka ben sakta över de fuktiga stenarna — en blindvävare som lyssnar till minsta fotsteg över repen.",
+      "text": "Där den slingrande fjällstigen dyker rakt in genom en gammal, djupt uthuggen gruvport öppnar sig urberget plötsligt kring ett svindlande, mörkt luftschakt där en sval underjordisk luftström oavbrutet stiger upp ur djupet. Draget stryker snabbt förbi vassa, fuktiga kalkstenskammar och får hela schaktet att sjunga i en låg, vemodig och utdragen ton likt en avlägsen bergspipa. Över den gapande avgrunden spänner sig en smal, lätt svajande hängbro av tjärade rep och nötta skifferplankor vars stolpar lindats in i pärlgrått blindvävarsilke.\n\nI det bleka, blåvita skenet från täta band av självlysande blå lysmossa längs klippväggen skymtar en tappad, välfylld gruvpung halvvägs ute på brons mittplanka. Men just under det bortersta, våta brofästet rör sig långa, bleka spindelben ljudlöst över de kalla stenarna — en blindvävare som vaksamt lyssnar till minsta fotsteg över repen.",
       "val": [
         {
           "text": "Korsa bron ljudlöst i takt med dragets sång och bärga både silke och pung",
@@ -5850,7 +5850,7 @@
               "vildmark": 2
             }
           },
-          "misslyckad_text": "Halvvägs över avgrunden kippar en våt skifferplanka under din stövel och slår skarpt mot repet. Det sjungande luftdraget dränker inte vibrationen; ur mörkret under fästet svingar sig en blek, ögonlös blindvävare rakt upp över broräcket och störtar mot dig på svajande plankor!",
+          "misslyckad_text": "Halvvägs ute över den svindlande avgrunden kippar en våt, lös skifferplanka plötsligt under din stövel och slår skarpt emot bärrepet. Det sjungande luftdraget dränker inte stöten genom linorna; ur mörkret under fästet svingar sig en blek, ögonlös blindvävare rakt upp över broräcket och störtar mot dig på svajande plankor!",
           "misslyckad_effekt": {
             "strid_varelse": "blindvavare"
           }
@@ -5891,7 +5891,7 @@
       ],
       "typ": "resa",
       "rubrik": "Den vilande väktaren vid lavarännan",
-      "text": "Längs den svarta, spruckna bergsled som vindlar sig ned från höglandet mot Brakkos asksluttningar skär en gammal, stelnad lavaränna rakt igenom landskapet som ett band av mörkt, vridet glas. Ur sprickorna i rännans botten stiger ännu en mild, svavelkryddad värme som fått flera glödorange eldsliljor att slå ut mellan de vassa slagghögarna — medan tålig, mörk basaltkrasse kantar den svala yttre stigen.\n\nMen knappt femton steg bort, halvt nedsjunken i drivande grå aska mot rännans kant, sitter en sotsvart glödväsk-vakt orörlig som en smidd staty. Dess järnskodda händer vilar ännu kring skaftet på en glödspetsad lans, och under den skuggiga hjälmkanten syns bara en svag, dåsande gnista. Ingen kan med säkerhet säga om väktaren sover eller bara inväntar närmaste fotsteg.",
+      "text": "Längs den svarta, frostspruckna bergsled som vindlar sig ned från det kalla höglandet mot vulkanen Brakkos karga asksluttningar skär en gammal, stelnad lavaränna rakt igenom landskapet som ett brett band av mörkt, vridet glas. Ur djupa sprickor i rännans botten stiger ännu en mild, svavelkryddad värme som fått flera klara, glödorange eldsliljor att slå ut mellan de vassa slagghögarna — medan tålig, mörk basaltkrasse kantar den svala, tryggare yttre stigen.\n\nMen knappt femton korta steg bort, halvt nedsjunken i drivande grå aska lutad mot rännans kant, sitter en sotsvart glödväsk-vakt helt orörlig som en smidd järnstaty. Dess pansrade händer vilar ännu stadigt kring skaftet på en glödspetsad lans, och under den skuggiga hjälmkanten syns bara en svag, dåsande gnista. Ingen kan med säkerhet säga om väktaren vilar eller bara väntar på närmaste fotsteg.",
       "val": [
         {
           "text": "Smyg fram i lä av askan och skär ned eldsliljorna tyst",
@@ -5921,7 +5921,7 @@
               "strid": 3
             }
           },
-          "misslyckad_text": "Väktaren var långt ifrån så djupt insomnad som den såg ut: din första stöt möts av ett rungande gnistregn när järnskaftet fångar ditt vapen i flykten. Med överraskande snabbhet kliver glödväsk-vakten upp på fast basalt och går genast till hårt motanfall!",
+          "misslyckad_text": "Väktaren var långt ifrån så djupt insomnad som den först såg ut i askan: din snabba första stöt möts av ett rungande, vitt gnistregn när det tunga järnskaftet fångar ditt vapen i flykten. Med överraskande vighet kliver den sotsvarta glödväsk-vakten upp på fast basalt och går genast till hårt motanfall!",
           "misslyckad_effekt": {
             "strid_varelse": "glodvask_vakt"
           }
@@ -5943,7 +5943,7 @@
       ],
       "typ": "resa",
       "rubrik": "När Altargs klangklyftor sjunger",
-      "text": "Höglandets obrutna nordanvind sveper hårt ned över Altargs spruckna skifferkammar och pressas in genom en rad smala, frostkluvna bergssprickor som vandrarna kallar klangklyftorna. Hela ravinen fylls av djupa, sjungande ackord som stiger och faller med varje kastby, så att själva berget tycks andas en långsam, högtidlig melodi över de vida ljunghedarna.\n\nSången i stenen har nyss skrämt upp en skygg hjord fjällrenar som satt av över krönet — men kvar uppe på ett gammalt stenröse står en mäktig, kolsvart glödbock och skrapar gnistor mot skiffern med sina tunga klövar. Alldeles nedanför röset, i en vindskyddad liten sänka där daggen ännu ligger sval, blommar både eldröda skarnrosor och en sällsynt, blekblå tuva minnesört.",
+      "text": "Höglandets friska, obrutna nordanvind sveper hårt ned över Altargs långsträckta, spruckna skifferkammar och pressas med kraft in genom en hel rad smala, frostkluvna bergssprickor som erfarna vandrare kallar klangklyftorna. Hela den karga ravinen fylls på ett ögonblick av djupa, sjungande ackord som stiger och faller med varje kastby, så att själva berget tycks andas en långsam, högtidlig och nästan sorgsen melodi ut över de vida ljunghedarna.\n\nDen mäktiga sången i den kluvna stenen har helt nyss skrämt upp en skygg hjord vilda fjällrenar som satt av i språng över krönet — men kvar uppe på ett åldrigt, grått stenröse står en mäktig, kolsvart glödbock och slår vassa gnistor mot skiffern med sina tunga klövar. Alldeles nedanför röset, i en vindskyddad liten sänka där daggen ännu ligger sval, blommar både eldröda skarnrosor och en sällsynt, blekblå tuva minnesört.",
       "val": [
         {
           "text": "Smyg in i klyftans vindskugga och skörda den blekblå minnesörten",
@@ -5956,7 +5956,7 @@
               "orter": 3
             }
           },
-          "misslyckad_text": "En plötslig paus i vindbyarna lägger klyftan helt tyst just när din stövel skrapar mot lös skiffer. Uppe på stenröset sänker den kolsvarta glödbocken sina malmglänsande horn, frustar vit rök i kylan och kastar sig nedför branten i ett dundrande utfall rakt emot dig!",
+          "misslyckad_text": "En plötslig, kort paus i de hårda vindbyarna lägger hela klangklyftan helt tyst i samma sekund som din stövel skrapar skarpt mot en lös skifferflisa. Uppe på stenröset sänker den kolsvarta glödbocken sina malmglänsande horn, frustar vit rök i höglandskylan och kastar sig nedför branten i ett dundrande utfall rakt emot dig!",
           "misslyckad_effekt": {
             "strid_varelse": "glodbock"
           }
@@ -5972,7 +5972,7 @@
               "jakt": 2
             }
           },
-          "misslyckad_text": "De hårda vindbyarna över krönet piskar grus i ansiktet och försvårar varje steg på den hala skiffern. När du hoppar över en smal spricka slinter hälen och du slår knäet hårt mot vassa stenkanter utan att finna minsta spår efter renarnas flyktväg.",
+          "misslyckad_text": "De hårda, skärande vindbyarna över bergskrönet piskar skarpt grus rakt i ditt ansikte och gör varje steg på den fuktiga skiffern osäkert. När du försöker hoppa över en smal spricka i stenen slinter hälen undan och du slår knäet hårt mot vassa stenkanter utan att finna minsta spår efter renarnas flyktväg.",
           "misslyckad_effekt": {
             "kp": -3
           }
@@ -5995,7 +5995,7 @@
       ],
       "typ": "resa",
       "rubrik": "Den döva fjällpantern på bergsstigen",
-      "text": "Högt ovanför de drivande molnbanden, där den smala serpentinstigen skär fram längs en snöpudrad klippavsats under Eryndrals spetsiga tinnar, stannar du tvärt vid ett krön. Knappt tjugo steg längre fram glider en åldrad, ärrad fjällpanter långsamt över den enda passagen. Ena örat är sönderrivet och pälsen bär bleka ärr efter gamla laviner; även när silverklockan Skýr-häll sänder ett klart, dallrande timslag över bergen rycker rovdjuret inte ens till — den gamla jägaren är helt döv och förlitar sig enbart på syn och vittring.\n\nAlldeles invid den skuggiga skreva där pantern dröjer sig kvar glittrar en frostnupen klunga klara klangkristaller i morgonsolen, och intill en fallen sten ligger en nyss fälld, orörd fjällripa som djuret ännu inte burit bort.",
+      "text": "Högt ovanför de långsamt drivande, vita molnbanden, där den smala serpentinstigen skär fram längs en snöpudrad och blåsig klippavsats under Eryndrals spetsiga tinnar, stannar du plötsligt vid ett krön. Knappt tjugo korta steg längre fram glider en åldrad, ärrad fjällpanter långsamt över den enda fria passagen. Ena örat är sönderrivet och den skiffergrå pälsen bär bleka ärr efter hårda vintrar och gamla laviner; även när silverklockan Skýr-häll sänder ett klart, dallrande timslag över bergen rycker rovdjuret inte ens till — den gamla jägaren är helt döv och förlitar sig numera enbart på skarp syn och vittring.\n\nAlldeles invid den skuggiga bergsskreva där pantern dröjer sig kvar glittrar en frostnupen klunga glasrena klangkristaller i den bleka morgonsolen, och intill en fallen sten ligger en nyss fälld, orörd fjällripa som rovdjuret ännu inte hunnit bära bort.",
       "val": [
         {
           "text": "Håll dig i motvind och utom synhåll för att smyga förbi och ta kristallen",
@@ -6008,7 +6008,7 @@
               "jakt": 2
             }
           },
-          "misslyckad_text": "Just som du lutar dig fram mot den glittrande skrevan vänder den nyckfulla fjällvinden och bär din vittring rakt över avsatsen. Den ärrade fjällpantern snurrar runt med blixtrande, gula ögon, blottar sina långa hörntänder och kastar sig ljudlöst fram längs den smala bergsstigen!",
+          "misslyckad_text": "Just som du lutar dig fram mot den glittrande bergsskrevan vänder den nyckfulla, kalla fjällvinden i ett plötsligt kast och bär din varma vittring rakt över avsatsen. Den ärrade fjällpantern snurrar blixtsnabbt runt med gula, skarpa ögon, blottar sina långa hörntänder och kastar sig ljudlöst fram längs den smala bergsstigen!",
           "misslyckad_effekt": {
             "strid_varelse": "fjallpanter"
           }
@@ -6024,7 +6024,7 @@
               "strid": 3
             }
           },
-          "misslyckad_text": "Den ärrade fjällpantern har överlevt både laviner och långa vintrar och vägrar lämna sin avsats utan blod. I stället för att vika för ditt stål trycker sig rovdjuret lågt mot den frusna snön och kastar sig med rasande kraft rakt mot ditt bröst!",
+          "misslyckad_text": "Den ärrade, döva fjällpantern har överlevt både tunga laviner och otaliga bistra fjällvintrar och vägrar lämna sin bergsavsats utan strid. I stället för att vika undan för ditt dragna stål trycker sig det skiffergrå rovdjuret lågt mot den hårda, frusna snön och kastar sig med rasande kraft rakt mot ditt bröst!",
           "misslyckad_effekt": {
             "strid_varelse": "fjallpanter"
           }
@@ -6049,7 +6049,7 @@
       ],
       "typ": "resa",
       "rubrik": "Harpuneraren vid den sprickande packisen",
-      "text": "Där den nordliga kustleden skär tätt längs Nordanvikens skarpa skruvisar hörs ett skarpt, pistolklart brak följt av ett hest rop på hjälp genom nordanvinden. Femtio steg ut på ett drivande isflak ligger en vältslagen hundsläde vars förare — en rimfrostig harpunerare från Frim-hall med skadat ben — desperat klamrar sig fast vid remmarna. En mörk, rykande råk vidgar sig redan mellan flaket och fast is, och släden är tungt lastad med krus av dyrbart frimspäck och nyfångad isröding.\n\nSom om kylan och den sprickande packisen inte vore nog skymtar en stor, silverblå rimulv hundra steg bort längs snödrivan; den cirklar sakta i motvind och väntar kallt på att råken ska stänga eller offret ska mattas av frosten.",
+      "text": "Där den nordliga kustleden skär tätt längs Nordanvikens knakande, skarpa skruvisar hörs plötsligt ett skarpt, pistolklart brak följt av ett hest, utdraget rop på hjälp genom den bitande nordanvinden. Femtio steg ut på ett sakta drivande isflak ligger en vältslagen hundsläde vars förare — en rimfrostig harpunerare från Frim-hall med hårt skadat och blödande ben — desperat klamrar sig fast vid de frusna läderremmarna. En mörk, ångande råk vidgar sig redan mellan flaket och fast landis, och släden är tungt lastad med krus av dyrbart frimspäck och blänkande, nyfångad isröding.\n\nSom om den bitande kylan och den sprickande packisen inte vore nog skymtar en väldig, silverblå rimulv knappt hundra steg bort längs en blåvit snödriva; polarvargen cirklar sakta i motvind och väntar iskallt på att råken ska stänga eller offret ska mattas av frosten.",
       "val": [
         {
           "text": "Slå en räddningslina runt en isknöl och hala både man och släde i land",
@@ -6080,7 +6080,7 @@
               "strid": 3
             }
           },
-          "misslyckad_text": "Polarvargen har känt lukten av färsk fisk och blod och låter sig inte skrämmas av höjda vapen. Med ett dovt, iskallt morrande och rimfrost yrande ur manen kastar sig den silverblå rimulven rakt fram över skaren emot dig!",
+          "misslyckad_text": "Den hungriga polarvargen har känt den starka lukten av färsk isröding och varmt blod över drivsnön och låter sig inte för ett ögonblick skrämmas av höjda vapen. Med ett dovt, iskallt morrande och vit rimfrost yrande ur den täta manen kastar sig den silverblå rimulven rakt fram över den hårda skaren emot dig!",
           "misslyckad_effekt": {
             "strid_varelse": "rimulv"
           }
@@ -6106,7 +6106,7 @@
       ],
       "typ": "resa",
       "rubrik": "Skuggvisenternas tysta vandring",
-      "text": "Över den askbleka, vida gränsslätten som lutar sakta ned mot Valvet Altrims väldiga svarta båge sänker sig plötsligt en egendomlig, klanglös stillhet. Knappt hundra steg längre fram korsar en sällsynt flock urgamla skuggvisenter din färdväg — mäktiga, mörkraggiga höglandsoxar med frostgrå manar som vandrar långsamt i tät rad utan ett enda råmande, som om själva markens minne av de trettiotvå sättningarna dämpat deras röster.\n\nI deras spår över den karga hällen ligger tjocka, nyupprivna sjok av silvergrå valvmossa samt blekta, fällda horn i det torra gräset. Men vid slättens kant, bara ett stenkast från de sista djurens hovar, reser sig ett åldrigt, mossbevuxet gränsröse som tycks tyngas av en vaksam, knappt märkbar oro.",
+      "text": "Över den askbleka, vidsträckta gränsslätten som lutar sakta ned mot Valvet Altrims väldiga, sömlösa svarta båge sänker sig plötsligt en egendomlig, klanglös stillhet som får till och med vinden att tystna. Knappt hundra steg längre fram korsar en sällsynt flock urgamla skuggvisenter din karga färdväg — mäktiga, mörkraggiga höglandsoxar med tjocka, frostgrå manar som vandrar långsamt i tät rad utan ett enda råmande, som om själva markens gamla minne av de trettiotvå sättningarna för alltid dämpat deras röster.\n\nI deras djupa klövspår över den vittrade hällen ligger tjocka, nyupprivna sjok av silvergrå valvmossa samt väderblekta, fällda horn halvt dolda i det torra gräset. Men vid slättens karga kant, bara ett kort stenkast från de sista djurens tunga hovar, reser sig ett åldrigt, mossbevuxet gränsröse som tycks tyngas av en vaksam, knappt märkbar oro.",
       "val": [
         {
           "text": "Följ flockens tysta spår och bärga den nyblottade valvmossan",
@@ -6162,7 +6162,7 @@
       ],
       "typ": "resa",
       "rubrik": "Milstenen under den lysande valvmossan",
-      "text": "Där två av Altronds äldsta, delvis övervuxna stenvägar möts på gränsen mot Altrums stilla dal reser sig en hög, sprucken milsten av mörk granit. Hela norrsidan av det urgamla blocket är täckt av ett mjukt, svagt självlysande täcke av silvergrå valvmossa som glimmar stilla även i grått dagsljus, och i den djupa sprickan vid stenens fot har en späd, sällsynt minnesört slagit ut sina silverklara blad.\n\nMen luften kring milstenen är märkbart kallare än ute på den öppna vägen. En svag, torr viskning drar runt de nötta stenkanterna — ord som nästan låter som fragment av gamla vandrarnamn och bortglömda färdminnen — ett tydligt tecken på att en askgrå minnesätare dröjer kvar i efterskalvets skugga kring vägskälet.",
+      "text": "Där två av Altronds äldsta, delvis övervuxna och frostsprängda stenvägar möts på den öde gränsen mot Altrums stilla dal reser sig en hög, sned och sprucken milsten huggen ur mörk granit. Hela norrsidan av det urgamla stenblocket är täckt av ett mjukt, svagt självlysande täcke av silvergrå valvmossa som glimmar stilla även i blekt, grått dagsljus, och djupt nere i den smala sprickan vid stenens fot har en späd, sällsynt minnesört slagit ut sina silverklara, daggfriska blad.\n\nMen luften kring den gamla milstenen är märkbart kallare och tyngre än ute på den öppna vägen. En svag, torr viskning drar ständigt runt de nötta stenkanterna — ord som nästan låter som spröda fragment av gamla vandrarnamn och bortglömda färdminnen — ett säkert tecken på att en askgrå minnesätare ännu dröjer kvar i efterskalvets kalla skugga kring vägskälet.",
       "val": [
         {
           "text": "Fäst blicken stadigt på bladen och skörda minnesörten med klart sinne",
@@ -6192,7 +6192,7 @@
               "strid": 3
             }
           },
-          "misslyckad_text": "Stålet ger bara ifrån sig en dov, stum ton mot den kalla graniten, och i stället för att skingras samlar sig mörkret kring milstenen till en tät, askgrå gestalt. Med isande viskningar svävar minnesätaren rakt emot dig över de gamla vägstenarna!",
+          "misslyckad_text": "Ditt stål ger bara ifrån sig en dov, stum ton mot den iskalla, mossklädda graniten utan att slå en enda gnista. I stället för att skingras samlar sig det täta mörkret kring milstenen till en tunn, askgrå gestalt — med isande viskningar svävar minnesätaren rakt emot dig över de gamla vägstenarna!",
           "misslyckad_effekt": {
             "strid_varelse": "minnesatare"
           }
