@@ -3443,3 +3443,224 @@ body.drawer-scroll-lock {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+   BOK I–VI: UPPGRADERAD ATLAS-KARTA, TAKTISK STRID & PLUNDRING
+   ============================================================ */
+.bk-map-stage .map-route-land {
+  fill: none;
+  stroke: rgba(54, 32, 16, 0.52);
+  stroke-width: 0.34;
+  stroke-dasharray: 0.9 0.85;
+  stroke-linecap: round;
+}
+
+.bk-map-stage .map-route-sjo {
+  fill: none;
+  stroke: rgba(24, 118, 152, 0.72);
+  stroke-width: 0.38;
+  stroke-dasharray: 0.65 0.85;
+  stroke-linecap: round;
+}
+
+.bk-map-stage .map-route-bok-aktiv {
+  fill: none;
+  stroke: #b93622;
+  stroke-width: 0.72;
+  stroke-dasharray: 1.4 0.7;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px #140e08);
+}
+
+.bk-map-stage .map-route-bok-aktiv.is-sjo {
+  stroke: #1994bd;
+}
+
+.bk-map-pin {
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  z-index: 2;
+}
+
+.bk-map-pin:hover,
+.bk-map-pin.selected {
+  transform: translate(-50%, -50%) scale(1.14);
+  z-index: 12;
+}
+
+.bk-map-pin.pin-bok1 { z-index: 6; }
+.bk-map-pin.pin-aktiv { z-index: 10; }
+
+.bk-pin-icon {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(34, 30, 24, 0.84);
+  border: 1.5px solid #ded4be;
+  color: #f6eedb;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+.bk-pin-icon svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.bk-map-pin.pin-bok1 .bk-pin-icon {
+  background: rgba(66, 36, 18, 0.92);
+  border-color: #f0ca77;
+  color: #fff6df;
+  box-shadow: 0 0 0 2px rgba(214, 168, 72, 0.42), 0 1px 5px rgba(0, 0, 0, 0.82);
+}
+
+.bk-map-pin.pin-aktiv .bk-pin-icon {
+  width: 25px;
+  height: 25px;
+  background: #b52b1f;
+  border: 2px solid #fff3c7;
+  color: #fffdf5;
+  box-shadow: 0 0 0 3px rgba(210, 56, 40, 0.5), 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.bk-map-pin .pin-label {
+  font-size: 0.62rem;
+  line-height: 1.05;
+  -webkit-text-stroke: 2.3px #120d08;
+  text-align: center;
+  max-width: 98px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.bk-map-stage[data-label-mode="none"] .bk-map-pin:not(.pin-aktiv):not(.selected) .pin-label {
+  display: none;
+}
+
+.bk-map-stage[data-label-mode="smart"][data-zoom-tier="far"] .bk-map-pin.pin-varld:not(.pin-aktiv):not(.selected) .pin-label {
+  display: none;
+}
+
+.bk-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  align-items: center;
+  padding: 0.45rem 0.7rem;
+  margin-top: 0.45rem;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-mid);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.bk-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  white-space: nowrap;
+}
+
+.bk-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1.5px solid #fffdf5;
+}
+.bk-legend-dot.leg-aktiv { background: #b52b1f; }
+.bk-legend-dot.leg-bok { background: #422412; border-color: #f0ca77; }
+.bk-legend-dot.leg-varld { background: #26221c; border-color: #ded4be; }
+
+.bk-legend-line {
+  display: inline-block;
+  width: 15px;
+  height: 0;
+  border-top: 2px dashed #4a2a14;
+}
+.bk-legend-line.leg-sjo { border-top-color: #187698; }
+.bk-legend-line.leg-bok { border-top-color: #b93622; }
+
+/* Taktiska stridsknappar & interaktiv plundring i Bok I–VI */
+.bk-strid-taktiker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.bk-taktik-btn {
+  text-align: left;
+  padding: 0.52rem 0.68rem !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  white-space: normal;
+}
+
+.bk-taktik-btn small {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.76rem;
+  opacity: 0.84;
+  line-height: 1.25;
+}
+
+.bk-loot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.8rem 0;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.bk-loot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.72rem;
+  border: 1px solid var(--rule-dark);
+  background: var(--paper-base);
+}
+
+.bk-loot-row.is-taken {
+  opacity: 0.55;
+  background: var(--paper-tint);
+}
+
+.bk-loot-sub {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 0.1rem;
+}
+
+@media (max-width: 900px) {
+  .bk-pin-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .bk-pin-icon svg {
+    width: 10px;
+    height: 10px;
+  }
+  .bk-map-pin.pin-aktiv .bk-pin-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .bk-map-pin .pin-label {
+    font-size: 0.52rem !important;
+    -webkit-text-stroke: 1.9px #120d08 !important;
+    max-width: 72px;
+  }
+  .bk-strid-taktiker {
+    grid-template-columns: 1fr;
+  }
+}

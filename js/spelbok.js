@@ -903,81 +903,122 @@ const Spelbok = (() => {
     }
   }
 
-  // Kartpunkter för Bok I och världskontext på kartor/atrium2.png
+  // Terrängtrogna kartpunkter (synkade med Altronds geografi på kartor/atrium2.png)
+  const KART_IKONER_BK = {
+    stad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l4-2 4 2 4-2 4 2v12"/><path d="M4 9V5h3v2h4V5h2v2h4V5h3v4"/><path d="M10 21v-5h4v5"/></svg>',
+    hamn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5V21"/><path d="M5 13a7 7 0 0 0 14 0"/><path d="M8 10h8"/></svg>',
+    borg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8h3v3h3V6h2v5h3V8h3v13"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>',
+    trask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M4 20c2-1.2 4-1.2 6 0s4 1.2 6 0 3.5-1 5 0"/><path d="M8 13V6"/><path d="M12 14V4"/><path d="M16 13V7"/></svg>',
+    ruin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V8"/><path d="M18 20v-9"/><path d="M5 8h9"/><path d="M11 20v-7"/></svg>',
+    skog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l-5.5 8h3L5 17h14l-4.5-6h3L12 3z"/><path d="M12 17v4"/></svg>',
+    gruva: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20L9 7l4 6 3-4 6 11H2z"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/></svg>',
+    vulkan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11h6l6 11H3z"/><path d="M10 9c0-2 1.5-2.5 2-4 .5 1.5 2 2 2 4"/></svg>',
+    is: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M4.5 7l15 10"/><path d="M19.5 7l-15 10"/></svg>'
+  };
+
   const KARTPUNKTER = [
     {
-      id: 'umbryt', namn: 'Umbryt', rike: 'Umbryt · Startpunkt', x: 68, y: 81, bok1: true,
+      id: 'umbryt', namn: 'Umbryt', rike: 'Umbryt · Bok I:s startpunkt', x: 72, y: 77, ikon: 'hamn', bok1: true,
       text: 'Stjärnskådarnas kuststad vid Vatflodens mynning. På klippan reser sig Umbriatornet med sin kopparkupol; i gränderna nedanför vakar nattväktare med blå lyktor.'
     },
     {
-      id: 'veloruns_tempel', namn: 'Veloruns tempel', rike: 'Umbryt · Svarta stranden', x: 64.5, y: 84.5, bok1: true,
+      id: 'veloruns_tempel', namn: 'Veloruns tempel', rike: 'Umbryt · Svarta stranden', x: 68.5, y: 80.5, ikon: 'ruin', bok1: true,
       text: 'Två kolossala, kluvna obsidianpelare vid havsbrynet, resta före stadens murar. Mellan dem lyssnar skymningens väverska.'
     },
     {
-      id: 'vatfloden', namn: 'Vatlandet & Vatfloden', rike: 'Umbryt → Nedrynn', x: 65, y: 72, bok1: true,
+      id: 'vatfloden', namn: 'Vatlandet & Vatfloden', rike: 'Umbryt → Nedrynn', x: 71.5, y: 70.5, ikon: 'trask', bok1: true,
       text: 'De låga saltängarna och den breda flodleden norrut. Under den fjortonde sättningen stannade tidvattnet — och floden vände sitt lopp upp mot inlandet.'
     },
     {
-      id: 'vattubagen', namn: 'Vattubågen', rike: 'Nedrynns gräns', x: 63, y: 66, bok1: true,
+      id: 'vattubagen', namn: 'Vattubågen', rike: 'Nedrynns gräns', x: 70.5, y: 65.5, ikon: 'ruin', bok1: true,
       text: 'Grundälderns spruckna stenakvedukt över forsar och mörka höljor. Sista smala passagen före Slussvars kvarnar.'
     },
     {
-      id: 'slussvar', namn: 'Slussvar', rike: 'Nedrynn · Bok I:s mål', x: 61, y: 61, bok1: true,
+      id: 'slussvar', namn: 'Slussvar (Nedrynn)', rike: 'Nedrynn · Bok I:s mål', x: 70, y: 61, ikon: 'stad', bok1: true,
       text: 'Trettiotvå tjärade vattenkvarnar, korgbroar och flodpråmar i dimma. Vid den yttersta gryningsbryggan väntar kuriren från Skarntal.'
     },
     {
-      id: 'skarntal', namn: 'Skarntal · Malgurd', rike: 'Bok II · Under Malgurds sten', x: 24, y: 34, bok1: false, bok2: true,
+      id: 'skarntal', namn: 'Skarntal · Malgurd', rike: 'Bok II · Under Malgurds sten', x: 42, y: 34, ikon: 'gruva', bok2: true,
       text: 'De sju klanhallarna uthuggna i Trimfjälls svarta granit, där himmelsjärn smids och Valdrimyr slumrar i djupet.'
     },
     {
-      id: 'cavrallon', namn: 'Cavrennis (Cavrallon)', rike: 'Bok II · Mål i grotthamnen', x: 20, y: 50, bok1: false, bok2: true,
-      text: 'Grotthamnen under hundra alnar granit, upplyst av blå lysmossa. Här väntar smuggelkatamaranen Vindskär mot Taravoss.'
+      id: 'cavrallon', namn: 'Cavrennis (Cavrallon)', rike: 'Bok II · Mål i grotthamnen', x: 23, y: 47, ikon: 'gruva', bok2: true,
+      text: 'Grotthamnen under hundra alnar granit vid västra kusten, upplyst av blå lysmossa. Här väntar smuggelkatamaranen Vindskär mot Taravoss.'
     },
     {
-      id: 'altrum', namn: 'Altrum · Valvet (Altrim)', rike: 'Bok VI · Kontinentens mittpunkt & mål', x: 52, y: 31, bok1: false, bok6: true,
-      text: 'Den trettio meter höga, sömlösa svarta stenbågen i världens hjärta, där De Sex Trimarernas andetag möts och där den trettioandra sättningen avgör vad som ska bestå.'
-    },
-    {
-      id: 'askravel', namn: 'Askravel · Glodvar', rike: 'Bok V · Klyftan och runorna', x: 78, y: 61, bok1: false, bok5: true,
-      text: 'Smidsfurstinnornas basaltfästning under vulkanen Brakko, där silverstiftet en gång smiddes i himmelsjärn och där Smidesrådet slår sina Hammarröster vid Urstädet.'
-    },
-    {
-      id: 'altarg', namn: 'Altarg · Höglandsplatån', rike: 'Bok V · Stenläsarnas rike', x: 70, y: 45, bok1: false, bok5: true,
-      text: 'De vindpinade höglandshedarna med trettiotvå resta minnesblock och trehundrafyrtiofyra urrunor som binder bergets vrede under Stenvisman Gorm Tromkyn.'
-    },
-    {
-      id: 'bragenor', namn: 'Bragenor · Bragi-häll', rike: 'Bok V · Mellanlandets vägskäl', x: 58, y: 39, bok1: false, bok5: true,
-      text: 'Skaldernas gästvänliga korsväg vid flodkröken där Urlutan klingar om nätterna och norra gränsbron leder mot Frostskogen och Isvaldrim.'
-    },
-    {
-      id: 'taravoss', namn: 'Taravoss · Tarahavn', rike: 'Bok III · Där tidvattnet stannar', x: 38, y: 56, bok1: false, bok3: true,
+      id: 'taravoss', namn: 'Taravoss · Tarahavn', rike: 'Bok III · Där tidvattnet stannar', x: 36, y: 58, ikon: 'hamn', bok3: true,
       text: 'Fjordarnas sjörepublik under De Sju Fjordhusen och Raumas Stora Havstempel, där tidvattnet nu stannat mitt i kanalen.'
     },
     {
-      id: 'varghaulfjorden', namn: 'Varghaulfjorden', rike: 'Bok III · Den blottade havsbottnen', x: 43, y: 63, bok1: false, bok3: true,
+      id: 'varghaulfjorden', namn: 'Varghaulfjorden', rike: 'Bok III · Den blottade havsbottnen', x: 40, y: 74, ikon: 'hamn', bok3: true,
       text: 'Sydfjorden där Varghaul den Trotslöse vägrar tull och den tjugonde sättningen blottar urgamla skeppsvrak.'
     },
     {
-      id: 'sundvar', namn: 'Sundvar · Fyrbåksön', rike: 'Bok III · Mål vid basaltfyrarna', x: 49, y: 72, bok1: false, bok3: true,
+      id: 'sundvar', namn: 'Sundvar · Fyrbåksön', rike: 'Bok III · Mål vid basaltfyrarna', x: 51, y: 71, ikon: 'hamn', bok3: true,
       text: 'De tre kolossala basaltfyrarna över Skärs-grynnorna, där Överkonsul Sundvar Sartovvarin vakar över sundets tullar.'
     },
     {
-      id: 'veyrdhal', namn: 'Veyrdhal · Rieldhavr', rike: 'Bok IV · De bortglömda stigarna', x: 25, y: 61, bok1: false, bok4: true,
+      id: 'veyrdhal', namn: 'Veyrdhal · Rieldhavr', rike: 'Bok IV · De bortglömda stigarna', x: 27, y: 61, ikon: 'skog', bok4: true,
       text: 'Vedrasils väldiga urskog där folket bor i kronbyar högt i grenverket och där Grensting samlas kring linjeträdet Rieldhavr.'
     },
     {
-      id: 'dalviren', namn: 'Dalviren · Myrkveden', rike: 'Bok IV · Skuggdalarna mot öster', x: 39, y: 64, bok1: false, bok4: true,
-      text: 'De dunkla skuggdalarna och underjordiska rottunnlarna där sekellånga stigar försvinner över en natt och stenbron leder mot Askravel.'
+      id: 'dalviren', namn: 'Dalviren · Myrkveden', rike: 'Bok IV · Skuggdalarna', x: 41, y: 66, ikon: 'trask', bok4: true,
+      text: 'De dunkla skuggdalarna och underjordiska rottunnlarna där sekellånga stigar försvinner över en natt.'
     },
     {
-      id: 'isvaldrim', namn: 'Isvaldrim · Frim-hall', rike: 'Bok VI · Nollpunkten', x: 26, y: 16, bok1: false, bok6: true,
+      id: 'askravel', namn: 'Askravel · Glodvar', rike: 'Bok V · Nordvästra vulkanlandet', x: 30, y: 26, ikon: 'vulkan', bok5: true,
+      text: 'Smidsfurstinnornas basaltfästning under vulkanen Brakko på den karga nordvästra halvön, där silverstiftet en gång smiddes i himmelsjärn.'
+    },
+    {
+      id: 'bragenor', namn: 'Bragenor · Bragi-häll', rike: 'Bok V · Mellanlandets vägskäl', x: 54, y: 46, ikon: 'stad', bok5: true,
+      text: 'Skaldernas gästvänliga korsväg mitt i Altrond där Urlutan klingar om nätterna och vägarna möts mot höglandet och norr.'
+    },
+    {
+      id: 'altarg', namn: 'Altarg · Höglandsplatån', rike: 'Bok V · Stenläsarnas rike', x: 78, y: 46, ikon: 'ruin', bok5: true,
+      text: 'De vindpinade östra höglandshedarna med trettiotvå resta minnesblock och trehundrafyrtiofyra urrunor under Stenvisman Gorm Tromkyn.'
+    },
+    {
+      id: 'isvaldrim', namn: 'Isvaldrim · Frim-hall', rike: 'Bok VI · Nollpunkten', x: 44, y: 15, ikon: 'is', bok6: true,
       text: 'Den sprickande isens kust och Rimrådets isfästning i glaciärklyftan, där den första sättningen gick genom berggrunden i fjol.'
     },
     {
-      id: 'eryndral', namn: 'Eryndral · Vosstemplet', rike: 'Bok VI · Klockbergen', x: 42, y: 23, bok1: false, bok6: true,
+      id: 'eryndral', namn: 'Eryndral · Vosstemplet', rike: 'Bok VI · Klockbergen', x: 59, y: 25, ikon: 'stad', bok6: true,
       text: 'Klockordens öppna, taklösa fjälltempel ovan molndimman där Storklockan Klár-häll och silverklockan Skýr-häll ljuder mot Altrum.'
-    }
+    },
+    {
+      id: 'altrum', namn: 'Altrum · Valvet (Altrim)', rike: 'Bok VI · Kontinentens mittpunkt & mål', x: 55, y: 35, ikon: 'ruin', bok6: true,
+      text: 'Den trettio meter höga, sömlösa svarta stenbågen i världens hjärta, där De Sex Trimarernas andetag möts och där den trettioandra sättningen avgör vad som ska bestå.'
+    },
+    // Omgivande kända platser ur Altronds atlas (synkade med Fria stigar)
+    { id: 'koppargapet', namn: 'Koppargapet', rike: 'Trimfjälls pass', x: 37, y: 30, ikon: 'gruva', text: 'Bergsby och smältugnar vid klyftan mellan Askravels vulkanhalvö och Skarntals klanhallar.' },
+    { id: 'dimmon', namn: 'Dimmön', rike: 'Västerhavets vrakö', x: 18, y: 27, ikon: 'hamn', text: 'Dimhöljd klippö längst i nordväst där gamla handelskogger gått på grund i höststormarna.' },
+    { id: 'sjoborg', namn: 'Sjöborgs sjunkna slott', rike: 'Södra arkipelagen', x: 62, y: 79, ikon: 'borg', text: 'Ett uråldrigt kustslott halvt nedsjunket i de södra skären, vars murar blottas vid lågvatten.' },
+    { id: 'gramyren', namn: 'Gråmyrens träsk', rike: 'Mellanlandets dimträsk', x: 48, y: 63, ikon: 'trask', text: 'Evigt dimtunga torvmossar där blå lysmossa och sällsynta träskörter växer över bottenlösa gölar.' },
+    { id: 'rimfastet', namn: 'Rimfästets isborg', rike: 'Nordöstra glaciärmassivet', x: 68, y: 20, ikon: 'borg', text: 'En frusen forntidsborg insprängd högt i nordöstra glaciärkedjan.' },
+    { id: 'timravars_ring', namn: 'Timravars stenring', rike: 'Norra högslätten', x: 67, y: 35, ikon: 'ruin', text: 'Tolv grå monoliter där vinden sägs viska namn från det försvunna riket Timravar.' }
   ];
+
+  // Krökta rutter för respektive bok (följer kustlinjer, floder och bergspass)
+  const BOK_RUTTER = {
+    bok1: { vag: 'land', pts: [[72, 77], [71.5, 70.5], [70.5, 65.5], [70, 61]] },
+    bok2: { vag: 'land', pts: [[42, 34], [37, 37], [31, 41], [23, 47]] },
+    bok3: { vag: 'sjo',  pts: [[36, 58], [34, 66], [37, 75], [45, 76], [51, 71]] },
+    bok4: { vag: 'land', pts: [[27, 61], [34, 64], [41, 66]] },
+    bok5: { vag: 'land', pts: [[30, 26], [37, 30], [42, 34], [49, 41], [54, 46], [66, 46], [78, 46]] },
+    bok6: { vag: 'land', pts: [[44, 15], [50, 17], [55, 21], [59, 25], [57, 30], [55, 35]] }
+  };
+
+  const VARLDS_RUTTER_BK = [
+    { vag: 'sjo',  pts: [[72, 77], [65, 79], [58, 76], [51, 71]] },
+    { vag: 'sjo',  pts: [[23, 47], [16, 42], [14, 34], [18, 27], [24, 19], [34, 15], [44, 15]] },
+    { vag: 'sjo',  pts: [[72, 77], [67, 81], [62, 79], [56, 75], [51, 71]] },
+    { vag: 'land', pts: [[70, 61], [62, 52], [54, 46], [55, 35]] },
+    { vag: 'land', pts: [[41, 66], [48, 63], [59, 63], [70, 61]] },
+    { vag: 'land', pts: [[59, 25], [64, 22], [68, 20]] },
+    { vag: 'land', pts: [[55, 35], [67, 35], [78, 46]] }
+  ];
+
+  let kartLabelModeBk = 'smart';
 
   const BOOKMARKS_KEY = 'altrond_bok1_bokmarken';
   let slumpAktivKonfig = null;
@@ -1350,6 +1391,11 @@ const Spelbok = (() => {
     ].filter(Boolean).join(' · ');
     let runda = 1;
     let akallanRundaBonus = 0;
+    let lasRundaBonus = 0;
+    let arSlaende = false;
+    const taktiker = StridSystem.STRID_TAKTIKER || [
+      { id: 'fast', namn: '⚔ Fast anfall', info: 'Balanserad strid.' }
+    ];
 
     const modal = skapaModal('strid-modal-bg', `
       <div class="strid-modal">
@@ -1361,7 +1407,7 @@ const Spelbok = (() => {
           <div class="strid-combatant">
             <div class="strid-combatant-name" style="color:var(--accent-moss)">${k.namn}</div>
             <div class="strid-kp-text" id="spelare-kp">${spelarKP}</div>
-            <div class="strid-kp-bar"><div class="strid-kp-fill spelare" id="spelare-kp-bar" style="width:100%"></div></div>
+            <div class="strid-kp-bar"><div class="strid-kp-fill spelare" id="spelare-kp-bar" style="width:${Math.round((spelarKP / k.stats.KP_MAX) * 100)}%"></div></div>
             <div style="font-size:0.75rem;color:var(--ink-mist);margin-top:0.3rem">KS ${effektivKS} &bull; ${utrustningInfo}</div>
           </div>
           <div class="strid-vs">mot</div>
@@ -1377,21 +1423,64 @@ const Spelbok = (() => {
           <div class="tarning" id="tarning-fiende">—</div>
         </div>
         <div class="strid-log" id="strid-log">
-          <div class="strid-log-rad">Striden börjar.</div>
+          <div class="strid-log-rad">Striden börjar — välj din stridstaktik för rundan.</div>
         </div>
-        <div class="strid-actions">
-          <button class="btn btn-primary" id="btn-sla-strid">Slå stridsrunda</button>
-          ${(k.stats.gudabundenhet || 0) < 5 ? `<button class="btn btn-sm" id="btn-strid-akallan" title="Åkalla Trimarerna för +3 KS denna runda (+1 Gudabundenhet)">✦ Åkalla (+3 KS)</button>` : ''}
-          ${stridData.flykt_goto ? `<button class="btn btn-danger btn-sm" id="btn-fly">Fly (−${stridData.flykt_KP_kostnad || 2} KP)</button>` : ''}
+        <div class="bk-strid-taktiker" id="bk-strid-taktiker">
+          ${taktiker.map(tk => `
+            <button type="button" class="btn btn-sm bk-taktik-btn" data-taktik="${tk.id}">
+              <strong>${tk.namn}</strong>
+              <small>${tk.info}</small>
+            </button>
+          `).join('')}
+        </div>
+        <div class="strid-actions" style="margin-top:0.65rem">
+          <button type="button" class="btn btn-sm" id="btn-strid-laka">Ät proviant / läkeört</button>
+          ${(k.stats.gudabundenhet || 0) < 5 ? `<button type="button" class="btn btn-sm" id="btn-strid-akallan" title="Åkalla Trimarerna för +3 KS denna runda (+1 Gudabundenhet)">✦ Åkalla (+3 KS)</button>` : ''}
+          ${stridData.flykt_goto ? `<button type="button" class="btn btn-danger btn-sm" id="btn-fly">Fly (−${stridData.flykt_KP_kostnad || 2} KP)</button>` : ''}
         </div>
       </div>
     `);
     document.body.appendChild(modal);
 
     const loggDiv = modal.querySelector('#strid-log');
-    const slaBtn = modal.querySelector('#btn-sla-strid');
+    const taktikKnappar = modal.querySelectorAll('[data-taktik]');
+    const lakaBtn = modal.querySelector('#btn-strid-laka');
     const flyBtn = modal.querySelector('#btn-fly');
     const akallanBtn = modal.querySelector('#btn-strid-akallan');
+
+    function sattTaktikDisabled(dis) {
+      taktikKnappar.forEach(b => { b.disabled = dis; });
+    }
+
+    if (lakaBtn) {
+      lakaBtn.addEventListener('click', () => {
+        if (arSlaende) return;
+        const nuK = KaraktarManager.hamtaKaraktar();
+        const lakaOrter = ['Verau-kåda', 'Eldsliljasalva', 'Skugglavendel', 'Ambertångste'];
+        const hittadOrt = (nuK.utrustning || []).find(u => lakaOrter.some(o => u.toLowerCase().includes(o.toLowerCase())));
+        if (hittadOrt) {
+          const res = KaraktarManager.anvandForemal(hittadOrt);
+          if (res && res.ok) {
+            spelarKP = KaraktarManager.hamtaKaraktar().stats.KP;
+            uppdateraSidebar();
+            uppdateraBars();
+            logga([{ typ: 'special', text: `✦ ${res.meddelande}` }]);
+            return;
+          }
+        }
+        if ((nuK.stats.proviant || 0) > 0) {
+          const res = KaraktarManager.atProviant();
+          if (res && res.ok) {
+            spelarKP = KaraktarManager.hamtaKaraktar().stats.KP;
+            uppdateraSidebar();
+            uppdateraBars();
+            logga([{ typ: 'special', text: `✦ ${res.meddelande}` }]);
+            return;
+          }
+        }
+        logga([{ typ: 'normal', text: 'Du har varken proviant eller läkeört kvar i packningen.' }]);
+      });
+    }
 
     if (akallanBtn) {
       akallanBtn.addEventListener('click', () => {
@@ -1428,58 +1517,194 @@ const Spelbok = (() => {
       });
     }
 
-    slaBtn.addEventListener('click', () => {
-      slaBtn.disabled = true;
-      const tS = modal.querySelector('#tarning-spelare');
-      const tF = modal.querySelector('#tarning-fiende');
-      tS.classList.add('spinning');
-      tF.classList.add('spinning');
+    function visaStridPlundring() {
+      const fNamn = (stridData.motstandare_namn || '').toLowerCase();
+      const arBest = /varg|panter|orm|grip|mask|drake|rocka|vältare|krypare|bock|ulv|tjur|slukare|vävare|mal/.test(fNamn);
+      let silverKvar = Math.floor(Math.random() * 5) + 2;
+      const byten = [];
 
-      setTimeout(() => {
-        tS.classList.remove('spinning');
-        tF.classList.remove('spinning');
+      if (arBest) {
+        const bestPool = fNamn.includes('rocka')
+          ? ['Strömrocksgift (+2 skada i strid)', 'Proviant']
+          : fNamn.includes('krypare')
+            ? ['Rotkrypargift (+2 skada i strid)', 'Verau-kåda (+5 KP)']
+            : ['Proviant', 'Skugglavendel (+4 KP)', 'Ambertångste (+4 KP)'];
+        byten.push({ namn: bestPool[Math.floor(Math.random() * bestPool.length)], typ: 'item', tagen: false });
+      } else {
+        const humPool = ['Proviant', 'Verau-kåda (+5 KP)', 'Eldsliljasalva (+5 KP)', 'Vyrk (+2 nästa slag)'];
+        byten.push({ namn: humPool[Math.floor(Math.random() * humPool.length)], typ: 'item', tagen: false });
+        if (KaraktarManager.arObevapnad()) {
+          byten.push({ namn: 'Skeppardolk (+1 skada)', typ: 'item', tagen: false });
+        }
+      }
 
-        const bonus = KaraktarManager.hamtaSlagBonus('kampstyrka', null) + akallanRundaBonus;
-        akallanRundaBonus = 0;
-        const giftBonus = KaraktarManager.konsumeraVapengiftSkada();
-        const res = StridSystem.stridRunda(
-          effektivKS + bonus,
-          { kampstyrka: stridData.motstandare_kampstyrka, skada: stridData.motstandare_skada },
-          totalVapenBonus + giftBonus,
-          skyddBonus
-        );
+      let sokGjord = false;
+      let sokMsg = '';
 
-        tS.textContent = res.spelarTarning;
-        tF.textContent = res.fiendeTarning;
-        const extraLog = giftBonus > 0 ? [{ typ: 'special', text: `Giftet på klingan biter in (+${giftBonus} extra skada)!` }] : [];
-        logga([{ typ: 'special', text: `— Runda ${runda++} —` }, ...extraLog, ...res.log]);
+      function renderaLoot() {
+        const finnsKvar = silverKvar > 0 || byten.some(b => !b.tagen);
+        const rader = [];
+        if (silverKvar > 0) {
+          rader.push(`
+            <div class="bk-loot-row">
+              <div><strong>Silvermynt</strong><div class="bk-loot-sub">${silverKvar} Ag till din börs (max 50)</div></div>
+              <button type="button" class="btn btn-primary btn-sm" id="bk-loot-silver">Ta ${silverKvar} Ag</button>
+            </div>
+          `);
+        }
+        byten.forEach((b, idx) => {
+          rader.push(`
+            <div class="bk-loot-row${b.tagen ? ' is-taken' : ''}">
+              <div><strong>${b.namn}</strong><div class="bk-loot-sub">${b.namn === 'Proviant' ? 'Läggs till dina ransoner' : 'Packas i din ränsel / vapen'}</div></div>
+              <button type="button" class="btn btn-sm" data-bk-loot="${idx}" ${b.tagen ? 'disabled' : ''}>${b.tagen ? 'Taget ✓' : 'Ta'}</button>
+            </div>
+          `);
+        });
 
-        spelarKP -= res.spelarSkada;
-        fiendeKP -= res.fiendeSkada;
-        if (res.spelarSkada > 0) {
-          KaraktarManager.uppdateraStat('KP', -res.spelarSkada);
+        const sokKnapp = arBest
+          ? '🔪 Skär tillvara på bytet (1T6 + SK ≥ 9)'
+          : '🔍 Genomsök packning & fickor (1T6 + SK ≥ 9)';
+
+        modal.querySelector('.strid-modal').innerHTML = `
+          <div class="strid-header">
+            <div class="dialog-eyebrow">✦ SEGER &bull; PLUNDRA DEN FALLNE</div>
+            <h2>${stridData.motstandare_namn} ligger fallen</h2>
+            <p>Du drar efter andan efter drabbningen och ser vad som kan tas tillvara innan du fortsätter berättelsen.</p>
+          </div>
+          ${sokMsg ? `<div class="cookie-warning-box" style="margin:0.5rem 0">${sokMsg}</div>` : ''}
+          <div class="bk-loot-list">${rader.join('') || '<p class="notebook-empty">Allt byte bärgat.</p>'}</div>
+          <div class="strid-actions" style="margin-top:0.85rem">
+            ${finnsKvar ? `<button type="button" class="btn btn-primary btn-sm" id="bk-loot-allt">✦ Ta allt byte</button>` : ''}
+            ${!sokGjord ? `<button type="button" class="btn btn-sm" id="bk-loot-sok">${sokKnapp}</button>` : ''}
+            <button type="button" class="btn btn-primary btn-sm" id="bk-loot-vidare">Fortsätt berättelsen ›</button>
+          </div>
+        `;
+
+        const plockaItem = (b) => {
+          if (b.tagen) return;
+          b.tagen = true;
+          if (b.namn === 'Proviant') {
+            KaraktarManager.uppdateraStat('proviant', 1);
+          } else {
+            KaraktarManager.laggTillForemal(b.namn);
+          }
+        };
+
+        modal.querySelector('#bk-loot-silver')?.addEventListener('click', () => {
+          KaraktarManager.uppdateraStat('silver', silverKvar);
+          silverKvar = 0;
           uppdateraSidebar();
-        }
-        uppdateraBars();
+          renderaLoot();
+        });
 
-        if (fiendeKP <= 0) {
-          logga([{ typ: 'fiende-skada', text: `${stridData.motstandare_namn} sjunker undan.` }]);
+        modal.querySelectorAll('[data-bk-loot]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            plockaItem(byten[parseInt(btn.dataset.bkLoot, 10)]);
+            uppdateraSidebar();
+            renderaLoot();
+          });
+        });
+
+        modal.querySelector('#bk-loot-allt')?.addEventListener('click', () => {
+          if (silverKvar > 0) {
+            KaraktarManager.uppdateraStat('silver', silverKvar);
+            silverKvar = 0;
+          }
+          byten.forEach(plockaItem);
+          uppdateraSidebar();
+          visaToast('Byte bärgat i packningen!', 'gold');
+          renderaLoot();
+        });
+
+        modal.querySelector('#bk-loot-sok')?.addEventListener('click', () => {
+          sokGjord = true;
+          const nuK = KaraktarManager.hamtaKaraktar();
+          const t = StridSystem.kastT6();
+          const tot = t + (nuK?.stats?.SK || 6);
+          if (tot >= 9) {
+            const exSil = Math.floor(Math.random() * 5) + 3;
+            silverKvar += exSil;
+            byten.push({ namn: 'Proviant', typ: 'item', tagen: false });
+            sokMsg = `<strong>Skarp blick (${t} + SK ${nuK?.stats?.SK || 6} = ${tot} ≥ 9)!</strong> Du finner ytterligare <strong>${exSil} silver</strong> samt <strong>1 Proviant</strong>.`;
+          } else {
+            sokMsg = `<strong>Inget mer funnet (${t} + SK ${nuK?.stats?.SK || 6} = ${tot} < 9).</strong> Inget ytterligare av värde går att rädda.`;
+          }
+          renderaLoot();
+        });
+
+        modal.querySelector('#bk-loot-vidare')?.addEventListener('click', () => {
+          document.body.removeChild(modal);
+          gaTillParagraf(stridData.seger_goto);
+        });
+      }
+
+      renderaLoot();
+    }
+
+    taktikKnappar.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (arSlaende) return;
+        arSlaende = true;
+        sattTaktikDisabled(true);
+        const taktikId = btn.dataset.taktik;
+        const tS = modal.querySelector('#tarning-spelare');
+        const tF = modal.querySelector('#tarning-fiende');
+        tS.classList.add('spinning');
+        tF.classList.add('spinning');
+
+        setTimeout(() => {
+          tS.classList.remove('spinning');
+          tF.classList.remove('spinning');
+
+          const bonus = KaraktarManager.hamtaSlagBonus('kampstyrka', null) + akallanRundaBonus + lasRundaBonus;
+          akallanRundaBonus = 0;
+          lasRundaBonus = 0;
+          const giftBonus = KaraktarManager.konsumeraVapengiftSkada();
+          const res = StridSystem.stridRunda(
+            effektivKS + bonus,
+            { kampstyrka: stridData.motstandare_kampstyrka, skada: stridData.motstandare_skada },
+            totalVapenBonus + giftBonus,
+            skyddBonus,
+            taktikId
+          );
+
+          if (res.geNastaBonus) lasRundaBonus = res.geNastaBonus;
+
+          tS.textContent = res.spelarTarning;
+          tF.textContent = res.fiendeTarning;
+          const extraLog = giftBonus > 0 ? [{ typ: 'special', text: `Giftet på klingan biter in (+${giftBonus} extra skada)!` }] : [];
+          logga([{ typ: 'special', text: `— Runda ${runda++} —` }, ...extraLog, ...res.log]);
+
+          spelarKP -= res.spelarSkada;
+          fiendeKP -= res.fiendeSkada;
+          if (res.spelarSkada > 0) {
+            KaraktarManager.uppdateraStat('KP', -res.spelarSkada);
+            uppdateraSidebar();
+          }
+          if (lasRundaBonus > 0 && fiendeKP > 0 && spelarKP > 0) {
+            logga([{ typ: 'special', text: `✦ Du har läst motståndarens rörelsemönster (+${lasRundaBonus} KS nästa runda!).` }]);
+          }
+          uppdateraBars();
+
+          if (fiendeKP <= 0) {
+            logga([{ typ: 'fiende-skada', text: `${stridData.motstandare_namn} sjunker undan.` }]);
+            setTimeout(visaStridPlundring, 650);
+            return;
+          }
+          if (spelarKP <= 0 || !KaraktarManager.arVidLiv()) {
+            logga([{ typ: 'spelare-skada', text: 'Dina ben ger vika.' }]);
+            setTimeout(() => {
+              document.body.removeChild(modal);
+              visaDodSkarm();
+            }, 1100);
+            return;
+          }
           setTimeout(() => {
-            document.body.removeChild(modal);
-            gaTillParagraf(stridData.seger_goto);
-          }, 1200);
-          return;
-        }
-        if (spelarKP <= 0 || !KaraktarManager.arVidLiv()) {
-          logga([{ typ: 'spelare-skada', text: 'Dina ben ger vika.' }]);
-          setTimeout(() => {
-            document.body.removeChild(modal);
-            visaDodSkarm();
-          }, 1200);
-          return;
-        }
-        setTimeout(() => { slaBtn.disabled = false; }, 450);
-      }, 450);
+            arSlaende = false;
+            sattTaktikDisabled(false);
+          }, 350);
+        }, 420);
+      });
     });
 
     if (flyBtn) {
@@ -1815,9 +2040,13 @@ const Spelbok = (() => {
 
     kartZoom = clamped;
     stageEl.style.setProperty('--map-zoom', String(kartZoom));
+    stageEl.dataset.zoomTier = kartZoom >= 1.65 ? 'close' : (kartZoom >= 1.3 ? 'mid' : 'far');
+    stageEl.dataset.labelMode = kartLabelModeBk;
     scrollEl.classList.toggle('is-pannable', kartZoom > 1.01);
 
     if (resetBtn) resetBtn.textContent = `${Math.round(kartZoom * 100)}%`;
+    const labBtn = document.getElementById('btn-map-labels');
+    if (labBtn) labBtn.textContent = kartLabelModeBk === 'smart' ? 'Namn: Smart' : (kartLabelModeBk === 'all' ? 'Namn: Alla' : 'Namn: Dolda');
     if (outBtn) outBtn.disabled = kartZoom <= KART_MIN_ZOOM + 0.01;
     if (inBtn) inBtn.disabled = kartZoom >= KART_MAX_ZOOM - 0.01;
 
@@ -1857,6 +2086,10 @@ const Spelbok = (() => {
     document.getElementById('btn-map-zoom-in')?.addEventListener('click', () => sattKartZoom(kartZoom + 0.35));
     document.getElementById('btn-map-zoom-out')?.addEventListener('click', () => sattKartZoom(kartZoom - 0.35));
     document.getElementById('btn-map-zoom-reset')?.addEventListener('click', () => sattKartZoom(1));
+    document.getElementById('btn-map-labels')?.addEventListener('click', () => {
+      kartLabelModeBk = kartLabelModeBk === 'smart' ? 'all' : (kartLabelModeBk === 'all' ? 'none' : 'smart');
+      sattKartZoom(kartZoom);
+    });
     document.getElementById('btn-map-center')?.addEventListener('click', () => {
       if (kartZoom < 1.5) sattKartZoom(1.7);
       setTimeout(centreraKartaPaAktiv, 40);
@@ -1908,14 +2141,58 @@ const Spelbok = (() => {
     scrollEl.addEventListener('pointercancel', slutaDra);
   }
 
+  function skapaKurvaSvgPathBk(pts) {
+    if (!pts || pts.length < 2) return '';
+    if (pts.length === 2) return `M ${pts[0][0]} ${pts[0][1]} L ${pts[1][0]} ${pts[1][1]}`;
+    let d = `M ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += ` C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
+    }
+    return d;
+  }
+
   function visaKartaDialog() {
     const dialog = document.getElementById('dialog-karta');
     const pinsContainer = document.getElementById('map-pins');
+    const svgEl = document.getElementById('map-route-svg');
+    const legendEl = document.getElementById('map-legend');
     if (!dialog || !pinsContainer) return;
 
     const mapEye = document.getElementById('map-dialog-eyebrow');
     if (mapEye && bokData?.bok) {
       mapEye.textContent = `Kartritargillets fältkarta · ${bokData.bok.nummer}: ${bokData.bok.titel}`;
+    }
+
+    // Rita krökta världsleder + aktiv boks färdväg
+    if (svgEl) {
+      let pathsHtml = '';
+      VARLDS_RUTTER_BK.forEach(r => {
+        pathsHtml += `<path d="${skapaKurvaSvgPathBk(r.pts)}" class="${r.vag === 'sjo' ? 'map-route-sjo' : 'map-route-land'}" />`;
+      });
+      const aktivRutt = BOK_RUTTER[aktivBokId];
+      if (aktivRutt) {
+        pathsHtml += `<path d="${skapaKurvaSvgPathBk(aktivRutt.pts)}" class="map-route-bok-aktiv${aktivRutt.vag === 'sjo' ? ' is-sjo' : ''}" />`;
+      }
+      svgEl.innerHTML = pathsHtml;
+    }
+
+    if (legendEl) {
+      legendEl.innerHTML = `
+        <span class="bk-legend-item"><span class="bk-legend-dot leg-aktiv"></span>Du är här</span>
+        <span class="bk-legend-item"><span class="bk-legend-dot leg-bok"></span>Denna boks platser</span>
+        <span class="bk-legend-item"><span class="bk-legend-dot leg-varld"></span>Övriga Altrond</span>
+        <span class="bk-legend-item"><span class="bk-legend-line leg-bok"></span>Bokens färdväg</span>
+        <span class="bk-legend-item"><span class="bk-legend-line"></span>Landled</span>
+        <span class="bk-legend-item"><span class="bk-legend-line leg-sjo"></span>Sjöled</span>
+      `;
     }
 
     const aktivId = harledAktuellKartpunkt();
@@ -1936,12 +2213,14 @@ const Spelbok = (() => {
     KARTPUNKTER.forEach(punkt => {
       const btn = document.createElement('button');
       const arAktivBokPunkt = aktivBokId === 'bok6' ? !!punkt.bok6 : aktivBokId === 'bok5' ? !!punkt.bok5 : aktivBokId === 'bok4' ? !!punkt.bok4 : aktivBokId === 'bok3' ? !!punkt.bok3 : aktivBokId === 'bok2' ? !!punkt.bok2 : !!punkt.bok1;
+      const svgIkon = KART_IKONER_BK[punkt.ikon] || KART_IKONER_BK.stad;
       btn.type = 'button';
-      btn.className = `map-pin${arAktivBokPunkt ? ' pin-bok1' : ' pin-varld'}${punkt.id === aktivId ? ' pin-aktiv' : ''}`;
+      btn.className = `map-pin bk-map-pin${arAktivBokPunkt ? ' pin-bok1' : ' pin-varld'}${punkt.id === aktivId ? ' pin-aktiv' : ''}`;
       btn.style.left = `${punkt.x}%`;
       btn.style.top = `${punkt.y}%`;
       btn.dataset.punktId = punkt.id;
-      btn.innerHTML = `<span class="pin-dot"></span><span class="pin-label">${punkt.namn}</span>`;
+      btn.title = `${punkt.namn} (${punkt.rike})`;
+      btn.innerHTML = `<span class="bk-pin-icon">${svgIkon}</span><span class="pin-label">${punkt.namn.split(' · ')[0]}</span>`;
       btn.addEventListener('click', () => visaPlatsInfo(punkt));
       pinsContainer.appendChild(btn);
     });
@@ -2071,10 +2350,14 @@ const Spelbok = (() => {
     }
 
     if (resEl) resEl.innerHTML = '';
+    const lasBtn = document.getElementById('btn-slump-las');
+    if (lasBtn) lasBtn.style.display = 'none';
+    let dragenSiffra = null;
 
     function valjRuta(btn, siffra) {
       if (konfig && arVald) return;
       arVald = true;
+      dragenSiffra = siffra;
       gridEl.querySelectorAll('.slump-ruta').forEach(b => b.classList.remove('slump-vald'));
       btn.classList.add('slump-vald', 'slump-avslojad');
       btn.textContent = siffra;
@@ -2097,7 +2380,17 @@ const Spelbok = (() => {
         }, 1450);
       } else if (resEl) {
         resEl.innerHTML = `<div class="slump-svar">Du drog siffran <strong>${siffra}</strong>.</div>`;
+        if (lasBtn) lasBtn.style.display = 'inline-block';
       }
+    }
+
+    if (lasBtn) {
+      lasBtn.onclick = () => {
+        if (!dragenSiffra) return;
+        StridSystem.lasaSlumpT6(dragenSiffra);
+        dialog.close();
+        visaToast(`Slumptabellsslag (${dragenSiffra}) laddat för ditt nästa prov eller din nästa strid!`, 'gold');
+      };
     }
 
     function renderaGrid(lista) {
