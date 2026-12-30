@@ -6,8 +6,8 @@
 
 const FriaStigar = (() => {
   const SAVE_KEY = 'altrond_fria_stigar_v1';
-  const DATA_URL = 'data/fria_stigar_varld.json?v=34';
-  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=34';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=35';
+  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=35';
 
   const MAJOR_STADER = new Set(['umbryt', 'nedrynn', 'bragenor', 'taravoss', 'sundvar', 'skarntal', 'veyrdhal', 'askravel', 'eryndral', 'isvaldrim', 'altrum']);
 
@@ -2234,6 +2234,7 @@ const FriaStigar = (() => {
   }
 
   function oppnaKartaModal() {
+    document.getElementById('ow-sidebar')?.classList.remove('mobile-open');
     const dlg = document.getElementById('ow-dialog-karta');
     if (!dlg || !state) return;
     const hintEl = document.getElementById('ow-karta-dlg-hint');
@@ -3276,6 +3277,7 @@ const FriaStigar = (() => {
 
     document.getElementById('ow-btn-faltbok')?.addEventListener('click', oppnaFaltbok);
     document.getElementById('ow-btn-karta-modal')?.addEventListener('click', oppnaKartaModal);
+    document.getElementById('ow-btn-mob-karta')?.addEventListener('click', oppnaKartaModal);
     document.getElementById('ow-btn-sparfil')?.addEventListener('click', () => document.getElementById('ow-dialog-sparfil')?.showModal());
     document.getElementById('ow-btn-import-start')?.addEventListener('click', () => document.getElementById('ow-dialog-sparfil')?.showModal());
 

@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#f4ecdc">
   <title>ALTROND · Fria stigar — Den öppna världen</title>
   <meta name="description" content="En öppen sandlådevärld i Altronds nya tidsålder. Vandra fritt mellan fjorton riken, fiska, jaga, skörda örter, handla, bygg eget hem och utmana legendariska vidunder.">
-  <link rel="stylesheet" href="css/style.css?v=32">
-  <link rel="stylesheet" href="css/fria_stigar.css?v=32">
+  <link rel="stylesheet" href="css/style.css?v=35">
+  <link rel="stylesheet" href="css/fria_stigar.css?v=35">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -148,7 +148,10 @@
         <span class="mob-pill" id="ow-mob-silver">14 Ag</span>
         <span class="mob-pill" id="ow-mob-tid">Dag 1</span>
       </div>
-      <button type="button" class="btn btn-sm mobile-tavla-btn" id="ow-btn-mob-tavla">Tavla</button>
+      <div style="display:flex;gap:0.35rem;flex-shrink:0">
+        <button type="button" class="btn btn-sm mobile-tavla-btn" id="ow-btn-mob-karta">Karta</button>
+        <button type="button" class="btn btn-sm mobile-tavla-btn" id="ow-btn-mob-tavla">Tavla</button>
+      </div>
     </div>
 
     <div class="spel-layout ow-layout">
@@ -325,8 +328,8 @@
           <div class="sidebar-card-header">Fältbok &amp; Verktyg</div>
           <div class="sidebar-card-body">
             <div class="bokverktyg-grid">
+              <button type="button" class="btn btn-primary btn-sm" id="ow-btn-karta-modal" style="grid-column:1 / -1">✦ Karta över Altrond</button>
               <button type="button" class="btn btn-sm" id="ow-btn-faltbok">Fältbok <span id="ow-badge-uppdrag" class="badge-pill">0</span></button>
-              <button type="button" class="btn btn-sm" id="ow-btn-karta-modal">Karta</button>
               <button type="button" class="btn btn-sm" id="ow-btn-sparfil">Sparfil</button>
             </div>
             <div class="sidebar-bottom-btns" style="margin-top:0.5rem">
@@ -426,8 +429,8 @@
 
 <div class="toast" id="toast-global"></div>
 
-<script src="js/varldsvavare.js?v=34"></script>
-<script src="js/reseskildring.js?v=34"></script>
-<script src="js/fria_stigar.js?v=34"></script>
+<script src="js/varldsvavare.js?v=35"></script>
+<script src="js/reseskildring.js?v=35"></script>
+<script src="js/fria_stigar.js?v=35"></script>
 </body>
 </html>
