@@ -6,8 +6,8 @@
 
 const FriaStigar = (() => {
   const SAVE_KEY = 'altrond_fria_stigar_v1';
-  const DATA_URL = 'data/fria_stigar_varld.json?v=38';
-  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=38';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=39';
+  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=39';
 
   const MAJOR_STADER = new Set(['umbryt', 'nedrynn', 'bragenor', 'taravoss', 'sundvar', 'skarntal', 'veyrdhal', 'askravel', 'eryndral', 'isvaldrim', 'altrum']);
 
