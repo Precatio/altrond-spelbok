@@ -331,10 +331,221 @@ const SamtalsMotor = (() => {
     return fn(mottagareNamn, lon);
   }
 
+  // ============================================================
+  // DYNAMISK STADSBEFOLKNINGSMOTOR (NYTT FOLK VARJE BESÖK & SKIFT!)
+  // ============================================================
+  function hashStr(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function skapaSeededRng(seedStr) {
+    let a = hashStr(seedStr) || 1;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function pick(rng, arr) {
+    return arr[Math.floor(rng() * arr.length)];
+  }
+
+  const FORNAMN = [
+    'Alva', 'Arvid', 'Astrid', 'Bodil', 'Björn', 'Dagmar', 'Einar', 'Elina',
+    'Erland', 'Freja', 'Gunnar', 'Gudrun', 'Halvor', 'Helga', 'Henrik', 'Hilda',
+    'Ingrid', 'Ivar', 'Jorun', 'Kare', 'Karin', 'Knut', 'Linn', 'Leif',
+    'Liv', 'Magnus', 'Märta', 'Nils', 'Nora', 'Olav', 'Ragnhild', 'Rikard',
+    'Runa', 'Signe', 'Sigurd', 'Siri', 'Solveig', 'Sten', 'Stina', 'Sven',
+    'Tora', 'Torgny', 'Torsten', 'Tuva', 'Ulf', 'Unni', 'Vidar', 'Viggo',
+    'Vilma', 'Yngve', 'Åsa', 'Östen'
+  ];
+
+  const EFTERNAMN_BIOM = {
+    kust:    ['Vågbrytare', 'Saltstänk', 'Skärkarl', 'Nätbindare', 'Kajman', 'Fyrvakt', 'Bärnstensson', 'Fjordfarare'],
+    flod:    ['Kvarnsten', 'Pråmkarl', 'Vasskant', 'Brovakt', 'Åbryn', 'Flodlots', 'Sävmark', 'Slussman'],
+    skog:    ['Kärnek', 'Mossrot', 'Barkskär', 'Kronvakt', 'Lövskugga', 'Bågsträng', 'Tallbryn', 'Örtplock'],
+    gruva:   ['Malmknack', 'Klangsten', 'Schaktman', 'Järnbryn', 'Granitfot', 'Slaggsmed', 'Gruvvakt', 'Klyftgång'],
+    vulkan:  ['Askhand', 'Basaltbryn', 'Glödhammare', 'Svavelvind', 'Obsidian', 'Härdvakt', 'Kolbrännare', 'Slaggfot'],
+    hogland: ['Ljunghed', 'Stenvakt', 'Vindskär', 'Kammvandrare', 'Milsten', 'Högmarks', 'Fjällstig', 'Runläsare'],
+    is:      ['Rimskägg', 'Isbrytare', 'Packis', 'Glaciärfot', 'Snöspår', 'Harpunman', 'Köldvakt', 'Norrsken'],
+    ruin:    ['Valvsten', 'Skymningsfot', 'Minnesbär', 'Kartritare', 'Stjärnväkt', 'Klippskugga']
+  };
+
+  const YRKEN_POOL = [
+    { titel: 'Nätbindare & sjöman', biomer: ['kust', 'flod'], kan: 'fiske', vill: ['hantverk', 'handel', 'vildmark'], koper: 'fisk', saljer: 'halstrad_fisk', pris: 6, arende: { text: 'Hjälp till att knyta om ett brustet drivnät innan nästa båt lägger ut', fard: 'fiske', sv: 8, lon: 9 } },
+    { titel: 'Bärnstensslipare', biomer: ['kust'], kan: 'handel', vill: ['fiske', 'orter', 'vildmark'], koper: 'lyx', saljer: 'ambertangste', pris: 8, arende: { text: 'Värdera ett rått parti strandbärnsten och syna ut skräpstenarna', fard: 'handel', sv: 8, lon: 11 } },
+    { titel: 'Hamnlots', biomer: ['kust', 'is'], kan: 'fiske', vill: ['strid', 'vildmark', 'handel'], koper: 'fisk', saljer: 'proviant', pris: 4, arende: { text: 'Läs strömmen i inloppet och märk ut en ny grynna på lotskartan', fard: 'fiske', sv: 9, lon: 11 } },
+    { titel: 'Pråmskrivare', biomer: ['flod', 'kust'], kan: 'handel', vill: ['vildmark', 'strid', 'jakt'], koper: 'kott', saljer: 'salt', pris: 5, arende: { text: 'Medla i en högljudd tvist om lastvikten på en spannmålspråm', fard: 'handel', sv: 8, lon: 10 } },
+    { titel: 'Kvarnmästare', biomer: ['flod'], kan: 'hantverk', vill: ['fiske', 'orter', 'handel'], koper: 'kott', saljer: 'honungskaka', pris: 5, arende: { text: 'Kila fast en glappande trätapp i det knarrande kvarnhjulet', fard: 'hantverk', sv: 8, lon: 10 } },
+    { titel: 'Tunnbindare', biomer: ['flod', 'kust', 'skog'], kan: 'hantverk', vill: ['jakt', 'fiske', 'handel'], koper: 'skinn', saljer: 'proviant', pris: 4, arende: { text: 'Hjälp till att spänna nya järnband runt en läckande salttunna', fard: 'hantverk', sv: 8, lon: 9 } },
+    { titel: 'Apotekarlärling', biomer: ['skog', 'flod', 'kust', 'ruin'], kan: 'orter', vill: ['vildmark', 'handel', 'jakt'], koper: 'orter', saljer: 'ambertangste', pris: 8, arende: { text: 'Skilj äkta läkeblad från giftiga dubbelgångare i en nylevererad korg', fard: 'orter', sv: 8, lon: 10 } },
+    { titel: 'Skogsjägare', biomer: ['skog', 'flod', 'hogland'], kan: 'jakt', vill: ['orter', 'hantverk', 'handel'], koper: 'skinn', saljer: 'rokt_vilt', pris: 8, arende: { text: 'Följ ett färskt rovdjursspår runt utmarkens hagar och bekräfta arten', fard: 'jakt', sv: 9, lon: 11 } },
+    { titel: 'Lackmästare', biomer: ['skog'], kan: 'hantverk', vill: ['orter', 'strid', 'handel'], koper: 'orter', saljer: 'skugglavendel', pris: 7, arende: { text: 'Blanda rätt mängd kåda och örtaska i en varm lackkittel', fard: 'orter', sv: 9, lon: 11 } },
+    { titel: 'Malmprovare', biomer: ['gruva', 'vulkan'], kan: 'hantverk', vill: ['orter', 'vildmark', 'fiske'], koper: 'malm', saljer: 'urkol', pris: 13, arende: { text: 'Pröva klangen på tre råa malmstycken och avgör vilket som håller rent järn', fard: 'hantverk', sv: 9, lon: 12 } },
+    { titel: 'Klensmed', biomer: ['gruva', 'vulkan', 'flod'], kan: 'strid', vill: ['orter', 'jakt', 'fiske'], koper: 'malm', saljer: 'eldsliljasalva', pris: 11, arende: { text: 'Hjälp till att rikta en skev spjutspets vid städet innan den svalnar', fard: 'hantverk', sv: 9, lon: 12 } },
+    { titel: 'Schaktväktare', biomer: ['gruva', 'vulkan'], kan: 'strid', vill: ['vildmark', 'orter', 'handel'], koper: 'kott', saljer: 'proviant', pris: 4, arende: { text: 'Gå ett kort vaktvarv längs den mörka sidogången och säkra barrikaden', fard: 'strid', sv: 9, lon: 12 } },
+    { titel: 'Höglandsguide', biomer: ['hogland', 'gruva', 'ruin'], kan: 'vildmark', vill: ['handel', 'strid', 'orter'], koper: 'kott', saljer: 'rokt_vilt', pris: 8, arende: { text: 'Märk ut det säkraste vinterpasset på en nyskriven färdkarta', fard: 'vildmark', sv: 9, lon: 11 } },
+    { titel: 'Klockgjutarlärling', biomer: ['hogland', 'gruva'], kan: 'hantverk', vill: ['vildmark', 'jakt', 'handel'], koper: 'lyx', saljer: 'minnesortste', pris: 11, arende: { text: 'Rengör en fin spricka i en gjutform av eldfast lera', fard: 'hantverk', sv: 9, lon: 12 } },
+    { titel: 'Isfiskare & säljägare', biomer: ['is'], kan: 'jakt', vill: ['hantverk', 'orter', 'handel'], koper: 'fisk', saljer: 'isroding', pris: 7, arende: { text: 'Hjälp till att dra upp en tung fångstsäck över den hala strandisen', fard: 'vildmark', sv: 9, lon: 11 } },
+    { titel: 'Pälsuppköpare', biomer: ['is', 'hogland', 'skog'], kan: 'handel', vill: ['jakt', 'vildmark', 'strid'], koper: 'skinn', saljer: 'rokt_vilt', pris: 8, arende: { text: 'Syna en bunt norrländska skinn efter dolda skador före köpet', fard: 'jakt', sv: 8, lon: 11 } },
+    { titel: 'Kringresande skald', biomer: ['kust', 'flod', 'skog', 'hogland', 'gruva', 'vulkan', 'is', 'ruin'], kan: 'handel', vill: ['vildmark', 'jakt', 'fiske'], koper: 'lyx', saljer: 'honungskaka', pris: 5, arende: { text: 'Bidra med en skarp miljöskildring från vildmarken till kvällens kväde', fard: 'vildmark', sv: 8, lon: 10 } },
+    { titel: 'Karavanförare på genomresa', biomer: ['kust', 'flod', 'skog', 'hogland', 'gruva', 'vulkan', 'is'], kan: 'vildmark', vill: ['strid', 'hantverk', 'orter'], koper: 'kott', saljer: 'proviant', pris: 4, arende: { text: 'Spänn om lastremmarna och balansera klövjekorgarna inför morgondagens marsch', fard: 'hantverk', sv: 8, lon: 10 } }
+  ];
+
+  const UTSEENDEN = [
+    'Väderbitet ansikte, skarpa grå ögon och en nött yllekappa med kopparspänne.',
+    'Flätat mörkt hår, kraftiga arbetarhänder och en lugn, nyfiken blick.',
+    'Kort gråsprängt skägg, ett gammalt ärr över knogen och en väl använd läderväska vid höften.',
+    'Lång vaxad resekappa, fräknar över näsryggen och en liten benkniv stucken i bältet.',
+    'Högrest hållning, djupa skrattgropar och en varm halsduk i grovt spunnet garn.',
+    'Sotiga manschetter, glimmande mörka ögon och en tung nyckelknippa som klirrar tyst.',
+    'Sliten sälskinnsväst, smala vakna ögon och en täljd träpipa mellan fingrarna.',
+    'Blek hy med kalla blå ögon, prydligt knuten sjalett och bläckfläckar på tummen.'
+  ];
+
+  const AKTIVITETER_DAG = [
+    'står lutad mot brunnskanten och pustar ut mitt i dagens stoj',
+    'sitter på en uppochnedvänd trätunna vid torget och ser över sin packning',
+    'byter några snabba ord med en förbipasserande innan blicken fastnar på dig',
+    'slipar metodiskt ett litet verktyg i lä av husväggen',
+    'bläddrar långsamt genom ett par skrynkliga anteckningsblad i dagsljuset'
+  ];
+
+  const AKTIVITETER_KVALL = [
+    'sitter nära härden med en rykande tennmugg mellan händerna',
+    'lutar sig mot värdshusets mörka ekbänk medan oljelyktorna fladdrar svagt',
+    'värmer frusna fingrar vid elden och lyssnar halvt på sorlet vid grannborden',
+    'drar sin kappa tätare om axlarna i kvällskylan utanför porten och nickar stilla åt dig'
+  ];
+
+  const LOKALA_RYKTEN = [
+    (p, ars) => `”Här i ${p.namn} talar alla om hur ${ars.namn.toLowerCase()}en sätter sin prägel på vägarna just nu — ${ars.underrubrik.toLowerCase()}.”`,
+    (p) => `”Har du märkt hur livligare handeln blivit i ${p.namn} sedan sättningarna stillnade? Ändå finns det gamla skulder och glömda platser bortom murarna som folk helst bara viskar om.”`,
+    (p) => `”Om du har ett par dagars proviant i ränseln borde du ta en titt på vildmarken och äventyrsplatserna en bit från ${p.namn} — flera resande har återvänt med sällsynta fynd ur gamla valv och träsk.”`,
+    (p) => `”Känner du till Altronds vandrande mästare? De byter stad var tredje eller fjärde dag — blir man vän med dem slår de ibland följe på de farligare lederna.”`
+  ];
+
+  const INLARNING_MALL = {
+    fiske: (namn) => `${namn} tar dig ned till vattenbrynet och visar ett par enkla, knivskarpa knep för hur man väger draget mot strömmen och knyter en knut som håller även i isigt vatten.`,
+    jakt: (namn) => `${namn} ritar snabba spårtecken i gruset med en kvist och lär dig hur man skiljer färska spår från morgongamla samt hur vinden avslöjar viltets flyktväg.`,
+    orter: (namn) => `${namn} lägger ut torkade blad och rötter på bordet och lär dig känna igen doften, saftens färg och rätt dygnstid för att bärga de verksammaste växterna.`,
+    hantverk: (namn) => `${namn} visar med säkra händer hur man lappar läder, skärper ett slött blad mot fin sten och bygger lägerutrustning som tål storm och väta.`,
+    handel: (namn) => `${namn} lutar sig fram med ett lurigt leende och avslöjar hur skråna sätter sina priser — och hur du läser på en köpmans röst när det finns mer silver att hämta.`,
+    strid: (namn) => `${namn} visar fotarbete, avstånd och hur man väntar ut en hetlevrad angripares tyngdpunkt innan man slår tillbaka med full kraft.`,
+    vildmark: (namn) => `${namn} delar med sig av åratal av färdvana: hur man läser väderskiften i molnkanterna, hittar torrt bränsle i regn och lägger upp en långmarsch utan att bränna ut krafterna.`
+  };
+
+  function genereraStadsbesokare(plats, state, varld, arstid, antal = 2) {
+    if (!plats) return [];
+    const skift = (state.passIdx || 0) >= 2 ? 'kvall' : 'dag';
+    const rundaOffset = (state.stadsStrov && state.stadsStrov[plats.id]) ? state.stadsStrov[plats.id] : 0;
+    const seedBas = `${plats.id}|d${state.dag || 1}|${skift}|r${rundaOffset}`;
+    const rng = skapaSeededRng(seedBas);
+
+    const biom = typeof Varldsvavare !== 'undefined' ? Varldsvavare.hamtaBiom(plats.id) : 'flod';
+    const yrkesPool = YRKEN_POOL.filter(y => y.biomer.includes(biom));
+    const aktivPool = yrkesPool.length >= 3 ? yrkesPool : YRKEN_POOL;
+    const efternamnPool = EFTERNAMN_BIOM[biom] || EFTERNAMN_BIOM.flod;
+    const arKvall = skift === 'kvall';
+
+    const resultat = [];
+    const anvandaNamn = new Set();
+
+    // ~25% chans att en tidigare bekant från en annan stad (eller samma stad) dyker upp igen och känner igen dig!
+    const bekanta = Array.isArray(state.bekanta) ? state.bekanta : [];
+    if (bekanta.length > 0 && rng() < 0.28) {
+      const b = pick(rng, bekanta);
+      if (b && b.namn) {
+        anvandaNamn.add(b.namn);
+        const arHemma = b.hemPlats === plats.id;
+        const yrke = YRKEN_POOL.find(y => y.titel === b.titel) || pick(rng, aktivPool);
+        const akt = pick(rng, arKvall ? AKTIVITETER_KVALL : AKTIVITETER_DAG);
+        const halsa = arHemma
+          ? `”Men se där — du är tillbaka i ${plats.namn}!” utropar ${b.namn} med ett varmt igenkännande leende. ”Hur har vägarna behandlat dig sedan vi talades vid sist?”`
+          : `”Nej men — är det inte du från ${b.hemNamn}?” skrattar ${b.namn} förvånat och vinkar dig fram. ”Världen är mindre än man tror ibland! Ärenden förde mig ända hit till ${plats.namn}.”`;
+        resultat.push({
+          id: b.id,
+          namn: b.namn,
+          titel: b.titel,
+          arAterseende: true,
+          hemNamn: b.hemNamn,
+          utseende: b.utseende,
+          intro: `${b.namn} ${akt} i ${plats.namn}, och lyser genast upp när era blickar möts.\n\n${halsa}`,
+          kan_lara_ut: { fardighet: yrke.kan, pris: 9 + Math.floor(rng() * 3), text: (INLARNING_MALL[yrke.kan] || INLARNING_MALL.vildmark)(b.namn) },
+          vill_lara: { fardighet: b.villFardighet || pick(rng, yrke.vill), minNiva: 3, lon: 11 + Math.floor(rng() * 4) },
+          koper_tagg: yrke.koper,
+          saljer_id: yrke.saljer,
+          saljer_pris: yrke.pris,
+          arende: yrke.arende,
+          rykte: pick(rng, LOKALA_RYKTEN)(plats, arstid)
+        });
+      }
+    }
+
+    // Fyll upp till `antal` (2–3) helt färska, unika personer för just denna stad, dag och skift!
+    const targetAntal = plats.typ === 'stad' ? Math.max(2, antal) : 1;
+    let guard = 0;
+    while (resultat.length < targetAntal && guard++ < 20) {
+      const fn = pick(rng, FORNAMN);
+      const arBesokare = rng() < 0.35;
+      let en = pick(rng, efternamnPool);
+      let ursprungNamn = plats.namn;
+      if (arBesokare && varld && Array.isArray(varld.platser)) {
+        const andraStader = varld.platser.filter(p => p.typ === 'stad' && p.id !== plats.id);
+        if (andraStader.length > 0) {
+          const annan = pick(rng, andraStader);
+          ursprungNamn = annan.namn;
+          en = `av ${annan.namn.split(' · ')[0]}`;
+        }
+      }
+      const fullNamn = `${fn} ${en}`;
+      if (anvandaNamn.has(fullNamn)) continue;
+      anvandaNamn.add(fullNamn);
+
+      const yrke = pick(rng, aktivPool);
+      const villFard = pick(rng, yrke.vill);
+      const utseende = pick(rng, UTSEENDEN);
+      const akt = pick(rng, arKvall ? AKTIVITETER_KVALL : AKTIVITETER_DAG);
+      const persId = `dyn_${hashStr(fullNamn + yrke.titel).toString(36)}`;
+      const besokText = arBesokare
+        ? `”Själv kom jag hit från ${ursprungNamn} för ett par dagar sedan,” säger ${fn} och sträcker på axlarna. ”Har du färska nyheter från vägarna, eller kanske något att byta eller lära ut?”`
+        : `”Man ser genast på stövlarna när någon varit ute på riktiga vägar bortom ${plats.namn},” säger ${fn} med en lätt nick. ”Slå dig ned en stund om du har tid att byta ett ord eller två.”`;
+
+      resultat.push({
+        id: persId,
+        namn: fullNamn,
+        titel: arBesokare ? `${yrke.titel} (på besök från ${ursprungNamn})` : yrke.titel,
+        arAterseende: false,
+        hemPlats: plats.id,
+        hemNamn: plats.namn,
+        utseende,
+        intro: `${fullNamn} — ${yrke.titel.toLowerCase()} — ${akt} i ${plats.namn}. När du passerar förbi lyfter hen blicken och hälsar öppet i ${arKvall ? 'kvällsljuset' : 'dagsljuset'}.\n\n${besokText}`,
+        kan_lara_ut: { fardighet: yrke.kan, pris: 8 + Math.floor(rng() * 4), text: (INLARNING_MALL[yrke.kan] || INLARNING_MALL.vildmark)(fullNamn) },
+        vill_lara: { fardighet: villFard, minNiva: 3 + (rng() < 0.35 ? 1 : 0), lon: 10 + Math.floor(rng() * 5) },
+        koper_tagg: yrke.koper,
+        saljer_id: yrke.saljer,
+        saljer_pris: yrke.pris,
+        arende: yrke.arende,
+        rykte: pick(rng, LOKALA_RYKTEN)(plats, arstid)
+      });
+    }
+
+    return resultat;
+  }
+
   return {
     NPC_VILL_LARA,
     VAGFARARE,
     slumpaVagfarare,
+    genereraStadsbesokare,
     skapaRykteOchTips,
     skapaUpplevelseBerattelse,
     skapaUtlarningsScen

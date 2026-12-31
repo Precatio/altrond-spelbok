@@ -6,8 +6,8 @@
 
 const FriaStigar = (() => {
   const SAVE_KEY = 'altrond_fria_stigar_v1';
-  const DATA_URL = 'data/fria_stigar_varld.json?v=39';
-  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=39';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=40';
+  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=40';
 
   const MAJOR_STADER = new Set(['umbryt', 'nedrynn', 'bragenor', 'taravoss', 'sundvar', 'skarntal', 'veyrdhal', 'askravel', 'eryndral', 'isvaldrim', 'altrum']);
 
@@ -194,6 +194,9 @@ const FriaStigar = (() => {
     if (typeof s.lastSlumpT6 === 'undefined') s.lastSlumpT6 = null;
     if (!Array.isArray(s.landmarken)) s.landmarken = [];
     if (!Array.isArray(s.dynamiskaUppdrag)) s.dynamiskaUppdrag = [];
+    if (!Array.isArray(s.bekanta)) s.bekanta = [];
+    if (!s.stadsStrov || typeof s.stadsStrov !== 'object') s.stadsStrov = {};
+    if (!s.dynMoteState || typeof s.dynMoteState !== 'object') s.dynMoteState = {};
     if (!s.besegrade || typeof s.besegrade !== 'object') s.besegrade = {};
     if (!s.rykte || typeof s.rykte !== 'object') s.rykte = {};
     return s;
@@ -1361,8 +1364,15 @@ const FriaStigar = (() => {
     });
 
     const folkHar = (kronikaData.karaktarer || []).filter(npc => hamtaKaraktarPlats(npc) === plats.id);
+    const dynFolk = (typeof SamtalsMotor !== 'undefined' && typeof SamtalsMotor.genereraStadsbesokare === 'function')
+      ? (plats.typ === 'stad'
+        ? SamtalsMotor.genereraStadsbesokare(plats, state, varld, hamtaArstidNu(), 2)
+        : (((state.dag + state.passIdx + plats.fara) % 3 === 0)
+          ? SamtalsMotor.genereraStadsbesokare(plats, state, varld, hamtaArstidNu(), 1)
+          : []))
+      : [];
 
-    if (tillgangligaKronikor.length === 0 && folkHar.length === 0) {
+    if (tillgangligaKronikor.length === 0 && folkHar.length === 0 && dynFolk.length === 0) {
       wrap.style.display = 'none';
       wrap.innerHTML = '';
       return;
@@ -1385,16 +1395,21 @@ const FriaStigar = (() => {
       `).join('');
     }
 
-    if (folkHar.length > 0) {
-      html += `<div class="ow-local-group-label">Människor i ${esc(plats.namn)} just nu</div>`;
-      html += `<div class="ow-npc-strip">` + folkHar.map(npc => {
+    if (folkHar.length > 0 || dynFolk.length > 0) {
+      const rubrikRad = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap">
+          <div class="ow-local-group-label" style="margin:0">Människor i ${esc(plats.namn)} just nu (${DYGN[state.passIdx].toLowerCase()})</div>
+          ${plats.typ === 'stad' ? `<button type="button" class="btn btn-sm" id="ow-btn-strova-folk" style="padding:0.15rem 0.55rem;font-size:0.72rem">Ströva vidare efter nya ansikten (1 pass)</button>` : ''}
+        </div>
+      `;
+      const fastaKort = folkHar.map(npc => {
         const rel = relationEtikett((state.relationer || {})[npc.id] || 0);
         const arFolje = state.foljeslagare === npc.id;
         return `
-          <div class="ow-npc-card">
+          <div class="ow-npc-card" style="border-color:var(--ink-gold)">
             <div>
               <div class="ow-npc-card-top">
-                <h4>${esc(npc.namn)}</h4>
+                <h4>✦ ${esc(npc.namn)}</h4>
                 <span class="ow-rel-pill ${rel.cls}">${arFolje ? '✦ Följeslagare' : rel.text}</span>
               </div>
               <p>${esc(npc.titel)}</p>
@@ -1402,7 +1417,20 @@ const FriaStigar = (() => {
             <button type="button" class="btn btn-sm" data-tala-npc="${npc.id}">Tala med ${esc(npc.namn.split(' ')[0])}</button>
           </div>
         `;
-      }).join('') + `</div>`;
+      });
+      const dynKort = dynFolk.map((p, idx) => `
+        <div class="ow-npc-card">
+          <div>
+            <div class="ow-npc-card-top">
+              <h4>${esc(p.namn)}</h4>
+              <span class="ow-rel-pill${p.arAterseende ? ' rel-van' : ''}">${p.arAterseende ? '✦ Känner igen dig' : 'Stadsbo / Gäst'}</span>
+            </div>
+            <p>${esc(p.titel)}</p>
+          </div>
+          <button type="button" class="btn btn-sm" data-tala-dyn="${idx}">Tala med ${esc(p.namn.split(' ')[0])}</button>
+        </div>
+      `);
+      html += rubrikRad + `<div class="ow-npc-strip">${fastaKort.concat(dynKort).join('')}</div>`;
     }
 
     wrap.innerHTML = html;
@@ -1414,6 +1442,189 @@ const FriaStigar = (() => {
     wrap.querySelectorAll('[data-tala-npc]').forEach(btn => {
       btn.addEventListener('click', () => oppnaKaraktarSamtal(btn.dataset.talaNpc));
     });
+    wrap.querySelectorAll('[data-tala-dyn]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pers = dynFolk[parseInt(btn.dataset.talaDyn, 10)];
+        if (pers) oppnaDynamiskPersonSamtal(pers, plats);
+      });
+    });
+    wrap.querySelector('#ow-btn-strova-folk')?.addEventListener('click', () => {
+      if (!state.stadsStrov) state.stadsStrov = {};
+      state.stadsStrov[plats.id] = (state.stadsStrov[plats.id] || 0) + 1;
+      framTid(1, 3);
+      stangStoryPanel();
+      visaToast(`Du strövar vidare genom ${plats.namn} och ser nya ansikten på gatorna.`, 'gold');
+      renderaAllt();
+    });
+  }
+
+  function sparaBekant(pers, plats) {
+    if (!state || !pers) return;
+    if (!Array.isArray(state.bekanta)) state.bekanta = [];
+    const bef = state.bekanta.find(b => b.id === pers.id);
+    if (bef) {
+      bef.motesAntal = (bef.motesAntal || 1) + 1;
+    } else {
+      state.bekanta.unshift({
+        id: pers.id,
+        namn: pers.namn,
+        titel: pers.titel.split(' (')[0],
+        hemPlats: pers.hemPlats || plats.id,
+        hemNamn: pers.hemNamn || plats.namn,
+        villFardighet: pers.vill_lara?.fardighet || 'vildmark',
+        utseende: pers.utseende,
+        motesAntal: 1
+      });
+      if (state.bekanta.length > 18) state.bekanta.length = 18;
+    }
+    spara();
+  }
+
+  function oppnaDynamiskPersonSamtal(pers, plats) {
+    const panel = document.getElementById('ow-story-panel');
+    if (!panel || !pers) return;
+
+    stangHandelse();
+    sparaBekant(pers, plats);
+
+    const moteKey = `${pers.id}|d${state.dag}`;
+    if (!state.dynMoteState) state.dynMoteState = {};
+    if (!state.dynMoteState[moteKey]) {
+      state.dynMoteState[moteKey] = { rykte: false, beratta: false, lartIn: false, lartUt: false, arende: false, salt: false, kopt: false, svarHtml: '' };
+    }
+    const dm = state.dynMoteState[moteKey];
+
+    function rendera() {
+      const introHtml = String(pers.intro || '').split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
+      const utNiva = hamtaFardighetsTotal(pers.vill_lara.fardighet);
+      const kanLaraUt = utNiva >= pers.vill_lara.minNiva && !dm.lartUt;
+
+      const saljVaraId = Object.keys(state.inv || {}).find(fid => {
+        const d = hamtaForemalDef(fid);
+        return d && d.kategori !== 'fardmedel' && (d.tagg === pers.koper_tagg || d.tagg === 'fisk' || d.tagg === 'kott');
+      });
+      const saljDef = saljVaraId ? hamtaForemalDef(saljVaraId) : null;
+      const saljPris = saljDef ? Math.max(2, Math.round(saljDef.pris * 1.05)) : 0;
+      const kopDef = pers.saljer_id ? hamtaForemalDef(pers.saljer_id) : null;
+
+      panel.style.display = 'block';
+      panel.innerHTML = `
+        <div class="ow-story-panel-header">
+          <div>
+            <div class="ow-chronicle-eyebrow">${esc(pers.titel)}${pers.arAterseende ? ' &bull; ✦ Gammal bekant' : ''}</div>
+            <h2>${esc(pers.namn)}</h2>
+            <div class="ow-story-sub">${esc(pers.utseende)}</div>
+          </div>
+          <button type="button" class="btn btn-sm" id="ow-dyn-close">Ta farväl</button>
+        </div>
+        <div class="para-text">${dm.svarHtml || introHtml}</div>
+        <div class="ow-npc-actions">
+          <button type="button" class="btn btn-sm" data-dyn="rykte" ${dm.rykte ? 'disabled' : ''}>Rykten &amp; handelstips</button>
+          <button type="button" class="btn btn-sm" data-dyn="beratta" ${dm.beratta ? 'disabled' : ''}>Dela dina upplevelser</button>
+          ${pers.arende ? `
+            <button type="button" class="btn btn-sm" data-dyn="arende" ${dm.arende ? 'disabled' : ''}>
+              ${dm.arende ? 'Ärende utfört' : `✦ Hjälp till: ${esc(pers.arende.text.slice(0, 44))}... (${esc(FARDIGHET_NAMN[pers.arende.fard]?.split(' ')[0] || pers.arende.fard)} · sv ${pers.arende.sv})`}
+            </button>
+          ` : ''}
+          <button type="button" class="btn btn-sm" data-dyn="larain" ${dm.lartIn ? 'disabled' : ''}>
+            ${dm.lartIn ? 'Lärdom tagen' : `Lär dig ${esc(FARDIGHET_NAMN[pers.kan_lara_ut.fardighet])} (${pers.kan_lara_ut.pris} Ag)`}
+          </button>
+          <button type="button" class="btn btn-sm${kanLaraUt ? ' btn-primary' : ''}" data-dyn="laraut" ${kanLaraUt ? '' : 'disabled'}>
+            ${dm.lartUt
+              ? 'Undervisning klar'
+              : (utNiva >= pers.vill_lara.minNiva
+                ? `✦ Lär ut ${esc(FARDIGHET_NAMN[pers.vill_lara.fardighet])} (+${pers.vill_lara.lon} Ag)`
+                : `Lär ut ${esc(FARDIGHET_NAMN[pers.vill_lara.fardighet])} (kräver nivå ${pers.vill_lara.minNiva}, du har ${utNiva})`)}
+          </button>
+          ${saljDef && !dm.salt ? `<button type="button" class="btn btn-sm" data-dyn="salj" data-fid="${saljVaraId}">Sälj 1 ${esc(saljDef.namn)} (+${saljPris} Ag)</button>` : ''}
+          ${kopDef && !dm.kopt ? `<button type="button" class="btn btn-sm" data-dyn="kop">Köp 1 ${esc(kopDef.namn)} (${pers.saljer_pris} Ag)</button>` : ''}
+        </div>
+      `;
+
+      panel.querySelector('#ow-dyn-close')?.addEventListener('click', () => {
+        stangStoryPanel();
+        renderaAllt();
+      });
+
+      panel.querySelectorAll('[data-dyn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.dyn;
+          if (act === 'rykte') {
+            dm.rykte = true;
+            const tips = SamtalsMotor.skapaRykteOchTips(plats, state, varld, kronikaData);
+            dm.svarHtml = `<p>${esc(pers.rykte)}</p>` + tips.map(t => `<p>${esc(t)}</p>`).join('');
+            geXP('handel', 1);
+          } else if (act === 'beratta') {
+            dm.beratta = true;
+            const upp = SamtalsMotor.skapaUpplevelseBerattelse(state, varld, markeMap);
+            const mynt = slumpInt(3, 6 + upp.niv * 3);
+            state.silver += mynt;
+            state.rykte[plats.id] = (state.rykte[plats.id] || 0) + 1;
+            geXP('handel', 1);
+            dm.svarHtml = `<p><strong>Du berättar om: ${esc(upp.rubrik)}</strong></p><p>${esc(upp.berattelse)}</p><p><em>${esc(pers.namn)} tackar för en livfull skildring, bjuder på något varmt och sticker ${mynt} silvermynt i din hand. Ditt rykte i ${esc(plats.namn)} växer.</em></p>`;
+            visaToast(`God berättelse! +${mynt} silver & +1 rykte i ${plats.namn}.`, 'gold');
+          } else if (act === 'arende' && pers.arende) {
+            dm.arende = true;
+            const fTot = hamtaFardighetsTotal(pers.arende.fard);
+            const t = t6();
+            const tot = t + fTot;
+            geXP(pers.arende.fard, 2);
+            if (tot >= pers.arende.sv) {
+              state.silver += pers.arende.lon;
+              state.rykte[plats.id] = (state.rykte[plats.id] || 0) + 1;
+              dm.svarHtml = `<p>Du tar dig an uppgiften med säkra händer — ${esc(pers.arende.text.toLowerCase())}. Arbetet går smidigt (${t} + ${fTot} = ${tot} mot krav ${pers.arende.sv}), och en lättad ${esc(pers.namn)} betalar dig <strong>${pers.arende.lon} silvermynt</strong> och sprider gott ord om dig i ${esc(plats.namn)}.</p>`;
+              visaToast(`Ärende utfört! +${pers.arende.lon} silver & +1 rykte.`, 'gold');
+            } else {
+              dm.svarHtml = `<p>Du gör ett tappert försök (${t} + ${fTot} = ${tot} mot krav ${pers.arende.sv}), men arbetet kärvar mer än väntat. ${esc(pers.namn)} skakar milt på huvudet men tackar dig ändå för besväret med ett par slantar.</p>`;
+              state.silver += 2;
+            }
+          } else if (act === 'larain') {
+            if (state.silver < pers.kan_lara_ut.pris) return visaToast('Inte tillräckligt med silver.', 'danger');
+            state.silver -= pers.kan_lara_ut.pris;
+            dm.lartIn = true;
+            geXP(pers.kan_lara_ut.fardighet, 3);
+            framTid(1, 4);
+            dm.svarHtml = `<p>${esc(pers.kan_lara_ut.text)}</p>`;
+            visaToast(`Lärde dig av ${pers.namn}! (+3 XP i ${FARDIGHET_NAMN[pers.kan_lara_ut.fardighet]})`, 'gold');
+          } else if (act === 'laraut') {
+            dm.lartUt = true;
+            state.silver += pers.vill_lara.lon;
+            state.rykte[plats.id] = (state.rykte[plats.id] || 0) + 1;
+            geXP(pers.vill_lara.fardighet, 1);
+            framTid(1, 4);
+            const scen = SamtalsMotor.skapaUtlarningsScen(pers.vill_lara.fardighet, pers.namn, pers.vill_lara.lon);
+            dm.svarHtml = `<p>${esc(scen)}</p>`;
+            laggLogg(`Undervisade ${pers.namn} i ${plats.namn} (+${pers.vill_lara.lon} silver).`);
+            visaToast(`Undervisade ${pers.namn}! +${pers.vill_lara.lon} silver & +1 rykte.`, 'gold');
+          } else if (act === 'salj') {
+            const fid = btn.dataset.fid;
+            const def = hamtaForemalDef(fid);
+            if (!def || !taForemal(fid, 1)) return;
+            const pris = Math.max(2, Math.round(def.pris * 1.05));
+            state.silver += pris;
+            dm.salt = true;
+            geXP('handel', 1);
+            dm.svarHtml = `<p>${esc(pers.namn)} betalar genast ${pris} silvermynt för din ${esc(def.namn.toLowerCase())}. ”Bättre färskvara än vad som ligger på torgstånden idag!”</p>`;
+            visaToast(`Sålde ${def.namn} direkt till ${pers.namn} (+${pris} Ag).`, 'gold');
+          } else if (act === 'kop') {
+            if (state.silver < pers.saljer_pris) return visaToast('Inte tillräckligt med silver.', 'danger');
+            state.silver -= pers.saljer_pris;
+            geForemal(pers.saljer_id, 1);
+            dm.kopt = true;
+            const kDef = hamtaForemalDef(pers.saljer_id);
+            dm.svarHtml = `<p>Du byter ${pers.saljer_pris} silvermynt mot en färsk ${esc(kDef ? kDef.namn.toLowerCase() : 'vara')} direkt ur ${esc(pers.namn)}s korg.</p>`;
+            visaToast(`Köpte ${kDef?.namn || 'vara'} av ${pers.namn}.`, 'gold');
+          }
+          spara();
+          renderaSidebar();
+          rendera();
+        });
+      });
+
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    rendera();
   }
 
   function oppnaKronikaKapitel(kronikaId) {
