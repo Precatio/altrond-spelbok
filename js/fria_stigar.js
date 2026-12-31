@@ -38,6 +38,7 @@ const FriaStigar = (() => {
   };
 
   let kartLabelMode = 'smart'; // 'smart' | 'all' | 'none'
+  let kartLageOw = 'varld'; // 'varld' | 'region' | 'stad'
   let dlgKartZoom = 1;
 
   const DYGN = ['Morgon', 'Dag', 'Skymning', 'Natt'];
@@ -2780,8 +2781,158 @@ const FriaStigar = (() => {
     const svgEl = document.getElementById(`${prefix}-svg`);
     const infoEl = document.getElementById(`${prefix}-info`);
     const legEl = document.getElementById(`${prefix}-legend`);
+    const mapImgEl = document.querySelector(`#${prefix}-stage .map-image`);
     if (!pinsEl || !svgEl) return;
 
+    // 3-nivåers kartväxlare: Världskarta · Områdeskarta · Stadskarta
+    const regKarta = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaRegionForPlats(plats.id) : null;
+    const stadKarta = (!state.resa && typeof TuschGalleri !== 'undefined') ? (TuschGalleri.STAD_KARTOR[plats.id] || null) : null;
+    if (kartLageOw === 'stad' && !stadKarta) kartLageOw = 'varld';
+    if (kartLageOw === 'region' && !regKarta) kartLageOw = 'varld';
+
+    const modeTabsWrap = document.getElementById(`${prefix}-mode-tabs`);
+    const regTabBtn = document.getElementById(`${prefix}-mode-region`);
+    const stadTabBtn = document.getElementById(`${prefix}-mode-stad`);
+    if (regTabBtn && regKarta) {
+      regTabBtn.textContent = `🔍 Områdeskarta (${regKarta.titel.split(' · ')[0]})`;
+      regTabBtn.style.display = '';
+    } else if (regTabBtn) {
+      regTabBtn.style.display = 'none';
+    }
+    if (stadTabBtn && stadKarta) {
+      stadTabBtn.textContent = `🏛 Stadskarta (${plats.namn.split(' · ')[0]})`;
+      stadTabBtn.style.display = '';
+    } else if (stadTabBtn) {
+      stadTabBtn.style.display = 'none';
+    }
+    if (modeTabsWrap) {
+      modeTabsWrap.querySelectorAll('[data-ow-map-mode]').forEach(b => {
+        b.classList.toggle('active', b.dataset.owMapMode === kartLageOw);
+        b.onclick = () => {
+          kartLageOw = b.dataset.owMapMode;
+          renderaKartVy(prefix, isDialog);
+        };
+      });
+    }
+
+    // LÄGE 3: INTERAKTIV STADSKARTA (KLICKBARA KVARTER & VÄRDSHUS!)
+    if (kartLageOw === 'stad' && stadKarta) {
+      if (mapImgEl) mapImgEl.src = stadKarta.bild;
+      svgEl.innerHTML = '';
+      if (legEl) {
+        legEl.innerHTML = `<span class="ow-legend-item"><span class="ow-legend-dot leg-aktiv"></span>Klicka på valfritt kvarter eller värdshus på stadskartan över ${esc(plats.namn)} för att gå direkt dit!</span>`;
+      }
+      uppdateraKartZoomOchEtiketter(`${prefix}-stage`, `${prefix}-reset`, `${prefix}-labels`, isDialog ? dlgKartZoom : kartZoom);
+      pinsEl.innerHTML = '';
+      let valdBtn = null;
+
+      function visaStadKort(sp, btn) {
+        if (valdBtn) valdBtn.classList.remove('selected');
+        if (btn) { btn.classList.add('selected'); valdBtn = btn; }
+        if (!infoEl) return;
+        const arVardshus = sp.typ === 'vardshus';
+        infoEl.innerHTML = `
+          <div class="map-info-eyebrow">${esc(plats.namn)} &bull; ${arVardshus ? 'Värdshus' : 'Stadsdel / Kvarter'}</div>
+          <h3>${esc(sp.namn)}</h3>
+          <p>${esc(sp.text)}</p>
+          <div style="margin-top:0.65rem">
+            <button type="button" class="btn btn-primary btn-sm" id="${prefix}-go-district">
+              ✦ Gå in i ${esc(sp.namn)}
+            </button>
+          </div>
+        `;
+        infoEl.querySelector(`#${prefix}-go-district`)?.addEventListener('click', () => {
+          if (isDialog) document.getElementById('ow-dialog-karta')?.close();
+          if (arVardshus) {
+            aktivStadSubtab = 'vardshus';
+          } else {
+            aktivStadSubtab = 'kvarter';
+            aktivKvarterMap[plats.id] = sp.id;
+          }
+          bytTab('stad');
+          renderaStad(plats);
+          document.getElementById('ow-pane-stad')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      stadKarta.punkter.forEach(sp => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `map-pin ow-map-pin pin-major pin-besokt${sp.ikon === 'mytisk' ? ' pin-mytisk' : ''}${sp.typ === 'vardshus' ? ' pin-granne' : ''}`;
+        btn.style.left = `${sp.x}%`;
+        btn.style.top = `${sp.y}%`;
+        btn.setAttribute('aria-label', `${sp.namn} i ${plats.namn}`);
+        btn.title = `${sp.namn} — klicka för att besöka`;
+        btn.innerHTML = `<span class="ow-pin-icon-wrap">${KART_IKONER[sp.ikon] || KART_IKONER.stad}</span><span class="pin-label">${esc(sp.namn.split(' & ')[0])}</span>`;
+        btn.addEventListener('click', () => visaStadKort(sp, btn));
+        pinsEl.appendChild(btn);
+      });
+      if (stadKarta.punkter[0]) visaStadKort(stadKarta.punkter[0], pinsEl.firstChild);
+      return;
+    }
+
+    // LÄGE 2: INZOOMAD OMRÅDESKARTA (KLICKBARA LOKALA PLATSER MED DIREKT AVFÄRD!)
+    if (kartLageOw === 'region' && regKarta) {
+      if (mapImgEl) mapImgEl.src = regKarta.bild;
+      svgEl.innerHTML = '';
+      if (legEl) {
+        legEl.innerHTML = `<span class="ow-legend-item"><span class="ow-legend-dot leg-aktiv"></span>Du är här</span><span class="ow-legend-item"><span class="ow-legend-dot leg-mytisk"></span>Mytomspunnen plats</span><span class="ow-legend-item">Klicka på en plats i ${esc(regKarta.titel.split(' · ')[0])} för att påbörja färden dit!</span>`;
+      }
+      uppdateraKartZoomOchEtiketter(`${prefix}-stage`, `${prefix}-reset`, `${prefix}-labels`, isDialog ? dlgKartZoom : kartZoom);
+      pinsEl.innerHTML = '';
+      let valdBtn = null;
+
+      function visaRegKort(rp, btn) {
+        if (valdBtn) valdBtn.classList.remove('selected');
+        if (btn) { btn.classList.add('selected'); valdBtn = btn; }
+        if (!infoEl) return;
+        const pid = rp.id === 'slussvar' ? 'nedrynn' : rp.id;
+        const pObj = varld.platser.find(x => x.id === pid);
+        if (!pObj) {
+          infoEl.innerHTML = `<div class="map-info-eyebrow">${esc(regKarta.titel)}</div><h3>${esc(rp.namn)}</h3><p>Ett välkänt landmärke i ${esc(regKarta.titel.split(' · ')[0])}.</p>`;
+          return;
+        }
+        const rutt = (!state.resa && pObj.id !== state.platsId) ? hittaKortasteVag(state.platsId, pObj.id) : null;
+        let knHtml = '';
+        if (rutt && rutt.steg.length > 0) {
+          const forsta = rutt.steg[0];
+          const ikon = forsta.arIs ? '❄' : (forsta.arSjo ? '⛵' : '🥾');
+          knHtml = `<div class="ow-route-plan-box"><strong>${rutt.steg.length === 1 ? 'Direktled' : `Färdväg (${rutt.steg.length} etapper)`}</strong> &bull; ${rutt.totalDagar} dagar${rutt.totalPris > 0 ? ` · ca ${rutt.totalPris} Ag` : ' · 0 Ag'}<div style="margin-top:0.45rem"><button type="button" class="btn btn-primary btn-sm" id="${prefix}-reg-go">${ikon} Påbörja resan mot ${esc(pObj.namn)}</button></div></div>`;
+        }
+        infoEl.innerHTML = `
+          <div class="map-info-eyebrow">${esc(pObj.rike)} &bull; Fara ${pObj.fara}/5${pObj.id === state.platsId ? ' &bull; Du är här' : ''}</div>
+          <h3>${pObj.mytisk ? '✦ ' : ''}${esc(pObj.namn)}</h3>
+          <p>${esc((pObj.beskrivning_dag || '').slice(0, 220))}...</p>
+          ${knHtml}
+        `;
+        infoEl.querySelector(`#${prefix}-reg-go`)?.addEventListener('click', () => {
+          const forsta = rutt.steg[0];
+          if (isDialog) document.getElementById('ow-dialog-karta')?.close();
+          resaTill(forsta.tillId, forsta.dagar, forsta.effVag, forsta.kostnad, rutt.steg.slice(1).map(s => s.tillId));
+        });
+      }
+
+      regKarta.punkter.forEach(rp => {
+        const pid = rp.id === 'slussvar' ? 'nedrynn' : rp.id;
+        const arHar = !state.resa && pid === state.platsId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `map-pin ow-map-pin pin-major pin-besokt${rp.mytisk ? ' pin-mytisk' : ''}${arHar ? ' pin-aktiv' : ''}`;
+        btn.style.left = `${rp.x}%`;
+        btn.style.top = `${rp.y}%`;
+        btn.setAttribute('aria-label', rp.namn);
+        btn.title = rp.namn;
+        btn.innerHTML = `<span class="ow-pin-icon-wrap">${KART_IKONER[rp.ikon] || KART_IKONER.stad}</span><span class="pin-label">${esc(rp.namn.split(' · ')[0])}</span>`;
+        btn.addEventListener('click', () => visaRegKort(rp, btn));
+        pinsEl.appendChild(btn);
+      });
+      const startRp = regKarta.punkter.find(rp => (rp.id === 'slussvar' ? 'nedrynn' : rp.id) === state.platsId) || regKarta.punkter[0];
+      if (startRp) visaRegKort(startRp, null);
+      return;
+    }
+
+    // LÄGE 1: VÄRLDSKARTA (HELA ALTROND — 36 PLATSER & DIJKSTRA-RUTTNING)
+    if (mapImgEl) mapImgEl.src = 'assets/kartor/altrond_atlas_v2.jpg';
     renderaKartLegend(legEl);
     uppdateraKartZoomOchEtiketter(
       `${prefix}-stage`,

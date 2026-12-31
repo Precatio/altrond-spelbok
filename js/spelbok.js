@@ -1151,6 +1151,13 @@ const Spelbok = (() => {
     ` : '';
 
     const tidHtml = para.tid ? `<div class="para-tid">${para.tid}</div>` : '';
+    const npcPort = (!para.bild && typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaBokNpcPortratt(para) : null;
+    const npcMarginHtml = npcPort ? `
+      <figure class="para-npc-margin">
+        <img src="${npcPort.bild}" alt="${escapeAttr(npcPort.namn)}" class="tusch-plate" loading="lazy">
+        <figcaption>${npcPort.namn}<span>${npcPort.titel}</span></figcaption>
+      </figure>
+    ` : '';
 
     const valMedStatus = (para.val || []).map(v => {
       const res = kontrolleraKrav(v.krav);
@@ -1193,7 +1200,7 @@ const Spelbok = (() => {
       <h1 class="para-titel">${para.titel}</h1>
       ${tidHtml}
       ${bildHtml}
-      <div class="para-text">${stycken}</div>
+      <div class="para-text">${npcMarginHtml}${stycken}</div>
       ${para.effekter ? renderaEffektBox(para.effekter) : ''}
       ${slutHtml}
       ${valMedStatus.length > 0 ? renderaVal(valMedStatus) : ''}
@@ -2201,14 +2208,24 @@ const Spelbok = (() => {
     const mapImgEl = document.querySelector('#map-stage .map-image');
     if (!dialog || !pinsContainer) return;
 
+    const aktivId = harledAktuellKartpunkt();
     const regKarta = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.REGION_KARTOR[aktivBokId] : null;
+    const stadKarta = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaBokStadKarta(aktivBokId, aktivId) : null;
     const regBtn = document.getElementById('btn-bk-map-region');
+    const stadBtn = document.getElementById('btn-bk-map-stad');
     if (regBtn && regKarta) {
       regBtn.textContent = `🔍 Områdeskarta (${regKarta.titel.split(' · ')[0]})`;
       regBtn.style.display = '';
     } else if (regBtn) {
       regBtn.style.display = 'none';
-      kartLageBk = 'varld';
+      if (kartLageBk === 'region') kartLageBk = 'varld';
+    }
+    if (stadBtn && stadKarta) {
+      stadBtn.textContent = `🏛 Stadskarta (${stadKarta.namn.split(' · ')[0]})`;
+      stadBtn.style.display = '';
+    } else if (stadBtn) {
+      stadBtn.style.display = 'none';
+      if (kartLageBk === 'stad') kartLageBk = 'varld';
     }
 
     const modeBtns = document.querySelectorAll('#bk-map-mode-tabs [data-bk-map-mode]');
@@ -2221,8 +2238,6 @@ const Spelbok = (() => {
         sattKartZoom(1);
       };
     });
-
-    const aktivId = harledAktuellKartpunkt();
 
     function visaPlatsInfo(punkt) {
       const namnEl = document.getElementById('map-info-namn');
@@ -2242,10 +2257,15 @@ const Spelbok = (() => {
         b.setAttribute('aria-selected', String(b.dataset.bkMapMode === kartLageBk));
       });
 
-      const arRegion = (kartLageBk === 'region' && regKarta);
+      const arStad = (kartLageBk === 'stad' && stadKarta);
+      const arRegion = (!arStad && kartLageBk === 'region' && regKarta);
       const mapEye = document.getElementById('map-dialog-eyebrow');
       const titelEl = document.getElementById('dialog-karta-titel');
-      if (arRegion) {
+      if (arStad) {
+        if (mapEye && bokData?.bok) mapEye.textContent = `Handritad stadskarta · ${bokData.bok.nummer}: ${bokData.bok.titel}`;
+        if (titelEl) titelEl.textContent = stadKarta.namn;
+        if (mapImgEl) mapImgEl.src = stadKarta.bild;
+      } else if (arRegion) {
         if (mapEye && bokData?.bok) mapEye.textContent = `Inzoomad områdeskarta · ${bokData.bok.nummer}: ${bokData.bok.titel}`;
         if (titelEl) titelEl.textContent = regKarta.titel;
         if (mapImgEl) mapImgEl.src = regKarta.bild;
@@ -2257,7 +2277,9 @@ const Spelbok = (() => {
 
       if (svgEl) {
         let pathsHtml = '';
-        if (arRegion) {
+        if (arStad) {
+          pathsHtml = '';
+        } else if (arRegion) {
           if (regKarta.rutt) {
             pathsHtml += `<path d="${skapaKurvaSvgPathBk(regKarta.rutt.pts)}" class="map-route-bok-aktiv${regKarta.rutt.vag === 'sjo' ? ' is-sjo' : ''}" />`;
           }
@@ -2274,37 +2296,51 @@ const Spelbok = (() => {
       }
 
       if (legendEl) {
-        legendEl.innerHTML = `
-          <span class="bk-legend-item"><span class="bk-legend-dot leg-aktiv"></span>Du är här</span>
-          <span class="bk-legend-item"><span class="bk-legend-dot leg-bok"></span>Denna boks platser</span>
-          <span class="bk-legend-item"><span class="bk-legend-dot leg-mytisk"></span>Mytomspunnen plats</span>
-          <span class="bk-legend-item"><span class="bk-legend-dot leg-varld"></span>Övriga Altrond</span>
-          <span class="bk-legend-item"><span class="bk-legend-line leg-bok"></span>Bokens färdväg</span>
-          <span class="bk-legend-item"><span class="bk-legend-line"></span>Landled</span>
-          <span class="bk-legend-item"><span class="bk-legend-line leg-sjo"></span>Sjöled</span>
-        `;
+        legendEl.innerHTML = arStad
+          ? `<span class="bk-legend-item"><span class="bk-legend-dot leg-bok"></span>Kvarter &amp; landmärken i ${stadKarta.namn.split(' · ')[0]} (klicka på en nål för detaljer)</span>`
+          : `
+            <span class="bk-legend-item"><span class="bk-legend-dot leg-aktiv"></span>Du är här</span>
+            <span class="bk-legend-item"><span class="bk-legend-dot leg-bok"></span>Denna boks platser</span>
+            <span class="bk-legend-item"><span class="bk-legend-dot leg-mytisk"></span>Mytomspunnen plats</span>
+            <span class="bk-legend-item"><span class="bk-legend-dot leg-varld"></span>Övriga Altrond</span>
+            <span class="bk-legend-item"><span class="bk-legend-line leg-bok"></span>Bokens färdväg</span>
+            <span class="bk-legend-item"><span class="bk-legend-line"></span>Landled</span>
+            <span class="bk-legend-item"><span class="bk-legend-line leg-sjo"></span>Sjöled</span>
+          `;
       }
 
       pinsContainer.innerHTML = '';
-      const punkterAttRita = arRegion
-        ? regKarta.punkter.map(rp => {
-            const bas = KARTPUNKTER.find(k => k.id === rp.id) || {};
-            return {
-              id: rp.id,
-              namn: rp.namn || bas.namn || rp.id,
-              rike: bas.rike || regKarta.titel,
-              text: bas.text || `${rp.namn} — en viktig plats i ${regKarta.titel}.`,
-              x: rp.x,
-              y: rp.y,
-              ikon: rp.ikon || bas.ikon || 'stad',
-              mytisk: !!(rp.mytisk || bas.mytisk),
-              arBok: !!rp.bok
-            };
-          })
-        : KARTPUNKTER.map(p => ({
-            ...p,
-            arBok: aktivBokId === 'bok6' ? !!p.bok6 : aktivBokId === 'bok5' ? !!p.bok5 : aktivBokId === 'bok4' ? !!p.bok4 : aktivBokId === 'bok3' ? !!p.bok3 : aktivBokId === 'bok2' ? !!p.bok2 : !!p.bok1
-          }));
+      const punkterAttRita = arStad
+        ? stadKarta.punkter.map(sp => ({
+            id: sp.id,
+            namn: sp.namn,
+            rike: `${stadKarta.namn.split(' · ')[0]} · ${sp.typ === 'vardshus' ? 'Värdshus' : 'Stadsdel / Kvarter'}`,
+            text: sp.text,
+            x: sp.x,
+            y: sp.y,
+            ikon: sp.ikon || 'stad',
+            mytisk: sp.ikon === 'mytisk',
+            arBok: true
+          }))
+        : (arRegion
+          ? regKarta.punkter.map(rp => {
+              const bas = KARTPUNKTER.find(k => k.id === rp.id) || {};
+              return {
+                id: rp.id,
+                namn: rp.namn || bas.namn || rp.id,
+                rike: bas.rike || regKarta.titel,
+                text: bas.text || `${rp.namn} — en viktig plats i ${regKarta.titel}.`,
+                x: rp.x,
+                y: rp.y,
+                ikon: rp.ikon || bas.ikon || 'stad',
+                mytisk: !!(rp.mytisk || bas.mytisk),
+                arBok: !!rp.bok
+              };
+            })
+          : KARTPUNKTER.map(p => ({
+              ...p,
+              arBok: aktivBokId === 'bok6' ? !!p.bok6 : aktivBokId === 'bok5' ? !!p.bok5 : aktivBokId === 'bok4' ? !!p.bok4 : aktivBokId === 'bok3' ? !!p.bok3 : aktivBokId === 'bok2' ? !!p.bok2 : !!p.bok1
+            })));
 
       punkterAttRita.forEach(punkt => {
         const btn = document.createElement('button');
