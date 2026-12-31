@@ -554,7 +554,9 @@
           "text": "Blanda dig med smederna och stig ut på Eldskålens torg i Gjutarkvarteren",
           "goto": 17
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_nattgrand_2.jpg",
+      "bildtext": "Kolgränden innanför Glodvars Södra Malmport"
     },
     {
       "id": 19,
@@ -2037,7 +2039,9 @@
           "text": "Besvara smedernas hälsning och stig ut på klippkrönet framför Glödklyftan",
           "goto": 70
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bergsport.jpg",
+      "bildtext": "Glodvars norra malmport mot askfälten"
     },
     {
       "id": 68,
@@ -3796,7 +3800,9 @@
         "modifiera": {
           "KP": 1
         }
-      }
+      },
+      "bild": "assets/bilder/ereb_fjallfaste.jpg",
+      "bildtext": "Nedre Rökpassets trappsteg mot höglandet"
     },
     {
       "id": 132,
@@ -4064,7 +4070,9 @@
           "text": "Följ den dimhöljda höglandsvägen norrut mot Altargs runplatå och Stenvisman Gorm Tromkyn",
           "goto": 141
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_vandrare_dimma.jpg",
+      "bildtext": "Vägen in i Altargs dimmiga högland"
     },
     {
       "id": 141,
@@ -6023,7 +6031,9 @@
           "text": "Stig fram till tornets norra utkikskant och skåda ut över landet bortom höglandet",
           "goto": 210
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_ensamt_torn.jpg",
+      "bildtext": "Altargs norra klipptorn över stupet"
     },
     {
       "id": 210,
@@ -6434,7 +6444,9 @@
         "modifiera": {
           "KP": 1
         }
-      }
+      },
+      "bild": "assets/bilder/ereb_skogsvag.jpg",
+      "bildtext": "Den första björkdungen i Bragenors dal"
     },
     {
       "id": 225,
@@ -6824,7 +6836,9 @@
           "notis": "Träd in i skaldestaden Bragi-häll",
           "goto": 239
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_hoglandsborg.jpg",
+      "bildtext": "Utsiktskrönet ovanför vägskälsstaden Bragi-häll"
     },
     {
       "id": 239,
@@ -7068,7 +7082,9 @@
           "notis": "Berätta om Altronds kartrulle och vägen från Altarg",
           "goto": 245
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_brostad.jpg",
+      "bildtext": "Skymning över Bragi-hälls gästgivarsal och broar"
     },
     {
       "id": 245,
@@ -7952,7 +7968,9 @@
             "ej_besokt": 277
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_ryttare_hed.jpg",
+      "bildtext": "Askfurstens förtrupp i frosten längs dalbäcken"
     },
     {
       "id": 277,
@@ -9741,7 +9759,9 @@
           "text": "Slå dig ned en kort minut i lä av ett frostklätt stenblock för att binda dina sår och andas ut",
           "goto": 341
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_snofaste.jpg",
+      "bildtext": "Frostskogen vid gränsen mot Isvaldrim"
     },
     {
       "id": 339,

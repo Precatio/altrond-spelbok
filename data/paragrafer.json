@@ -775,7 +775,9 @@
           "goto": 122
         }
       ],
-      "kartpunkt": "vattubagen"
+      "kartpunkt": "vattubagen",
+      "bild": "assets/bilder/ereb_rotbro.jpg",
+      "bildtext": "Vattubågens spruckna stenbro i forsröken"
     },
     {
       "id": 27,
@@ -1440,7 +1442,9 @@
           "text": "Avböj mjukt — din egen färd är för farlig för att blanda in hennes bror — och återvänd ned till gatan",
           "goto": 36
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_nattgrand_2.jpg",
+      "bildtext": "Örtkokarens fönster i den mörka apotekargränden"
     },
     {
       "id": 47,
@@ -1464,7 +1468,9 @@
           "text": "Vänd direkt nedför backen mot Södra hamnen och flodpråmarna",
           "goto": 13
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_nattgrand_1.jpg",
+      "bildtext": "Umbryts tysta tvärgränder före gryningen"
     },
     {
       "id": 48,
@@ -1819,7 +1825,9 @@
           "text": "Smyg tillbaka mot sjätte piren och timmerupplagen i hamndimman",
           "goto": 62
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_hamnstad_1.jpg",
+      "bildtext": "Nattpråmarna vid kolkajen i rådimman"
     },
     {
       "id": 58,
@@ -3101,7 +3109,9 @@
           "text": "Nöj dig med att pränta in landskapets riktning i minnet och klättra ned igen mot stigen norrut",
           "goto": 101
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_ensamt_torn.jpg",
+      "bildtext": "Det gamla båktornet över Vatdalen"
     },
     {
       "id": 101,
@@ -3738,7 +3748,9 @@
           "text": "Kliv ned till flottarpojken vid strandkanten och be honom staka dig över eller visa en väg runt rännan",
           "goto": 131
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_kanalbro.jpg",
+      "bildtext": "Den knäckta kvarnbron före Slussvar"
     },
     {
       "id": 128,
@@ -6586,7 +6598,9 @@
           "text": "Lämna Gråholm bakom dig och följ norra spången ut ur Dimmossen mot fast mark",
           "goto": 243
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stenvalv.jpg",
+      "bildtext": "Gråholms gamla klosterruin i dimman"
     },
     {
       "id": 234,
@@ -7015,7 +7029,9 @@
             "flykt_KP_kostnad": 3
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_hostskog.jpg",
+      "bildtext": "Höstskogens glänta vid Kolmilan"
     },
     {
       "id": 251,
@@ -7060,7 +7076,9 @@
           "text": "Följ Joriks råd och stig upp längs den torra tallbarrsstigen mot nattlägret i storskogen",
           "goto": 253
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_ryttare_hed.jpg",
+      "bildtext": "Postryttaren på tallåsen norr om Kolmilan"
     },
     {
       "id": 253,
@@ -7870,7 +7888,9 @@
             "flykt_KP_kostnad": 2
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_dimvarg.jpg",
+      "bildtext": "Vargkäftar i snögloppet över Vattunäs"
     },
     {
       "id": 283,
@@ -9203,7 +9223,9 @@
           },
           "goto": 335
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_havsorm.jpg",
+      "bildtext": "Flodvältaren bryter ytan vid Norra Forsspetsen"
     },
     {
       "id": 335,

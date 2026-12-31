@@ -1104,7 +1104,9 @@
           }
         }
       ],
-      "musik": "assets/musik/Skarnhelm.mp3"
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "bild": "assets/bilder/ereb_bergsport.jpg",
+      "bildtext": "Södra smältschaktet under Malgurds berg"
     },
     {
       "id": 38,
@@ -1751,7 +1753,9 @@
           "goto": 66
         }
       ],
-      "musik": "assets/musik/Cavrellon_0.75x_.mp3"
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "bild": "assets/bilder/ereb_nattgrand_3.jpg",
+      "bildtext": "Jarnkhals förbjudna smuggeltunnel"
     },
     {
       "id": 63,
@@ -1925,7 +1929,9 @@
           "goto": 69
         }
       ],
-      "musik": "assets/musik/Cavrellon_0.75x_.mp3"
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "bild": "assets/bilder/ereb_vattenfall_2.jpg",
+      "bildtext": "Klyftvävarnas hängbroar över bergsklyftan"
     },
     {
       "id": 69,
@@ -2221,7 +2227,9 @@
           }
         }
       ],
-      "musik": "assets/musik/Cavrellon_0.75x_.mp3"
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "bild": "assets/bilder/ereb_lyktstad.jpg",
+      "bildtext": "Glashantverkarnas gränd i Cavrennis"
     },
     {
       "id": 79,
@@ -2460,7 +2468,9 @@
           "goto": 89
         }
       ],
-      "musik": "assets/musik/Cavrellon_0.75x_.mp3"
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "bild": "assets/bilder/ereb_hamnstad_3.jpg",
+      "bildtext": "Yttersta Kavelkajen inför den nittonde sättningen"
     },
     {
       "id": 87,
@@ -4805,7 +4815,9 @@
           "notis": "Uråldrig sidoväg · Låsverk, Gruvsång & dold relik",
           "goto": 193
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_vattenfall_1.jpg",
+      "bildtext": "Svartälvens djupklyfta under berget"
     },
     {
       "id": 184,
@@ -5949,7 +5961,9 @@
           "notis": "Lämnar Olen åt gesällerna · Prövar ditt sinne mot sättningen",
           "goto": 235
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_skymningstorn.jpg",
+      "bildtext": "Lysmossans glashyttor i Cavrallon"
     },
     {
       "id": 230,
@@ -6540,7 +6554,9 @@
           "text": "Återvänd till Cavrennis grotthamn innan sista akten",
           "goto": 260
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_kustborg.jpg",
+      "bildtext": "Det blå ljuset över Cavrallons yttre vrakrev"
     },
     {
       "id": 253,
@@ -7129,7 +7145,9 @@
           "text": "Stå fast med draget vapen och ta striden mot ledarvargen på stigen",
           "goto": 278
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_tallskog.jpg",
+      "bildtext": "Isgranarnas skogsstig längs rimfrostens kam"
     },
     {
       "id": 277,
@@ -7570,7 +7588,9 @@
           "text": "Lämna valvet orört och smyg ut genom trofégalleriet",
           "goto": 293
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stenvalv.jpg",
+      "bildtext": "Gondryn Jarnkhals skatt- och sigillvalv"
     },
     {
       "id": 295,

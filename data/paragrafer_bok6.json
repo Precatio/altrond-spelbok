@@ -44,7 +44,9 @@
           "text": "Glid ljudlöst utför snödrivan med harpunen redo och skynda fram till den isblå gränslyktan",
           "goto": 4
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_dimvarg.jpg",
+      "bildtext": "Vargspår och drivsnö vid björkgränsen"
     },
     {
       "id": 4,
@@ -1207,7 +1209,9 @@
           "text": "Vänd dig rakt mot skepparen Nev-kor och utmana hans rätt att stå som åklagare i Rimrådet",
           "goto": 41
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_snofaste.jpg",
+      "bildtext": "Ispalatset Frim-hall i Isvaldrims glaciär"
     },
     {
       "id": 39,
@@ -1781,7 +1785,9 @@
             "flykt_KP_kostnad": 2
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_vattenfall_2.jpg",
+      "bildtext": "Den skakande stenbron över glaciärklyftan"
     },
     {
       "id": 59,
@@ -2261,7 +2267,9 @@
           "text": "Tacka Torva för varningen och skynda ned längs yttertrappan innan spejarna når udden",
           "goto": 77
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_skymningstorn.jpg",
+      "bildtext": "Båkvakten Torvas stjärnkupol på Nordanudden"
     },
     {
       "id": 77,
@@ -3326,7 +3334,9 @@
           "text": "Spänn packningen hårt och börja marschen längs den halvfrusna isälvens kant",
           "goto": 117
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_fjallfaste.jpg",
+      "bildtext": "Infarten till det snötyngda Snöpasset"
     },
     {
       "id": 117,
@@ -3982,7 +3992,9 @@
           "notis": "Rakt upp mot Eryndrals första höjdrygg",
           "goto": 143
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_dimdal.jpg",
+      "bildtext": "Uppstigningen mot Eryndrals fjällryggar"
     },
     {
       "id": 142,
@@ -5893,7 +5905,9 @@
           "notis": "Möjlighet att finna spår och anteckningar om dalen nedanför",
           "goto": 213
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_tvillingtorn.jpg",
+      "bildtext": "Skymning över Eryndrals yttersta klocktorn"
     },
     {
       "id": 212,
@@ -6432,7 +6446,9 @@
           "notis": "Tär på krafterna (−3 KP) · Men avslöjar nattliga rörelser mot Djuparkivet",
           "goto": 230
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stenvalv.jpg",
+      "bildtext": "Källbäcken och Altrums Yttre Stenring"
     },
     {
       "id": 228,
@@ -7635,7 +7651,9 @@
           "notis": "Smal men dold passage i skalvens skugga",
           "goto": 275
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_klippborg.jpg",
+      "bildtext": "Ut ur de störtande murarna i rök och damm"
     },
     {
       "id": 273,
@@ -8178,7 +8196,9 @@
             "flykt_KP_kostnad": 3
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_ryttare_hed.jpg",
+      "bildtext": "Grå Gardets förtrupp på skymningsslätten"
     },
     {
       "id": 290,

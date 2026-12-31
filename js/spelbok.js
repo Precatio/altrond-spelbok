@@ -1587,9 +1587,13 @@ const Spelbok = (() => {
           `);
         }
         byten.forEach((b, idx) => {
+          const gBild = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(b.namn) : '';
           rader.push(`
             <div class="bk-loot-row${b.tagen ? ' is-taken' : ''}">
-              <div><strong>${b.namn}</strong><div class="bk-loot-sub">${b.namn === 'Proviant' ? 'Läggs till dina ransoner' : 'Packas i din ränsel / vapen'}</div></div>
+              <div class="gear-row-lead">
+                ${gBild ? `<img src="${gBild}" alt="" class="gear-thumb gear-thumb-md" loading="lazy">` : ''}
+                <div><strong>${b.namn}</strong><div class="bk-loot-sub">${b.namn === 'Proviant' ? 'Läggs till dina ransoner' : 'Packas i din ränsel / vapen'}</div></div>
+              </div>
               <button type="button" class="btn btn-sm" data-bk-loot="${idx}" ${b.tagen ? 'disabled' : ''}>${b.tagen ? 'Taget ✓' : 'Ta'}</button>
             </div>
           `);
@@ -1961,10 +1965,11 @@ const Spelbok = (() => {
           const aktiv = k.aktivt_vapen === v.namn;
           const giftBadge = (aktiv && giftAktiv) ? ' <span class="gift-badge">☠ +2</span>' : '';
           const tip = `${v.info}${aktiv ? (giftAktiv ? ' (Aktivt och giftstruket: +2 extra skada i nästa stridsrunda!)' : ' (Aktivt i strid.)') : ' Klicka för att göra aktivt.'}`;
+          const gBild = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(v.namn, 'vapen') : '';
           return `
             <button type="button" class="equip-item-btn has-tip${aktiv ? ' aktiv' : ''}" data-valj-vapen="${escapeAttr(v.namn)}" data-tip="${escapeAttr(tip)}">
-              <span class="equip-dot">${aktiv ? '✦' : '○'}</span>
-              <span class="equip-name">${v.namn}${giftBadge}</span>
+              ${gBild ? `<img src="${gBild}" alt="" class="gear-thumb gear-thumb-sm" loading="lazy">` : `<span class="equip-dot">${aktiv ? '✦' : '○'}</span>`}
+              <span class="equip-name">${aktiv ? '✦ ' : ''}${v.namn}${giftBadge}</span>
             </button>
           `;
         }).join('');
@@ -1983,9 +1988,10 @@ const Spelbok = (() => {
       if (grp.rustning.length === 0) {
         rustEl.innerHTML = '<div class="equip-empty has-tip" tabindex="0" data-tip="Du bär ingen rustning och har inget extra skadeavdrag i närstrid.">Inget skydd (vanlig reskappa)</div>';
       } else {
-        rustEl.innerHTML = grp.rustning.map(r =>
-          `<div class="equip-armor-row has-tip" tabindex="0" data-tip="${escapeAttr(r.info)}"><span>🛡</span><span>${r.namn}</span></div>`
-        ).join('');
+        rustEl.innerHTML = grp.rustning.map(r => {
+          const gBild = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(r.namn, 'rustning') : '';
+          return `<div class="equip-armor-row has-tip" tabindex="0" data-tip="${escapeAttr(r.info)}">${gBild ? `<img src="${gBild}" alt="" class="gear-thumb gear-thumb-sm" loading="lazy">` : '<span>🛡</span>'}<span>${r.namn}</span></div>`;
+        }).join('');
       }
     }
 

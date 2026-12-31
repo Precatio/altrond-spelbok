@@ -383,14 +383,48 @@ const TuschGalleri = (() => {
     return null;
   }
 
+  // Handmålade akvarell- & tuschbilder för vapen, rustningar och utrustning (ur Ereb-samlingen)
+  const UTRUSTNING_BILDER = {
+    svard_brons: 'assets/bilder/utrustning_svard_brons.jpg',
+    svard_stal:  'assets/bilder/utrustning_svard_stal.jpg',
+    svard_run:   'assets/bilder/utrustning_svard_run.jpg',
+    svard_is:    'assets/bilder/utrustning_svard_is.jpg',
+    yxa:         'assets/bilder/utrustning_yxa.jpg',
+    klubba:      'assets/bilder/utrustning_klubba.jpg',
+    rustning:    'assets/bilder/utrustning_rustning.jpg',
+    kappa:       'assets/bilder/utrustning_kappa.jpg',
+    lykta:       'assets/bilder/utrustning_lykta.jpg',
+    flaska:      'assets/bilder/utrustning_flaska.jpg',
+    tinktur:     'assets/bilder/utrustning_tinktur.jpg',
+    relik:       'assets/bilder/utrustning_relik.jpg'
+  };
+
+  function hamtaForemalsBild(namnEllerId, kategori = '') {
+    const s = `${namnEllerId || ''} ${kategori || ''}`.toLowerCase();
+    if (/yxa|stridsyxa|bergsyxa|skogs|f[aä]ll/.test(s)) return UTRUSTNING_BILDER.yxa;
+    if (/klubba|hammare|spett|stav|spira|morgonstj/.test(s)) return UTRUSTNING_BILDER.klubba;
+    if (/is|rim|frost|glaci[aä]r|polar|isdubb|harpun/.test(s) && /sv[aä]rd|klinga|spjut|dolk|kniv|vapen/.test(s)) return UTRUSTNING_BILDER.svard_is;
+    if (/run|altarg|himmelsj[aä]rn|basalt|vulkan|gl[oö]d|silver/.test(s) && /sv[aä]rd|klinga|spjut|dolk|huggare|vapen/.test(s)) return UTRUSTNING_BILDER.svard_run;
+    if (/brons|koppar|m[aä]ssing|b[aå]tkniv|dolk|kniv/.test(s) && !/lykta|kompass|bricka|nyckel/.test(s)) return UTRUSTNING_BILDER.svard_brons;
+    if (/sv[aä]rd|klinga|huggare|sabel|spjut|glav|b[aå]ge|vapen/.test(s)) return UTRUSTNING_BILDER.svard_stal;
+    if (/brynja|harnesk|pansar|sk[oö]ld|hj[aä]lm|nitad|rustning/.test(s)) return UTRUSTNING_BILDER.rustning;
+    if (/kappa|mantel|rock|p[aä]ls|v[aä]st|vadmal|st[oö]vl|t[aä]lt|filt/.test(s)) return UTRUSTNING_BILDER.kappa;
+    if (/lykta|fackla|ljus|lampa|eldst[aå]l/.test(s)) return UTRUSTNING_BILDER.lykta;
+    if (/vyrk|gift|tinktur|elixir|dropp|brygd|olja|bl[aä]ck/.test(s)) return UTRUSTNING_BILDER.tinktur;
+    if (/k[aå]da|salva|te\b|[oö]rt|lavendel|mossa|rot\b|svamp|flaska|bok|dagbok|karta|brev|rulle|f[aä]ltbok|proviant|mat|fisk|k[oö]tt|br[oö]d/.test(s)) return UTRUSTNING_BILDER.flaska;
+    return UTRUSTNING_BILDER.relik;
+  }
+
   return {
     FIENDE_BILDER,
     PORTRATT_BILDER,
+    UTRUSTNING_BILDER,
     REGION_KARTOR,
     STAD_KARTOR,
     hamtaFiendeBild,
     hamtaKallPortratt,
     hamtaKaraktarPortratt,
+    hamtaForemalsBild,
     hamtaRegionForPlats,
     hamtaBokStadKarta,
     hamtaBokNpcPortratt

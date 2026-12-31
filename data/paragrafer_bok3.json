@@ -103,7 +103,9 @@
           "text": "Spänn lädertuben hårt under oljerocken, skjut silverstiftet i bältet och vänd dig mot kajtrappan",
           "goto": 5
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_hamnstad_2.jpg",
+      "bildtext": "Tredje kajen i Tarahavn vid det sjunkna vattnet"
     },
     {
       "id": 5,
@@ -360,7 +362,9 @@
           "text": "Stoppa brödet i ränseln och kliv ut i dagsljuset på Stora Fjordtorget",
           "goto": 15
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_nattgrand_1.jpg",
+      "bildtext": "Repslagargränd i morgondimman"
     },
     {
       "id": 14,
@@ -696,7 +700,9 @@
           "text": "Ta god tid på dig och för över kustens fasta skärmärken ur rådets gamla mässingstabell för hand",
           "goto": 26
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_tvillingtorn.jpg",
+      "bildtext": "Rådstornets utsiktsplattform över Taravoss"
     },
     {
       "id": 25,
@@ -1694,7 +1700,9 @@
           },
           "goto": 59
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_nattgrand_2.jpg",
+      "bildtext": "Valvgången ned mot Skuggkajen"
     },
     {
       "id": 59,
@@ -3935,7 +3943,9 @@
         "modifiera": {
           "KP": -3
         }
-      }
+      },
+      "bild": "assets/bilder/ereb_havsorm.jpg",
+      "bildtext": "Köl mot basalt i Varghaulfjordens bränning"
     },
     {
       "id": 139,
@@ -4358,7 +4368,9 @@
           "goto": 170
         }
       ],
-      "musik": "assets/musik/Tharavos.mp3"
+      "musik": "assets/musik/Tharavos.mp3",
+      "bild": "assets/bilder/ereb_kustborg.jpg",
+      "bildtext": "Ön Klockskär — dimlotsarnas fristad"
     },
     {
       "id": 156,
@@ -6397,7 +6409,9 @@
           "text": "Dra manteln tätare omkring axlarna och kliv direkt ut på Fyrbåksöns livliga tullkaj",
           "goto": 229
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_skymningstorn.jpg",
+      "bildtext": "Under tvillingtornens skugga vid Fyrbåksön"
     },
     {
       "id": 228,
@@ -6910,7 +6924,9 @@
           "text": "Vänd om från den kalla torningången tillbaka mot Fyrbåksöns tullhamn",
           "goto": 229
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_ensamt_torn.jpg",
+      "bildtext": "Vid foten av Sundvars Stora Basaltfyr"
     },
     {
       "id": 246,
@@ -7694,7 +7710,9 @@
           "text": "Gå ut genom varvets stora port tillbaka till Fyrbåksöns tullhamn",
           "goto": 229
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_kvallsstad.jpg",
+      "bildtext": "Kölvarvet i Sundvars hamn vid kvällningen"
     },
     {
       "id": 272,

@@ -311,7 +311,9 @@
           "text": "Utnyttja oredan och klättra raskt uppför rottrappan mot Rieldhavrs hängbro",
           "goto": 14
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_rotbro.jpg",
+      "bildtext": "Den rämnade rotbron ovan Veyrdhals kuststig"
     },
     {
       "id": 11,
@@ -486,7 +488,9 @@
           "text": "Ställ dig lugnt i raden fram till rotskrivarnas karvstockar och vänta på din tur",
           "goto": 17
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_hjarterot.jpg",
+      "bildtext": "Stamtrappan uppför Rieldhavrs heliga lind"
     },
     {
       "id": 17,
@@ -726,7 +730,9 @@
           "text": "Ta god tid på dig och för försiktigt över skifferns gamla årsstreck på kartrullen för hand",
           "goto": 26
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_urtrad_1.jpg",
+      "bildtext": "Rotstenen i Rieldhavrs hjärta"
     },
     {
       "id": 25,
@@ -1385,7 +1391,9 @@
             "misslyckad_goto": 46
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_urtrad_2.jpg",
+      "bildtext": "Ulmryds uråldriga lund"
     },
     {
       "id": 46,
@@ -3094,7 +3102,9 @@
           }
         }
       ],
-      "musik": "assets/musik/Vedmarken.mp3"
+      "musik": "assets/musik/Vedmarken.mp3",
+      "bild": "assets/bilder/ereb_dimvarg.jpg",
+      "bildtext": "Skogsulvarnas bakhåll i det trånga rotpasset"
     },
     {
       "id": 105,
@@ -3431,7 +3441,9 @@
           "goto": 119
         }
       ],
-      "musik": "assets/musik/Vedmarken.mp3"
+      "musik": "assets/musik/Vedmarken.mp3",
+      "bild": "assets/bilder/ereb_hostskog.jpg",
+      "bildtext": "Gryningsljuset genom Veyrdhals höstskog"
     },
     {
       "id": 119,
@@ -4253,7 +4265,9 @@
           "text": "Lämna kronbyns trygga broar och stig ned mot jätteekens väldiga rotport för att beträda rottunnlarna",
           "goto": 165
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_skogsglanta.jpg",
+      "bildtext": "Vägen in i Morvyrens gröna kronby"
     },
     {
       "id": 146,
@@ -4920,7 +4934,9 @@
           "text": "Ta spjärn mot de skälvande rötterna när jorden brister ut i rörelse",
           "goto": 170
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bergsport.jpg",
+      "bildtext": "Nedstigningen i Myrkvedens rotvalv"
     },
     {
       "id": 170,
@@ -5964,7 +5980,9 @@
           "text": "Stig ned från åskammen mellan de fällda tallarna mot den grå stenfästningen i Dalviren",
           "goto": 211
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_klippborg.jpg",
+      "bildtext": "Grenmels stenfästning bland de fällda tallarna"
     },
     {
       "id": 211,
@@ -6371,7 +6389,9 @@
           "text": "Räta på ryggen och glid obemärkt ut på fästningsgården i Dalviren",
           "goto": 225
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_nattgrand_3.jpg",
+      "bildtext": "Flykten in i Dalvirens skugggränd"
     },
     {
       "id": 223,

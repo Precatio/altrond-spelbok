@@ -4109,3 +4109,44 @@ body.drawer-scroll-lock {
     max-height: 86px;
   }
 }
+
+/* ============================================================
+   HANDMÅLADE UTRUSTNINGS- & VAPENVINJETTER (EREB)
+   ============================================================ */
+.gear-row-lead {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.gear-thumb {
+  display: block;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-base);
+  box-shadow: 0 1px 4px rgba(32, 22, 10, 0.14);
+  filter: sepia(8%) contrast(1.03);
+}
+
+.gear-thumb-xs {
+  width: 28px;
+  height: 28px;
+}
+
+.gear-thumb-sm {
+  width: 34px;
+  height: 34px;
+}
+
+.gear-thumb-md {
+  width: 48px;
+  height: 48px;
+}
+
+.equip-item-btn,
+.equip-armor-row {
+  align-items: center;
+}

@@ -2291,14 +2291,18 @@ const FriaStigar = (() => {
         }
         const regBadge = def.regional ? `<span class="ow-regional-tag">✦ Regionalt · ${esc(def.regional)}</span>` : '';
         const statHtml = statBadges.length ? `<div class="ow-item-stats">${statBadges.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : '';
+        const gBild = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(def.namn, def.kategori) : '';
         return `
           <div class="ow-list-card${def.regional ? ' is-regional' : ''}">
-            <div class="ow-list-card-info">
-              <h4>${esc(def.namn)} ${regBadge}</h4>
-              ${statHtml}
-              <p>${esc(def.info)}</p>
+            <div class="gear-row-lead">
+              ${gBild ? `<img src="${gBild}" alt="" class="gear-thumb gear-thumb-md" loading="lazy">` : ''}
+              <div class="ow-list-card-info">
+                <h4>${esc(def.namn)} ${regBadge}</h4>
+                ${statHtml}
+                <p>${esc(def.info)}</p>
+              </div>
             </div>
-            <div style="text-align:right">
+            <div style="text-align:right;flex-shrink:0">
               <div class="ow-price-tag">${pris} Ag</div>
               <button type="button" class="btn btn-sm${def.regional ? ' btn-primary' : ''}" data-kop="${id}" ${redanAgdFardmedel ? 'disabled' : ''}>${redanAgdFardmedel ? 'Ägs' : 'Köp'}</button>
             </div>
@@ -2312,13 +2316,17 @@ const FriaStigar = (() => {
         const pris = beraknaPris(id, plats, true);
         const mod = (plats.pris_mod && def.tagg && plats.pris_mod[def.tagg]) ? plats.pris_mod[def.tagg] : 1.0;
         const prisHint = mod >= 1.25 ? ' <span class="ow-price-high">(Hög efterfrågan!)</span>' : (mod <= 0.85 ? ' <span class="ow-price-low">(Lågt pris här)</span>' : '');
+        const gBild = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(def.namn, def.kategori) : '';
         return `
           <div class="ow-list-card">
-            <div class="ow-list-card-info">
-              <h4>${esc(def.namn)} ×${antal}</h4>
-              <p>${esc(def.info)}${prisHint}</p>
+            <div class="gear-row-lead">
+              ${gBild ? `<img src="${gBild}" alt="" class="gear-thumb gear-thumb-md" loading="lazy">` : ''}
+              <div class="ow-list-card-info">
+                <h4>${esc(def.namn)} ×${antal}</h4>
+                <p>${esc(def.info)}${prisHint}</p>
+              </div>
             </div>
-            <div style="text-align:right;display:flex;flex-direction:column;gap:0.25rem;align-items:flex-end">
+            <div style="text-align:right;display:flex;flex-direction:column;gap:0.25rem;align-items:flex-end;flex-shrink:0">
               <div class="ow-price-tag">${pris} Ag/st</div>
               <div style="display:flex;gap:0.25rem;flex-wrap:wrap;justify-content:flex-end">
                 <button type="button" class="btn btn-sm" data-salj="${id}">Sälj 1</button>
@@ -4550,9 +4558,13 @@ const FriaStigar = (() => {
       const etikett = (def.kategori === 'vapen' || def.kategori === 'rustning')
         ? 'Utrusta'
         : (def.effekt && def.effekt.mattnad ? 'Ät' : 'Använd');
+      const gBild = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(def.namn, def.kategori) : '';
       return `
         <div class="ow-inv-row" title="${esc(def.info)}">
-          <span class="ow-inv-name">${esc(def.namn)}${ant > 1 ? ` ×${ant}` : ''}</span>
+          <div class="gear-row-lead">
+            ${gBild ? `<img src="${gBild}" alt="" class="gear-thumb gear-thumb-xs" loading="lazy">` : ''}
+            <span class="ow-inv-name">${esc(def.namn)}${ant > 1 ? ` ×${ant}` : ''}</span>
+          </div>
           ${kanAnv ? `<button type="button" class="mini-use-btn" data-use="${id}">${etikett}</button>` : ''}
         </div>
       `;
