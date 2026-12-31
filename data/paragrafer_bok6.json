@@ -780,7 +780,7 @@
           "goto": 27
         }
       ],
-      "bild": "assets/bilder/ereb_fyrtorn_skepp.jpg",
+      "bild": "assets/bilder/ereb_snofaste.jpg",
       "bildtext": "Fartyg vid de branta klipporna i gryningsdiset"
     },
     {
@@ -1793,7 +1793,7 @@
           }
         }
       ],
-      "bild": "assets/bilder/ereb_vattenfall_2.jpg",
+      "bild": "assets/bilder/ereb_dimbro_klyfta.jpg",
       "bildtext": "Den skakande stenbron över glaciärklyftan"
     },
     {
@@ -1979,7 +1979,7 @@
           }
         }
       ],
-      "bild": "assets/bilder/ereb_bat_dimma.jpg",
+      "bild": "assets/bilder/ereb_vit_citadell.jpg",
       "bildtext": "En tyst farkost genom den täta morgondimman"
     },
     {
@@ -5946,7 +5946,7 @@
       "tid": "Första vintermånaden · Nattens inbrott",
       "kartpunkt": "eryndral",
       "musik": "assets/musik/Eryndras.mp3",
-      "text": "Vinden över **Eryndrals** övre terrasser stillnar långsamt när kvällsmörkret sluter sig kring de frostbitna bronsbågarna. Långt under molnhavet i söder, dold bakom drivande dimbankar och tysta skogssluttningar, vilar **Altrum** — den vapenfria dalgången i kontinentens hjärta där två släta svarta gränspelare och **Valvet Altrims** sömlösa båge väntar.\n\nTrettio skälvningar ligger nu bakom dig, bara två återstår innan allt avgörs, och Mästarens ryttare är redan på väg. Med Eryndrals bäring, Skyrdrels klocksigill och hela världens minne tryggt i dina händer går du bort mot det yttersta södra klocktornet för att börja nedstigningen.",
+      "text": "Vinden över **Eryndrals** övre terrasser stillnar långsamt när kvällsmörkret sluter sig kring de frostbitna bronsbågarna. Långt under molnhavet i söder, dold bakom drivande dimbankar och tysta skogssluttningar, vilar **Altrum** — den vapenfria dalgången i kontinentens hjärta där två släta svarta gränspelare och **Valvet Altrims** sömlösa båge väntar.\n\n{{Skalvningar_fras}} ligger nu bakom dig, bara {{kvar_skalvningar_ord}} återstår innan allt avgörs, och Mästarens ryttare är redan på väg. Med Eryndrals bäring, Skyrdrels klocksigill och hela världens minne tryggt i dina händer går du bort mot det yttersta södra klocktornet för att börja nedstigningen.",
       "val": [
         {
           "text": "Gå ut till Eryndrals yttersta södra klocktorn och inled nedstigningen mot Altrums dalgång",
@@ -7980,7 +7980,7 @@
       "tid": "Den tolfte kvällen i första vintermånaden · Skymning före den sista skälvningen",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "Kalkdamm och kallt vinterregn slår emot dig när du äntligen kämpar dig ut ur det skakade Djuparkivet efter den sjuttonde skälvningen. Bakom dina axlar ligger hela **Altrond** i kvällningens rök och tystnad — tolv riken, sex skilda bärare, trettioett slag genom jordens djup, från **Orunvels** slocknade glöd över **Umbryt** till **Isvaldrims** sprickande packis, **Eryndrals** sjungande klocktorn och den brinnande tingsgård där **Överväktare Altros** ännu håller stånd.\n\nLångt bort över den dimhöljda slätten, under en tunn månskära, reser sig nu **Valvet Altrims** svarta båge — och bortom Timravars ryckande led anar du **Mästare Vorans** skugga vid Tröskelstenen. Du sluter handen fast om **Altronds kartrulle**, **silverstiftet** och **Tröskelnyckeln i obsidian** och tar steget ut på arkivtrappan mot den sista etappen.",
+      "text": "Kalkdamm och kallt vinterregn slår emot dig när du äntligen kämpar dig ut ur det skakade Djuparkivet efter den sjuttonde skälvningen. Bakom dina axlar ligger hela **Altrond** i kvällningens rök och tystnad — tolv riken, sex skilda bärare, {{skalvningar_fras}} genom jordens djup, från **Orunvels** slocknade glöd över **Umbryt** till **Isvaldrims** sprickande packis, **Eryndrals** sjungande klocktorn och den brinnande tingsgård där **Överväktare Altros** ännu håller stånd.\n\nLångt bort över den dimhöljda slätten, under en tunn månskära, reser sig nu **Valvet Altrims** svarta båge — och bortom Timravars ryckande led anar du **Mästare Vorans** skugga vid Tröskelstenen. Du sluter handen fast om **Altronds kartrulle**, **silverstiftet** och **Tröskelnyckeln i obsidian** och tar steget ut på arkivtrappan mot den sista etappen.",
       "val": [
         {
           "text": "Kliv ut på den spruckna arkivtrappan och inled den sista marschen över slätten mot Valvet Altrim",

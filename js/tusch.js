@@ -409,50 +409,92 @@ const TuschGalleri = (() => {
     return STAD_KARTOR[fallback[aktivBokId] || 'umbryt'];
   }
 
-  // Upptäcker nyckel-NPC:er i brödtexten i Bok I–VI (visas som 80-tals marginalporträtt när paragrafen saknar stor landskapsbild!)
-  const BOK_NPC_REGLER = [
-    { re: /\boros\b/i, bild: PORTRATT_BILDER.overarkivarie, namn: 'Ålderman Oros', titel: 'Umbriatornets överarkivarie' },
-    { re: /skymningsväversk|veloruns\s+väversk|templets\s+väversk/i, bild: PORTRATT_BILDER.skymning, namn: 'Skymningsväverskan', titel: 'Veloruns tempel' },
-    { re: /överkonsul\s+sundvar|sartovvarin/i, bild: PORTRATT_BILDER.sundvar, namn: 'Överkonsul Sundvar', titel: 'Fyrbåksöns herre' },
-    { re: /överkonsul\s+tiran|raumdaval/i, bild: PORTRATT_BILDER.hogprast, namn: 'Överkonsul Tiran', titel: 'Taravoss Fjordråd' },
-    { re: /\bvarghaul\b/i, bild: PORTRATT_BILDER.varghaul, namn: 'Varghaul den Trotslöse', titel: 'Sydfjordens kaparhövding' },
-    { re: /\bgorm\b|stenvisman|tromkyn/i, bild: PORTRATT_BILDER.gorm, namn: 'Stenvisman Gorm Tromkyn', titel: 'Altargs runläsare' },
-    { re: /smidsfurstinn|ravalkima|glódkím|glodkim/i, bild: PORTRATT_BILDER.smidsfurstinna, namn: 'Smidsfurstinnan', titel: 'Glodvars basalttron' },
-    { re: /skyrdrel|högpräst/i, bild: PORTRATT_BILDER.hogprast, namn: 'Högpräst Skyrdrel II', titel: 'Eryndrals Klockorden' },
-    { re: /frimvel|isuldrimras/i, bild: PORTRATT_BILDER.overarkivarie, namn: 'Talaren Frimvel', titel: 'Rimrådets glaciärsäte' },
-    { re: /lervennia|rieldasas/i, bild: PORTRATT_BILDER.kurir_kvinna, namn: 'Talaren Lervennia', titel: 'Veyrdhals Grensting' },
-    { re: /\bgrenmel\b|grenmór/i, bild: PORTRATT_BILDER.vapenmastare, namn: 'Grenmel av Grenmór', titel: 'Östra Grenättens herre' },
-    { re: /\bvoran\b|mästare\s+voran/i, bild: PORTRATT_BILDER.jarnriddare, namn: 'Mästare Voran', titel: 'Timravars sista väktare' },
-    { re: /\baltros\b|överväktare/i, bild: PORTRATT_BILDER.portvaktare, namn: 'Överväktare Altros', titel: 'Altrums Valvting' },
-    { re: /\bgundir\b|kalskar/i, bild: PORTRATT_BILDER.bergsspejare, namn: 'Gundir av Kalskar', titel: 'Skarntals bergsbudbärare' },
-    { re: /\bkalarin\b/i, bild: PORTRATT_BILDER.fjordkapten, namn: 'Skepparen Kalarin', titel: 'Flodpråmen Svalan' },
-    { re: /\beydis\b|skuggvig/i, bild: PORTRATT_BILDER.skuggspejare, namn: 'Nattväktare Eydis', titel: 'Umbryts nattvakt' },
-    { re: /broder\s+alrik|broder\s+halvar/i, bild: PORTRATT_BILDER.broder_munk, namn: 'Ordensbrodern', titel: 'Tystnadens och fredens väktare' },
-    { re: /\btarekha\b/i, bild: PORTRATT_BILDER.kurir_kvinna, namn: 'Kapten Tarekha', titel: 'Katamaranen Vindskär' },
-    { re: /\bbram\s+vatmar\b|\brorik\s+av\s+vatmar\b/i, bild: PORTRATT_BILDER.fjordkapten, namn: 'Befäl på Skärbrytaren', titel: 'Sundvars tullgaleja' },
-    { re: /\bbragi\b|skaldemästare/i, bild: PORTRATT_BILDER.vandrare_skagg, namn: 'Skaldemästare Bragi V', titel: 'Bragi-hälls stora sal' },
-    { re: /\btora\s+stenhand\b/i, bild: PORTRATT_BILDER.gransvakt, namn: 'Vaktmästare Tora', titel: 'Altargs Gränsport' },
-    { re: /\bvandraren\s+lif\b|\blif\b.*kronornas/i, bild: PORTRATT_BILDER.utbygdsman, namn: 'Vandraren Lif', titel: 'Den stiglöse i Myrkveden' },
-    { re: /\bragna\b|järnkäk/i, bild: PORTRATT_BILDER.svardsman, namn: 'Ragna Järnkäk', titel: 'Kaparkapten i Sydfjorden' },
-    { re: /\bhaldor\s+rödskägg\b/i, bild: PORTRATT_BILDER.riddarsoldat, namn: 'Haldor Rödskägg', titel: 'Varghauls kaparbas' },
-    { re: /\btorva\b|båkvakten|\bgerd\b|hamnvakt/i, bild: PORTRATT_BILDER.hamnvakt, namn: 'Båkvakten', titel: 'Kustens och fyrens väktare' },
-    { re: /\bjorik\b|postryttare|\bsoren\b/i, bild: PORTRATT_BILDER.ung_budbarare, namn: 'Budbäraren', titel: 'Vägens och gillets kurir' },
-    { re: /\bkormak\b|\btolvir\b|verau/i, bild: PORTRATT_BILDER.eremit, namn: 'Den gamle kunnige', titel: 'Stigens och vattnets väktare' },
-    { re: /grudvar|jarnkhal|klanmästare/i, bild: PORTRATT_BILDER.smed, namn: 'Klanmästare i Malgurd', titel: 'Trimfjälls sju klaner' },
-    { re: /klockmästare|klockorden|vosstemplet/i, bild: PORTRATT_BILDER.pilgrim, namn: 'Klockordens väktare', titel: 'Eryndrals Vosstempel' },
-    { re: /rimrådet|isul-äldste/i, bild: PORTRATT_BILDER.isvandrare, namn: 'Rimrådets äldste', titel: 'Frim-hall i Isvaldrim' },
-    { re: /grensting|rotlyssnar|rieldhavrs\s+äldste/i, bild: PORTRATT_BILDER.rotlyssnare, namn: 'Grenstingets rådgivare', titel: 'Veyrdhals kronbyar' }
-  ];
+  // Kurerad NPC-katalog för Bok I–VI (visas endast på granskade scener där personen faktiskt är fysiskt närvarande)
+  const BOK_NPC_KATALOG = {
+    oros:           { bild: PORTRATT_BILDER.overarkivarie, namn: 'Ålderman Oros', titel: 'Umbriatornets överarkivarie' },
+    skymning:       { bild: PORTRATT_BILDER.skymning, namn: 'Skymningsväverskan', titel: 'Veloruns tempel' },
+    kalarin:        { bild: PORTRATT_BILDER.fjordkapten, namn: 'Skepparen Kalarin', titel: 'Flodpråmen Svalan' },
+    eydis:          { bild: PORTRATT_BILDER.skuggspejare, namn: 'Nattväktare Eydis', titel: 'Umbryts nattvakt' },
+    gundir:         { bild: PORTRATT_BILDER.bergsspejare, namn: 'Gundir av Kalskar', titel: 'Skarntals bergsbudbärare' },
+    alrik:          { bild: PORTRATT_BILDER.broder_munk, namn: 'Broder Alrik', titel: 'Gråholms klosterruin' },
+    jorik:          { bild: PORTRATT_BILDER.ung_budbarare, namn: 'Postryttaren Jorik', titel: 'Nedrynns kurirvägar' },
+    ragna_sten:     { bild: PORTRATT_BILDER.vapenmastare, namn: 'Stenlyssnaren Ragna', titel: 'Grudvars stenlyssnare' },
+    skarnile:       { bild: PORTRATT_BILDER.overarkivarie, namn: 'Furste Skarnile', titel: 'Malgurds granitsäte' },
+    gondryn:        { bild: PORTRATT_BILDER.riddarsoldat, namn: 'Gondryn Jarnkhal', titel: 'Klan Jarnkhals överhuvud' },
+    tarekha:        { bild: PORTRATT_BILDER.kurir_kvinna, namn: 'Kapten Tarekha', titel: 'Katamaranen Vindskär' },
+    sundvar:        { bild: PORTRATT_BILDER.sundvar, namn: 'Överkonsul Sundvar', titel: 'Fyrbåksöns herre' },
+    tiran:          { bild: PORTRATT_BILDER.hogprast, namn: 'Överkonsul Tiran', titel: 'Taravoss Fjordråd' },
+    varghaul:       { bild: PORTRATT_BILDER.varghaul, namn: 'Varghaul den Trotslöse', titel: 'Sydfjordens kaparhövding' },
+    ragna_kapare:   { bild: PORTRATT_BILDER.svardsman, namn: 'Ragna Järnkäk', titel: 'Kaparkapten i Sydfjorden' },
+    haldor:         { bild: PORTRATT_BILDER.riddarsoldat, namn: 'Haldor Rödskägg', titel: 'Varghauls kaparbas' },
+    vatmar:         { bild: PORTRATT_BILDER.fjordkapten, namn: 'Befäl på Skärbrytaren', titel: 'Sundvars tullgaleja' },
+    lervennia:      { bild: PORTRATT_BILDER.kurir_kvinna, namn: 'Talaren Lervennia', titel: 'Veyrdhals Grensting' },
+    grenmel:        { bild: PORTRATT_BILDER.vapenmastare, namn: 'Grenmel av Grenmór', titel: 'Östra Grenättens herre' },
+    tamdryl:        { bild: PORTRATT_BILDER.eremit, namn: 'Prästinnan Tamdryl', titel: 'Ulmryds heliga lund' },
+    lif:            { bild: PORTRATT_BILDER.utbygdsman, namn: 'Vandraren Lif', titel: 'Den stiglöse i Myrkveden' },
+    smidsfurstinna: { bild: PORTRATT_BILDER.smidsfurstinna, namn: 'Smidsfurstinnan', titel: 'Glodvars basalttron' },
+    gorm:           { bild: PORTRATT_BILDER.gorm, namn: 'Stenvisman Gorm Tromkyn', titel: 'Altargs runläsare' },
+    bragi:          { bild: PORTRATT_BILDER.vandrare_skagg, namn: 'Skaldemästare Bragi V', titel: 'Bragi-hälls stora sal' },
+    tora:           { bild: PORTRATT_BILDER.gransvakt, namn: 'Vaktmästare Tora', titel: 'Altargs Gränsport' },
+    frimvel:        { bild: PORTRATT_BILDER.overarkivarie, namn: 'Talaren Frimvel', titel: 'Rimrådets glaciärsäte' },
+    skyrdrel:       { bild: PORTRATT_BILDER.hogprast, namn: 'Högpräst Skyrdrel II', titel: 'Eryndrals Klockorden' },
+    voran:          { bild: PORTRATT_BILDER.jarnriddare, namn: 'Mästare Voran', titel: 'Timravars sista väktare' },
+    altros:         { bild: PORTRATT_BILDER.portvaktare, namn: 'Överväktare Altros', titel: 'Altrums Valvting' },
+    torva:          { bild: PORTRATT_BILDER.hamnvakt, namn: 'Båkvakten Torva', titel: 'Nordanuddens isbåk' }
+  };
 
-  function hamtaBokNpcPortratt(para) {
-    if (!para || para.bild) return null; // Skippas när sidan redan har en egen stor illustration!
-    const text = `${para.titel || ''}\n${para.text || ''}`;
-    for (const r of BOK_NPC_REGLER) {
-      if (r.re.test(text)) {
-        return { bild: r.bild, namn: r.namn, titel: r.titel };
-      }
+  // Verifierade fysiska möten per bok (inga falska träffar vid drömmar, minnen, rykten eller platsnamn)
+  const BOK_NPC_SCENER = {
+    bok1: {
+      6: 'kalarin', 7: 'oros', 8: 'oros', 9: 'eydis', 10: 'oros',
+      24: 'kalarin', 29: 'gundir', 30: 'gundir', 34: 'gundir',
+      72: 'kalarin', 77: 'kalarin', 178: 'eydis', 181: 'eydis',
+      240: 'alrik', 241: 'alrik', 249: 'jorik',
+      320: 'ragna_sten', 321: 'ragna_sten', 322: 'ragna_sten', 323: 'ragna_sten',
+      355: 'gundir'
+    },
+    bok2: {
+      4: 'gundir', 33: 'skarnile', 94: 'tarekha', 288: 'gondryn', 342: 'tarekha'
+    },
+    bok3: {
+      10: 'tarekha', 11: 'tarekha', 19: 'tiran', 20: 'tiran', 21: 'tiran', 23: 'tiran', 25: 'tiran', 26: 'tiran',
+      70: 'tarekha', 125: 'ragna_kapare', 130: 'ragna_kapare', 131: 'ragna_kapare',
+      234: 'sundvar', 236: 'sundvar', 237: 'sundvar', 238: 'sundvar', 239: 'sundvar', 240: 'sundvar', 241: 'sundvar', 243: 'sundvar', 244: 'sundvar',
+      274: 'vatmar', 275: 'vatmar', 276: 'vatmar', 277: 'vatmar', 280: 'vatmar',
+      309: 'vatmar', 310: 'vatmar', 314: 'vatmar', 318: 'vatmar', 325: 'vatmar', 332: 'vatmar'
+    },
+    bok4: {
+      18: 'lervennia', 19: 'lervennia', 20: 'lervennia', 21: 'lervennia', 22: 'lervennia', 23: 'lervennia', 25: 'lervennia', 26: 'lervennia', 27: 'lervennia',
+      47: 'tamdryl', 48: 'tamdryl', 49: 'tamdryl', 51: 'tamdryl', 52: 'tamdryl',
+      59: 'grenmel', 60: 'grenmel', 61: 'grenmel', 62: 'grenmel', 63: 'grenmel', 64: 'grenmel',
+      148: 'lif', 150: 'lif', 151: 'lif', 152: 'lif',
+      227: 'grenmel', 228: 'grenmel', 229: 'grenmel', 230: 'grenmel', 232: 'grenmel', 242: 'grenmel'
+    },
+    bok5: {
+      35: 'smidsfurstinna', 36: 'smidsfurstinna', 37: 'smidsfurstinna', 38: 'smidsfurstinna',
+      41: 'smidsfurstinna', 42: 'smidsfurstinna', 43: 'smidsfurstinna', 44: 'smidsfurstinna', 47: 'smidsfurstinna',
+      137: 'tora', 138: 'tora', 139: 'tora',
+      171: 'gorm', 172: 'gorm', 173: 'gorm', 174: 'gorm', 175: 'gorm', 177: 'gorm', 180: 'gorm', 181: 'gorm', 184: 'gorm',
+      246: 'bragi', 255: 'bragi', 262: 'bragi', 263: 'bragi', 264: 'bragi', 266: 'bragi'
+    },
+    bok6: {
+      39: 'frimvel', 40: 'frimvel', 41: 'frimvel', 45: 'frimvel', 46: 'frimvel', 49: 'frimvel', 51: 'frimvel', 53: 'frimvel', 56: 'frimvel',
+      79: 'torva',
+      175: 'skyrdrel', 176: 'skyrdrel', 180: 'skyrdrel', 181: 'skyrdrel', 186: 'skyrdrel', 190: 'skyrdrel', 196: 'skyrdrel', 199: 'skyrdrel', 203: 'skyrdrel',
+      244: 'altros', 246: 'altros', 248: 'altros', 249: 'altros', 252: 'altros', 253: 'altros', 255: 'altros', 257: 'altros', 258: 'altros', 259: 'altros', 260: 'altros', 261: 'altros', 266: 'altros', 269: 'altros', 347: 'altros',
+      317: 'voran', 319: 'voran', 320: 'voran', 321: 'voran', 322: 'voran', 323: 'voran', 324: 'voran', 326: 'voran', 327: 'voran', 328: 'voran', 330: 'voran'
     }
-    return null;
+  };
+
+  function hamtaBokNpcPortratt(para, bokId = '') {
+    if (!para || para.bild || para.npc === false) return null; // Skippas när sidan redan har en egen stor illustration
+    if (para.npc && typeof para.npc === 'string' && BOK_NPC_KATALOG[para.npc]) {
+      return BOK_NPC_KATALOG[para.npc];
+    }
+    const scener = BOK_NPC_SCENER[bokId];
+    if (!scener) return null;
+    const npcId = scener[para.id];
+    return npcId && BOK_NPC_KATALOG[npcId] ? BOK_NPC_KATALOG[npcId] : null;
   }
 
   // Handmålade akvarell- & tuschbilder för vapen, rustningar och utrustning (59 unika motiv)

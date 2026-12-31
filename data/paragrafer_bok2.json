@@ -779,7 +779,7 @@
         }
       ],
       "musik": "assets/musik/Skarnhelm.mp3",
-      "bild": "assets/bilder/ereb_vardshus_kvall.jpg",
+      "bild": "assets/bilder/ereb_vulkanborg_rod.jpg",
       "bildtext": "Gavlar och tjärade tak i skymningsdiset"
     },
     {
@@ -1806,7 +1806,7 @@
         }
       ],
       "musik": "assets/musik/Cavrellon_0.75x_.mp3",
-      "bild": "assets/bilder/ereb_nattgrand_3.jpg",
+      "bild": "assets/bilder/ereb_grottport_panel.jpg",
       "bildtext": "Jarnkhals förbjudna smuggeltunnel"
     },
     {
@@ -5226,7 +5226,7 @@
           "goto": 200
         }
       ],
-      "bild": "assets/bilder/ereb_bat_dimma.jpg",
+      "bild": "assets/bilder/ereb_ruinvalv_1.jpg",
       "bildtext": "En tyst farkost genom den täta morgondimman"
     },
     {
@@ -7127,7 +7127,7 @@
           "goto": 275
         }
       ],
-      "bild": "assets/bilder/ereb_skymningshus.jpg",
+      "bild": "assets/bilder/ereb_dimbro_klyfta.jpg",
       "bildtext": "Täta stenhus och gränder i kvällningens skugga"
     },
     {

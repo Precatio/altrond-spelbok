@@ -1450,7 +1450,7 @@ const Spelbok = (() => {
     ` : '';
 
     const tidHtml = paraTid ? `<div class="para-tid">${paraTid}</div>` : '';
-    const npcPort = (!para.bild && typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaBokNpcPortratt(para) : null;
+    const npcPort = (!para.bild && typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaBokNpcPortratt(para, aktivBokId) : null;
     const npcMarginHtml = npcPort ? `
       <figure class="para-npc-margin">
         <img src="${npcPort.bild}" alt="${escapeAttr(npcPort.namn)}" class="tusch-plate" loading="lazy">
