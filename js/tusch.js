@@ -41,7 +41,30 @@ const TuschGalleri = (() => {
     sundvar:        'assets/bilder/npc_sundvar.jpg',
     varghaul:       'assets/bilder/npc_varghaul.jpg',
     gorm:           'assets/bilder/npc_gorm.jpg',
-    smidsfurstinna: 'assets/bilder/npc_smidsfurstinna.jpg'
+    smidsfurstinna: 'assets/bilder/npc_smidsfurstinna.jpg',
+    // Handmålade akvarell-karaktärer (Ereb-samlingen)
+    eremit:          'assets/bilder/karaktar_eremit.jpg',
+    kurir_kvinna:    'assets/bilder/karaktar_kurir_kvinna.jpg',
+    tornvakt:        'assets/bilder/karaktar_tornvakt.jpg',
+    bergsspejare:    'assets/bilder/karaktar_bergsspejare.jpg',
+    skuggspejare:    'assets/bilder/karaktar_skuggspejare.jpg',
+    vandrare_skagg:  'assets/bilder/karaktar_vandrare_skagg.jpg',
+    pilgrim:         'assets/bilder/karaktar_pilgrim.jpg',
+    utbygdsman:      'assets/bilder/karaktar_utbygdsman.jpg',
+    gransvakt:       'assets/bilder/karaktar_gransvakt.jpg',
+    ung_budbarare:   'assets/bilder/karaktar_ung_budbarare.jpg',
+    lyktbarare:      'assets/bilder/karaktar_lyktbarare.jpg',
+    fjordkapten:     'assets/bilder/karaktar_fjordkapten.jpg',
+    vapenmastare:    'assets/bilder/karaktar_vapenmastare.jpg',
+    riddarsoldat:    'assets/bilder/karaktar_riddarsoldat.jpg',
+    hamnvakt:        'assets/bilder/karaktar_hamnvakt.jpg',
+    hogprast:        'assets/bilder/karaktar_hogprast.jpg',
+    overarkivarie:   'assets/bilder/karaktar_overarkivarie.jpg',
+    ereb_skogsjagare:'assets/bilder/karaktar_skogsjagare.jpg',
+    jarnriddare:     'assets/bilder/karaktar_jarnriddare.jpg',
+    svardsman:       'assets/bilder/karaktar_svardsman.jpg',
+    portvaktare:     'assets/bilder/karaktar_portvaktare.jpg',
+    broder_munk:     'assets/bilder/karaktar_broder_munk.jpg'
   };
 
   const KALL_PORTRATT_MAP = {
@@ -83,15 +106,44 @@ const TuschGalleri = (() => {
   };
 
   const NPC_PORTRATT_MAP = {
-    halgir: PORTRATT_BILDER.halgir,
-    svala:  PORTRATT_BILDER.rotlyssnare,
-    orva:   PORTRATT_BILDER.smed,
-    bram:   PORTRATT_BILDER.kartritare,
-    tove:   PORTRATT_BILDER.vavare,
-    keld:   PORTRATT_BILDER.runlasare,
-    yrsa:   PORTRATT_BILDER.dykare,
-    rurik:  PORTRATT_BILDER.isvandrare
+    halgir: PORTRATT_BILDER.fjordkapten,
+    svala:  PORTRATT_BILDER.kurir_kvinna,
+    orva:   PORTRATT_BILDER.hamnvakt,
+    bram:   PORTRATT_BILDER.vandrare_skagg,
+    tove:   PORTRATT_BILDER.skuggspejare,
+    keld:   PORTRATT_BILDER.eremit,
+    yrsa:   PORTRATT_BILDER.gransvakt,
+    rurik:  PORTRATT_BILDER.bergsspejare
   };
+
+  const DYNAMISK_KARAKTAR_POOL = [
+    PORTRATT_BILDER.eremit,
+    PORTRATT_BILDER.kurir_kvinna,
+    PORTRATT_BILDER.bergsspejare,
+    PORTRATT_BILDER.skuggspejare,
+    PORTRATT_BILDER.vandrare_skagg,
+    PORTRATT_BILDER.pilgrim,
+    PORTRATT_BILDER.utbygdsman,
+    PORTRATT_BILDER.gransvakt,
+    PORTRATT_BILDER.ung_budbarare,
+    PORTRATT_BILDER.lyktbarare,
+    PORTRATT_BILDER.fjordkapten,
+    PORTRATT_BILDER.vapenmastare,
+    PORTRATT_BILDER.riddarsoldat,
+    PORTRATT_BILDER.hamnvakt,
+    PORTRATT_BILDER.ereb_skogsjagare,
+    PORTRATT_BILDER.svardsman,
+    PORTRATT_BILDER.broder_munk
+  ];
+
+  function hashText(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) {
+      h = ((h << 5) - h) + str.charCodeAt(i);
+      h |= 0;
+    }
+    return Math.abs(h);
+  }
 
   const REGION_KARTOR = {
     bok1: {
@@ -209,18 +261,16 @@ const TuschGalleri = (() => {
     const id = String(idEllerNamn || '').toLowerCase();
     if (NPC_PORTRATT_MAP[id]) return NPC_PORTRATT_MAP[id];
     const s = `${id} ${titel}`.toLowerCase();
-    if (/lots|skeppare|sj[oö]man|n[aä]tbindare|fiskare|pr[aå]m/.test(s)) return PORTRATT_BILDER.halgir;
-    if (/dykare|kapare|sj[oö]vakt/.test(s)) return PORTRATT_BILDER.dykare;
-    if (/smed|malm|kvarn|tunn|sm[aä]lt/.test(s)) return PORTRATT_BILDER.smed;
-    if (/gruv|schakt|djup|klang/.test(s)) return PORTRATT_BILDER.djupgangare;
-    if (/apotek|[oö]rt|lack|rot/.test(s)) return PORTRATT_BILDER.rotlyssnare;
-    if (/j[aä]gare|sp[aå]r|p[aä]ls/.test(s)) return PORTRATT_BILDER.skogsjagare;
-    if (/is|rim|polar|glaci[aä]r/.test(s)) return PORTRATT_BILDER.isvandrare;
-    if (/klock|munk|pilgrim/.test(s)) return PORTRATT_BILDER.klockmunk;
-    if (/run|sten|h[oö]gland|guide/.test(s)) return PORTRATT_BILDER.runlasare;
-    if (/v[aä]v|korg|bagare|karavan/.test(s)) return PORTRATT_BILDER.vavare;
-    if (/vakt|spejare/.test(s)) return PORTRATT_BILDER.nattvaktare;
-    return PORTRATT_BILDER.kartritare;
+    const h = hashText(s);
+    if (/pr[aä]st|biskop|h[oö]gpr[aä]st|arkivari|l[aä]rd|[aå]lderman|r[aå]dsherr/.test(s)) return h % 2 === 0 ? PORTRATT_BILDER.hogprast : PORTRATT_BILDER.overarkivarie;
+    if (/munk|broder|pilgrim|botg[oö]r|klock/.test(s)) return h % 2 === 0 ? PORTRATT_BILDER.broder_munk : PORTRATT_BILDER.pilgrim;
+    if (/riddar|kapten|h[aä]rf[oö]r|soldat|krigare|legoknekt|portvakt/.test(s)) return [PORTRATT_BILDER.jarnriddare, PORTRATT_BILDER.portvaktare, PORTRATT_BILDER.riddarsoldat, PORTRATT_BILDER.vapenmastare][h % 4];
+    if (/lots|skeppare|sj[oö]man|n[aä]tbindare|fiskare|pr[aå]m|hamn|fyr/.test(s)) return [PORTRATT_BILDER.fjordkapten, PORTRATT_BILDER.hamnvakt, PORTRATT_BILDER.halgir][h % 3];
+    if (/vakt|spejare|utkik|tull|torn/.test(s)) return [PORTRATT_BILDER.gransvakt, PORTRATT_BILDER.tornvakt, PORTRATT_BILDER.skuggspejare, PORTRATT_BILDER.nattvaktare][h % 4];
+    if (/j[aä]gare|sp[aå]r|p[aä]ls|skog|vildmark|utbygd/.test(s)) return [PORTRATT_BILDER.ereb_skogsjagare, PORTRATT_BILDER.utbygdsman, PORTRATT_BILDER.svardsman][h % 3];
+    if (/kurir|bud|post|l[aä]rling|novis|skald|vandrar/.test(s)) return [PORTRATT_BILDER.kurir_kvinna, PORTRATT_BILDER.ung_budbarare, PORTRATT_BILDER.lyktbarare, PORTRATT_BILDER.vandrare_skagg][h % 4];
+    if (/eremit|[oö]rt|apotek|rot|helare|smed|gruv|berg|is|polar/.test(s)) return [PORTRATT_BILDER.eremit, PORTRATT_BILDER.bergsspejare, PORTRATT_BILDER.smed, PORTRATT_BILDER.rotlyssnare][h % 4];
+    return DYNAMISK_KARAKTAR_POOL[h % DYNAMISK_KARAKTAR_POOL.length];
   }
 
   function hamtaRegionForPlats(platsId) {
@@ -357,17 +407,37 @@ const TuschGalleri = (() => {
     return STAD_KARTOR[fallback[aktivBokId] || 'umbryt'];
   }
 
-  // Upptäcker nyckel-NPC:er i brödtexten i Bok I–VI (visas som litet 80-tals marginalporträtt när paragrafen saknar stor landskapsbild!)
+  // Upptäcker nyckel-NPC:er i brödtexten i Bok I–VI (visas som 80-tals marginalporträtt när paragrafen saknar stor landskapsbild!)
   const BOK_NPC_REGLER = [
-    { re: /\boros\b/i, bild: PORTRATT_BILDER.oros, namn: 'Mästare Oros', titel: 'Umbriatornets överarkivarie' },
+    { re: /\boros\b/i, bild: PORTRATT_BILDER.overarkivarie, namn: 'Ålderman Oros', titel: 'Umbriatornets överarkivarie' },
     { re: /skymningsväversk|veloruns\s+väversk|templets\s+väversk/i, bild: PORTRATT_BILDER.skymning, namn: 'Skymningsväverskan', titel: 'Veloruns tempel' },
-    { re: /överkonsul|sartovvarin/i, bild: PORTRATT_BILDER.sundvar, namn: 'Överkonsul Sundvar', titel: 'Fyrbåksöns herre' },
+    { re: /överkonsul\s+sundvar|sartovvarin/i, bild: PORTRATT_BILDER.sundvar, namn: 'Överkonsul Sundvar', titel: 'Fyrbåksöns herre' },
+    { re: /överkonsul\s+tiran|raumdaval/i, bild: PORTRATT_BILDER.hogprast, namn: 'Överkonsul Tiran', titel: 'Taravoss Fjordråd' },
     { re: /\bvarghaul\b/i, bild: PORTRATT_BILDER.varghaul, namn: 'Varghaul den Trotslöse', titel: 'Sydfjordens kaparhövding' },
     { re: /\bgorm\b|stenvisman|tromkyn/i, bild: PORTRATT_BILDER.gorm, namn: 'Stenvisman Gorm Tromkyn', titel: 'Altargs runläsare' },
-    { re: /smidsfurstinn|glódkím|glodkim/i, bild: PORTRATT_BILDER.smidsfurstinna, namn: 'Smidsfurstinnan', titel: 'Glodvars basalttron' },
-    { re: /\bragna\b|järnkäk/i, bild: PORTRATT_BILDER.dykare, namn: 'Ragna Järnkäk', titel: 'Kaparkapten' },
+    { re: /smidsfurstinn|ravalkima|glódkím|glodkim/i, bild: PORTRATT_BILDER.smidsfurstinna, namn: 'Smidsfurstinnan', titel: 'Glodvars basalttron' },
+    { re: /skyrdrel|högpräst/i, bild: PORTRATT_BILDER.hogprast, namn: 'Högpräst Skyrdrel II', titel: 'Eryndrals Klockorden' },
+    { re: /frimvel|isuldrimras/i, bild: PORTRATT_BILDER.overarkivarie, namn: 'Talaren Frimvel', titel: 'Rimrådets glaciärsäte' },
+    { re: /lervennia|rieldasas/i, bild: PORTRATT_BILDER.kurir_kvinna, namn: 'Talaren Lervennia', titel: 'Veyrdhals Grensting' },
+    { re: /\bgrenmel\b|grenmór/i, bild: PORTRATT_BILDER.vapenmastare, namn: 'Grenmel av Grenmór', titel: 'Östra Grenättens herre' },
+    { re: /\bvoran\b|mästare\s+voran/i, bild: PORTRATT_BILDER.jarnriddare, namn: 'Mästare Voran', titel: 'Timravars sista väktare' },
+    { re: /\baltros\b|överväktare/i, bild: PORTRATT_BILDER.portvaktare, namn: 'Överväktare Altros', titel: 'Altrums Valvting' },
+    { re: /\bgundir\b|kalskar/i, bild: PORTRATT_BILDER.bergsspejare, namn: 'Gundir av Kalskar', titel: 'Skarntals bergsbudbärare' },
+    { re: /\bkalarin\b/i, bild: PORTRATT_BILDER.fjordkapten, namn: 'Skepparen Kalarin', titel: 'Flodpråmen Svalan' },
+    { re: /\beydis\b|skuggvig/i, bild: PORTRATT_BILDER.skuggspejare, namn: 'Nattväktare Eydis', titel: 'Umbryts nattvakt' },
+    { re: /broder\s+alrik|broder\s+halvar/i, bild: PORTRATT_BILDER.broder_munk, namn: 'Ordensbrodern', titel: 'Tystnadens och fredens väktare' },
+    { re: /\btarekha\b/i, bild: PORTRATT_BILDER.kurir_kvinna, namn: 'Kapten Tarekha', titel: 'Katamaranen Vindskär' },
+    { re: /\bbram\s+vatmar\b|\brorik\s+av\s+vatmar\b/i, bild: PORTRATT_BILDER.fjordkapten, namn: 'Befäl på Skärbrytaren', titel: 'Sundvars tullgaleja' },
+    { re: /\bbragi\b|skaldemästare/i, bild: PORTRATT_BILDER.vandrare_skagg, namn: 'Skaldemästare Bragi V', titel: 'Bragi-hälls stora sal' },
+    { re: /\btora\s+stenhand\b/i, bild: PORTRATT_BILDER.gransvakt, namn: 'Vaktmästare Tora', titel: 'Altargs Gränsport' },
+    { re: /\bvandraren\s+lif\b|\blif\b.*kronornas/i, bild: PORTRATT_BILDER.utbygdsman, namn: 'Vandraren Lif', titel: 'Den stiglöse i Myrkveden' },
+    { re: /\bragna\b|järnkäk/i, bild: PORTRATT_BILDER.svardsman, namn: 'Ragna Järnkäk', titel: 'Kaparkapten i Sydfjorden' },
+    { re: /\bhaldor\s+rödskägg\b/i, bild: PORTRATT_BILDER.riddarsoldat, namn: 'Haldor Rödskägg', titel: 'Varghauls kaparbas' },
+    { re: /\btorva\b|båkvakten|\bgerd\b|hamnvakt/i, bild: PORTRATT_BILDER.hamnvakt, namn: 'Båkvakten', titel: 'Kustens och fyrens väktare' },
+    { re: /\bjorik\b|postryttare|\bsoren\b/i, bild: PORTRATT_BILDER.ung_budbarare, namn: 'Budbäraren', titel: 'Vägens och gillets kurir' },
+    { re: /\bkormak\b|\btolvir\b|verau/i, bild: PORTRATT_BILDER.eremit, namn: 'Den gamle kunnige', titel: 'Stigens och vattnets väktare' },
     { re: /grudvar|jarnkhal|klanmästare/i, bild: PORTRATT_BILDER.smed, namn: 'Klanmästare i Malgurd', titel: 'Trimfjälls sju klaner' },
-    { re: /klockmästare|klockorden|vosstemplet/i, bild: PORTRATT_BILDER.klockmunk, namn: 'Klockordens väktare', titel: 'Eryndrals Vosstempel' },
+    { re: /klockmästare|klockorden|vosstemplet/i, bild: PORTRATT_BILDER.pilgrim, namn: 'Klockordens väktare', titel: 'Eryndrals Vosstempel' },
     { re: /rimrådet|isul-äldste/i, bild: PORTRATT_BILDER.isvandrare, namn: 'Rimrådets äldste', titel: 'Frim-hall i Isvaldrim' },
     { re: /grensting|rotlyssnar|rieldhavrs\s+äldste/i, bild: PORTRATT_BILDER.rotlyssnare, namn: 'Grenstingets rådgivare', titel: 'Veyrdhals kronbyar' }
   ];
@@ -385,34 +455,153 @@ const TuschGalleri = (() => {
 
   // Handmålade akvarell- & tuschbilder för vapen, rustningar och utrustning (ur Ereb-samlingen)
   const UTRUSTNING_BILDER = {
-    svard_brons: 'assets/bilder/utrustning_svard_brons.jpg',
-    svard_stal:  'assets/bilder/utrustning_svard_stal.jpg',
-    svard_run:   'assets/bilder/utrustning_svard_run.jpg',
-    svard_is:    'assets/bilder/utrustning_svard_is.jpg',
-    yxa:         'assets/bilder/utrustning_yxa.jpg',
-    klubba:      'assets/bilder/utrustning_klubba.jpg',
-    rustning:    'assets/bilder/utrustning_rustning.jpg',
-    kappa:       'assets/bilder/utrustning_kappa.jpg',
-    lykta:       'assets/bilder/utrustning_lykta.jpg',
-    flaska:      'assets/bilder/utrustning_flaska.jpg',
-    tinktur:     'assets/bilder/utrustning_tinktur.jpg',
-    relik:       'assets/bilder/utrustning_relik.jpg'
+    svard_brons:  'assets/bilder/utrustning_svard_brons.jpg',
+    svard_stal:   'assets/bilder/utrustning_svard_stal.jpg',
+    svard_run:    'assets/bilder/utrustning_svard_run.jpg',
+    svard_is:     'assets/bilder/utrustning_svard_is.jpg',
+    dolk:         'assets/bilder/utrustning_dolk.jpg',
+    yxa:          'assets/bilder/utrustning_yxa.jpg',
+    hillebard:    'assets/bilder/utrustning_hillebard.jpg',
+    klubba:       'assets/bilder/utrustning_klubba.jpg',
+    stav:         'assets/bilder/utrustning_stav.jpg',
+    rustning:     'assets/bilder/utrustning_rustning.jpg',
+    kappa:        'assets/bilder/utrustning_kappa.jpg',
+    lykta:        'assets/bilder/utrustning_lykta.jpg',
+    stormlykta:   'assets/bilder/utrustning_stormlykta.jpg',
+    flaska:       'assets/bilder/utrustning_flaska.jpg',
+    flaska_gron:  'assets/bilder/utrustning_flaska_gron.jpg',
+    tinktur:      'assets/bilder/utrustning_tinktur.jpg',
+    elixir:       'assets/bilder/utrustning_elixir.jpg',
+    bok_orter:    'assets/bilder/utrustning_bok_orter.jpg',
+    urna:         'assets/bilder/utrustning_urna.jpg',
+    relik:        'assets/bilder/utrustning_relik.jpg'
   };
 
   function hamtaForemalsBild(namnEllerId, kategori = '') {
     const s = `${namnEllerId || ''} ${kategori || ''}`.toLowerCase();
+    if (/hillebard|glav|spjut|harpun|st[aå]ngvapen/.test(s)) return UTRUSTNING_BILDER.hillebard;
     if (/yxa|stridsyxa|bergsyxa|skogs|f[aä]ll/.test(s)) return UTRUSTNING_BILDER.yxa;
-    if (/klubba|hammare|spett|stav|spira|morgonstj/.test(s)) return UTRUSTNING_BILDER.klubba;
-    if (/is|rim|frost|glaci[aä]r|polar|isdubb|harpun/.test(s) && /sv[aä]rd|klinga|spjut|dolk|kniv|vapen/.test(s)) return UTRUSTNING_BILDER.svard_is;
-    if (/run|altarg|himmelsj[aä]rn|basalt|vulkan|gl[oö]d|silver/.test(s) && /sv[aä]rd|klinga|spjut|dolk|huggare|vapen/.test(s)) return UTRUSTNING_BILDER.svard_run;
-    if (/brons|koppar|m[aä]ssing|b[aå]tkniv|dolk|kniv/.test(s) && !/lykta|kompass|bricka|nyckel/.test(s)) return UTRUSTNING_BILDER.svard_brons;
-    if (/sv[aä]rd|klinga|huggare|sabel|spjut|glav|b[aå]ge|vapen/.test(s)) return UTRUSTNING_BILDER.svard_stal;
+    if (/klubba|hammare|spett|morgonstj/.test(s)) return UTRUSTNING_BILDER.klubba;
+    if (/stav|spira|metsp[oö]|vandrarstav/.test(s)) return UTRUSTNING_BILDER.stav;
+    if (/dolk|kniv|b[aå]tkniv|sk[aä]rkniv|stickare/.test(s)) return UTRUSTNING_BILDER.dolk;
+    if (/is|rim|frost|glaci[aä]r|polar|isdubb/.test(s) && /sv[aä]rd|klinga|vapen/.test(s)) return UTRUSTNING_BILDER.svard_is;
+    if (/run|altarg|himmelsj[aä]rn|basalt|vulkan|gl[oö]d|silver/.test(s) && /sv[aä]rd|klinga|huggare|vapen/.test(s)) return UTRUSTNING_BILDER.svard_run;
+    if (/brons|koppar|m[aä]ssing/.test(s) && /sv[aä]rd|klinga|huggare|vapen/.test(s)) return UTRUSTNING_BILDER.svard_brons;
+    if (/sv[aä]rd|klinga|huggare|sabel|b[aå]ge|vapen/.test(s)) return UTRUSTNING_BILDER.svard_stal;
     if (/brynja|harnesk|pansar|sk[oö]ld|hj[aä]lm|nitad|rustning/.test(s)) return UTRUSTNING_BILDER.rustning;
-    if (/kappa|mantel|rock|p[aä]ls|v[aä]st|vadmal|st[oö]vl|t[aä]lt|filt/.test(s)) return UTRUSTNING_BILDER.kappa;
-    if (/lykta|fackla|ljus|lampa|eldst[aå]l/.test(s)) return UTRUSTNING_BILDER.lykta;
-    if (/vyrk|gift|tinktur|elixir|dropp|brygd|olja|bl[aä]ck/.test(s)) return UTRUSTNING_BILDER.tinktur;
-    if (/k[aå]da|salva|te\b|[oö]rt|lavendel|mossa|rot\b|svamp|flaska|bok|dagbok|karta|brev|rulle|f[aä]ltbok|proviant|mat|fisk|k[oö]tt|br[oö]d/.test(s)) return UTRUSTNING_BILDER.flaska;
+    if (/kappa|mantel|rock|p[aä]ls|v[aä]st|vadmal|st[oö]vl|t[aä]lt|filt|skinn/.test(s)) return UTRUSTNING_BILDER.kappa;
+    if (/stormlykta|gr[aä]nslykta|frostlykta|fackla/.test(s)) return UTRUSTNING_BILDER.stormlykta;
+    if (/lykta|ljus|lampa|eldst[aå]l/.test(s)) return UTRUSTNING_BILDER.lykta;
+    if (/eld|blod|salva|r[oö]d|ljungtinktur|elixir|v[aä]rme/.test(s)) return UTRUSTNING_BILDER.elixir;
+    if (/vyrk|gift|bl[aä]ck|olja/.test(s)) return UTRUSTNING_BILDER.tinktur;
+    if (/te\b|brygd|tinktur|k[aå]da|vatten|mj[oö]d|flaska/.test(s)) return UTRUSTNING_BILDER.flaska_gron;
+    if (/bok|dagbok|karta|brev|rulle|f[aä]ltbok|skrift|papper|anteckn/.test(s)) return UTRUSTNING_BILDER.bok_orter;
+    if (/[oö]rt|lavendel|mossa|rot\b|svamp|proviant|mat|fisk|k[oö]tt|br[oö]d|ost|b[aä]r/.test(s)) return UTRUSTNING_BILDER.flaska;
+    if (/urna|sk[aå]l|b[aä]gare|k[aä]rl|kruka|salt|malm|p[aä]rla|b[aä]rnsten/.test(s)) return UTRUSTNING_BILDER.urna;
     return UTRUSTNING_BILDER.relik;
+  }
+
+  // ============================================================
+  // DELAD BILDVISARE (LIGHTBOX) FÖR VAPEN, UTRUSTNING & KARAKTÄRER
+  // Klick på valfri .gear-thumb eller .tusch-plate öppnar större bild
+  // ============================================================
+  function skapaLightboxDialog() {
+    let dlg = document.getElementById('altrond-bild-lightbox');
+    if (dlg) return dlg;
+    dlg = document.createElement('dialog');
+    dlg.id = 'altrond-bild-lightbox';
+    dlg.className = 'book-dialog bild-lightbox';
+    dlg.setAttribute('closedby', 'any');
+    dlg.setAttribute('aria-labelledby', 'lightbox-titel');
+    dlg.innerHTML = `
+      <div class="dialog-header">
+        <div>
+          <div class="dialog-eyebrow" id="lightbox-kategori">Illustration</div>
+          <h1 id="lightbox-titel">Föremål</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="Stäng förstorad bild">✕</button>
+        </form>
+      </div>
+      <div class="dialog-body bild-lightbox-body">
+        <figure class="bild-lightbox-figure">
+          <img id="lightbox-img" src="" alt="">
+        </figure>
+        <p class="bild-lightbox-info" id="lightbox-info"></p>
+      </div>
+    `;
+    // Fallback backdrop-click för webbläsare utan closedby="any"
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+    document.body.appendChild(dlg);
+    return dlg;
+  }
+
+  function oppnaBildVy(src, titel = '', info = '', kategori = 'Illustration') {
+    if (!src) return;
+    const dlg = skapaLightboxDialog();
+    const imgEl = dlg.querySelector('#lightbox-img');
+    const titEl = dlg.querySelector('#lightbox-titel');
+    const katEl = dlg.querySelector('#lightbox-kategori');
+    const infEl = dlg.querySelector('#lightbox-info');
+    if (imgEl) {
+      imgEl.src = src;
+      imgEl.alt = titel || 'Illustration';
+    }
+    if (titEl) titEl.textContent = titel || 'Illustration';
+    if (katEl) katEl.textContent = kategori || 'Illustration';
+    if (infEl) {
+      infEl.textContent = info || '';
+      infEl.style.display = info ? 'block' : 'none';
+    }
+    if (typeof dlg.showModal === 'function') {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute('open', '');
+    }
+  }
+
+  function initLightboxKlick() {
+    if (typeof document === 'undefined' || document._altrondLightboxInit) return;
+    document._altrondLightboxInit = true;
+    document.addEventListener('click', (e) => {
+      const img = e.target && e.target.closest ? e.target.closest('img.gear-thumb, img.tusch-plate') : null;
+      if (!img || !img.getAttribute('src')) return;
+      // Förhindra att knappar/kort bakom bilden (t.ex. utrusta vapen eller välj kall) utlöses samtidigt
+      e.preventDefault();
+      e.stopPropagation();
+
+      const arUtrustning = img.classList.contains('gear-thumb');
+      let titel = img.dataset.bildTitel || img.getAttribute('alt') || '';
+      let info = img.dataset.bildInfo || '';
+      let kategori = img.dataset.bildKategori || (arUtrustning ? 'Vapen & Utrustning' : 'Karaktär & Varelse');
+
+      if (!titel) {
+        const fig = img.closest('figure');
+        if (fig) {
+          const cap = fig.querySelector('figcaption');
+          if (cap) titel = cap.textContent.trim();
+        }
+      }
+      if (!titel) {
+        const row = img.closest('.equip-item-btn, .equip-armor-row, .inventory-row, .ow-inv-row, .ow-list-card, .bk-loot-row, .folk-card');
+        if (row) {
+          const h = row.querySelector('h4, h3, strong, .equip-name, .ow-inv-name, .inventory-item');
+          if (h) titel = h.textContent.replace(/^[✦○]\s*/, '').trim();
+          if (!info) info = row.getAttribute('data-tip') || row.getAttribute('title') || (row.querySelector('p')?.textContent.trim() || '');
+        }
+      }
+      oppnaBildVy(img.src, titel, info, kategori);
+    }, true);
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initLightboxKlick);
+    } else {
+      initLightboxKlick();
+    }
   }
 
   return {
@@ -427,6 +616,7 @@ const TuschGalleri = (() => {
     hamtaForemalsBild,
     hamtaRegionForPlats,
     hamtaBokStadKarta,
-    hamtaBokNpcPortratt
+    hamtaBokNpcPortratt,
+    oppnaBildVy
   };
 })();

@@ -1968,7 +1968,7 @@ const Spelbok = (() => {
           const gBild = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(v.namn, 'vapen') : '';
           return `
             <button type="button" class="equip-item-btn has-tip${aktiv ? ' aktiv' : ''}" data-valj-vapen="${escapeAttr(v.namn)}" data-tip="${escapeAttr(tip)}">
-              ${gBild ? `<img src="${gBild}" alt="" class="gear-thumb gear-thumb-sm" loading="lazy">` : `<span class="equip-dot">${aktiv ? '✦' : '○'}</span>`}
+              ${gBild ? `<img src="${gBild}" alt="${escapeAttr(v.namn)}" data-bild-titel="${escapeAttr(v.namn)}" data-bild-info="${escapeAttr(v.info)}" data-bild-kategori="Vapen" title="Klicka för att visa större bild" class="gear-thumb gear-thumb-sm" loading="lazy">` : `<span class="equip-dot">${aktiv ? '✦' : '○'}</span>`}
               <span class="equip-name">${aktiv ? '✦ ' : ''}${v.namn}${giftBadge}</span>
             </button>
           `;
@@ -1990,7 +1990,7 @@ const Spelbok = (() => {
       } else {
         rustEl.innerHTML = grp.rustning.map(r => {
           const gBild = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(r.namn, 'rustning') : '';
-          return `<div class="equip-armor-row has-tip" tabindex="0" data-tip="${escapeAttr(r.info)}">${gBild ? `<img src="${gBild}" alt="" class="gear-thumb gear-thumb-sm" loading="lazy">` : '<span>🛡</span>'}<span>${r.namn}</span></div>`;
+          return `<div class="equip-armor-row has-tip" tabindex="0" data-tip="${escapeAttr(r.info)}">${gBild ? `<img src="${gBild}" alt="${escapeAttr(r.namn)}" data-bild-titel="${escapeAttr(r.namn)}" data-bild-info="${escapeAttr(r.info)}" data-bild-kategori="Rustning & Skydd" title="Klicka för att visa större bild" class="gear-thumb gear-thumb-sm" loading="lazy">` : '<span>🛡</span>'}<span>${r.namn}</span></div>`;
         }).join('');
       }
     }
@@ -2003,12 +2003,18 @@ const Spelbok = (() => {
       if (grp.ransel.length === 0) {
         invEl.innerHTML = '<div class="equip-empty">Tom ränsel</div>';
       } else {
-        invEl.innerHTML = grp.ransel.map(f => `
+        invEl.innerHTML = grp.ransel.map(f => {
+          const gBild = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(f.namn, 'ransel') : '';
+          return `
           <div class="inventory-row has-tip" tabindex="0" data-tip="${escapeAttr(f.info)}">
-            <div class="inventory-item">${f.namn}</div>
+            <div class="gear-row-lead">
+              ${gBild ? `<img src="${gBild}" alt="${escapeAttr(f.namn)}" data-bild-titel="${escapeAttr(f.namn)}" data-bild-info="${escapeAttr(f.info)}" data-bild-kategori="Ränsel & Utrustning" title="Klicka för att visa större bild" class="gear-thumb gear-thumb-xs" loading="lazy">` : ''}
+              <div class="inventory-item">${f.namn}</div>
+            </div>
             ${f.anvand ? `<button type="button" class="mini-use-btn" data-anvand-foremal="${escapeAttr(f.namn)}">Använd</button>` : ''}
           </div>
-        `).join('');
+        `;
+        }).join('');
         invEl.querySelectorAll('[data-anvand-foremal]').forEach(btn => {
           btn.addEventListener('click', () => {
             const res = KaraktarManager.anvandForemal(btn.dataset.anvandForemal);
@@ -2024,9 +2030,10 @@ const Spelbok = (() => {
       if (grp.sarskilt.length === 0) {
         sarskEl.innerHTML = '<div class="equip-empty">Inga särskilda föremål ännu</div>';
       } else {
-        sarskEl.innerHTML = grp.sarskilt.map(f =>
-          `<div class="inventory-item special-item has-tip" tabindex="0" data-tip="${escapeAttr(f.info)}">${f.namn}</div>`
-        ).join('');
+        sarskEl.innerHTML = grp.sarskilt.map(f => {
+          const gBild = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(f.namn, 'sarskilt') : '';
+          return `<div class="inventory-row has-tip" tabindex="0" data-tip="${escapeAttr(f.info)}"><div class="gear-row-lead">${gBild ? `<img src="${gBild}" alt="${escapeAttr(f.namn)}" data-bild-titel="${escapeAttr(f.namn)}" data-bild-info="${escapeAttr(f.info)}" data-bild-kategori="Särskilt föremål" title="Klicka för att visa större bild" class="gear-thumb gear-thumb-xs" loading="lazy">` : ''}<div class="inventory-item special-item">${f.namn}</div></div></div>`;
+        }).join('');
       }
     }
 

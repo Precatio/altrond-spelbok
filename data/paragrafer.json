@@ -1228,7 +1228,9 @@
             ]
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_skymningshus.jpg",
+      "bildtext": "Täta stenhus och gränder i kvällningens skugga"
     },
     {
       "id": 42,
@@ -2336,7 +2338,9 @@
           "text": "Fortsätt uppför den mörknande flodklyftan mot Alvikens färjeställe och Dimmossen",
           "goto": 216
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_hamntorn_dimma.jpg",
+      "bildtext": "Hamntornet vid det dimmiga inloppet"
     },
     {
       "id": 74,
@@ -3425,7 +3429,9 @@
           "text": "Avstå från det riskabla hoppet, klättra upp i dagsljuset igen och fortsätt mot Slussvar",
           "goto": 127
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_guldbro.jpg",
+      "bildtext": "Stenbron som spänner över den dimmiga klyftan"
     },
     {
       "id": 113,
@@ -4183,7 +4189,9 @@
           "text": "Lämna torget och återvänd ut mot Slussvars korgbroar",
           "goto": 134
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_torg_vardshus.jpg",
+      "bildtext": "Liv och rörelse på stengården utanför värdshuset"
     },
     {
       "id": 143,
@@ -4298,7 +4306,9 @@
             ]
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_vardshus_kvall.jpg",
+      "bildtext": "Gavlar och tjärade tak i skymningsdiset"
     },
     {
       "id": 148,
@@ -4783,7 +4793,9 @@
           "text": "Lämna kyrkogårdens stillhet bakom dig och återvänd till Umbryts gator",
           "goto": 36
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_regngard.jpg",
+      "bildtext": "Den regnvåta stenporten och den tysta gården"
     },
     {
       "id": 167,
@@ -5048,7 +5060,9 @@
           "text": "Dra dig tyst tillbaka innan Oros fackelbärare ser dig på gatan",
           "goto": 36
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stjarntorn_2.jpg",
+      "bildtext": "Det gamla vakttornet mot den mörknande himlen"
     },
     {
       "id": 177,
@@ -5278,7 +5292,9 @@
           "text": "Korsa torget snabbt mot Södra hamnen innan Oros vakter sveper över kajgatorna",
           "goto": 192
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_hamnkaj_morgon.jpg",
+      "bildtext": "Morgondis över stenkajen och förtöjda skrov"
     },
     {
       "id": 187,
@@ -5758,7 +5774,9 @@
             "flykt_KP_kostnad": 3
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stjarntorn_1.jpg",
+      "bildtext": "Umbriatornets höga stenmurar i nattdimman"
     },
     {
       "id": 203,
@@ -6152,7 +6170,9 @@
           "text": "Tacka för varningen men gå hellre österut längs det stenlagda bräddavloppet för att spara ditt silver",
           "goto": 220
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bat_dimma.jpg",
+      "bildtext": "En tyst farkost genom den täta morgondimman"
     },
     {
       "id": 218,
@@ -6479,7 +6499,9 @@
           },
           "goto": 231
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_vakttorn_bro.jpg",
+      "bildtext": "Vakttornet vid den stenlagda övergången"
     },
     {
       "id": 230,
@@ -8621,7 +8643,9 @@
           "text": "Gå ned från malmbryggan mot den sista kröken före Slussvars södra dammport",
           "goto": 315
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_fyrtorn_hamn.jpg",
+      "bildtext": "Lyktornas sken över de mörka hamnbyggnaderna"
     },
     {
       "id": 313,
@@ -9291,7 +9315,9 @@
           "text": "Fortsätt fram mot det flämtande fyrtornet på Norra Holmen",
           "goto": 341
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_fyrtorn_skepp.jpg",
+      "bildtext": "Fartyg vid de branta klipporna i gryningsdiset"
     },
     {
       "id": 339,
@@ -9470,7 +9496,9 @@
             "flykt_KP_kostnad": 3
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_spirtorn_1.jpg",
+      "bildtext": "Stentornets höga tinnar över dimman"
     },
     {
       "id": 347,

@@ -295,7 +295,9 @@
           "text": "Följ valbensrösena vidare norrut mot den öppna kusttundran",
           "goto": 12
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_vattenfall_borg.jpg",
+      "bildtext": "Det forsande vattnet nedanför klippmurarna"
     },
     {
       "id": 9,
@@ -777,7 +779,9 @@
           "text": "Utnyttja förvirringen i kåtan och gå direkt norrut mot vägskälet vid passet",
           "goto": 27
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_fyrtorn_skepp.jpg",
+      "bildtext": "Fartyg vid de branta klipporna i gryningsdiset"
     },
     {
       "id": 26,
@@ -1345,7 +1349,9 @@
           "text": "Slut frostgömman igen och stig ut i stora rådssalen inför Glaciärsätet",
           "goto": 38
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bergruin_valv.jpg",
+      "bildtext": "Mossklädda stenvalv i bergssidan"
     },
     {
       "id": 43,
@@ -1971,7 +1977,9 @@
             "flykt_KP_kostnad": 2
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bat_dimma.jpg",
+      "bildtext": "En tyst farkost genom den täta morgondimman"
     },
     {
       "id": 65,
@@ -2418,7 +2426,9 @@
           "text": "Kasta en näve lös isskärva mot skuggan och slinka runt båten ut på den sprickande packisen",
           "goto": 82
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_fyrtorn_hamn.jpg",
+      "bildtext": "Lyktornas sken över de mörka hamnbyggnaderna"
     },
     {
       "id": 81,
@@ -3604,7 +3614,9 @@
           "text": "Önska Skeld säker väg i skydd av murarna och skynda vidare mot isälvens stenbro",
           "goto": 128
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stjarntorn_2.jpg",
+      "bildtext": "Det gamla vakttornet mot den mörknande himlen"
     },
     {
       "id": 126,
@@ -3704,7 +3716,9 @@
           "text": "Kasta björnskinnsmanteln över axlarna och skynda fram mot isälvens stenbro",
           "goto": 128
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_vardshus_kvall.jpg",
+      "bildtext": "Gavlar och tjärade tak i skymningsdiset"
     },
     {
       "id": 130,
@@ -3805,7 +3819,9 @@
           "text": "Stoppa skissen i din mantel och lämna Snöpassets mörka klyfta bakom dig",
           "goto": 134
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_guldbro.jpg",
+      "bildtext": "Stenbron som spänner över den dimmiga klyftan"
     },
     {
       "id": 134,
@@ -4283,7 +4299,9 @@
           "text": "Bita ihop mot kylan och arbeta dig upp ur klyftan mot trädgränsens stenröse",
           "goto": 155
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_dimbro_klyfta.jpg",
+      "bildtext": "Den smala stenbron genom den djupa klyftans dimma"
     },
     {
       "id": 151,
@@ -5087,7 +5105,9 @@
           "guda_akallan": true,
           "goto": 180
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_klipptrappa.jpg",
+      "bildtext": "Trappstegen huggna djupt in i den grå klippan"
     },
     {
       "id": 178,
@@ -5838,7 +5858,9 @@
           "text": "Följ den gamla kungsstigen som vindlar tyst och skyddat under det djupa klippöverhänget",
           "goto": 209
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bergruin_trappa.jpg",
+      "bildtext": "De urgamla stentrapporna längs bergssidan"
     },
     {
       "id": 208,
@@ -7381,7 +7403,9 @@
           "notis": "Ut i den trettioförsta sättningen",
           "goto": 265
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stadsmur_port.jpg",
+      "bildtext": "Den tunga stenporten i den gamla ringmuren"
     },
     {
       "id": 265,
@@ -8319,7 +8343,9 @@
         "modifiera": {
           "KP": -1
         }
-      }
+      },
+      "bild": "assets/bilder/ereb_regngard.jpg",
+      "bildtext": "Den regnvåta stenporten och den tysta gården"
     },
     {
       "id": 294,
@@ -8432,7 +8458,9 @@
           "text": "Kasta dig framåt in i stormfältet framför Valvet Altrim",
           "goto": 299
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_skymningshus.jpg",
+      "bildtext": "Täta stenhus och gränder i kvällningens skugga"
     },
     {
       "id": 299,

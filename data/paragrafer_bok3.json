@@ -247,7 +247,9 @@
           "text": "Håll låg profil längs de övre gångbroarna och skynda direkt mot Klockbron",
           "goto": 14
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_skymningshus.jpg",
+      "bildtext": "Täta stenhus och gränder i kvällningens skugga"
     },
     {
       "id": 9,
@@ -923,7 +925,9 @@
           "text": "Tacka Lina och gå vidare mot den inre gången och varvets loft",
           "goto": 37
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_torg_vardshus.jpg",
+      "bildtext": "Liv och rörelse på stengården utanför värdshuset"
     },
     {
       "id": 32,
@@ -1434,7 +1438,9 @@
           "text": "Lyssna till Mirelas sista råd om Fyrbåksön och Överkonsul Sundvar",
           "goto": 53
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stjarntorn_1.jpg",
+      "bildtext": "Umbriatornets höga stenmurar i nattdimman"
     },
     {
       "id": 49,
@@ -1848,7 +1854,9 @@
           "text": "Genomsök smugglarnas gömda järnskrin bakom lådorna efter sjökortet över Skärs-grynnorna",
           "goto": 66
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_fyrtorn_hamn.jpg",
+      "bildtext": "Lyktornas sken över de mörka hamnbyggnaderna"
     },
     {
       "id": 63,
@@ -2358,7 +2366,9 @@
           "goto": 85
         }
       ],
-      "musik": "assets/musik/Tharavos.mp3"
+      "musik": "assets/musik/Tharavos.mp3",
+      "bild": "assets/bilder/ereb_fyrtorn_skepp.jpg",
+      "bildtext": "Fartyg vid de branta klipporna i gryningsdiset"
     },
     {
       "id": 83,
@@ -2561,7 +2571,9 @@
           "goto": 91
         }
       ],
-      "musik": "assets/musik/Tharavos.mp3"
+      "musik": "assets/musik/Tharavos.mp3",
+      "bild": "assets/bilder/ereb_dimbro_klyfta.jpg",
+      "bildtext": "Den smala stenbron genom den djupa klyftans dimma"
     },
     {
       "id": 90,
@@ -5371,7 +5383,9 @@
           }
         }
       ],
-      "musik": "assets/musik/Tharavos.mp3"
+      "musik": "assets/musik/Tharavos.mp3",
+      "bild": "assets/bilder/ereb_vattenfall_borg.jpg",
+      "bildtext": "Det forsande vattnet nedanför klippmurarna"
     },
     {
       "id": 188,
@@ -5453,7 +5467,9 @@
         "modifiera": {
           "KP": -3
         }
-      }
+      },
+      "bild": "assets/bilder/ereb_regngard.jpg",
+      "bildtext": "Den regnvåta stenporten och den tysta gården"
     },
     {
       "id": 192,
@@ -7401,7 +7417,9 @@
           "text": "Lämna källarvärmen och klättra tillbaka upp till Fyrbåksöns tullhamn",
           "goto": 229
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_vardshus_kvall.jpg",
+      "bildtext": "Gavlar och tjärade tak i skymningsdiset"
     },
     {
       "id": 263,
@@ -8154,7 +8172,9 @@
           "notis": "Hunger och köld tär hårt (−3 KP)",
           "goto": 288
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_hamntorn_dimma.jpg",
+      "bildtext": "Hamntornet vid det dimmiga inloppet"
     },
     {
       "id": 286,
@@ -8428,7 +8448,9 @@
             "flykt_KP_kostnad": 2
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stjarntorn_2.jpg",
+      "bildtext": "Det gamla vakttornet mot den mörknande himlen"
     },
     {
       "id": 296,
@@ -8562,7 +8584,9 @@
           },
           "goto": 304
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stadsmur_port.jpg",
+      "bildtext": "Den tunga stenporten i den gamla ringmuren"
     },
     {
       "id": 301,
@@ -8879,7 +8903,9 @@
         "modifiera": {
           "nasta_slag_bonus": 2
         }
-      }
+      },
+      "bild": "assets/bilder/ereb_spirtorn_1.jpg",
+      "bildtext": "Stentornets höga tinnar över dimman"
     },
     {
       "id": 312,
@@ -9101,7 +9127,9 @@
           "notis": "Leder till kedjetornet — öppnar möjligheten till ett heroiskt slut",
           "goto": 322
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bat_dimma.jpg",
+      "bildtext": "En tyst farkost genom den täta morgondimman"
     },
     {
       "id": 320,

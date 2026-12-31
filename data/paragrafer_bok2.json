@@ -777,7 +777,9 @@
           "goto": 21
         }
       ],
-      "musik": "assets/musik/Skarnhelm.mp3"
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "bild": "assets/bilder/ereb_vardshus_kvall.jpg",
+      "bildtext": "Gavlar och tjärade tak i skymningsdiset"
     },
     {
       "id": 28,
@@ -945,7 +947,9 @@
           "goto": 21
         }
       ],
-      "musik": "assets/musik/Skarnhelm.mp3"
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "bild": "assets/bilder/ereb_klipptrappa.jpg",
+      "bildtext": "Trappstegen huggna djupt in i den grå klippan"
     },
     {
       "id": 33,
@@ -1253,7 +1257,9 @@
           "goto": 48
         }
       ],
-      "musik": "assets/musik/Skarnhelm.mp3"
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "bild": "assets/bilder/ereb_grottport_panel.jpg",
+      "bildtext": "Den mörka, mosskantade öppningen in i berget"
     },
     {
       "id": 45,
@@ -2008,7 +2014,9 @@
           "goto": 73
         }
       ],
-      "musik": "assets/musik/Cavrellon_0.75x_.mp3"
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "bild": "assets/bilder/ereb_dimbro_klyfta.jpg",
+      "bildtext": "Den smala stenbron genom den djupa klyftans dimma"
     },
     {
       "id": 73,
@@ -2544,7 +2552,9 @@
           "goto": 91
         }
       ],
-      "musik": "assets/musik/Cavrellon_0.75x_.mp3"
+      "musik": "assets/musik/Cavrellon_0.75x_.mp3",
+      "bild": "assets/bilder/ereb_fyrtorn_hamn.jpg",
+      "bildtext": "Lyktornas sken över de mörka hamnbyggnaderna"
     },
     {
       "id": 91,
@@ -2883,7 +2893,9 @@
           "goto": 109
         }
       ],
-      "musik": "assets/musik/Skarnhelm.mp3"
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "bild": "assets/bilder/ereb_stjarntorn_2.jpg",
+      "bildtext": "Det gamla vakttornet mot den mörknande himlen"
     },
     {
       "id": 107,
@@ -3244,7 +3256,9 @@
           "goto": 13
         }
       ],
-      "musik": "assets/musik/Skarnhelm.mp3"
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "bild": "assets/bilder/ereb_bergruin_trappa.jpg",
+      "bildtext": "De urgamla stentrapporna längs bergssidan"
     },
     {
       "id": 123,
@@ -4200,7 +4214,9 @@
           "goto": 161
         }
       ],
-      "musik": "assets/musik/Skarnhelm.mp3"
+      "musik": "assets/musik/Skarnhelm.mp3",
+      "bild": "assets/bilder/ereb_hamntorn_dimma.jpg",
+      "bildtext": "Hamntornet vid det dimmiga inloppet"
     },
     {
       "id": 159,
@@ -4982,7 +4998,9 @@
           "text": "Fortsätt in mot den varma källan före urbergssalen",
           "goto": 200
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_guldbro.jpg",
+      "bildtext": "Stenbron som spänner över den dimmiga klyftan"
     },
     {
       "id": 191,
@@ -5117,7 +5135,9 @@
           "text": "Fortsätt in mot den varma källan före urbergssalen",
           "goto": 200
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bat_dimma.jpg",
+      "bildtext": "En tyst farkost genom den täta morgondimman"
     },
     {
       "id": 196,
@@ -6193,7 +6213,9 @@
           "notis": "Kort närstrid mot Jarnkhals utkik",
           "goto": 241
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_regngard.jpg",
+      "bildtext": "Den regnvåta stenporten och den tysta gården"
     },
     {
       "id": 239,
@@ -6701,7 +6723,9 @@
           "text": "Stig upp på yttersta Kavelkajen",
           "goto": 86
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_hamnkaj_morgon.jpg",
+      "bildtext": "Morgondis över stenkajen och förtöjda skrov"
     },
     {
       "id": 260,
@@ -7012,7 +7036,9 @@
           "guda_akallan": true,
           "goto": 275
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_skymningshus.jpg",
+      "bildtext": "Täta stenhus och gränder i kvällningens skugga"
     },
     {
       "id": 271,
@@ -8037,7 +8063,9 @@
             ]
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bergruin_valv.jpg",
+      "bildtext": "Mossklädda stenvalv i bergssidan"
     },
     {
       "id": 316,

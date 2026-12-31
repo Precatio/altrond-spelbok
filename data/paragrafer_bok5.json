@@ -44,7 +44,9 @@
           "text": "Kasta järnlänksrepet över klippknölen och ta dig snabbt utför branten ned till den bärnstensfärgade gränslyktan",
           "goto": 4
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stjarntorn_2.jpg",
+      "bildtext": "Det gamla vakttornet mot den mörknande himlen"
     },
     {
       "id": 4,
@@ -268,7 +270,9 @@
           "text": "Följ den övre klippkammen vidare upp mot de sju hundra basaltstegen till Glodvar",
           "goto": 13
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bergruin_valv.jpg",
+      "bildtext": "Mossklädda stenvalv i bergssidan"
     },
     {
       "id": 9,
@@ -1808,7 +1812,9 @@
             ]
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_hamntorn_dimma.jpg",
+      "bildtext": "Hamntornet vid det dimmiga inloppet"
     },
     {
       "id": 59,
@@ -2394,7 +2400,9 @@
             "flykt_KP_kostnad": 3
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_dimbro_klyfta.jpg",
+      "bildtext": "Den smala stenbron genom den djupa klyftans dimma"
     },
     {
       "id": 81,
@@ -3059,7 +3067,9 @@
           "text": "Fråga vaksamt om han hört Glódkíms soldater eller främlingar i grå mantlar passera över krönet i natt",
           "goto": 105
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_grottport_panel.jpg",
+      "bildtext": "Den mörka, mosskantade öppningen in i berget"
     },
     {
       "id": 103,
@@ -3232,7 +3242,9 @@
           "text": "Ta ett varmt farväl av den blinde mästaren och granska de två gångarna ur grottan",
           "goto": 111
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_ruinvalv_1.jpg",
+      "bildtext": "Ett vittrat stenvalv under den öppna himlen"
     },
     {
       "id": 111,
@@ -3383,7 +3395,9 @@
           "text": "Granska bakhållet på basaltbron och bestäm hur du skall ta dig över avgrunden",
           "goto": 117
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bergruin_trappa.jpg",
+      "bildtext": "De urgamla stentrapporna längs bergssidan"
     },
     {
       "id": 117,
@@ -4656,7 +4670,9 @@
             "misslyckad_goto": 163
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_vattenfall_borg.jpg",
+      "bildtext": "Det forsande vattnet nedanför klippmurarna"
     },
     {
       "id": 160,
@@ -4751,7 +4767,9 @@
           "text": "Tryck dig mot strandbrinken och möt nattvandraren vid bäcken",
           "goto": 164
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_klipptrappa.jpg",
+      "bildtext": "Trappstegen huggna djupt in i den grå klippan"
     },
     {
       "id": 164,
@@ -5313,7 +5331,9 @@
           "text": "Lämna bytesboden utan att handla och gå tillbaka in i stenarkivet",
           "goto": 174
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_torg_vardshus.jpg",
+      "bildtext": "Liv och rörelse på stengården utanför värdshuset"
     },
     {
       "id": 183,
@@ -7469,7 +7489,9 @@
           "notis": "Gå direkt efter lönnväktaren på stallgården",
           "goto": 261
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_skymningshus.jpg",
+      "bildtext": "Täta stenhus och gränder i kvällningens skugga"
     },
     {
       "id": 258,
@@ -8373,7 +8395,9 @@
           "text": "Hjälp färjekarlen fram till tullportens lilla raststuga längre uppför vägen",
           "goto": 291
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bat_dimma.jpg",
+      "bildtext": "En tyst farkost genom den täta morgondimman"
     },
     {
       "id": 290,
@@ -8521,7 +8545,9 @@
           "notis": "Ingen proviant förbrukas · Kylan och hungern kostar −3 KP",
           "goto": 296
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_vardshus_kvall.jpg",
+      "bildtext": "Gavlar och tjärade tak i skymningsdiset"
     },
     {
       "id": 294,
@@ -9135,7 +9161,9 @@
           "text": "Håll dig fast mot broräcket när den tjugoåttonde sättningen bryter lös!",
           "goto": 317
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_guldbro.jpg",
+      "bildtext": "Stenbron som spänner över den dimmiga klyftan"
     },
     {
       "id": 317,

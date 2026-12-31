@@ -2295,7 +2295,7 @@ const FriaStigar = (() => {
         return `
           <div class="ow-list-card${def.regional ? ' is-regional' : ''}">
             <div class="gear-row-lead">
-              ${gBild ? `<img src="${gBild}" alt="" class="gear-thumb gear-thumb-md" loading="lazy">` : ''}
+              ${gBild ? `<img src="${gBild}" alt="${esc(def.namn)}" data-bild-titel="${esc(def.namn)}" data-bild-info="${esc(def.info)}" data-bild-kategori="${def.kategori === 'vapen' ? 'Vapen' : (def.kategori === 'rustning' ? 'Rustning' : 'Utrustning')}" title="Klicka för att visa större bild" class="gear-thumb gear-thumb-md" loading="lazy">` : ''}
               <div class="ow-list-card-info">
                 <h4>${esc(def.namn)} ${regBadge}</h4>
                 ${statHtml}
@@ -2320,7 +2320,7 @@ const FriaStigar = (() => {
         return `
           <div class="ow-list-card">
             <div class="gear-row-lead">
-              ${gBild ? `<img src="${gBild}" alt="" class="gear-thumb gear-thumb-md" loading="lazy">` : ''}
+              ${gBild ? `<img src="${gBild}" alt="${esc(def.namn)}" data-bild-titel="${esc(def.namn)}" data-bild-info="${esc(def.info)}" data-bild-kategori="${def.kategori === 'vapen' ? 'Vapen' : (def.kategori === 'rustning' ? 'Rustning' : 'Utrustning')}" title="Klicka för att visa större bild" class="gear-thumb gear-thumb-md" loading="lazy">` : ''}
               <div class="ow-list-card-info">
                 <h4>${esc(def.namn)} ×${antal}</h4>
                 <p>${esc(def.info)}${prisHint}</p>
@@ -4535,8 +4535,24 @@ const FriaStigar = (() => {
     // Utrustning & ränsel
     const vDef = state.vapen ? hamtaForemalDef(state.vapen) : null;
     const rDef = state.rustning ? hamtaForemalDef(state.rustning) : null;
-    document.getElementById('ow-sid-vapen').textContent = vDef ? `${vDef.namn} (+${vDef.skada})` : 'Obeväpnad';
-    document.getElementById('ow-sid-rustning').textContent = rDef ? `${rDef.namn} (+${rDef.skydd})` : 'Ingen';
+    const vEl = document.getElementById('ow-sid-vapen');
+    const rEl = document.getElementById('ow-sid-rustning');
+    if (vEl) {
+      if (vDef) {
+        const vb = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(vDef.namn, 'vapen') : '';
+        vEl.innerHTML = `<span class="gear-inline-val">${vb ? `<img src="${vb}" alt="${esc(vDef.namn)}" data-bild-titel="${esc(vDef.namn)} (+${vDef.skada})" data-bild-info="${esc(vDef.info)}" data-bild-kategori="Aktivt vapen" title="Klicka för att visa större bild" class="gear-thumb gear-thumb-xs">` : ''}<span>${esc(vDef.namn)} (+${vDef.skada})</span></span>`;
+      } else {
+        vEl.textContent = 'Obeväpnad';
+      }
+    }
+    if (rEl) {
+      if (rDef) {
+        const rb = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(rDef.namn, 'rustning') : '';
+        rEl.innerHTML = `<span class="gear-inline-val">${rb ? `<img src="${rb}" alt="${esc(rDef.namn)}" data-bild-titel="${esc(rDef.namn)} (+${rDef.skydd})" data-bild-info="${esc(rDef.info)}" data-bild-kategori="Rustning & Skydd" title="Klicka för att visa större bild" class="gear-thumb gear-thumb-xs">` : ''}<span>${esc(rDef.namn)} (+${rDef.skydd})</span></span>`;
+      } else {
+        rEl.textContent = 'Ingen';
+      }
+    }
 
     const giftEl = document.getElementById('ow-sid-gift');
     if (giftEl) {
@@ -4562,7 +4578,7 @@ const FriaStigar = (() => {
       return `
         <div class="ow-inv-row" title="${esc(def.info)}">
           <div class="gear-row-lead">
-            ${gBild ? `<img src="${gBild}" alt="" class="gear-thumb gear-thumb-xs" loading="lazy">` : ''}
+            ${gBild ? `<img src="${gBild}" alt="${esc(def.namn)}" data-bild-titel="${esc(def.namn)}" data-bild-info="${esc(def.info)}" data-bild-kategori="${def.kategori === 'vapen' ? 'Vapen' : (def.kategori === 'rustning' ? 'Rustning' : 'Ränsel & Utrustning')}" title="Klicka för att visa större bild" class="gear-thumb gear-thumb-xs" loading="lazy">` : ''}
             <span class="ow-inv-name">${esc(def.namn)}${ant > 1 ? ` ×${ant}` : ''}</span>
           </div>
           ${kanAnv ? `<button type="button" class="mini-use-btn" data-use="${id}">${etikett}</button>` : ''}

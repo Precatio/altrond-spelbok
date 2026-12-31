@@ -4121,6 +4121,13 @@ body.drawer-scroll-lock {
   flex: 1;
 }
 
+.gear-inline-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  vertical-align: middle;
+}
+
 .gear-thumb {
   display: block;
   flex-shrink: 0;
@@ -4149,4 +4156,62 @@ body.drawer-scroll-lock {
 .equip-item-btn,
 .equip-armor-row {
   align-items: center;
+}
+
+/* Klickbar förstoringskänsla på vapen, utrustning & karaktärer */
+img.gear-thumb,
+img.tusch-plate {
+  cursor: zoom-in;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+img.gear-thumb:hover,
+img.tusch-plate:hover {
+  transform: scale(1.06);
+  box-shadow: 0 4px 12px rgba(32, 20, 8, 0.28);
+  border-color: var(--ink-red);
+}
+
+/* Förstorad bildvisare (Lightbox) */
+.bild-lightbox {
+  width: min(620px, 94vw);
+  max-height: 92dvh;
+}
+
+.bild-lightbox-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.bild-lightbox-figure {
+  margin: 0;
+  padding: 0.7rem;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-dark);
+  outline: 1px solid var(--rule-mid);
+  outline-offset: -5px;
+  box-shadow: 0 6px 22px rgba(32, 20, 8, 0.18);
+  max-width: 100%;
+}
+
+.bild-lightbox-figure img {
+  display: block;
+  max-width: min(520px, 82vw);
+  max-height: 62dvh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.bild-lightbox-info {
+  margin: 0;
+  max-width: 480px;
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  line-height: 1.55;
 }

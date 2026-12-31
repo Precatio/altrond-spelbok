@@ -833,7 +833,9 @@
           "text": "Sätt dig i den varma, tjärdoftande hörnan vid kådaglöden för en jordande vila",
           "goto": 38
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_vardshus_kvall.jpg",
+      "bildtext": "Gavlar och tjärade tak i skymningsdiset"
     },
     {
       "id": 30,
@@ -1547,7 +1549,9 @@
           "text": "Gnugga värme i din domnade hand och hör Tamdryls allvarliga varning",
           "goto": 52
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_ruinvalv_1.jpg",
+      "bildtext": "Ett vittrat stenvalv under den öppna himlen"
     },
     {
       "id": 51,
@@ -1746,7 +1750,9 @@
           },
           "goto": 59
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stjarntorn_2.jpg",
+      "bildtext": "Det gamla vakttornet mot den mörknande himlen"
     },
     {
       "id": 59,
@@ -2319,7 +2325,9 @@
           }
         }
       ],
-      "musik": "assets/musik/Vedmarken.mp3"
+      "musik": "assets/musik/Vedmarken.mp3",
+      "bild": "assets/bilder/ereb_klipptrappa.jpg",
+      "bildtext": "Trappstegen huggna djupt in i den grå klippan"
     },
     {
       "id": 80,
@@ -2796,7 +2804,9 @@
           "goto": 100
         }
       ],
-      "musik": "assets/musik/Vedmarken.mp3"
+      "musik": "assets/musik/Vedmarken.mp3",
+      "bild": "assets/bilder/ereb_mossruin.jpg",
+      "bildtext": "Övervuxna stenmurar och tysta valv i vildmarken"
     },
     {
       "id": 96,
@@ -3229,7 +3239,9 @@
           "goto": 115
         }
       ],
-      "musik": "assets/musik/Vedmarken.mp3"
+      "musik": "assets/musik/Vedmarken.mp3",
+      "bild": "assets/bilder/ereb_vattenfall_borg.jpg",
+      "bildtext": "Det forsande vattnet nedanför klippmurarna"
     },
     {
       "id": 111,
@@ -4581,7 +4593,9 @@
           "text": "Lämna bytesboden och återvänd till Morvyrens torg",
           "goto": 145
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_torg_vardshus.jpg",
+      "bildtext": "Liv och rörelse på stengården utanför värdshuset"
     },
     {
       "id": 155,
@@ -5144,7 +5158,9 @@
           },
           "goto": 178
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bergruin_valv.jpg",
+      "bildtext": "Mossklädda stenvalv i bergssidan"
     },
     {
       "id": 177,
@@ -5626,7 +5642,9 @@
           "notis": "Bullrig öppning · Riskerar att dra till sig vakter vid skogsbrynet",
           "goto": 199
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bat_dimma.jpg",
+      "bildtext": "En tyst farkost genom den täta morgondimman"
     },
     {
       "id": 196,
@@ -6537,7 +6555,9 @@
             "misslyckad_goto": 229
           }
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_stjarntorn_1.jpg",
+      "bildtext": "Umbriatornets höga stenmurar i nattdimman"
     },
     {
       "id": 227,
@@ -8116,7 +8136,9 @@
           "notis": "Ingen proviant förbrukas · Hungern kostar −3 KP",
           "goto": 288
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_grottport_panel.jpg",
+      "bildtext": "Den mörka, mosskantade öppningen in i berget"
     },
     {
       "id": 286,
@@ -8192,7 +8214,9 @@
           "notis": "Nedre vägen · Vadning, dolda rotgångar och en jordande skogskälla",
           "goto": 300
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_bergruin_trappa.jpg",
+      "bildtext": "De urgamla stentrapporna längs bergssidan"
     },
     {
       "id": 290,
@@ -8461,7 +8485,9 @@
           "text": "Stig fram till Dalvirens västra brofäste",
           "goto": 309
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_guldbro.jpg",
+      "bildtext": "Stenbron som spänner över den dimmiga klyftan"
     },
     {
       "id": 300,
@@ -9274,7 +9300,9 @@
           "text": "Res dig långsamt och se tillbaka över Dalvirens stenbro",
           "goto": 332
         }
-      ]
+      ],
+      "bild": "assets/bilder/ereb_dimbro_klyfta.jpg",
+      "bildtext": "Den smala stenbron genom den djupa klyftans dimma"
     },
     {
       "id": 331,
