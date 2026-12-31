@@ -4215,3 +4215,62 @@ img.tusch-plate:hover {
   color: var(--ink-muted);
   line-height: 1.55;
 }
+
+/* ============================================================
+   ENHETLIGHT H1-RUBRIKTYPSNITT (IM FELL ENGLISH SC) PÅ ALLA RUBRIKER
+   Tar bort uppercase-tvång och bold så äkta IM Fell English SC-
+   kapitäler (exakt som i H1) används i alla rubriker över hela sajten.
+   ============================================================ */
+h1, h2, h3, h4, h5, h6,
+.sidebar-section-header h3,
+.val-sektion h3,
+.creation-section h2,
+.notebook-panel h2,
+.regel-block h2,
+.drawer-mobile-title,
+.bookmark-section-title,
+.title-book,
+.cover-title,
+.cover-book-title,
+.book-choice-title,
+.strid-header h2,
+.slag-header h2,
+.dialog-header h1,
+.map-info-card h2,
+.relay-card h3,
+.death-screen h2,
+.ow-section-heading,
+.ow-section-sub {
+  font-family: var(--font-title);
+  font-weight: 400;
+  text-transform: none;
+}
+
+.sidebar-section-header h3 {
+  font-size: 0.96rem;
+  letter-spacing: 0.05em;
+  line-height: 1.22;
+}
+
+.val-sektion h3 {
+  font-size: 1.12rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-black);
+}
+
+.creation-section h2,
+.notebook-panel h2,
+.regel-block h2 {
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+}
+
+.drawer-mobile-title {
+  font-size: 1.08rem;
+  letter-spacing: 0.05em;
+}
+
+.bookmark-section-title {
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
