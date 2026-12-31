@@ -569,7 +569,7 @@ const TuschGalleri = (() => {
 
     // 9. Pälsar & fällar (vargfäll vs vit vinter-/vitpanterfäll)
     if (/vitpanterf[aä]ll|vita\s*vinterf[aä]ll/.test(s)) return UTRUSTNING_BILDER.pals_vit;
-    if (/vargskinn|vargf[aä]ll|ulvf[aä]ll|rimulvsf[aä]ll/.test(s) && !/mantel/.test(s)) return UTRUSTNING_BILDER.pals_varg;
+    if (/vargs?skinn|vargf[aä]ll|ulvf[aä]ll|rimulvsf[aä]ll/.test(s) && !/mantel/.test(s)) return UTRUSTNING_BILDER.pals_varg;
 
     // 10. Masker, talismaner & silke
     if (/skuggmask|askf[aä]ltsmask|cederbarkstalisman|silketr[aå]d|blindv[aä]varsilke|ekbricka|bl[aå]tt\s*lin|silkeshandsk/.test(s)) {
