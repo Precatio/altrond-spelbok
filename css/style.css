@@ -3693,7 +3693,12 @@ body.drawer-scroll-lock {
   user-select: none;
 }
 
-.tusch-plate[src*="/ereb/"] {
+.tusch-plate[src*="/ereb/"],
+.tusch-plate[src*="/karaktarer/"],
+.tusch-plate[src*="karaktar_"],
+.tusch-plate[src*="roll_"],
+.tusch-plate[src*="fs_"],
+.tusch-plate[src*="npc_akvarell_"] {
   mix-blend-mode: normal;
   filter: none;
   border: 1px solid var(--rule-mid);

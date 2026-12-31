@@ -2092,3 +2092,29 @@
     max-height: 84px;
   }
 }
+
+/* Skräddarsydda akvarellporträtt på yrkeskort i Fria stigar */
+.ow-bg-card-top {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.ow-bg-portratt {
+  width: 66px;
+  height: 88px;
+  object-fit: cover;
+  object-position: top center;
+  flex-shrink: 0;
+  border: 1px solid var(--rule-mid);
+  border-radius: 3px;
+}
+
+.ow-bg-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.ow-bg-card-body h3 {
+  margin-top: 0;
+}

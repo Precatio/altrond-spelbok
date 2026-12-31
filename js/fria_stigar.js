@@ -627,13 +627,21 @@ const FriaStigar = (() => {
     if (grid) {
       valdBgId = bgs[0].id;
       if (startSel) startSel.value = bgs[0].start_plats;
-      grid.innerHTML = bgs.map((bg, i) => `
+      grid.innerHTML = bgs.map((bg, i) => {
+        const bgPort = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaKallPortratt(bg.id, true) : '';
+        return `
         <div class="ow-bg-card${i === 0 ? ' selected' : ''}" data-bg="${bg.id}">
-          <h3>${esc(bg.namn)}</h3>
-          <p>${esc(bg.beskrivning)}</p>
+          <div class="ow-bg-card-top">
+            ${bgPort ? `<img src="${bgPort}" alt="${esc(bg.namn)}" class="tusch-plate ow-bg-portratt" loading="lazy">` : ''}
+            <div class="ow-bg-card-body">
+              <h3>${esc(bg.namn)}</h3>
+              <p>${esc(bg.beskrivning)}</p>
+            </div>
+          </div>
           <div class="ow-bg-meta">Rek. start: ${esc(hamtaPlats(bg.start_plats).namn)} &middot; ${bg.silver} Ag &middot; KP ${bg.kp_max}</div>
         </div>
-      `).join('');
+      `;
+      }).join('');
       grid.querySelectorAll('[data-bg]').forEach(card => {
         card.addEventListener('click', () => {
           grid.querySelectorAll('.ow-bg-card').forEach(c => c.classList.remove('selected'));
@@ -4014,7 +4022,7 @@ const FriaStigar = (() => {
       : [{ id: 'fast', namn: '⚔ Slå stridsrunda', info: 'Balanserat anfall.', ksMod: 0, skadaMod: 0, skyddMod: 0 }];
 
     const fiBild = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaFiendeBild(varelse.id || varelse.namn) : '';
-    const spBild = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaKallPortratt(state.bakgrundId) : '';
+    const spBild = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaKallPortratt(state.bakgrundId, true) : '';
 
     modal.style.display = 'flex';
     modal.innerHTML = `
@@ -4461,7 +4469,7 @@ const FriaStigar = (() => {
     const owPortWrap = document.getElementById('ow-sid-portratt-wrap');
     const owPortImg = document.getElementById('ow-sid-portratt-img');
     if (owPortWrap && owPortImg && typeof TuschGalleri !== 'undefined') {
-      owPortImg.src = TuschGalleri.hamtaKallPortratt(state.bakgrundId);
+      owPortImg.src = TuschGalleri.hamtaKallPortratt(state.bakgrundId, true);
       owPortImg.alt = `${state.namn} — ${state.bakgrundNamn}`;
       owPortWrap.style.display = 'flex';
     }

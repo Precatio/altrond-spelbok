@@ -35,13 +35,43 @@ const TuschGalleri = (() => {
     runlasare:   'assets/bilder/portratt_runlasare.jpg',
     klockmunk:   'assets/bilder/portratt_klockmunk.jpg',
     isvandrare:  'assets/bilder/portratt_isvandrare.jpg',
-    // Nyckel-NPC:er i Bok I–VI
-    oros:           'assets/bilder/npc_oros.jpg',
-    skymning:       'assets/bilder/npc_skymning.jpg',
-    sundvar:        'assets/bilder/npc_sundvar.jpg',
-    varghaul:       'assets/bilder/npc_varghaul.jpg',
-    gorm:           'assets/bilder/npc_gorm.jpg',
-    smidsfurstinna: 'assets/bilder/npc_smidsfurstinna.jpg',
+    // Nyckel-NPC:er i Bok I–VI (handmålade akvarell- och tuschporträtt)
+    oros:           'assets/bilder/karaktar_overarkivarie.jpg',
+    skymning:       'assets/bilder/npc_akvarell_skymning.jpg',
+    sundvar:        'assets/bilder/npc_akvarell_sundvar.jpg',
+    varghaul:       'assets/bilder/npc_akvarell_varghaul.jpg',
+    gorm:           'assets/bilder/npc_akvarell_gorm.jpg',
+    smidsfurstinna: 'assets/bilder/npc_akvarell_smidsfurstinna.jpg',
+    // Skräddarsydda spelbara rollporträtt — Bok I–VI (18 unika)
+    roll_kartritare:   'assets/bilder/roll_kartritare.jpg',
+    roll_nattvaktare:  'assets/bilder/roll_nattvaktare.jpg',
+    roll_kajvavare:    'assets/bilder/roll_kajvavare.jpg',
+    roll_djupgangare:  'assets/bilder/roll_djupgangare.jpg',
+    roll_klanglasare:  'assets/bilder/roll_klanglasare.jpg',
+    roll_jarnsmed:     'assets/bilder/roll_jarnsmed.jpg',
+    roll_fjordlots:    'assets/bilder/roll_fjordlots.jpg',
+    roll_saltvagare:   'assets/bilder/roll_saltvagare.jpg',
+    roll_saltoffrare:  'assets/bilder/roll_saltoffrare.jpg',
+    roll_kronvavare:   'assets/bilder/roll_kronvavare.jpg',
+    roll_rotlyssnare:  'assets/bilder/roll_rotlyssnare.jpg',
+    roll_sparvandrare: 'assets/bilder/roll_sparvandrare.jpg',
+    roll_smaltbarare:  'assets/bilder/roll_smaltbarare.jpg',
+    roll_runlasare:    'assets/bilder/roll_runlasare.jpg',
+    roll_askspejare:   'assets/bilder/roll_askspejare.jpg',
+    roll_stjarnskada:  'assets/bilder/roll_stjarnskada.jpg',
+    roll_klockringare: 'assets/bilder/roll_klockringare.jpg',
+    roll_isvandrare:   'assets/bilder/roll_isvandrare.jpg',
+    // Skräddarsydda yrkesporträtt — Fria stigar (10 unika)
+    fs_fiskare:      'assets/bilder/fs_fiskare.jpg',
+    fs_ortvandrare:  'assets/bilder/fs_ortvandrare.jpg',
+    fs_skarsjoman:   'assets/bilder/fs_skarsjoman.jpg',
+    fs_smedsgesall:  'assets/bilder/fs_smedsgesall.jpg',
+    fs_pramhandlare: 'assets/bilder/fs_pramhandlare.jpg',
+    fs_kronvavare:   'assets/bilder/fs_kronvavare.jpg',
+    fs_skald:        'assets/bilder/fs_skald.jpg',
+    fs_klyftspejare: 'assets/bilder/fs_klyftspejare.jpg',
+    fs_isjagare:     'assets/bilder/fs_isjagare.jpg',
+    fs_fri_vandrare: 'assets/bilder/fs_fri_vandrare.jpg',
     // Handmålade akvarell-karaktärer (Ereb-samlingen)
     eremit:          'assets/bilder/karaktar_eremit.jpg',
     kurir_kvinna:    'assets/bilder/karaktar_kurir_kvinna.jpg',
@@ -70,41 +100,44 @@ const TuschGalleri = (() => {
   };
 
   const KALL_PORTRATT_MAP = {
-    // Bok I — Umbryt (samtliga i handmålad akvarell- och tuschstil)
-    kartritare:   PORTRATT_BILDER.lyktbarare,
-    nattvaktare:  PORTRATT_BILDER.ereb_nattvaktare,
-    kajvavare:    PORTRATT_BILDER.kurir_kvinna,
+    // Bok I — Umbryt (3 skräddarsydda akvarellporträtt)
+    kartritare:   PORTRATT_BILDER.roll_kartritare,
+    nattvaktare:  PORTRATT_BILDER.roll_nattvaktare,
+    kajvavare:    PORTRATT_BILDER.roll_kajvavare,
     // Bok II — Skarntal & Malgurd
-    djupgangare:  PORTRATT_BILDER.bergsspejare,
-    klanglasare:  PORTRATT_BILDER.broder_munk,
-    jarnsmed:     PORTRATT_BILDER.vapenmastare,
+    djupgangare:  PORTRATT_BILDER.roll_djupgangare,
+    klanglasare:  PORTRATT_BILDER.roll_klanglasare,
+    jarnsmed:     PORTRATT_BILDER.roll_jarnsmed,
     // Bok III — Taravoss & Sundvar
-    fjordlots:    PORTRATT_BILDER.fjordkapten,
-    saltvagare:   PORTRATT_BILDER.hamnvakt,
-    saltoffrare:  PORTRATT_BILDER.skuggspejare,
+    fjordlots:    PORTRATT_BILDER.roll_fjordlots,
+    saltvagare:   PORTRATT_BILDER.roll_saltvagare,
+    saltoffrare:  PORTRATT_BILDER.roll_saltoffrare,
     // Bok IV — Veyrdhal & Dalviren
-    kronvavare:   PORTRATT_BILDER.pilgrim,
-    rotlyssnare:  PORTRATT_BILDER.eremit,
-    sparvandrare: PORTRATT_BILDER.ereb_skogsjagare,
+    kronvavare:   PORTRATT_BILDER.roll_kronvavare,
+    rotlyssnare:  PORTRATT_BILDER.roll_rotlyssnare,
+    sparvandrare: PORTRATT_BILDER.roll_sparvandrare,
     // Bok V — Askravel, Altarg & Bragenor
-    smaltbarare:  PORTRATT_BILDER.riddarsoldat,
-    runlasare:    PORTRATT_BILDER.vandrare_skagg,
-    askspejare:   PORTRATT_BILDER.ereb_askspejare,
+    smaltbarare:  PORTRATT_BILDER.roll_smaltbarare,
+    runlasare:    PORTRATT_BILDER.roll_runlasare,
+    askspejare:   PORTRATT_BILDER.roll_askspejare,
     // Bok VI — Isvaldrim, Eryndral & Altrum
-    stjarnskada:  PORTRATT_BILDER.utbygdsman,
-    klockringare: PORTRATT_BILDER.overarkivarie,
-    isvandrare:   PORTRATT_BILDER.gransvakt,
-    // Fria stigar — 10 distinkta bakgrunder i samma akvarell- och tuschstil
-    kustfiskare:     PORTRATT_BILDER.fjordkapten,
-    ortvandrare:     PORTRATT_BILDER.eremit,
-    skogsjagare:     PORTRATT_BILDER.ereb_skogsjagare,
-    smidesgesall:    PORTRATT_BILDER.vapenmastare,
-    handelsskrivare: PORTRATT_BILDER.lyktbarare,
-    skald:           PORTRATT_BILDER.ung_budbarare,
-    fjordkapare:     PORTRATT_BILDER.svardsman,
-    gruvletare:      PORTRATT_BILDER.bergsspejare,
-    gransvakt:       PORTRATT_BILDER.gransvakt,
-    isforare:        PORTRATT_BILDER.utbygdsman
+    stjarnskada:  PORTRATT_BILDER.roll_stjarnskada,
+    klockringare: PORTRATT_BILDER.roll_klockringare,
+    isvandrare:   PORTRATT_BILDER.roll_isvandrare
+  };
+
+  const FRIA_STIGAR_PORTRATT_MAP = {
+    // Fria stigar — 10 skräddarsydda yrkesporträtt (exakta ID:n ur fria_stigar_varld.json)
+    fiskare:      PORTRATT_BILDER.fs_fiskare,
+    ortvandrare:  PORTRATT_BILDER.fs_ortvandrare,
+    skarsjoman:   PORTRATT_BILDER.fs_skarsjoman,
+    smedsgesall:  PORTRATT_BILDER.fs_smedsgesall,
+    pramhandlare: PORTRATT_BILDER.fs_pramhandlare,
+    kronvavare:   PORTRATT_BILDER.fs_kronvavare,
+    skald:        PORTRATT_BILDER.fs_skald,
+    klyftspejare: PORTRATT_BILDER.fs_klyftspejare,
+    isjagare:     PORTRATT_BILDER.fs_isjagare,
+    fri_vandrare: PORTRATT_BILDER.fs_fri_vandrare
   };
 
   const NPC_PORTRATT_MAP = {
@@ -254,9 +287,11 @@ const TuschGalleri = (() => {
     return FIENDE_BILDER.timravar_krigare;
   }
 
-  function hamtaKallPortratt(kallId) {
+  function hamtaKallPortratt(kallId, arFriaStigar = false) {
+    if (arFriaStigar && FRIA_STIGAR_PORTRATT_MAP[kallId]) return FRIA_STIGAR_PORTRATT_MAP[kallId];
     if (KALL_PORTRATT_MAP[kallId]) return KALL_PORTRATT_MAP[kallId];
-    return PORTRATT_BILDER.utbygdsman;
+    if (FRIA_STIGAR_PORTRATT_MAP[kallId]) return FRIA_STIGAR_PORTRATT_MAP[kallId];
+    return PORTRATT_BILDER.fs_fri_vandrare;
   }
 
   function hamtaKaraktarPortratt(idEllerNamn, titel = '') {
