@@ -455,49 +455,69 @@ const TuschGalleri = (() => {
     return null;
   }
 
-  // Handmålade akvarell- & tuschbilder för vapen, rustningar och utrustning (39 unika motiv)
+  // Handmålade akvarell- & tuschbilder för vapen, rustningar och utrustning (59 unika motiv)
   const UTRUSTNING_BILDER = {
-    svard_brons:    'assets/bilder/utrustning_svard_brons.jpg',
-    svard_stal:     'assets/bilder/utrustning_svard_stal.jpg',
-    svard_run:      'assets/bilder/utrustning_svard_run.jpg',
-    svard_is:       'assets/bilder/utrustning_svard_is.jpg',
-    svard_vulkan:   'assets/bilder/utrustning_svard_vulkan.jpg',
-    dolk:           'assets/bilder/utrustning_dolk.jpg',
-    klinga_dolk:    'assets/bilder/utrustning_klinga_dolk.jpg',
-    yxa:            'assets/bilder/utrustning_yxa.jpg',
-    klanyxa:        'assets/bilder/utrustning_klanyxa.jpg',
-    batyxa:         'assets/bilder/utrustning_batyxa.jpg',
-    hillebard:      'assets/bilder/utrustning_hillebard.jpg',
-    spjut:          'assets/bilder/utrustning_spjut.jpg',
-    klubba:         'assets/bilder/utrustning_klubba.jpg',
-    hammare:        'assets/bilder/utrustning_hammare.jpg',
-    stav:           'assets/bilder/utrustning_stav.jpg',
-    resonansstav:   'assets/bilder/utrustning_resonansstav.jpg',
-    rustning:       'assets/bilder/utrustning_rustning.jpg',
-    rustning_rod:   'assets/bilder/utrustning_rustning_rod.jpg',
-    kappa:          'assets/bilder/utrustning_kappa.jpg',
-    lykta:          'assets/bilder/utrustning_lykta.jpg',
-    stormlykta:     'assets/bilder/utrustning_stormlykta.jpg',
-    flaska:         'assets/bilder/utrustning_flaska.jpg',
-    flaska_gron:    'assets/bilder/utrustning_flaska_gron.jpg',
-    flaska_rod:     'assets/bilder/utrustning_flaska_rod.jpg',
-    flaska_bla:     'assets/bilder/utrustning_flaska_bla.jpg',
-    brygd_bar:      'assets/bilder/utrustning_brygd_bar.jpg',
-    tinktur:        'assets/bilder/utrustning_tinktur.jpg',
-    elixir:         'assets/bilder/utrustning_elixir.jpg',
-    orter_flaskor:  'assets/bilder/utrustning_orter_flaskor.jpg',
-    svamp_glod:     'assets/bilder/utrustning_svamp_glod.jpg',
-    svamp_skog:     'assets/bilder/utrustning_svamp_skog.jpg',
-    kartrulle:      'assets/bilder/utrustning_kartrulle.jpg',
-    dagbok:         'assets/bilder/utrustning_dagbok.jpg',
-    bok_orter:      'assets/bilder/utrustning_bok_orter.jpg',
-    metspo_nat:     'assets/bilder/utrustning_metspo_nat.jpg',
-    sigill_mynt:    'assets/bilder/utrustning_sigill_mynt.jpg',
-    packasna:       'assets/bilder/utrustning_packasna.jpg',
-    trofe_horn:     'assets/bilder/utrustning_trofe_horn.jpg',
-    trofe_drake:    'assets/bilder/utrustning_trofe_drake.jpg',
-    urna:           'assets/bilder/utrustning_urna.jpg',
-    relik:          'assets/bilder/utrustning_relik.jpg'
+    svard_brons:       'assets/bilder/utrustning_svard_brons.jpg',
+    svard_stal:        'assets/bilder/utrustning_svard_stal.jpg',
+    svard_run:         'assets/bilder/utrustning_svard_run.jpg',
+    svard_is:          'assets/bilder/utrustning_svard_is.jpg',
+    svard_vulkan:      'assets/bilder/utrustning_svard_vulkan.jpg',
+    dolk:              'assets/bilder/utrustning_dolk.jpg',
+    klinga_dolk:       'assets/bilder/utrustning_klinga_dolk.jpg',
+    yxa:               'assets/bilder/utrustning_yxa.jpg',
+    klanyxa:           'assets/bilder/utrustning_klanyxa.jpg',
+    batyxa:            'assets/bilder/utrustning_batyxa.jpg',
+    hillebard:         'assets/bilder/utrustning_hillebard.jpg',
+    spjut:             'assets/bilder/utrustning_spjut.jpg',
+    klubba:            'assets/bilder/utrustning_klubba.jpg',
+    hammare:           'assets/bilder/utrustning_hammare.jpg',
+    stav:              'assets/bilder/utrustning_stav.jpg',
+    resonansstav:      'assets/bilder/utrustning_resonansstav.jpg',
+    bage:              'assets/bilder/utrustning_bage.jpg',
+    rustning:          'assets/bilder/utrustning_rustning.jpg',
+    rustning_rod:      'assets/bilder/utrustning_rustning_rod.jpg',
+    kappa:             'assets/bilder/utrustning_kappa.jpg',
+    pals_varg:         'assets/bilder/utrustning_pals_varg.jpg',
+    pals_vit:          'assets/bilder/utrustning_pals_vit.jpg',
+    lykta:             'assets/bilder/utrustning_lykta.jpg',
+    stormlykta:        'assets/bilder/utrustning_stormlykta.jpg',
+    flaska:            'assets/bilder/utrustning_flaska.jpg',
+    flaska_gron:       'assets/bilder/utrustning_flaska_gron.jpg',
+    flaska_rod:        'assets/bilder/utrustning_flaska_rod.jpg',
+    flaska_bla:        'assets/bilder/utrustning_flaska_bla.jpg',
+    brygd_bar:         'assets/bilder/utrustning_brygd_bar.jpg',
+    tinktur:           'assets/bilder/utrustning_tinktur.jpg',
+    elixir:            'assets/bilder/utrustning_elixir.jpg',
+    orter_flaskor:     'assets/bilder/utrustning_orter_flaskor.jpg',
+    svamp_glod:        'assets/bilder/utrustning_svamp_glod.jpg',
+    svamp_skog:        'assets/bilder/utrustning_svamp_skog.jpg',
+    kartrulle:         'assets/bilder/utrustning_kartrulle.jpg',
+    dagbok:            'assets/bilder/utrustning_dagbok.jpg',
+    bok_orter:         'assets/bilder/utrustning_bok_orter.jpg',
+    metspo_nat:        'assets/bilder/utrustning_metspo_nat.jpg',
+    fisk_gadda:        'assets/bilder/utrustning_fisk_gadda.jpg',
+    fisk_isroding:     'assets/bilder/utrustning_fisk_isroding.jpg',
+    krabba_al:         'assets/bilder/utrustning_krabba_al.jpg',
+    jakt_hare_ripa:    'assets/bilder/utrustning_jakt_hare_ripa.jpg',
+    viltkott:          'assets/bilder/utrustning_viltkott.jpg',
+    proviant:          'assets/bilder/utrustning_proviant.jpg',
+    honungskaka:       'assets/bilder/utrustning_honungskaka.jpg',
+    nyckel:            'assets/bilder/utrustning_nyckel.jpg',
+    kompass:           'assets/bilder/utrustning_kompass.jpg',
+    rep_hake:          'assets/bilder/utrustning_rep_hake.jpg',
+    glaciarhacka:      'assets/bilder/utrustning_glaciarhacka.jpg',
+    ortsax_verktyg:    'assets/bilder/utrustning_ortsax_verktyg.jpg',
+    segelsnipa:        'assets/bilder/utrustning_segelsnipa.jpg',
+    luta:              'assets/bilder/utrustning_luta.jpg',
+    malm_kristall:     'assets/bilder/utrustning_malm_kristall.jpg',
+    mask_talisman:     'assets/bilder/utrustning_mask_talisman.jpg',
+    sigill_mynt:       'assets/bilder/utrustning_sigill_mynt.jpg',
+    packasna:          'assets/bilder/utrustning_packasna.jpg',
+    trofe_horn:        'assets/bilder/utrustning_trofe_horn.jpg',
+    trofe_drake:       'assets/bilder/utrustning_trofe_drake.jpg',
+    trofe_gadd_fjader: 'assets/bilder/utrustning_trofe_gadd_fjader.jpg',
+    urna:              'assets/bilder/utrustning_urna.jpg',
+    relik:             'assets/bilder/utrustning_relik.jpg'
   };
 
   // Strikt precisionsmatchning: visar endast bild när motivet verkligen passar föremålet (aldrig felmatchning!)
@@ -505,27 +525,58 @@ const TuschGalleri = (() => {
     const s = String(namnEllerId || '').toLowerCase().trim();
     if (!s) return '';
 
-    // 1. Fiskeutrustning (ny egen illustration)
-    if (/metsp[oö]|kastn[aä]t|fisken[aä]t/.test(s)) return UTRUSTNING_BILDER.metspo_nat;
+    // 1. Fisk & havsfångst (egna artbilder)
+    if (/silverg[aä]dda|fjordtorsk/.test(s)) return UTRUSTNING_BILDER.fisk_gadda;
+    if (/isr[oö]ding|halstrad\s*fisk|fiskk[oö]tt/.test(s)) return UTRUSTNING_BILDER.fisk_isroding;
+    if (/krabba|grott[aå]l/.test(s)) return UTRUSTNING_BILDER.krabba_al;
 
-    // 2. Kartrulle, sjökort, silverstift & pergamentrullar (ny egen illustration)
-    if (/kartrulle|silverstift|sj[oö]kort|skogskarta|rottunnelkarta|pergament|förseglade rulle|grundskrift/.test(s)) {
+    // 2. Jaktbyten, kött & färdkost
+    if (/skogshare|fj[aä]llripa/.test(s)) return UTRUSTNING_BILDER.jakt_hare_ripa;
+    if (/viltk[oö]tt|vargk[oö]tt|r[oö]kt\s*vilt/.test(s)) return UTRUSTNING_BILDER.viltkott;
+    if (/honungskaka/.test(s)) return UTRUSTNING_BILDER.honungskaka;
+    if (/proviant|r[aå]glimpa|br[oö]d/.test(s)) return UTRUSTNING_BILDER.proviant;
+
+    // 3. Fiskeutrustning & färdmedel
+    if (/metsp[oö]|kastn[aä]t|fisken[aä]t/.test(s)) return UTRUSTNING_BILDER.metspo_nat;
+    if (/segelsnipa/.test(s)) return UTRUSTNING_BILDER.segelsnipa;
+    if (/pack[aå]sna/.test(s)) return UTRUSTNING_BILDER.packasna;
+
+    // 4. Kartrulle, sjökort, silverstift & pergamentrullar
+    if (/kartrulle|silverstift|sj[oö]kort|skogskarta|rottunnelkarta|skifferkarta|pergament|förseglade rulle|grundskrift/.test(s)) {
       return UTRUSTNING_BILDER.kartrulle;
     }
 
-    // 3. Böcker, dagböcker, brev, pass & kontrakt
-    if (/dagbok|prisbok|f[aä]ltbok|bok\b/.test(s)) return UTRUSTNING_BILDER.dagbok;
+    // 5. Böcker, dagböcker, brev, pass & kontrakt
+    if (/dagbok|prisbok|f[aä]ltbok|kv[aä]desbok|\bbok\b/.test(s)) return UTRUSTNING_BILDER.dagbok;
     if (/brev|v[aä]gpass|skeppspass|fraktkontrakt/.test(s)) return UTRUSTNING_BILDER.bok_orter;
 
-    // 4. Svampar (egna svampillustrationer)
+    // 6. Svampar
     if (/stj[aä]rnsvamp/.test(s) && !/brygd/.test(s)) return UTRUSTNING_BILDER.svamp_glod;
     if (/skuggsvamp/.test(s)) return UTRUSTNING_BILDER.svamp_skog;
 
-    // 5. Färdmedel (packåsna har egen bild; segelsnipa inväntar egen båtbild)
-    if (/pack[aå]sna/.test(s)) return UTRUSTNING_BILDER.packasna;
+    // 7. Bågar & pilar (egen bågillustration!)
+    if (/b[aå]ge|koger|\bpil\b/.test(s)) return UTRUSTNING_BILDER.bage;
 
-    // 6. Specifika vapen — undvik bågar (inväntar egen bågbild) och icke-vapen!
-    if (/b[aå]ge|koger|\bpil\b/.test(s)) return '';
+    // 8. Musikinstrument, nycklar, kompasser, klätterutrustning & specialverktyg
+    if (/luta|silverstr[aä]ng/.test(s)) return UTRUSTNING_BILDER.luta;
+    if (/nyckel/.test(s)) return UTRUSTNING_BILDER.nyckel;
+    if (/kompass|astrolabium/.test(s)) return UTRUSTNING_BILDER.kompass;
+    if (/glaci[aä]rhacka|skidor|fj[aä]llrep\s*och\s*isyxor|isdubbar/.test(s)) return UTRUSTNING_BILDER.glaciarhacka;
+    if (/[aä]nterhake|kl[aä]tterhak|kl[aä]tterkrok|f[aä]lgkrok|blindv[aä]varlina|j[aä]rnl[aä]nksrep|malmrep|hamparep|kastlina|kl[aä]tterranka/.test(s)) {
+      return UTRUSTNING_BILDER.rep_hake;
+    }
+    if (/[oö]rtsax|mejsel|gl[oö]dande\s*t[aå]ngen|kopparv[aå]g/.test(s)) return UTRUSTNING_BILDER.ortsax_verktyg;
+
+    // 9. Pälsar & fällar (vargfäll vs vit vinter-/vitpanterfäll)
+    if (/vitpanterf[aä]ll|vita\s*vinterf[aä]ll/.test(s)) return UTRUSTNING_BILDER.pals_vit;
+    if (/vargskinn|vargf[aä]ll|ulvf[aä]ll|rimulvsf[aä]ll/.test(s) && !/mantel/.test(s)) return UTRUSTNING_BILDER.pals_varg;
+
+    // 10. Masker, talismaner & silke
+    if (/skuggmask|askf[aä]ltsmask|cederbarkstalisman|silketr[aå]d|blindv[aä]varsilke|ekbricka|bl[aå]tt\s*lin|silkeshandsk/.test(s)) {
+      return UTRUSTNING_BILDER.mask_talisman;
+    }
+
+    // 11. Specifika närstridsvapen
     if (/klanyxa/.test(s)) return UTRUSTNING_BILDER.klanyxa;
     if (/b[aå]tyxa|smedsyxa|timmermansyxa/.test(s)) return UTRUSTNING_BILDER.batyxa;
     if (/(?:strids|bergs|gr[aä]ns|klipp|rot|is)?yxa|isyxor/.test(s)) return UTRUSTNING_BILDER.yxa;
@@ -533,7 +584,7 @@ const TuschGalleri = (() => {
     if (/pr[aå]mhake|b[aå]kspjut|grottspjut|vulkanspjut|glaci[aä]rharpun|harpun|spjut/.test(s)) return UTRUSTNING_BILDER.spjut;
     if (/gl[oö]dhammare|malmhammare|m[aä]starhammare/.test(s)) return UTRUSTNING_BILDER.hammare;
     if (/klubba|morgonstj/.test(s)) return UTRUSTNING_BILDER.klubba;
-    if (/resonansstav|st[aä]mstav|klangstav|silverkl[aä]pp/.test(s)) return UTRUSTNING_BILDER.resonansstav;
+    if (/resonansstav|st[aä]mstav|klangstav|silverkl[aä]pp|st[aä]mgaffel/.test(s)) return UTRUSTNING_BILDER.resonansstav;
     if (/resestav|munkstav|vandrarstav|\bstav\b|\bkäpp\b/.test(s)) return UTRUSTNING_BILDER.stav;
     if (/sk[aä]rg[aå]rdsdolk|st[aå]ldolk|stj[aä]rndolk|kopparstickare|\bdolk\b/.test(s)) return UTRUSTNING_BILDER.dolk;
     if (/b[aå]tkniv|jaktkniv|skeppskniv|bergskniv|sk[oö]rdekniv/.test(s)) return UTRUSTNING_BILDER.klinga_dolk;
@@ -543,37 +594,41 @@ const TuschGalleri = (() => {
     if (/[aä]ntringshuggare|tullgalej-huggare|skeppssabel|sj[oö]st[aå]lshuggare|sj[oö]manshuggare/.test(s)) return UTRUSTNING_BILDER.svard_brons;
     if (/sv[aä]rd|klinga|huggare|sabel/.test(s)) return UTRUSTNING_BILDER.svard_stal;
 
-    // 7. Rustningar, harnesk & kappor (ej råa jägarskinn/fällar som inte är plagg!)
+    // 12. Rustningar, harnesk & kappor
     if (/basaltpl[aå]t|klanbrynja|klockpansar|klockv[aä]ktarens pansar/.test(s)) return UTRUSTNING_BILDER.rustning_rod;
     if (/ringbrynja|brynjeskjorta|brynja|harnesk|kyrass|pansar|l[aä]derv[aä]st|smedsf[oö]rkl[aä]de/.test(s)) return UTRUSTNING_BILDER.rustning;
     if (/mantel|kappa|sj[oö]rock|nattv[aä]ktarrock|f[aå]rskinnsv[aä]st/.test(s)) return UTRUSTNING_BILDER.kappa;
 
-    // 8. Lyktor & signalbloss
-    if (/stormlykta|frostlykta|gr[aä]nslykta|signalbloss/.test(s)) return UTRUSTNING_BILDER.stormlykta;
-    if (/b[aä]rnstenslykta|sp[aä]cklykta|glaslykta|lykta/.test(s)) return UTRUSTNING_BILDER.lykta;
+    // 13. Lyktor, glasrör & signalbloss
+    if (/stormlykta|frostlykta|gr[aä]nslykta|signalbloss|eldst[aå]l|tinder/.test(s)) return UTRUSTNING_BILDER.stormlykta;
+    if (/b[aä]rnstenslykta|sp[aä]cklykta|glaslykta|oljelykta|talglampa|ekofj[aä]ril|lykta/.test(s)) return UTRUSTNING_BILDER.lykta;
 
-    // 9. Brygder, salvor, gift, drycker & medicinska örter
+    // 14. Malm, urkol, bergkristall, linser & skärvor
+    if (/himmelsj[aä]rn|\burkol\b|klangkristall|bergkristall|stormlins|obsidiansk[aä]rva|saltkristall|fackelsten|glasbricka|gnistglas|kalkkrita|gjutform/.test(s)) {
+      return UTRUSTNING_BILDER.malm_kristall;
+    }
+
+    // 15. Brygder, salvor, gift, drycker & medicinska örter
     if (/eldslilj[ae]salva|gl[oö]dbalsam|ljungtinktur/.test(s)) return UTRUSTNING_BILDER.flaska_rod;
     if (/b[aä]rnstensmj[oö]d|b[aä]rnstensflaska/.test(s)) return UTRUSTNING_BILDER.elixir;
     if (/minnes[oö]rtste|nattbrygd|k[aä]llflaska|saltamulett/.test(s)) return UTRUSTNING_BILDER.flaska_bla;
     if (/ambert[aå]ngste|verau-?k[aå]da/.test(s)) return UTRUSTNING_BILDER.brygd_bar;
-    if (/vyrk|str[oö]mrocksgift|rotkrypargift|gift\b/.test(s)) return UTRUSTNING_BILDER.tinktur;
+    if (/vyrk|str[oö]mrocksgift|rotkrypargift|nattk[aå]da|gift\b/.test(s)) return UTRUSTNING_BILDER.tinktur;
     if (!/lins/.test(s) && /skugglavendel|minnes[oö]rt|eldslilja|obsidianlilja|skarnros|ambert[aå]ng|rotkrasse|basaltkrasse|malmlav|lysmossa|valvmossa/.test(s)) {
       return UTRUSTNING_BILDER.orter_flaskor;
     }
 
-    // 10. Sigill, medaljonger & gillesmärken
-    if (/sigill|medaljong|j[aä]rnm[aä]rke|v[aä]gvisarm[aä]rke|j[aä]rnring/.test(s)) return UTRUSTNING_BILDER.sigill_mynt;
+    // 16. Sigill, medaljonger, krona & gillesmärken
+    if (/sigill|medaljong|j[aä]rnm[aä]rke|v[aä]gvisarm[aä]rke|j[aä]rnring|rimkrona/.test(s)) return UTRUSTNING_BILDER.sigill_mynt;
 
-    // 11. Troféer med matchande motiv
+    // 17. Monstertroféer (horn, drakfjäll, huggtand/gadd/skal/fjäder)
     if (/gl[oö]dbockshorn|fj[aä]llrenshorn/.test(s)) return UTRUSTNING_BILDER.trofe_horn;
     if (/urdrakefj[aä]ll|b[oö]lje-ormsfj[aä]ll|flodv[aä]ltarfj[aä]ll/.test(s)) return UTRUSTNING_BILDER.trofe_drake;
+    if (/huggtand|str[oö]mrocksgadd|rotkryparskal|gripsfj[aä]der|narvalstand/.test(s)) return UTRUSTNING_BILDER.trofe_gadd_fjader;
 
-    // 12. Kärl, burkar & dosor
-    if (/benburk|j[aä]rndosa|havssalt|urna|b[aä]gare/.test(s)) return UTRUSTNING_BILDER.urna;
+    // 18. Kärl, burkar, späck & salt
+    if (/benburk|j[aä]rndosa|frimsp[aä]ck|s[aä]ltran|havssalt|urna|b[aä]gare|vaxp[aå]se/.test(s)) return UTRUSTNING_BILDER.urna;
 
-    // Övriga objekt utan exakt passande illustration (t.ex. rå fisk, bröd, nycklar, kompass, rep, luta, råskinn)
-    // lämnas medvetet utan bild så ingen felaktig eller missvisande ikon visas.
     return '';
   }
 
