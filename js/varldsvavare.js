@@ -39,7 +39,13 @@ const Varldsvavare = (() => {
     vitglaciaren: 'is',
     altrum: 'ruin',
     timravars_ring: 'ruin',
-    vindtemplet: 'ruin'
+    vindtemplet: 'ruin',
+    orunvels_spegel: 'ruin',
+    veloruns_avgrund: 'kust',
+    vedrasils_hjarta: 'skog',
+    brakkos_tron: 'vulkan',
+    isuldrals_spegelhall: 'is',
+    skuggskarens_fyr: 'kust'
   };
 
   function hamtaBiom(platsId) {

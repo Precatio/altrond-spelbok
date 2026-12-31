@@ -271,11 +271,47 @@ const ExpeditionMotor = (() => {
           byten: ['glodhammare', 'himmelsjarnsklinga', 'himmelsjarn', 'eldsliljasalva']
         }
       ]
+    },
+    mytisk: {
+      namn: 'Expedition i den mytomspunna helgedomen',
+      skikt: [
+        {
+          rubrik: 'Skikt I · Tröskeln mot urtiden',
+          text: (p) => `När du stiger över gränsstenarna i ${p.namn} tycks luften själv bli tätare och tystare, som inne i en kyrka huggen ur mörkt berg. Vittrade reliefer och svagt glimmande ådror i stenen vittnar om en tidsålder före kartritarnas första gille.\n\nLängs de yttre pelargångarna vilar sällsynta växter, klangkristaller och offerkärl som ingen vågat röra på sekler — men varje steg väcker långa, kalla ekon i djupet framför dig.`,
+          val: [
+            { text: 'Läs urtidens tecken i stenen och följ den säkra stigen inåt', fardighet: 'vildmark', svarighet: 10 },
+            { text: 'Sök upp de sällsynta örterna och kristallerna längs valvkanten', fardighet: 'orter', svarighet: 10 }
+          ],
+          beloningSilver: [14, 24],
+          byten: ['klangkristall', 'stjarnsvamp', 'minnesort', 'obsidianlilja']
+        },
+        {
+          rubrik: 'Skikt II · Spegelkammaren & väktarnas gård',
+          text: (p) => `Djupare inne i ${p.namn} öppnar sig ett högt, stumt rum där ljuset bryts märkligt över blanka hällar och djupa sprickor. Här har världens äldre krafter lämnat tydliga spår — skuggorna faller mot fel vägg, och luften vibrerar lågt under fotsulorna.\n\nPå ett lågt stenbord mitt i kammaren ligger forntida skrin av mörk metall intill spår efter något vaksamt och gammalt som nyligen rört sig här.`,
+          val: [
+            { text: 'Stå fast med draget vapen och bryt igenom väktarnas krets', fardighet: 'strid', svarighet: 11 },
+            { text: 'Spåra rörelserna i mörkret och bärga skrinen utan att väcka djupet', fardighet: 'jakt', svarighet: 11 }
+          ],
+          beloningSilver: [22, 36],
+          byten: ['himmelsjarn', 'valvmossa', 'stjarnsvamp_brygd', 'minnesortste']
+        },
+        {
+          rubrik: 'Skikt III · Det innersta altaret',
+          text: (p) => `Allra längst in i ${p.namn} vilar helgedomens hjärta — en tidlös kammare där luften doftar av ozon, kallt järn och århundradens damm. Runt det spruckna altaret ligger mästerligt smidda reliker, tunga silverstänger från en bortglömd dynasti och rått himmelsjärn som fortfarande sjunger svagt när man rör vid det.\n\nEn tung skälvning går genom golvet som en varning: den som dröjer för länge här riskerar att aldrig finna vägen tillbaka till dagsljuset.`,
+          val: [
+            { text: 'Lossa mästerverket och skatten ur altarets fästen med stadiga händer', fardighet: 'hantverk', svarighet: 13 },
+            { text: 'Håll huvudet kallt mot helgedomens tryck och för ut bytet i ett språng', fardighet: 'vildmark', svarighet: 13 }
+          ],
+          beloningSilver: [36, 58],
+          byten: ['himmelsjarnsklinga', 'himmelsjarn', 'stjarnsvamp_brygd', 'klangkristall']
+        }
+      ]
     }
   };
 
   function hamtaExpeditionMall(plats) {
     const ik = plats.ikon || '';
+    if (ik === 'mytisk' || plats.mytisk) return EXP_MALLAR.mytisk;
     if (ik === 'borg') return EXP_MALLAR.borg;
     if (ik === 'trask' || ik === 'skog') return EXP_MALLAR.trask;
     if (ik === 'is') return EXP_MALLAR.is;

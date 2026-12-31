@@ -6,8 +6,8 @@
 
 const FriaStigar = (() => {
   const SAVE_KEY = 'altrond_fria_stigar_v1';
-  const DATA_URL = 'data/fria_stigar_varld.json?v=40';
-  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=40';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=41';
+  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=41';
 
   const MAJOR_STADER = new Set(['umbryt', 'nedrynn', 'bragenor', 'taravoss', 'sundvar', 'skarntal', 'veyrdhal', 'askravel', 'eryndral', 'isvaldrim', 'altrum']);
 
@@ -17,20 +17,24 @@ const FriaStigar = (() => {
     skarntal: 'gruva', cavrallon: 'gruva',
     veyrdhal: 'skog', dalviren: 'trask',
     askravel: 'vulkan', altarg: 'ruin',
-    isvaldrim: 'is', altrum: 'ruin'
+    isvaldrim: 'is', altrum: 'ruin',
+    orunvels_spegel: 'mytisk', veloruns_avgrund: 'mytisk',
+    vedrasils_hjarta: 'mytisk', brakkos_tron: 'mytisk',
+    isuldrals_spegelhall: 'mytisk', skuggskarens_fyr: 'mytisk'
   };
 
   const KART_IKONER = {
-    stad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l4-2 4 2 4-2 4 2v12"/><path d="M4 9V5h3v2h4V5h2v2h4V5h3v4"/><path d="M10 21v-5h4v5"/></svg>',
-    hamn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5V21"/><path d="M5 13a7 7 0 0 0 14 0"/><path d="M8 10h8"/></svg>',
-    borg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8h3v3h3V6h2v5h3V8h3v13"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>',
-    trask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M4 20c2-1.2 4-1.2 6 0s4 1.2 6 0 3.5-1 5 0"/><path d="M8 13V6"/><path d="M12 14V4"/><path d="M16 13V7"/></svg>',
-    ruin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V8"/><path d="M18 20v-9"/><path d="M5 8h9"/><path d="M11 20v-7"/></svg>',
-    skog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l-5.5 8h3L5 17h14l-4.5-6h3L12 3z"/><path d="M12 17v4"/></svg>',
-    gruva: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20L9 7l4 6 3-4 6 11H2z"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/></svg>',
-    vulkan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11h6l6 11H3z"/><path d="M10 9c0-2 1.5-2.5 2-4 .5 1.5 2 2 2 4"/></svg>',
-    is: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M4.5 7l15 10"/><path d="M19.5 7l-15 10"/></svg>',
-    by: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-7 9 7"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg>'
+    stad: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l4-2 4 2 4-2 4 2v12"/><path d="M4 9V5h3v2h4V5h2v2h4V5h3v4"/><path d="M10 21v-5h4v5"/></svg>',
+    hamn: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.5V21"/><path d="M5 13a7 7 0 0 0 14 0"/><path d="M8 10h8"/></svg>',
+    borg: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8h3v3h3V6h2v5h3V8h3v13"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>',
+    trask: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M4 20c2-1.2 4-1.2 6 0s4 1.2 6 0 3.5-1 5 0"/><path d="M8 13V6"/><path d="M12 14V4"/><path d="M16 13V7"/></svg>',
+    ruin: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V8"/><path d="M18 20v-9"/><path d="M5 8h9"/><path d="M11 20v-7"/></svg>',
+    skog: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l-5.5 8h3L5 17h14l-4.5-6h3L12 3z"/><path d="M12 17v4"/></svg>',
+    gruva: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20L9 7l4 6 3-4 6 11H2z"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/></svg>',
+    vulkan: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11h6l6 11H3z"/><path d="M10 9c0-2 1.5-2.5 2-4 .5 1.5 2 2 2 4"/></svg>',
+    is: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M4.5 7l15 10"/><path d="M19.5 7l-15 10"/></svg>',
+    by: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-7 9 7"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg>',
+    mytisk: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/><circle cx="12" cy="11" r="2.2"/></svg>'
   };
 
   let kartLabelMode = 'smart'; // 'smart' | 'all' | 'none'
@@ -1233,7 +1237,7 @@ const FriaStigar = (() => {
   // ============================================================
   // HÄNDELSEPANEL (HANDSKRIVNA MÖTEN & RESULTAT)
   // ============================================================
-  function visaHandelseResultat(rubrik, htmlText) {
+  function visaHandelseResultat(rubrik, htmlText, extraBtnsHtml = '', onBind = null) {
     const panel = document.getElementById('ow-event-panel');
     if (!panel) return;
     panel.style.display = 'block';
@@ -1241,9 +1245,13 @@ const FriaStigar = (() => {
     panel.innerHTML = `
       <h3>${esc(rubrik)}</h3>
       <div class="para-text">${bodyHtml}</div>
-      <button type="button" class="btn btn-sm" id="ow-btn-stang-ev">Fortsätt</button>
+      <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center">
+        ${extraBtnsHtml}
+        <button type="button" class="btn btn-sm" id="ow-btn-stang-ev">${extraBtnsHtml ? 'Stanna här först' : 'Fortsätt'}</button>
+      </div>
     `;
     panel.querySelector('#ow-btn-stang-ev')?.addEventListener('click', stangHandelse);
+    if (typeof onBind === 'function') onBind(panel);
     panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
@@ -2397,6 +2405,8 @@ const FriaStigar = (() => {
     el.innerHTML = `
       <span class="ow-legend-item"><span class="ow-legend-dot leg-aktiv"></span>Du är här</span>
       <span class="ow-legend-item"><span class="ow-legend-dot leg-mal"></span>På väg hit</span>
+      <span class="ow-legend-item"><span class="ow-legend-dot leg-mytisk"></span>Mytomspunnen plats</span>
+      <span class="ow-legend-item"><span class="ow-legend-line leg-plan"></span>Vald resväg</span>
       <span class="ow-legend-item"><span class="ow-legend-line"></span>Landled</span>
       <span class="ow-legend-item"><span class="ow-legend-line leg-sjo"></span>Sjöled</span>
       <span class="ow-legend-item"><span class="ow-legend-line leg-is"></span>Vinter-isled</span>
@@ -2411,6 +2421,7 @@ const FriaStigar = (() => {
       <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.gruva}</span>Gruva</span>
       <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.vulkan}</span>Vulkan</span>
       <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.is}</span>Is/Glaciär</span>
+      <span class="ow-legend-item"><span class="ow-legend-svg">${KART_IKONER.mytisk}</span>Mytisk</span>
       <span class="ow-legend-item"><strong>✦</strong> Sidokrönika</span>
       <span class="ow-legend-item"><span class="ow-legend-dot leg-lm"></span>Landmärke</span>
     `;
@@ -2462,6 +2473,78 @@ const FriaStigar = (() => {
     }
   }
 
+  function hamtaKurvaPath(aId, bId) {
+    const sortedIds = [aId, bId].sort();
+    const key = sortedIds.join('--');
+    const aPlats = hamtaPlats(sortedIds[0]);
+    const bPlats = hamtaPlats(sortedIds[1]);
+    const kurvInfo = (varld.rutt_kurvor || {})[key];
+    const wps = (kurvInfo && Array.isArray(kurvInfo.punkter)) ? kurvInfo.punkter : [];
+    const pts = [[aPlats.x, aPlats.y], ...wps, [bPlats.x, bPlats.y]];
+    return { dPath: skapaKurvaSvgPath(pts), kurvInfo, key };
+  }
+
+  function beraknaEtappInfo(franId, tillId) {
+    const fran = hamtaPlats(franId);
+    const granne = (fran.grannar || []).find(g => g.id === tillId);
+    if (!granne) return null;
+    const harSnipa = antalAv('segelsnipa') > 0;
+    const arSjo = granne.typ === 'sjo';
+    const arIs = arSjo && arIsledNu(franId, tillId, 'sjo');
+    const effVag = arIs ? 'isled' : granne.typ;
+    const kostnad = (arSjo && !arIs && !harSnipa) ? (granne.farja_pris || 5) : 0;
+    const dagar = (arSjo && !arIs && harSnipa) ? Math.max(2, granne.dagar - 1) : granne.dagar;
+    return { franId, tillId, dagar, effVag, kostnad, arIs, arSjo };
+  }
+
+  function hittaKortasteVag(franId, tillId) {
+    if (!varld || !franId || !tillId || franId === tillId) return null;
+    const dist = {};
+    const prev = {};
+    const besokt = new Set();
+    varld.platser.forEach(p => { dist[p.id] = Infinity; });
+    dist[franId] = 0;
+
+    while (true) {
+      let cur = null;
+      let bast = Infinity;
+      for (const p of varld.platser) {
+        if (!besokt.has(p.id) && dist[p.id] < bast) {
+          bast = dist[p.id];
+          cur = p.id;
+        }
+      }
+      if (!cur || cur === tillId) break;
+      besokt.add(cur);
+      const curPlats = hamtaPlats(cur);
+      for (const g of (curPlats.grannar || [])) {
+        if (besokt.has(g.id)) continue;
+        const etapp = beraknaEtappInfo(cur, g.id);
+        if (!etapp) continue;
+        const nyDist = dist[cur] + etapp.dagar + (etapp.kostnad * 0.02);
+        if (nyDist < dist[g.id]) {
+          dist[g.id] = nyDist;
+          prev[g.id] = { fran: cur, etapp };
+        }
+      }
+    }
+
+    if (!prev[tillId]) return null;
+    const steg = [];
+    const noder = [tillId];
+    let u = tillId;
+    while (u !== franId) {
+      const pInfo = prev[u];
+      if (!pInfo) return null;
+      steg.unshift(pInfo.etapp);
+      noder.unshift(pInfo.fran);
+      u = pInfo.fran;
+    }
+    const totalDagar = steg.reduce((s, e) => s + e.dagar, 0);
+    const totalPris = steg.reduce((s, e) => s + e.kostnad, 0);
+    return { steg, noder, totalDagar, totalPris };
+  }
+
   function renderaKartVy(prefix, isDialog = false) {
     const plats = hamtaPlats(state.platsId);
     const pinsEl = document.getElementById(`${prefix}-pins`);
@@ -2483,83 +2566,141 @@ const FriaStigar = (() => {
 
     const ritade = new Set();
     let linesHtml = '';
-    const kurvor = varld.rutt_kurvor || {};
     varld.platser.forEach(p => {
       (p.grannar || []).forEach(g => {
         const sortedIds = [p.id, g.id].sort();
         const key = sortedIds.join('--');
         if (ritade.has(key)) return;
         ritade.add(key);
-        const aPlats = hamtaPlats(sortedIds[0]);
-        const bPlats = hamtaPlats(sortedIds[1]);
-        const kurvInfo = kurvor[key];
-        const wps = (kurvInfo && Array.isArray(kurvInfo.punkter)) ? kurvInfo.punkter : [];
-        const pts = [[aPlats.x, aPlats.y], ...wps, [bPlats.x, bPlats.y]];
-        const dPath = skapaKurvaSvgPath(pts);
+        const { dPath, kurvInfo } = hamtaKurvaPath(sortedIds[0], sortedIds[1]);
 
         const arResa = resaFranId && resaTillId && (
-          (aPlats.id === resaFranId && bPlats.id === resaTillId) ||
-          (aPlats.id === resaTillId && bPlats.id === resaFranId)
+          (sortedIds[0] === resaFranId && sortedIds[1] === resaTillId) ||
+          (sortedIds[0] === resaTillId && sortedIds[1] === resaFranId)
         );
         const arSjo = (g.typ === 'sjo' || g.vag === 'sjo' || kurvInfo?.vag === 'sjo');
-        const arIs = arSjo && arIsledNu(aPlats.id, bPlats.id, 'sjo');
-        const aktiv = !state.resa && (aPlats.id === plats.id || bPlats.id === plats.id);
+        const arIs = arSjo && arIsledNu(sortedIds[0], sortedIds[1], 'sjo');
+        const aktiv = !state.resa && (sortedIds[0] === plats.id || sortedIds[1] === plats.id);
         const cls = arResa
           ? 'map-route-resa'
           : (arIs ? 'map-route-isled' : `${arSjo ? 'map-route-sjo' : 'map-route-land'}${aktiv ? ' is-aktiv' : ''}`);
         linesHtml += `<path d="${dPath}" class="${cls}" />`;
       });
     });
-    svgEl.innerHTML = linesHtml;
 
-    const harSnipa = antalAv('segelsnipa') > 0;
+    // Om spelaren är mitt i en planerad långfärd, rita ut kvarvarande etapper
+    let koLinesHtml = '';
+    if (state.resa && Array.isArray(state.resa.ruttKo) && state.resa.ruttKo.length > 0) {
+      let prevId = state.resa.tillId;
+      state.resa.ruttKo.forEach(nextId => {
+        const { dPath } = hamtaKurvaPath(prevId, nextId);
+        koLinesHtml += `<path d="${dPath}" class="map-route-plan" />`;
+        prevId = nextId;
+      });
+    }
+
+    svgEl.innerHTML = `${linesHtml}<g id="${prefix}-plan-layer">${koLinesHtml}</g>`;
+
     let valdPinBtn = null;
+    let valdPlatsId = null;
 
-    function visaKort(p, pinBtn = null) {
+    function ritaPlaneradVag(rutt) {
+      const layer = document.getElementById(`${prefix}-plan-layer`);
+      if (!layer) return;
+      if (!rutt || !rutt.steg || rutt.steg.length === 0) {
+        layer.innerHTML = koLinesHtml;
+        return;
+      }
+      layer.innerHTML = rutt.steg.map(e => {
+        const { dPath } = hamtaKurvaPath(e.franId, e.tillId);
+        return `<path d="${dPath}" class="map-route-plan" />`;
+      }).join('');
+    }
+
+    function startaKlickadRutt(rutt) {
+      if (!rutt || !rutt.steg.length) return;
+      const forsta = rutt.steg[0];
+      const kvarKo = rutt.steg.slice(1).map(s => s.tillId);
+      if (isDialog) document.getElementById('ow-dialog-karta')?.close();
+      resaTill(forsta.tillId, forsta.dagar, forsta.effVag, forsta.kostnad, kvarKo);
+    }
+
+    function visaKort(p, pinBtn = null, autoStartaOmVald = false) {
+      const varRedanVald = autoStartaOmVald && valdPlatsId === p.id && !state.resa && p.id !== state.platsId;
+      const rutt = (!state.resa && p.id !== state.platsId) ? hittaKortasteVag(state.platsId, p.id) : null;
+
+      if (varRedanVald && rutt) {
+        startaKlickadRutt(rutt);
+        return;
+      }
+
       if (valdPinBtn) valdPinBtn.classList.remove('selected');
       if (pinBtn) {
         pinBtn.classList.add('selected');
         valdPinBtn = pinBtn;
       }
+      valdPlatsId = p.id;
+      ritaPlaneradVag(rutt);
+
       if (!infoEl) return;
       const arHar = !state.resa && p.id === state.platsId;
       const arMal = state.resa && p.id === state.resa.tillId;
       const arFran = state.resa && p.id === state.resa.franId;
       const besokt = (state.besokta || []).includes(p.id);
-      const granne = !state.resa ? (plats.grannar || []).find(g => g.id === p.id) : null;
-      const arSjo = granne && granne.typ === 'sjo';
-      const arIs = granne && arIsledNu(plats.id, p.id, granne.typ);
-      const effVag = arIs ? 'isled' : (granne ? granne.typ : 'land');
-      const kostnad = (granne && arSjo && !arIs && !harSnipa) ? (granne.farja_pris || 5) : 0;
-      const dagar = granne ? ((arSjo && !arIs && harSnipa) ? Math.max(2, granne.dagar - 1) : granne.dagar) : 0;
       const folkHar = (kronikaData.karaktarer || []).filter(n => hamtaKaraktarPlats(n) === p.id).map(n => n.namn);
       const harKr = harKronikaPaPlats(p.id);
 
       const statusBits = [
         esc(p.rike),
         `Fara ${p.fara}/5`,
-        p.typ === 'stad' ? 'Stad' : 'Äventyrsplats',
+        p.mytisk ? '✦ Mytomspunnen plats' : (p.typ === 'stad' ? 'Stad' : 'Äventyrsplats'),
         arHar ? 'Du är här' : (arMal ? `På väg hit (Dag ${state.resa.dagNu}/${state.resa.totalDagar})` : (arFran ? 'Avfärdsplats' : (besokt ? 'Besökt' : 'Outforskad')))
       ];
 
+      let resKnappHtml = '';
+      if (rutt && rutt.steg.length === 1) {
+        const e = rutt.steg[0];
+        const ikon = e.arIs ? '❄' : (e.arSjo ? '⛵' : '🥾');
+        const prisTxt = e.arIs ? ' · Frusen isled, 0 Ag' : (e.kostnad > 0 ? ` · Färja ${e.kostnad} Ag` : '');
+        resKnappHtml = `
+          <div class="ow-route-plan-box">
+            <strong>Direktled från ${esc(plats.namn)}</strong> &bull; ${e.dagar} dagar${prisTxt}
+            <div style="margin-top:0.5rem;display:flex;gap:0.55rem;align-items:center;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary btn-sm" id="${prefix}-go-btn">
+                ${ikon} Påbörja resan mot ${esc(p.namn)} (${e.dagar} dagar${e.kostnad > 0 ? ` · ${e.kostnad} Ag` : ''})
+              </button>
+              <span style="font-size:0.78rem;color:var(--ink-muted);font-style:italic">Tips: Klicka på platsen igen för att resa direkt.</span>
+            </div>
+          </div>
+        `;
+      } else if (rutt && rutt.steg.length > 1) {
+        const forsta = rutt.steg[0];
+        const forstaMal = hamtaPlats(forsta.tillId);
+        const vagKedja = rutt.noder.map(nid => esc(hamtaPlats(nid).namn.split(' · ')[0])).join(' → ');
+        const ikon = forsta.arIs ? '❄' : (forsta.arSjo ? '⛵' : '🥾');
+        const totalPrisTxt = rutt.totalPris > 0 ? ` · ca ${rutt.totalPris} Ag i färjor` : ' · 0 Ag';
+        resKnappHtml = `
+          <div class="ow-route-plan-box">
+            <strong>✦ Planerad långfärd (${rutt.steg.length} etapper · Totalt ${rutt.totalDagar} dagar${totalPrisTxt})</strong>
+            <div class="ow-route-plan-steps">${vagKedja}</div>
+            <div style="margin-top:0.55rem;display:flex;gap:0.55rem;align-items:center;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary btn-sm" id="${prefix}-go-btn">
+                ${ikon} Påbörja resan mot ${esc(p.namn)} (Etapp 1: ${esc(forstaMal.namn.split(' · ')[0])}, ${forsta.dagar} d${forsta.kostnad > 0 ? ` · ${forsta.kostnad} Ag` : ''})
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
       infoEl.innerHTML = `
         <div class="map-info-eyebrow">${statusBits.join(' &bull; ')}</div>
-        <h3>${esc(p.namn)}</h3>
+        <h3>${p.mytisk ? '✦ ' : ''}${esc(p.namn)}</h3>
         <p>${esc((p.beskrivning_dag || '').slice(0, 230))}...</p>
         ${harKr ? `<p style="margin-top:0.35rem;color:var(--ink-red)"><strong>✦ En sidokrönika har ett öppet kapitel här.</strong></p>` : ''}
         ${folkHar.length > 0 ? `<p style="margin-top:0.3rem;font-size:0.86rem"><em>Kända vandrare här just nu: ${esc(folkHar.join(', '))}</em></p>` : ''}
-        ${granne ? `
-          <div style="margin-top:0.65rem;display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap">
-            <button type="button" class="btn btn-primary btn-sm" id="${prefix}-go-btn">
-              ${arIs ? '❄' : (arSjo ? '⛵' : '🥾')} Ge dig av mot ${esc(p.namn)} (${dagar} dagar${arIs ? ' · Frusen isled, 0 Ag' : (kostnad > 0 ? ` · ${kostnad} Ag` : '')})
-            </button>
-          </div>
-        ` : ''}
+        ${resKnappHtml}
       `;
-      infoEl.querySelector(`#${prefix}-go-btn`)?.addEventListener('click', () => {
-        if (isDialog) document.getElementById('ow-dialog-karta')?.close();
-        resaTill(p.id, dagar, effVag, kostnad);
-      });
+      infoEl.querySelector(`#${prefix}-go-btn`)?.addEventListener('click', () => startaKlickadRutt(rutt));
     }
 
     pinsEl.innerHTML = '';
@@ -2570,7 +2711,8 @@ const FriaStigar = (() => {
       const arGranne = !state.resa && (plats.grannar || []).some(g => g.id === p.id);
       const besokt = (state.besokta || []).includes(p.id);
       const harKr = harKronikaPaPlats(p.id);
-      const arMajor = MAJOR_STADER.has(p.id);
+      const arMytisk = !!p.mytisk || p.ikon === 'mytisk';
+      const arMajor = MAJOR_STADER.has(p.id) || arMytisk;
       const ikonKey = hamtaPlatsIkon(p);
 
       const classes = [
@@ -2580,6 +2722,7 @@ const FriaStigar = (() => {
         arMajor ? 'pin-major' : 'pin-minor',
         besokt ? 'pin-besokt' : 'pin-obesokt'
       ];
+      if (arMytisk) classes.push('pin-mytisk');
       if (arGranne) classes.push('pin-granne');
       if (arHar) classes.push('pin-aktiv');
       if (arMal) classes.push('pin-mal');
@@ -2589,7 +2732,8 @@ const FriaStigar = (() => {
       btn.className = classes.join(' ');
       btn.style.left = `${p.x}%`;
       btn.style.top = `${p.y}%`;
-      btn.title = `${p.namn} (${p.rike} · Fara ${p.fara}/5)`;
+      btn.setAttribute('aria-label', `${p.namn} (${p.rike}, Fara ${p.fara} av 5)`);
+      btn.title = `${p.namn} (${p.rike} · Fara ${p.fara}/5) — klicka för färdväg`;
 
       const badgeHtml = arMal
         ? '<span class="ow-pin-badge badge-mal" title="Resmål">⚑</span>'
@@ -2600,7 +2744,13 @@ const FriaStigar = (() => {
         <span class="ow-pin-icon-wrap">${KART_IKONER[ikonKey] || KART_IKONER.stad}${badgeHtml}</span>
         <span class="pin-label">${esc(kortNamn)}</span>
       `;
-      btn.addEventListener('click', () => visaKort(p, btn));
+      btn.addEventListener('click', () => visaKort(p, btn, true));
+      btn.addEventListener('dblclick', () => {
+        if (!state.resa && p.id !== state.platsId) {
+          const r = hittaKortasteVag(state.platsId, p.id);
+          if (r) startaKlickadRutt(r);
+        }
+      });
       pinsEl.appendChild(btn);
     });
 
@@ -2651,7 +2801,27 @@ const FriaStigar = (() => {
     const harSnipa = antalAv('segelsnipa') > 0;
 
     if (routesEl) {
-      routesEl.innerHTML = (plats.grannar || []).map(g => {
+      let planBanner = '';
+      if (Array.isArray(state.planeradRutt) && state.planeradRutt.length > 0) {
+        const nastaEtapp = beraknaEtappInfo(plats.id, state.planeradRutt[0]);
+        const slutPlats = hamtaPlats(state.planeradRutt[state.planeradRutt.length - 1]);
+        if (nastaEtapp) {
+          const nastaPlats = hamtaPlats(nastaEtapp.tillId);
+          const eIkon = nastaEtapp.arIs ? '❄' : (nastaEtapp.arSjo ? '⛵' : '🥾');
+          planBanner = `
+            <div class="ow-route-card" style="grid-column:1 / -1;border-color:var(--ink-gold);background:#f8efd7">
+              <h4>✦ Planerad långfärd pausad &rarr; ${esc(slutPlats.namn)}</h4>
+              <div class="ow-route-meta">Nästa etapp: ${esc(nastaPlats.namn)} (${nastaEtapp.dagar} dagar${nastaEtapp.kostnad > 0 ? ` · ${nastaEtapp.kostnad} Ag` : ''}) &bull; ${state.planeradRutt.length} ${state.planeradRutt.length === 1 ? 'etapp' : 'etapper'} kvar</div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+                <button type="button" class="btn btn-primary btn-sm" id="ow-resume-planned">${eIkon} Fortsätt mot ${esc(nastaPlats.namn)}</button>
+                <button type="button" class="btn btn-sm" id="ow-clear-planned">Avbryt planerad rutt</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      routesEl.innerHTML = planBanner + (plats.grannar || []).map(g => {
         const mal = hamtaPlats(g.id);
         const arSjo = g.typ === 'sjo';
         const arIs = arIsledNu(plats.id, mal.id, g.typ);
@@ -2661,7 +2831,7 @@ const FriaStigar = (() => {
         const besokt = (state.besokta || []).includes(mal.id);
         return `
           <div class="ow-route-card">
-            <h4>${arIs ? '❄' : (arSjo ? '⛵' : '🥾')} ${esc(mal.namn)} ${besokt ? '' : '<small style="color:var(--ink-gold);font-weight:400">(ny plats)</small>'}</h4>
+            <h4>${arIs ? '❄' : (arSjo ? '⛵' : '🥾')} ${mal.mytisk ? '✦ ' : ''}${esc(mal.namn)} ${besokt ? '' : '<small style="color:var(--ink-gold);font-weight:400">(ny plats)</small>'}</h4>
             <div class="ow-route-meta">
               Fara ${mal.fara}/5 &bull; ${faktiskaDagar} ${faktiskaDagar === 1 ? 'dag' : 'dagar'} (dag för dag)${arIs ? ' &bull; Frusen vinter-isled (0 Ag!)' : (kostnad > 0 ? ` &bull; Färja ${kostnad} Ag` : (arSjo ? ' &bull; Egen snipa!' : (harAsna ? ' &bull; Packåsna sparar ranson' : '')))}
             </div>
@@ -2672,6 +2842,16 @@ const FriaStigar = (() => {
         `;
       }).join('');
 
+      routesEl.querySelector('#ow-resume-planned')?.addEventListener('click', () => {
+        const ko = state.planeradRutt || [];
+        const etapp = ko.length ? beraknaEtappInfo(plats.id, ko[0]) : null;
+        if (etapp) resaTill(etapp.tillId, etapp.dagar, etapp.effVag, etapp.kostnad, ko.slice(1));
+      });
+      routesEl.querySelector('#ow-clear-planned')?.addEventListener('click', () => {
+        state.planeradRutt = [];
+        spara();
+        renderaResorOchKarta(plats);
+      });
       routesEl.querySelectorAll('[data-resa]').forEach(b => {
         b.addEventListener('click', () => {
           resaTill(b.dataset.resa, parseInt(b.dataset.dagar, 10), b.dataset.typ, parseInt(b.dataset.pris, 10));
@@ -2690,7 +2870,7 @@ const FriaStigar = (() => {
   // ============================================================
   // DAG-FÖR-DAG-FÄRDLÄGE (STILLA VANDRINGAR, VÄDER & LÄGER)
   // ============================================================
-  function resaTill(malId, dagar, typ, pris) {
+  function resaTill(malId, dagar, typ, pris, ruttKo = []) {
     if (pris > 0 && state.silver < pris) {
       return visaToast(`Du behöver ${pris} silvermynt för färjan (eller köp en egen Segelsnipa!).`, 'danger');
     }
@@ -2698,20 +2878,24 @@ const FriaStigar = (() => {
 
     const fran = hamtaPlats(state.platsId);
     const till = hamtaPlats(malId);
+    const renKo = Array.isArray(ruttKo) ? ruttKo.filter(Boolean) : [];
 
+    state.planeradRutt = [];
     state.resa = {
       franId: fran.id,
       tillId: till.id,
       dagNu: 1,
       totalDagar: Math.max(2, dagar),
       vagTyp: typ,
+      ruttKo: renKo,
       skede: 'dag', // 'dag' | 'handelse' | 'lager'
       handelse: null,
       dagensRastGjord: false
     };
 
     stangHandelse();
-    laggLogg(`Gav dig av ${typ === 'sjo' ? 'sjövägen' : 'landvägen'} från ${fran.namn} mot ${till.namn} (${state.resa.totalDagar} dagar).`);
+    const slutmalsNotis = renKo.length > 0 ? ` (planerat slutmål: ${hamtaPlats(renKo[renKo.length - 1]).namn})` : '';
+    laggLogg(`Gav dig av ${typ === 'isled' ? 'över vinterisen' : (typ === 'sjo' ? 'sjövägen' : 'landvägen')} från ${fran.namn} mot ${till.namn} (${state.resa.totalDagar} dagar)${slutmalsNotis}.`);
     byggResedag();
     spara();
     renderaAllt();
@@ -3143,15 +3327,20 @@ const FriaStigar = (() => {
       ? `<div class="ow-folje-quote"><strong>${esc(foljeNpc.namn)} vid din sida:</strong> ${esc(foljeRader[(state.dag + r.dagNu) % foljeRader.length])}</div>`
       : '';
 
+    const slutmalInfo = (Array.isArray(r.ruttKo) && r.ruttKo.length > 0)
+      ? `<div style="font-size:0.78rem;color:var(--ink-muted);margin-bottom:0.35rem">Planerad långfärd &rarr; Slutmål: <strong>${esc(hamtaPlats(r.ruttKo[r.ruttKo.length - 1]).namn)}</strong> (${r.ruttKo.length} ${r.ruttKo.length === 1 ? 'etapp' : 'etapper'} kvar efter denna)</div>`
+      : '';
+
     panel.innerHTML = `
       <div class="ow-journey-progress">
         <div class="ow-journey-route-row">
-          <span>${r.vagTyp === 'sjo' ? '⛵' : '🥾'} ${esc(fran.namn)} &rarr; ${esc(till.namn)}</span>
+          <span>${r.vagTyp === 'isled' ? '❄' : (r.vagTyp === 'sjo' ? '⛵' : '🥾')} ${esc(fran.namn)} &rarr; ${esc(till.namn)}</span>
           <span style="display:inline-flex;align-items:center;gap:0.5rem">
             <span>Dag ${r.dagNu} av ${r.totalDagar}</span>
             <button type="button" class="btn btn-sm" id="ow-journey-open-map" style="padding:0.12rem 0.5rem;font-size:0.72rem">Karta</button>
           </span>
         </div>
+        ${slutmalInfo}
         <div class="ow-journey-track"><div class="ow-journey-fill" style="width:${Math.min(100, proc)}%"></div></div>
       </div>
       <div class="para-text">${stycken}</div>
@@ -3210,16 +3399,40 @@ const FriaStigar = (() => {
       if (r.vagTyp === 'sjo') geXP('fiske', 1);
       if (r.dagNu >= r.totalDagar) {
         // ANKOMST TILL MÅLET!
+        const kvarKo = Array.isArray(r.ruttKo) ? r.ruttKo.filter(Boolean) : [];
         state.platsId = till.id;
         if (!state.besokta.includes(till.id)) state.besokta.push(till.id);
         state.resa = null;
+        state.planeradRutt = kvarKo;
         state.passIdx = 2; // Skymning vid ankomst
         laggLogg(`Anlände efter ${r.totalDagar} dagars färd till ${till.namn}.`);
         spara();
         uppdateraMusik();
         bytTab('utforska');
+
+        let extraKnapp = '';
+        let bindExtra = null;
+        if (kvarKo.length > 0) {
+          const nastaEtapp = beraknaEtappInfo(till.id, kvarKo[0]);
+          const nastaPlats = hamtaPlats(kvarKo[0]);
+          const slutPlats = hamtaPlats(kvarKo[kvarKo.length - 1]);
+          if (nastaEtapp) {
+            const eIkon = nastaEtapp.arIs ? '❄' : (nastaEtapp.arSjo ? '⛵' : '🥾');
+            const prisTxt = nastaEtapp.kostnad > 0 ? ` · ${nastaEtapp.kostnad} Ag` : '';
+            const slutTxt = kvarKo.length > 1 ? ` → slutmål ${esc(slutPlats.namn.split(' · ')[0])}` : '';
+            extraKnapp = `<button type="button" class="btn btn-primary btn-sm" id="ow-btn-fortsatt-rutt">${eIkon} Fortsätt din planerade färd mot ${esc(nastaPlats.namn.split(' · ')[0])} (${nastaEtapp.dagar} d${prisTxt}${slutTxt})</button>`;
+            bindExtra = (evPanel) => {
+              evPanel.querySelector('#ow-btn-fortsatt-rutt')?.addEventListener('click', () => {
+                resaTill(nastaEtapp.tillId, nastaEtapp.dagar, nastaEtapp.effVag, nastaEtapp.kostnad, kvarKo.slice(1));
+              });
+            };
+          }
+        }
+
         visaHandelseResultat(`Ankomst till ${till.namn}`,
-          `<p>Efter ${r.totalDagar} dagars vandring genom skiftande väder och landskap kliver du äntligen in i <strong>${esc(till.namn)}</strong>. Packningen känns tung mot axlarna, stövlarna bär spår av hela färdvägen och doften av eldar och röster välkomnar dig framme vid målet.</p>`
+          `<p>Efter ${r.totalDagar} dagars vandring genom skiftande väder och landskap kliver du äntligen in i <strong>${esc(till.namn)}</strong>. Packningen känns tung mot axlarna, stövlarna bär spår av hela färdvägen och doften av ${till.typ === 'stad' ? 'eldar och röster' : 'vildmark, sten och stillhet'} välkomnar dig framme vid målet.</p>`,
+          extraKnapp,
+          bindExtra
         );
         renderaAllt();
         window.scrollTo({ top: 0, behavior: 'smooth' });

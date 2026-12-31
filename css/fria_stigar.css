@@ -1275,6 +1275,15 @@
   filter: drop-shadow(0 0 1px #120d08);
 }
 
+.ow-map-stage .map-route-plan {
+  fill: none;
+  stroke: #f7c95c;
+  stroke-width: 0.92;
+  stroke-dasharray: 1.5 0.75;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1.4px #120d08);
+}
+
 .ow-map-pin {
   flex-direction: column;
   align-items: center;
@@ -1292,6 +1301,20 @@
 .ow-map-pin.pin-aktiv { z-index: 10; }
 .ow-map-pin.pin-mal { z-index: 11; }
 .ow-map-pin.pin-kronika { z-index: 8; }
+.ow-map-pin.pin-mytisk { z-index: 7; }
+
+.ow-map-pin.pin-mytisk .ow-pin-icon-wrap {
+  background: radial-gradient(circle at 35% 30%, #4b2d6f, #1f1433);
+  border: 1.8px solid #f2cf78;
+  color: #fff2c4;
+  box-shadow: 0 0 0 2.5px rgba(154, 102, 224, 0.42), 0 0 8px rgba(242, 207, 120, 0.55), 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.ow-map-pin.pin-mytisk .pin-label {
+  color: #f9e6b3;
+  font-weight: 600;
+  -webkit-text-stroke: 2.5px #1a1026;
+}
 
 .ow-pin-icon-wrap {
   position: relative;
@@ -1448,6 +1471,7 @@
 .ow-legend-dot.leg-mal { background: #c28a22; }
 .ow-legend-dot.leg-besokt { background: #3b2d1b; border-color: #d7b46a; }
 .ow-legend-dot.leg-obesokt { background: #2c3136; border-color: #ccc4b4; }
+.ow-legend-dot.leg-mytisk { background: #3d245e; border-color: #f2cf78; box-shadow: 0 0 4px rgba(154, 102, 224, 0.8); }
 .ow-legend-dot.leg-lm { background: #b08b3b; width: 8px; height: 8px; }
 
 .ow-legend-line {
@@ -1459,6 +1483,23 @@
 }
 .ow-legend-line.leg-sjo { border-top-color: #187698; }
 .ow-legend-line.leg-is { border-top-color: #88cbe3; }
+.ow-legend-line.leg-plan { border-top-color: #e6ae35; border-top-width: 2.5px; }
+
+.ow-route-plan-box {
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  background: #f8efd7;
+  border: 1px solid var(--ink-gold);
+  border-left: 3px solid var(--ink-red);
+  font-size: 0.86rem;
+}
+
+.ow-route-plan-steps {
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  margin-top: 0.2rem;
+  line-height: 1.4;
+}
 
 /* Årstidspiller, taktiska stridsval & expeditionsbanner (v4.0) */
 .ow-season-pill {

@@ -3491,7 +3491,21 @@ body.drawer-scroll-lock {
 }
 
 .bk-map-pin.pin-bok1 { z-index: 6; }
+.bk-map-pin.pin-mytisk { z-index: 7; }
 .bk-map-pin.pin-aktiv { z-index: 10; }
+
+.bk-map-pin.pin-mytisk .bk-pin-icon {
+  background: radial-gradient(circle at 35% 30%, #4b2d6f, #1f1433);
+  border: 1.8px solid #f2cf78;
+  color: #fff2c4;
+  box-shadow: 0 0 0 2.5px rgba(154, 102, 224, 0.42), 0 0 8px rgba(242, 207, 120, 0.55), 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.bk-map-pin.pin-mytisk .pin-label {
+  color: #f9e6b3;
+  font-weight: 600;
+  -webkit-text-stroke: 2.5px #1a1026;
+}
 
 .bk-pin-icon {
   width: 21px;
@@ -3543,7 +3557,7 @@ body.drawer-scroll-lock {
   display: none;
 }
 
-.bk-map-stage[data-label-mode="smart"][data-zoom-tier="far"] .bk-map-pin.pin-varld:not(.pin-aktiv):not(.selected) .pin-label {
+.bk-map-stage[data-label-mode="smart"][data-zoom-tier="far"] .bk-map-pin.pin-varld:not(.pin-aktiv):not(.pin-mytisk):not(.selected) .pin-label {
   display: none;
 }
 
@@ -3576,6 +3590,7 @@ body.drawer-scroll-lock {
 }
 .bk-legend-dot.leg-aktiv { background: #b52b1f; }
 .bk-legend-dot.leg-bok { background: #422412; border-color: #f0ca77; }
+.bk-legend-dot.leg-mytisk { background: #3d245e; border-color: #f2cf78; box-shadow: 0 0 4px rgba(154, 102, 224, 0.8); }
 .bk-legend-dot.leg-varld { background: #26221c; border-color: #ded4be; }
 
 .bk-legend-line {

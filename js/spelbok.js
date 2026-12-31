@@ -329,7 +329,7 @@ const Spelbok = (() => {
         const ow = JSON.parse(owRaw);
         if (ow && ow.namn) {
           owBtn.textContent = `› Fortsätt som ${ow.namn} (Dag ${ow.dag || 1})`;
-          if (owHint) owHint.textContent = `Pågående vandring · ${ow.silver || 0} silver · ${ow.besokta ? ow.besokta.length : 1}/14 riken besökta`;
+          if (owHint) owHint.textContent = `Pågående vandring · ${ow.silver || 0} silver · ${ow.besokta ? ow.besokta.length : 1}/36 platser besökta`;
           if (owRib) owRib.textContent = `✦ Dag ${ow.dag || 1}`;
         }
       }
@@ -913,7 +913,8 @@ const Spelbok = (() => {
     skog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l-5.5 8h3L5 17h14l-4.5-6h3L12 3z"/><path d="M12 17v4"/></svg>',
     gruva: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20L9 7l4 6 3-4 6 11H2z"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/></svg>',
     vulkan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-11h6l6 11H3z"/><path d="M10 9c0-2 1.5-2.5 2-4 .5 1.5 2 2 2 4"/></svg>',
-    is: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M4.5 7l15 10"/><path d="M19.5 7l-15 10"/></svg>'
+    is: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M4.5 7l15 10"/><path d="M19.5 7l-15 10"/></svg>',
+    mytisk: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/><circle cx="12" cy="11" r="2.2"/></svg>'
   };
 
   const KARTPUNKTER = [
@@ -995,7 +996,14 @@ const Spelbok = (() => {
     { id: 'sjoborg', namn: 'Sjöborgs sjunkna slott', rike: 'Södra arkipelagen', x: 62, y: 79, ikon: 'borg', text: 'Ett uråldrigt kustslott halvt nedsjunket i de södra skären, vars murar blottas vid lågvatten.' },
     { id: 'gramyren', namn: 'Gråmyrens träsk', rike: 'Mellanlandets dimträsk', x: 48, y: 63, ikon: 'trask', text: 'Evigt dimtunga torvmossar där blå lysmossa och sällsynta träskörter växer över bottenlösa gölar.' },
     { id: 'rimfastet', namn: 'Rimfästets isborg', rike: 'Nordöstra glaciärmassivet', x: 68, y: 20, ikon: 'borg', text: 'En frusen forntidsborg insprängd högt i nordöstra glaciärkedjan.' },
-    { id: 'timravars_ring', namn: 'Timravars stenring', rike: 'Norra högslätten', x: 67, y: 35, ikon: 'ruin', text: 'Tolv grå monoliter där vinden sägs viska namn från det försvunna riket Timravar.' }
+    { id: 'timravars_ring', namn: 'Timravars stenring', rike: 'Norra högslätten', x: 67, y: 35, ikon: 'ruin', text: 'Tolv grå monoliter där vinden sägs viska namn från det försvunna riket Timravar.' },
+    // Sex mytomspunna platser (synkade med Altronds atlas & Fria stigar)
+    { id: 'orunvels_spegel', namn: 'Orunvels Spegelsjö', rike: '✦ Mytomspunnen plats · Norra Trimfjäll', x: 50, y: 27, ikon: 'mytisk', mytisk: true, text: 'En cirkelrund, iskall kittelsjö mellan svarta basaltkammar där stjärnan Orunvel speglas under vattenytan om natten och sju forntida offerkärl står huggna i berget.' },
+    { id: 'veloruns_avgrund', namn: 'Veloruns Dränkta Katedral', rike: '✦ Mytomspunnen plats · Västerhavet', x: 11, y: 55, ikon: 'mytisk', mytisk: true, text: 'Halvt översvämmade obsidianvalv och lutande pelare långt ute i Västerhavets bränningar, där tidvattnet andas med ett djupt, orgelliknande dån.' },
+    { id: 'vedrasils_hjarta', namn: 'Vedrasils Hjärterot', rike: '✦ Mytomspunnen plats · Urskogens innersta', x: 21, y: 69, ikon: 'mytisk', mytisk: true, text: 'En levande katedral av sammanvuxna jättestammar djupt inne i Veyrdhal där kompasser tappar riktning och skogen bevarar bortglömda namn i sin bark.' },
+    { id: 'brakkos_tron', namn: 'Brakkos Askspira', rike: '✦ Mytomspunnen plats · Nordvästra glödkusten', x: 21, y: 18, ikon: 'mytisk', mytisk: true, text: 'En knivskarp pelare av glaserad basalt vid den yttersta nordvästudden där slocknade lavatrappor och gamla smidesstäd glöder i mörkret.' },
+    { id: 'isuldrals_spegelhall', namn: 'Isuldrals Frysta Dom', rike: '✦ Mytomspunnen plats · Yttersta polarisen', x: 61, y: 12, ikon: 'mytisk', mytisk: true, text: 'En glasblank kupol av kärnis högt uppe i den eviga glaciären där forna skeppsstävar och stenblock vilar infrusna i stillastående tid.' },
+    { id: 'skuggskarens_fyr', namn: 'Skuggskärens Svarta Fyr', rike: '✦ Mytomspunnen plats · Sydöstra utskären', x: 88, y: 78, ikon: 'mytisk', mytisk: true, text: 'Ett uråldrigt skiffertorn omgivet av tre sekels skeppsvrak, vars mörka glasspegel sägs tändas av sig själv i ett blekt sken om natten.' }
   ];
 
   // Krökta rutter för respektive bok (följer kustlinjer, floder och bergspass)
@@ -1015,7 +1023,13 @@ const Spelbok = (() => {
     { vag: 'land', pts: [[70, 61], [62, 52], [54, 46], [55, 35]] },
     { vag: 'land', pts: [[41, 66], [48, 63], [59, 63], [70, 61]] },
     { vag: 'land', pts: [[59, 25], [64, 22], [68, 20]] },
-    { vag: 'land', pts: [[55, 35], [67, 35], [78, 46]] }
+    { vag: 'land', pts: [[55, 35], [67, 35], [78, 46]] },
+    { vag: 'land', pts: [[42, 34], [46, 30], [50, 27], [55, 25], [59, 25]] },
+    { vag: 'sjo',  pts: [[23, 47], [16, 49], [11, 55]] },
+    { vag: 'land', pts: [[27, 61], [24, 65], [21, 69]] },
+    { vag: 'sjo',  pts: [[18, 27], [17, 22], [21, 18], [28, 13], [36, 13], [44, 15]] },
+    { vag: 'land', pts: [[68, 20], [65, 16], [61, 12]] },
+    { vag: 'sjo',  pts: [[72, 77], [81, 80], [88, 78]] }
   ];
 
   let kartLabelModeBk = 'smart';
@@ -2188,6 +2202,7 @@ const Spelbok = (() => {
       legendEl.innerHTML = `
         <span class="bk-legend-item"><span class="bk-legend-dot leg-aktiv"></span>Du är här</span>
         <span class="bk-legend-item"><span class="bk-legend-dot leg-bok"></span>Denna boks platser</span>
+        <span class="bk-legend-item"><span class="bk-legend-dot leg-mytisk"></span>Mytomspunnen plats</span>
         <span class="bk-legend-item"><span class="bk-legend-dot leg-varld"></span>Övriga Altrond</span>
         <span class="bk-legend-item"><span class="bk-legend-line leg-bok"></span>Bokens färdväg</span>
         <span class="bk-legend-item"><span class="bk-legend-line"></span>Landled</span>
@@ -2213,12 +2228,14 @@ const Spelbok = (() => {
     KARTPUNKTER.forEach(punkt => {
       const btn = document.createElement('button');
       const arAktivBokPunkt = aktivBokId === 'bok6' ? !!punkt.bok6 : aktivBokId === 'bok5' ? !!punkt.bok5 : aktivBokId === 'bok4' ? !!punkt.bok4 : aktivBokId === 'bok3' ? !!punkt.bok3 : aktivBokId === 'bok2' ? !!punkt.bok2 : !!punkt.bok1;
+      const arMytisk = !!punkt.mytisk || punkt.ikon === 'mytisk';
       const svgIkon = KART_IKONER_BK[punkt.ikon] || KART_IKONER_BK.stad;
       btn.type = 'button';
-      btn.className = `map-pin bk-map-pin${arAktivBokPunkt ? ' pin-bok1' : ' pin-varld'}${punkt.id === aktivId ? ' pin-aktiv' : ''}`;
+      btn.className = `map-pin bk-map-pin${arAktivBokPunkt ? ' pin-bok1' : ' pin-varld'}${arMytisk ? ' pin-mytisk' : ''}${punkt.id === aktivId ? ' pin-aktiv' : ''}`;
       btn.style.left = `${punkt.x}%`;
       btn.style.top = `${punkt.y}%`;
       btn.dataset.punktId = punkt.id;
+      btn.setAttribute('aria-label', `${punkt.namn} (${punkt.rike})`);
       btn.title = `${punkt.namn} (${punkt.rike})`;
       btn.innerHTML = `<span class="bk-pin-icon">${svgIkon}</span><span class="pin-label">${punkt.namn.split(' · ')[0]}</span>`;
       btn.addEventListener('click', () => visaPlatsInfo(punkt));
