@@ -3679,3 +3679,114 @@ body.drawer-scroll-lock {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+   80-TALS SVARTVITA TUSCHILLUSTRATIONER & OMRÅDESKARTOR (v4.6)
+   ============================================================ */
+.tusch-plate {
+  display: block;
+  mix-blend-mode: multiply;
+  filter: contrast(1.07);
+  user-select: none;
+}
+
+.folk-card-portratt {
+  width: 96px;
+  height: 122px;
+  object-fit: contain;
+  margin: 0 auto 0.55rem;
+}
+
+.sid-portratt-wrap {
+  padding: 0.5rem 0.65rem 0.1rem;
+  display: flex;
+  justify-content: center;
+  background: var(--paper-card);
+}
+
+.sid-portratt-wrap img {
+  width: 108px;
+  height: 136px;
+  object-fit: contain;
+}
+
+.strid-tusch-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.7rem 1.2rem 0.35rem;
+  background: var(--paper-base);
+  border-bottom: 1px dotted var(--rule-mid);
+}
+
+.strid-tusch-fiende {
+  max-height: 195px;
+  max-width: 165px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.strid-tusch-spelare {
+  max-height: 132px;
+  max-width: 106px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.92;
+}
+
+.strid-tusch-vs {
+  font-family: var(--font-title);
+  font-size: 0.86rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-red);
+  text-transform: uppercase;
+}
+
+.natur-kort-with-tusch {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.natur-kort-with-tusch img {
+  width: 88px;
+  height: 112px;
+  object-fit: contain;
+}
+
+.map-mode-tabs {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.map-mode-tabs .btn.active {
+  background: var(--ink-black);
+  color: var(--paper-base);
+  border-color: var(--ink-black);
+}
+
+@media (max-width: 560px) {
+  .strid-tusch-fiende {
+    max-height: 150px;
+    max-width: 130px;
+  }
+  .strid-tusch-spelare {
+    display: none;
+  }
+  .strid-tusch-vs {
+    display: none;
+  }
+  .natur-kort-with-tusch {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+  .natur-kort-with-tusch img {
+    width: 68px;
+    height: 88px;
+  }
+}

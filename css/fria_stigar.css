@@ -1664,6 +1664,26 @@
   }
 }
 
+.ow-npc-portrait-wrap {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.ow-npc-portrait-img {
+  width: 86px;
+  height: 110px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  .ow-npc-portrait-img {
+    width: 68px;
+    height: 88px;
+  }
+}
+
 /* Årstidspiller, taktiska stridsval & expeditionsbanner (v4.0) */
 .ow-season-pill {
   font-style: normal;

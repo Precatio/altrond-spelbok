@@ -1522,13 +1522,17 @@ const FriaStigar = (() => {
       const saljPris = saljDef ? Math.max(2, Math.round(saljDef.pris * 1.05)) : 0;
       const kopDef = pers.saljer_id ? hamtaForemalDef(pers.saljer_id) : null;
 
+      const dynPort = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaKaraktarPortratt(pers.id, pers.titel) : '';
       panel.style.display = 'block';
       panel.innerHTML = `
         <div class="ow-story-panel-header">
-          <div>
-            <div class="ow-chronicle-eyebrow">${esc(pers.titel)}${pers.arAterseende ? ' &bull; ✦ Gammal bekant' : ''}</div>
-            <h2>${esc(pers.namn)}</h2>
-            <div class="ow-story-sub">${esc(pers.utseende)}</div>
+          <div class="ow-npc-portrait-wrap">
+            ${dynPort ? `<img src="${dynPort}" alt="${esc(pers.namn)}" class="tusch-plate ow-npc-portrait-img">` : ''}
+            <div>
+              <div class="ow-chronicle-eyebrow">${esc(pers.titel)}${pers.arAterseende ? ' &bull; ✦ Gammal bekant' : ''}</div>
+              <h2>${esc(pers.namn)}</h2>
+              <div class="ow-story-sub">${esc(pers.utseende)}</div>
+            </div>
           </div>
           <button type="button" class="btn btn-sm" id="ow-dyn-close">Ta farväl</button>
         </div>
@@ -1833,13 +1837,17 @@ const FriaStigar = (() => {
       return kap && kap.plats === state.platsId;
     });
 
+    const npcPort = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaKaraktarPortratt(npc.id, npc.titel) : '';
     panel.style.display = 'block';
     panel.innerHTML = `
       <div class="ow-story-panel-header">
-        <div>
-          <div class="ow-chronicle-eyebrow">${esc(npc.titel)} &bull; <span class="ow-rel-pill ${rel.cls}">${rel.text}</span></div>
-          <h2>${esc(npc.namn)}</h2>
-          <div class="ow-story-sub">${esc(npc.utseende)}</div>
+        <div class="ow-npc-portrait-wrap">
+          ${npcPort ? `<img src="${npcPort}" alt="${esc(npc.namn)}" class="tusch-plate ow-npc-portrait-img">` : ''}
+          <div>
+            <div class="ow-chronicle-eyebrow">${esc(npc.titel)} &bull; <span class="ow-rel-pill ${rel.cls}">${rel.text}</span></div>
+            <h2>${esc(npc.namn)}</h2>
+            <div class="ow-story-sub">${esc(npc.utseende)}</div>
+          </div>
         </div>
         <button type="button" class="btn btn-sm" id="ow-npc-close">Ta farväl</button>
       </div>
@@ -3196,11 +3204,17 @@ const FriaStigar = (() => {
     const kopDef = vf.saljer_id ? hamtaForemalDef(vf.saljer_id) : null;
     const introHtml = String(vf.intro || '').split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
 
+    const vfPort = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaKaraktarPortratt(vf.id, vf.titel) : '';
     container.innerHTML = `
       <div class="ow-vagmote-box">
-        <div class="ow-journey-phase-tag">✦ Möte längs vägen &bull; ${esc(vf.titel)}</div>
-        <h3>${esc(vf.namn)}</h3>
-        <div class="ow-story-sub">${esc(vf.utseende)}</div>
+        <div class="ow-npc-portrait-wrap">
+          ${vfPort ? `<img src="${vfPort}" alt="${esc(vf.namn)}" class="tusch-plate ow-npc-portrait-img">` : ''}
+          <div>
+            <div class="ow-journey-phase-tag">✦ Möte längs vägen &bull; ${esc(vf.titel)}</div>
+            <h3>${esc(vf.namn)}</h3>
+            <div class="ow-story-sub">${esc(vf.utseende)}</div>
+          </div>
+        </div>
         <div class="para-text" style="margin-top:0.7rem">${vmState.svarHtml || introHtml}</div>
         <div class="ow-npc-actions">
           <button type="button" class="btn btn-sm" data-vm="rykte" ${vmState.rykteGjort ? 'disabled' : ''}>
@@ -3838,11 +3852,21 @@ const FriaStigar = (() => {
       ? ExpeditionMotor.STRID_TAKTIKER
       : [{ id: 'fast', namn: '⚔ Slå stridsrunda', info: 'Balanserat anfall.', ksMod: 0, skadaMod: 0, skyddMod: 0 }];
 
+    const fiBild = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaFiendeBild(varelse.id || varelse.namn) : '';
+    const spBild = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaKallPortratt(state.bakgrundId) : '';
+
     modal.style.display = 'flex';
     modal.innerHTML = `
       <div class="strid-kort">
         <div class="dialog-eyebrow">${varelse.legendarisk ? '✦ LEGENDARISKT VIDUNDER' : 'Möte i vildmarken'} &bull; ${esc(varelse.rike)}</div>
         <h2 style="font-family:var(--font-title);margin:0.2rem 0 0.4rem">${esc(varelse.namn)}</h2>
+        ${fiBild ? `
+          <div class="strid-tusch-banner" style="margin:0.35rem 0 0.65rem;padding:0.45rem 0.5rem">
+            ${spBild ? `<img src="${spBild}" alt="${esc(state.namn)}" class="tusch-plate strid-tusch-spelare">` : ''}
+            ${spBild ? `<span class="strid-tusch-vs">⚔</span>` : ''}
+            <img src="${fiBild}" alt="${esc(varelse.namn)}" class="tusch-plate strid-tusch-fiende">
+          </div>
+        ` : ''}
         <p style="font-style:italic;margin:0 0 0.85rem;color:var(--ink-muted)">${esc(varelse.beskrivning)}</p>
         <div class="strid-bars">
           <div>
@@ -4264,6 +4288,13 @@ const FriaStigar = (() => {
 
     document.getElementById('ow-sid-namn').textContent = state.namn;
     document.getElementById('ow-sid-bakgrund').textContent = state.bakgrundNamn;
+    const owPortWrap = document.getElementById('ow-sid-portratt-wrap');
+    const owPortImg = document.getElementById('ow-sid-portratt-img');
+    if (owPortWrap && owPortImg && typeof TuschGalleri !== 'undefined') {
+      owPortImg.src = TuschGalleri.hamtaKallPortratt(state.bakgrundId);
+      owPortImg.alt = `${state.namn} — ${state.bakgrundNamn}`;
+      owPortWrap.style.display = 'flex';
+    }
     const utsEl = document.getElementById('ow-sid-utseende');
     if (utsEl) {
       utsEl.textContent = state.utseende || '';
@@ -4508,13 +4539,19 @@ const FriaStigar = (() => {
       const legKlara = allaV.filter(v => v.legendarisk && (state.besegrade[v.id] || 0) > 0).length;
       box.innerHTML = `
         <p class="notebook-hint">Upptäckta varelser: <strong>${sedda.length} / ${allaV.length}</strong> &bull; Fällda legendariska vidunder: <strong>${legKlara} / 4</strong> &bull; Upptäckta föremål/växter: <strong>${state.upptacktForemal.length} / ${Object.keys(varld.foremal).length}</strong></p>
-        ${sedda.map(v => `
-          <div class="ledtrad-kort natur-kort natur-fauna">
-            <div class="ledtrad-meta">${v.legendarisk ? '✦ LEGENDARISKT' : 'Varelse'} &bull; ${esc(v.rike)} &bull; Fällda: ${state.besegrade[v.id] || 0}</div>
-            <h3>${esc(v.namn)}</h3>
-            <p>${esc(v.beskrivning)}</p>
-          </div>
-        `).join('') || '<p class="notebook-empty">Du har inte mött några säregna varelser ännu.</p>'}
+        ${sedda.map(v => {
+          const vb = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaFiendeBild(v.id || v.namn) : '';
+          return `
+            <div class="ledtrad-kort natur-kort natur-fauna${vb ? ' natur-kort-with-tusch' : ''}">
+              ${vb ? `<img src="${vb}" alt="${esc(v.namn)}" class="tusch-plate" loading="lazy">` : ''}
+              <div>
+                <div class="ledtrad-meta">${v.legendarisk ? '✦ LEGENDARISKT' : 'Varelse'} &bull; ${esc(v.rike)} &bull; Fällda: ${state.besegrade[v.id] || 0}</div>
+                <h3>${esc(v.namn)}</h3>
+                <p>${esc(v.beskrivning)}</p>
+              </div>
+            </div>
+          `;
+        }).join('') || '<p class="notebook-empty">Du har inte mött några säregna varelser ännu.</p>'}
       `;
       return;
     }
