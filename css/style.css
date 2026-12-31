@@ -3885,18 +3885,20 @@ body.drawer-scroll-lock {
   );
 }
 
-/* 2. §-nummer infattat i snidad stenmedaljong */
+/* 2. Paragrafnummer infattat i snidad stenmedaljong */
 .para-nummer {
   width: min(390px, 100%);
   aspect-ratio: 875 / 214;
   min-height: 76px;
   margin: 0 auto 0.55rem;
-  padding: 0 36%;
+  padding: 0 0 0.14em;
   gap: 0;
-  font-size: clamp(0.92rem, 2.2vw, 1.18rem);
-  letter-spacing: 0.05em;
+  white-space: nowrap;
+  line-height: 1;
+  font-size: clamp(1.32rem, 3.1vw, 1.68rem);
+  letter-spacing: 0.04em;
   color: var(--ink-black);
-  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.72);
+  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.78);
   background-image: url("../assets/grafik/ui/medalj_paragraf.jpg");
   background-image: image-set(
     url("../assets/grafik/ui/medalj_paragraf.webp") type("image/webp") 1x,
@@ -4061,8 +4063,8 @@ body.drawer-scroll-lock {
   .para-nummer {
     width: min(300px, 96%);
     min-height: 66px;
-    font-size: 0.94rem;
-    padding: 0 34%;
+    font-size: 1.24rem;
+    padding: 0 0 0.12em;
   }
   .prolog-title,
   .page-header h1 {

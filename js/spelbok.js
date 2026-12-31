@@ -1194,7 +1194,7 @@ const Spelbok = (() => {
 
     container.innerHTML = `
       <div class="para-meta-rad">
-        <span class="para-nummer">§ ${para.id}</span>
+        <span class="para-nummer" aria-label="Paragraf ${para.id}">${para.id}</span>
         ${para.plats ? `<span class="para-plats">${para.plats}</span>` : ''}
       </div>
       <h1 class="para-titel">${para.titel}</h1>
