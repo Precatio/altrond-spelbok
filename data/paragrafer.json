@@ -1704,7 +1704,7 @@
               {
                 "text": "”Valvet håller tröskeln sluten; världen vakar” — minnet av Valvkrigen då Timrakroken föll",
                 "ratt": true,
-                "svar": "Stenbrickan glider in med ett dovt, rent klick! Bakom reliefen öppnar sig en torr väktarnisch från Grundäldern: du finner **3 silvermynt**, en välförseglad dos **vyrk** och en klar bäring som ger dig **+2 på ditt nästa slag**."
+                "svar": "Stenbrickan glider in med ett dovt, rent klick! Bakom reliefen öppnar sig en torr väktarnisch från Grundäldern: du finner **Umbryms stjärndolk (+2 skada)** — smidd efter Umbrym Kuppelbyggarens gamla gillesmönster — samt en förseglad dos **vyrk** och **+2 på ditt nästa slag**."
               },
               {
                 "text": "”Havet öppnar hamnen; elden vakar” — minnet av Fjordlordskrigen vid Taravoss",
@@ -1718,8 +1718,8 @@
               }
             ],
             "lyckad_effekter": {
+              "ge_foremal": "Umbryms stjärndolk (+2 skada)",
               "modifiera": {
-                "silver": 3,
                 "vyrk": 1,
                 "nasta_slag_bonus": 2
               }
@@ -3545,7 +3545,7 @@
               {
                 "text": "”Flodarmens hamn” och ”djupets hall” — vrid både flod- och bergshjulet samtidigt",
                 "ratt": true,
-                "svar": "Bolk grymtar gillande när mässingsluckan fjädrar upp! Inuti ligger en gammal kurirgömma: du tar tillvara **2 Proviant** och **2 silvermynt**."
+                "svar": "Bolk grymtar gillande när mässingsluckan fjädrar upp! Inuti ligger **Vators flodsigill i brons** — ett ärgat skråmärke från Nedrynns förste slussbyggare — samt en torr bunt **Skugglavendel (+4 KP)** och **1 Proviant**."
               },
               {
                 "text": "”Stjärnans natt” och ”glödens skärpa” — tryck in stjärnsymbolen",
@@ -3559,9 +3559,12 @@
               }
             ],
             "lyckad_effekter": {
+              "ge_foremal": [
+                "Vators flodsigill i brons",
+                "Skugglavendel"
+              ],
               "modifiera": {
-                "proviant": 2,
-                "silver": 2
+                "proviant": 1
               }
             },
             "misslyckad_effekter": {

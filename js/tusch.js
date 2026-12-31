@@ -533,14 +533,14 @@ const TuschGalleri = (() => {
     if (/pr[aå]mhake|b[aå]kspjut|grottspjut|vulkanspjut|glaci[aä]rharpun|harpun|spjut/.test(s)) return UTRUSTNING_BILDER.spjut;
     if (/gl[oö]dhammare|malmhammare|m[aä]starhammare/.test(s)) return UTRUSTNING_BILDER.hammare;
     if (/klubba|morgonstj/.test(s)) return UTRUSTNING_BILDER.klubba;
-    if (/resonansstav|st[aä]mstav/.test(s)) return UTRUSTNING_BILDER.resonansstav;
+    if (/resonansstav|st[aä]mstav|klangstav|silverkl[aä]pp/.test(s)) return UTRUSTNING_BILDER.resonansstav;
     if (/resestav|munkstav|vandrarstav|\bstav\b|\bkäpp\b/.test(s)) return UTRUSTNING_BILDER.stav;
-    if (/sk[aä]rg[aå]rdsdolk|st[aå]ldolk|kopparstickare|\bdolk\b/.test(s)) return UTRUSTNING_BILDER.dolk;
+    if (/sk[aä]rg[aå]rdsdolk|st[aå]ldolk|stj[aä]rndolk|kopparstickare|\bdolk\b/.test(s)) return UTRUSTNING_BILDER.dolk;
     if (/b[aå]tkniv|jaktkniv|skeppskniv|bergskniv|sk[oö]rdekniv/.test(s)) return UTRUSTNING_BILDER.klinga_dolk;
-    if (/basaltklinga|basaltst[aå]lsklinga|vulkanklinga/.test(s)) return UTRUSTNING_BILDER.svard_vulkan;
+    if (/basaltklinga|basaltst[aå]lsklinga|vulkanklinga|runklinga i basaltst[aå]l/.test(s)) return UTRUSTNING_BILDER.svard_vulkan;
     if (/khalj[aä]rnssv[aä]rd|isklinga/.test(s)) return UTRUSTNING_BILDER.svard_is;
     if (/himmelsj[aä]rnsklinga|v[aä]ktarklinga|skaldeklinga|klangst[aå]lssv[aä]rd|tandklinga/.test(s)) return UTRUSTNING_BILDER.svard_run;
-    if (/[aä]ntringshuggare|tullgalej-huggare|skeppssabel|sj[oö]st[aå]lshuggare/.test(s)) return UTRUSTNING_BILDER.svard_brons;
+    if (/[aä]ntringshuggare|tullgalej-huggare|skeppssabel|sj[oö]st[aå]lshuggare|sj[oö]manshuggare/.test(s)) return UTRUSTNING_BILDER.svard_brons;
     if (/sv[aä]rd|klinga|huggare|sabel/.test(s)) return UTRUSTNING_BILDER.svard_stal;
 
     // 7. Rustningar, harnesk & kappor (ej råa jägarskinn/fällar som inte är plagg!)

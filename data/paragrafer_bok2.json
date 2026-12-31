@@ -943,7 +943,7 @@
               {
                 "text": "”Cavrallon bär det förbjudna öknamnet — och Gondtal den Enande slöt Malgurd-pakten!”",
                 "ratt": true,
-                "svar": "Väktaren nickar med djup respekt och drar fram en liten skinnpung ur bältet: ”Du känner stenen och dess minne.” Han skänker dig **4 silvermynt**, en dos **vyrk** och ett vakttips som ger **+2 på ditt nästa slag**."
+                "svar": "Väktaren nickar med djup respekt och låser upp klanens gamla vapenskåp: ”Du känner stenen och dess minne.” Han lägger **Gondtals malmhammare (+2 skada)** i dina händer — smidd till minne av Gondtal den Enande — samt en dos **vyrk** och **+2 på ditt nästa slag**."
               },
               {
                 "text": "”Askravel kallas Jarnund — och Ravalkim den Förstörande slöt pakten!”",
@@ -957,8 +957,8 @@
               }
             ],
             "lyckad_effekter": {
+              "ge_foremal": "Gondtals malmhammare (+2 skada)",
               "modifiera": {
-                "silver": 4,
                 "vyrk": 1,
                 "nasta_slag_bonus": 2
               }
@@ -4059,7 +4059,7 @@
               {
                 "text": "”Järnhallen består; skärpan i glöden når sitt fullkomliga ögonblick”",
                 "ratt": true,
-                "svar": "”Skarpare öra än halva klanrådet!” skrattar Kormak och skjuter fram sitt järnskodda skrin: du bärgar **3 silvermynt**, **1 Proviant** och **+2 på nästa slag**."
+                "svar": "”Skarpare öra än halva klanrådet!” skrattar Kormak och skjuter fram sitt järnskodda skrin: du mottar **Kormaks klangstav i himmelsjärn (+2 skada)** från Hallkrigens slut samt **+2 på ditt nästa slag**."
               },
               {
                 "text": "”Vattenporten öppnas; dimman täcker roten”",
@@ -4073,9 +4073,8 @@
               }
             ],
             "lyckad_effekter": {
+              "ge_foremal": "Kormaks klangstav i himmelsjärn (+2 skada)",
               "modifiera": {
-                "silver": 3,
-                "proviant": 1,
                 "nasta_slag_bonus": 2
               }
             },

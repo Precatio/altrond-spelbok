@@ -1335,7 +1335,7 @@
               {
                 "text": "”Tidvattnets svall · kurs över djupet · hamn” — och De Tre Havens Krig vid Sundvar",
                 "ratt": true,
-                "svar": "Prästinnan ler varmt och öppnar en saltförseglad nisch i altaret: du erhåller styrkande **Ambertångste**, **3 silvermynt** och **+2 på ditt nästa slag**."
+                "svar": "Prästinnan ler varmt och öppnar en saltförseglad nisch i altaret: du erhåller **Tavrinaurs saltamulett** — vigd till minne av prästinnan som bilade Raumas Sorg — samt styrkande **Ambertångste** och **+2 på ditt nästa slag**."
               },
               {
                 "text": "”Glödande smide · hammarslag · ugn” — och Malm- och Vulkankrisen",
@@ -1349,9 +1349,11 @@
               }
             ],
             "lyckad_effekter": {
-              "ge_foremal": "Ambertångste",
+              "ge_foremal": [
+                "Tavrinaurs saltamulett",
+                "Ambertångste"
+              ],
               "modifiera": {
-                "silver": 3,
                 "nasta_slag_bonus": 2
               }
             },
@@ -6991,7 +6993,7 @@
               {
                 "text": "Prästinnan som bilade Fjordlordskrigen under tredagarsstormen med Havnitsavtalet",
                 "ratt": true,
-                "svar": "Mässingsregeln slår upp rent! I fyrvaktarens nödlåda finner du **2 Proviant**, **4 silvermynt** och torra tändstickor som ger **+2 på ditt nästa slag**."
+                "svar": "Mässingsregeln slår upp rent! I fyrvaktarens nödkista från De Tre Havens Krig finner du **Havnits sjömanshuggare (+2 skada)** samt **1 Proviant** och **+2 på ditt nästa slag**."
               },
               {
                 "text": "Skaldemästaren som skrev Urkvädena i Bragenor efter Den Stora Riden",
@@ -7005,9 +7007,9 @@
               }
             ],
             "lyckad_effekter": {
+              "ge_foremal": "Havnits sjömanshuggare (+2 skada)",
               "modifiera": {
-                "proviant": 2,
-                "silver": 4,
+                "proviant": 1,
                 "nasta_slag_bonus": 2
               }
             },

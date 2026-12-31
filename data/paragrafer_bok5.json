@@ -5643,7 +5643,7 @@
               {
                 "text": "”Klipprunan består” & ”glödens skärpa” — runläsaren Ogdrun",
                 "ratt": true,
-                "svar": "Bronsluckan springer upp med en ren, djup ton! Där inne finner du värmande **Eldsliljasalva**, **4 silvermynt** och **+2 på nästa slag**."
+                "svar": "Bronsluckan springer upp med en ren, djup ton! Där inne vilar **Ogdruns runklinga i basaltstål (+2 skada)** — smidd till minne av runläsarens femåriga vandring — samt värmande **Eldsliljasalva** och **+2 på nästa slag**."
               },
               {
                 "text": "”Savens krona” & ”havets kurs” — prästinnan Tavrinaur",
@@ -5657,9 +5657,11 @@
               }
             ],
             "lyckad_effekter": {
-              "ge_foremal": "Eldsliljasalva",
+              "ge_foremal": [
+                "Ogdruns runklinga i basaltstål (+2 skada)",
+                "Eldsliljasalva"
+              ],
               "modifiera": {
-                "silver": 4,
                 "nasta_slag_bonus": 2
               }
             },
@@ -7707,7 +7709,7 @@
               {
                 "text": "Malm-gränsavtalet efter Malm- och Vulkankrisen — och i Askric ställs smidets resultat alltid först",
                 "ratt": true,
-                "svar": "Bragi brister ut i ett hjärtligt skratt och skänker dig skaldens reseväska: **3 silvermynt**, **1 dos vyrk** och **+2 på ditt nästa slag**."
+                "svar": "Bragi brister ut i ett hjärtligt skratt och skänker dig både **Syravels kvädesbok** ur Bragi-hälls arkiv och **Bragenors skaldeklinga (+2 skada)** med silverlindat fäste, samt **+2 på ditt nästa slag**."
               },
               {
                 "text": "Havnitsavtalet efter Fjordlordskrigen — och Askric saknar hårda konsonanter",
@@ -7721,9 +7723,11 @@
               }
             ],
             "lyckad_effekter": {
+              "ge_foremal": [
+                "Syravels kvädesbok",
+                "Bragenors skaldeklinga (+2 skada)"
+              ],
               "modifiera": {
-                "silver": 3,
-                "vyrk": 1,
                 "nasta_slag_bonus": 2
               }
             },

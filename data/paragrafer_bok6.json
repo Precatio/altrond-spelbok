@@ -5341,7 +5341,7 @@
               {
                 "text": "Silverklockan Skyrhäll — och *klar-* = ren ton, *skarn-* = urberg/malm",
                 "ratt": true,
-                "svar": "Asken klingar rent som en stämgaffel och öppnar sig! Du finner **2 Proviant**, **1 dos vyrk** och en klangstyrka som ger **+2 på ditt nästa slag**."
+                "svar": "Asken klingar rent som en stämgaffel och öppnar sig! Du lyfter upp **Skyrhälls silverkläpp** — vigd i Eryndral efter Himdar-schismet — vars rena ton stillar ditt sinne (**−1 Gudabundenhet**), samt **1 dos vyrk** och **+2 på ditt nästa slag**."
               },
               {
                 "text": "Storklockan Gondklingan — och *klar-* = is, *skarn-* = vind",
@@ -5355,8 +5355,9 @@
               }
             ],
             "lyckad_effekter": {
+              "ge_foremal": "Skyrhälls silverkläpp",
               "modifiera": {
-                "proviant": 2,
+                "gudabundenhet": -1,
                 "vyrk": 1,
                 "nasta_slag_bonus": 2
               }
@@ -7103,7 +7104,7 @@
               {
                 "text": "Han förlorade förmågan att drömma — och *alt-* = mitt/stillhet, *dros-* = tröskel",
                 "ratt": true,
-                "svar": "Obsidiansigillet glider isär i tystnad! Inuti väktarnischen vilar en gyllene **Stjärnsvamp** (+5 KP vid användning) och en sällsam klarhet (**+2 på ditt nästa slag**)."
+                "svar": "Obsidiansigillet glider isär i tystnad! Inuti väktarnischen från år 455 f.V. vilar **Tedroskars väktarklinga (+2 skada)**, en gyllene **Stjärnsvamp** (+5 KP vid användning) samt en sällsam jordning (**−1 Gudabundenhet** och **+2 på ditt nästa slag**)."
               },
               {
                 "text": "Han förlorade synen — och *alt-* = eld, *dros-* = hammarslag",
@@ -7117,8 +7118,12 @@
               }
             ],
             "lyckad_effekter": {
-              "ge_foremal": "Stjärnsvamp",
+              "ge_foremal": [
+                "Tedroskars väktarklinga (+2 skada)",
+                "Stjärnsvamp"
+              ],
               "modifiera": {
+                "gudabundenhet": -1,
                 "nasta_slag_bonus": 2
               }
             },

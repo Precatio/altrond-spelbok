@@ -2952,7 +2952,7 @@
               {
                 "text": "Umbryt kallas Dalvel — och *riel-* betyder rot/ursprung",
                 "ratt": true,
-                "svar": "De tre barkpluggarna lossnar mjukt utan ett knak! I den torra rotgömman finner du en burk äkta **Verau-kåda (+5 KP)**, **3 silvermynt** och **+2 på nästa slag**."
+                "svar": "De tre barkpluggarna lossnar mjukt utan ett knak! I den torra krigsgömman från 432 f.V. finner du **Gräns-Ekens barkharnesk (+2 skydd)** samt en burk äkta **Verau-kåda (+5 KP)** och **+2 på nästa slag**."
               },
               {
                 "text": "Skarntal kallas Dalvel — och *riel-* betyder järnport",
@@ -2966,9 +2966,11 @@
               }
             ],
             "lyckad_effekter": {
-              "ge_foremal": "Verau-kåda (+5 KP)",
+              "ge_foremal": [
+                "Gräns-Ekens barkharnesk (+2 skydd)",
+                "Verau-kåda (+5 KP)"
+              ],
               "modifiera": {
-                "silver": 3,
                 "nasta_slag_bonus": 2
               }
             },
@@ -6528,7 +6530,7 @@
               {
                 "text": "Skuggbrotet (kronbyn tömdes ned i rottunnlarna) — *mael-* = stillhet, *dael-* = skugga",
                 "ratt": true,
-                "svar": "Luckan glider upp helt ljudlöst! Där nere göms en väktardepå: du tar tillvara **2 Proviant**, **1 dos vyrk** och **+2 på ditt nästa slag**."
+                "svar": "Luckan glider upp helt ljudlöst! Där nere göms en rotvandrardepå från Skuggbrotet: du sveper **Indravels skuggmantel (+2 skydd)** över axlarna och tar tillvara en gyllene **Stjärnsvamp** samt **+2 på ditt nästa slag**."
               },
               {
                 "text": "Himdar-schismet (tre urklockor krossades) — *mael-* = malm, *dael-* = eld",
@@ -6542,9 +6544,11 @@
               }
             ],
             "lyckad_effekter": {
+              "ge_foremal": [
+                "Indravels skuggmantel (+2 skydd)",
+                "Stjärnsvamp"
+              ],
               "modifiera": {
-                "proviant": 2,
-                "vyrk": 1,
                 "nasta_slag_bonus": 2
               }
             },
