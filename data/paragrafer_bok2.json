@@ -57,7 +57,7 @@
       "plats": "Skarntal · Vaktskjulet vid södra gränsbron",
       "tid": "Den åttonde natten i andra höstmånaden · Midnatt",
       "kartpunkt": "skarntal",
-      "text": "Du drar in **Gundir av Kalskar** i lä av brotornet. Hans andedräkt står vit och tunn i lyktskenet, och blodet från det djupa bronssticket i axeln har redan frusit mörkt mot yllekappan. Men hans grepp om din handled är järnhårt.\n\n”Lyssna noga — mina ben bär inte uppför passet”, flämtar han hest och drar loss den oljade **lädertuben** samt ett smalt, mörkt **silverstift** i himmelsjärn från sitt bälte. ”Det här är **Altronds kartrulle**, buren hela vägen från stjärnskådarna i Umbryt genom den andra skälvningen vid Slussvar. Den måste bäras in i **Malgurd**, märkas med djupets sanna bäring och föras genom **Gondryn Jarnkhals förbjudna tunnel** ända ut till grotthamnen **Cavrennis** — där en smuggelkatamaran väntar under en **violett gränslykta** för att föra den vidare mot Taravoss! Jag tillhör ingen orden, bara den gamla seden av **Gränslyktorna** — släkt efter släkt som ärvt ett enda löfte om vilken lykta som skall tändas när marken börjar skälva. Nu faller lyktan till dig!”\n\nHan lyfter blicken mot södra brofästet, där tre långa, orörliga silhuetter i ärgad bronsbrynja just kliver fram ur snödrevet utan ett enda ljud.\n\n”**Timravar** följde mig ända från forsen”, viskar Gundir. ”Ta rullen och stiftet nu! Jag stänger broportens järngaller bakom dig — men du måste vidare upp i Trimfjäll innan den tredje skälvningen sluter passet!”",
+      "text": "Du drar in **Gundir av Kalskar** i lä av brotornet. Hans andedräkt står vit och tunn i lyktskenet, och blodet från det djupa bronssticket i axeln har redan frusit mörkt mot yllekappan. Men hans grepp om din handled är järnhårt.\n\n”Lyssna noga — mina ben bär inte uppför passet”, flämtar han hest och drar loss den oljade **lädertuben** samt ett smalt, mörkt **silverstift** i himmelsjärn från sitt bälte. ”Det här är **Altronds kartrulle**, buren av **{{bok1_barare}}** hela vägen från stjärnskådarna i Umbryt genom den andra skälvningen vid Slussvar. Den måste bäras in i **Malgurd**, märkas med djupets sanna bäring och föras genom **Gondryn Jarnkhals förbjudna tunnel** ända ut till grotthamnen **Cavrennis** — där en smuggelkatamaran väntar under en **violett gränslykta** för att föra den vidare mot Taravoss! Jag tillhör ingen orden, bara den gamla seden av **Gränslyktorna** — släkt efter släkt som ärvt ett enda löfte om vilken lykta som skall tändas när marken börjar skälva. Nu faller lyktan till dig!”\n\nHan lyfter blicken mot södra brofästet, där tre långa, orörliga silhuetter i ärgad bronsbrynja just kliver fram ur snödrevet utan ett enda ljud.\n\n”**Timravar** följde mig ända från forsen”, viskar Gundir. ”Ta rullen och stiftet nu! Jag stänger broportens järngaller bakom dig — men du måste vidare upp i Trimfjäll innan den tredje skälvningen sluter passet!”",
       "effekter": {
         "ge_foremal": [
           "Altronds kartrulle",
@@ -72,7 +72,7 @@
       },
       "val": [
         {
-          "text": "Spänn lädertuben säkert över ryggen och undersök spåren från föregående bärare innan du möter faran på bron",
+          "text": "Spänn lädertuben säkert över ryggen och undersök spåren från {{bok1_barare}} innan du möter faran på bron",
           "notis": "Om du bär Rullen ofläckad från Bok I får du +1 på ditt nästa prov",
           "krav": {
             "kronikemarke": "RULLEN_OFLÄCKAD"

@@ -67,6 +67,57 @@ const Spelbok = (() => {
     return Math.max(0, Math.min(MAX_SKALVNINGAR, n));
   }
 
+  const STANDARD_BARARE = {
+    bok1: 'Sorin',
+    bok2: 'Marnak',
+    bok3: 'Solvik',
+    bok4: 'Halvor',
+    bok5: 'Sverre',
+    bok6: 'Einar'
+  };
+
+  function sparaBararNamn(bokId, namn) {
+    const rent = String(namn || '').trim();
+    if (!bokId || !rent) return;
+    try {
+      const sp = JSON.parse(localStorage.getItem('altrond_barare_namn') || '{}');
+      sp[bokId] = rent;
+      localStorage.setItem('altrond_barare_namn', JSON.stringify(sp));
+    } catch (e) {}
+  }
+
+  function sparaBararNamnFranKort(bokId, kortText) {
+    if (!bokId || !kortText) return;
+    const m = String(kortText).match(/ALTROND\s+BOK\s+[IV]+\s*[·•\-]\s*([^·•(]+?)(?:\s*\(|\s*[·•]|$)/i);
+    if (m && m[1] && m[1].trim()) {
+      sparaBararNamn(bokId, m[1].trim());
+    }
+  }
+
+  function hamtaBararNamn(bokId) {
+    try {
+      const raw = localStorage.getItem(`altrond_${bokId}_karaktar`);
+      if (raw) {
+        const k = JSON.parse(raw);
+        if (k && k.namn && k.namn.trim()) return k.namn.trim();
+      }
+      const sp = JSON.parse(localStorage.getItem('altrond_barare_namn') || '{}');
+      if (sp && sp[bokId] && sp[bokId].trim()) return sp[bokId].trim();
+      const kort = localStorage.getItem(`altrond_${bokId}_inklistrat_kort`);
+      if (kort) {
+        const m = kort.match(/ALTROND\s+BOK\s+[IV]+\s*[·•\-]\s*([^·•(]+?)(?:\s*\(|\s*[·•]|$)/i);
+        if (m && m[1] && m[1].trim()) return m[1].trim();
+      }
+    } catch (e) {}
+    return STANDARD_BARARE[bokId] || 'bäraren';
+  }
+
+  function svenskGenitiv(namn) {
+    const s = String(namn || '').trim();
+    if (!s) return '';
+    return /[sxzSXZ]$/.test(s) ? s : `${s}s`;
+  }
+
   function interpoleraSkalvningar(text) {
     if (!text || typeof text !== 'string' || !text.includes('{{')) return text;
     const n = hamtaAktuellaSkalvningar();
@@ -77,6 +128,14 @@ const Spelbok = (() => {
     const kvarOrd = GRUNDTAL_ORD[kvar] || String(kvar);
     const skalvFras = n === 0 ? 'inga skälvningar' : (n === 1 ? 'en skälvning' : `${grundOrd} skälvningar`);
     const kvarFras = kvar === 0 ? 'inga skälvningar kvar' : (kvar === 1 ? 'en skälvning kvar' : `${kvarOrd} skälvningar kvar`);
+
+    const b1 = hamtaBararNamn('bok1');
+    const b2 = hamtaBararNamn('bok2');
+    const b3 = hamtaBararNamn('bok3');
+    const b4 = hamtaBararNamn('bok4');
+    const b5 = hamtaBararNamn('bok5');
+    const forraMap = { bok2: b1, bok3: b2, bok4: b3, bok5: b4, bok6: b5 };
+    const forra = forraMap[aktivBokId] || b1;
 
     const karta = {
       skalvningar: String(n),
@@ -95,7 +154,19 @@ const Spelbok = (() => {
       kvar_skalvningar_fras: kvarFras,
       Kvar_skalvningar_fras: storBegynnelse(kvarFras),
       max_skalvningar: String(MAX_SKALVNINGAR),
-      max_skalvningar_ord: GRUNDTAL_ORD[MAX_SKALVNINGAR]
+      max_skalvningar_ord: GRUNDTAL_ORD[MAX_SKALVNINGAR],
+      bok1_barare: b1,
+      bok1_barare_genitiv: svenskGenitiv(b1),
+      bok2_barare: b2,
+      bok2_barare_genitiv: svenskGenitiv(b2),
+      bok3_barare: b3,
+      bok3_barare_genitiv: svenskGenitiv(b3),
+      bok4_barare: b4,
+      bok4_barare_genitiv: svenskGenitiv(b4),
+      bok5_barare: b5,
+      bok5_barare_genitiv: svenskGenitiv(b5),
+      forra_bararen: forra,
+      forra_bararen_genitiv: svenskGenitiv(forra)
     };
 
     return text.replace(/\{\{([a-zA-Z0-9_]+)\}\}/g, (match, nyckel) => (
@@ -183,6 +254,10 @@ const Spelbok = (() => {
   }
 
   function markeraBokAvklarad(bokId) {
+    try {
+      const k = KaraktarManager.hamtaKaraktar();
+      if (k && k.namn) sparaBararNamn(bokId, k.namn);
+    } catch (e) {}
     const arr = hamtaAvklaradeBocker();
     if (!arr.includes(bokId)) {
       arr.push(bokId);
@@ -795,7 +870,9 @@ const Spelbok = (() => {
       pasteIn.value = '';
       pasteIn.placeholder = `Klistra in kopierat Krönikekort från ${forraBokNamn} (valfritt)...`;
       parseBtn.onclick = () => {
-        const txt = (pasteIn.value || '').toUpperCase();
+        const rawTxt = (pasteIn.value || '').trim();
+        sparaBararNamnFranKort(forraBokId, rawTxt);
+        const txt = rawTxt.toUpperCase();
         const kanda = importLista.map(m => m.id);
         const funna = kanda.filter(id => txt.includes(id.toUpperCase()));
         if (funna.length === 0) {
@@ -804,7 +881,7 @@ const Spelbok = (() => {
         }
         importeradeBok1Marken = Array.from(new Set([...importeradeBok1Marken, ...funna]));
         synkaImportCheckboxar();
-        visaToast(`Läste in ${funna.length} Krönikemärken från Krönikekortet!`, 'gold');
+        visaToast(`Läste in ${funna.length} Krönikemärken från ${hamtaBararNamn(forraBokId)}s Krönikekort!`, 'gold');
       };
     }
   }

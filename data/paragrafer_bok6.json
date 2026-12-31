@@ -55,7 +55,7 @@
       "tid": "Den tjugosjätte natten i andra höstmånaden · Tidig polarnatt",
       "kartpunkt": "isvaldrim",
       "musik": "assets/musik/Isvaldrim.mp3",
-      "text": "Under den **isblå gränslyktans** svala, klara sken ligger kuriren **Sverre** från **Bragenor** halvt begravd i spröd rimsnö. Hans grå yllekappa är svedd i fållen och stel av fruset vatten från gränsälven, kinderna är vitfläckiga av köldbrand och runt hans ena handled sitter ett mörkt skärsår från en bronsklinga. När du stöder hans axlar pressar han en nött, vaxförseglad lädertub och ett smalt, svalt stift av mörkt himmelsjärn hårt i dina handflator.\n\n*”**Altronds kartrulle** och **Silverstiftet**,”* viskar han med sprucken stämma medan ångan ur hans mun fryser till rim i skägget. *”Den fjortonde skälvningen frös gränsälven mitt i sitt lopp bakom mig — bara fyra återstår innan världen sluter sitt andetag i **Altrum**! Bär rullen till **Frim-hall**, mät **Isvaldrims bäring** mot **Urnarvalstandens Stjärnkarta** och för den vidare söderut mot **Eryndral** innan nästa skälvning sliter upp isen! Akta dig — **Timravars** kalla isspanare gick redan genom snöyran bakom mig!”*",
+      "text": "Under den **isblå gränslyktans** svala, klara sken ligger kuriren **{{bok5_barare}}** från **Bragenor** halvt begravd i spröd rimsnö. Hans grå yllekappa är svedd i fållen och stel av fruset vatten från gränsälven, kinderna är vitfläckiga av köldbrand och runt hans ena handled sitter ett mörkt skärsår från en bronsklinga. När du stöder hans axlar pressar han en nött, vaxförseglad lädertub och ett smalt, svalt stift av mörkt himmelsjärn hårt i dina handflator.\n\n*”**Altronds kartrulle** och **Silverstiftet**,”* viskar han med sprucken stämma medan ångan ur hans mun fryser till rim i skägget. *”Den fjortonde skälvningen frös gränsälven mitt i sitt lopp bakom mig — bara fyra återstår innan världen sluter sitt andetag i **Altrum**! Bär rullen till **Frim-hall**, mät **Isvaldrims bäring** mot **Urnarvalstandens Stjärnkarta** och för den vidare söderut mot **Eryndral** innan nästa skälvning sliter upp isen! Akta dig — **Timravars** kalla isspanare gick redan genom snöyran bakom mig!”*",
       "effekter": {
         "ge_foremal": [
           "Altronds kartrulle",
@@ -63,9 +63,9 @@
         ],
         "ge_ledtrad": {
           "id": "kurirens_sista_bud",
-          "rubrik": "Kuriren Sverres sista bud vid gränslyktan",
+          "rubrik": "Kuriren {{bok5_barare_genitiv}} sista bud vid gränslyktan",
           "plats": "Den isblå gränslyktan i Frostskogen",
-          "text": "Kuriren Sverre bar Altronds kartrulle och Silverstiftet ur Bragenor efter den fjortonde skälvningen. Du måste nå Frim-hall, mäta Isvaldrims bäring mot Urnarvalstandens Stjärnkarta och akta dig för Timravars isspanare."
+          "text": "Kuriren {{bok5_barare}} bar Altronds kartrulle och Silverstiftet ur Bragenor efter den fjortonde skälvningen. Du måste nå Frim-hall, mäta Isvaldrims bäring mot Urnarvalstandens Stjärnkarta och akta dig för Timravars isspanare."
         }
       },
       "val": [
@@ -109,7 +109,7 @@
           "goto": 5
         },
         {
-          "text": "Hjälp Sverre i lä under björkrötterna och tag med hans sista oskadda knyte torkat renkött",
+          "text": "Hjälp {{bok5_barare}} i lä under björkrötterna och tag med hans sista oskadda knyte torkat renkött",
           "notis": "Kall: Djupisens vandrare · Ger +1 proviant",
           "krav": {
             "kall": "isvandrare"
@@ -7368,7 +7368,7 @@
       "tid": "Den tolfte dagen i första vintermånaden · Middag",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "På det låga ekbordet ställer **Överväktare Altros** en grov träskål med nybakat mörkt rågbröd och en enkel lerkanna med klart, svalt källvatten. \"Ät och drick som en vanlig människa,\" säger han varmt. Du bryter brödet — dess enkla, jordiga doft och vattnets rena kyla sköljer bort den främmande, svindlande tomhet som vuxit i ditt sinne under färden bland **Trimarernas** urkrafter.\n\nSedan rullar Altros varsamt ut hörnet av **Altronds kartrulle** och låter dig lägga din handflata över de fem tidigare bärarnas slitna signaturer i skinnets marginal: bäraren från **Umbryt**, bäraren från **Malgurd**, bäraren från **Sundvar**, bäraren från **Veyrdhal** och bäraren från **Askravel** och **Bragenor**. Du är inte ett redskap för eviga makter — du är den sjätte länken i en mänsklig kedja. Med stilla vördnad lägger Altros till sist den tunga, svala **Tröskelnyckeln i obsidian** i din hand.",
+      "text": "På det låga ekbordet ställer **Överväktare Altros** en grov träskål med nybakat mörkt rågbröd och en enkel lerkanna med klart, svalt källvatten. \"Ät och drick som en vanlig människa,\" säger han varmt. Du bryter brödet — dess enkla, jordiga doft och vattnets rena kyla sköljer bort den främmande, svindlande tomhet som vuxit i ditt sinne under färden bland **Trimarernas** urkrafter.\n\nSedan rullar Altros varsamt ut hörnet av **Altronds kartrulle** och låter dig lägga din handflata över de fem tidigare bärarnas slitna signaturer i skinnets marginal: **{{bok1_barare}}** från **Umbryt**, **{{bok2_barare}}** från **Malgurd**, **{{bok3_barare}}** från **Sundvar**, **{{bok4_barare}}** från **Veyrdhal** och **{{bok5_barare}}** från **Askravel** och **Bragenor**. Du är inte ett redskap för eviga makter — du är den sjätte länken i en mänsklig kedja. Med stilla vördnad lägger Altros till sist den tunga, svala **Tröskelnyckeln i obsidian** i din hand.",
       "effekter": {
         "modifiera": {
           "gudabundenhet": -1,
@@ -9572,7 +9572,7 @@
       "tid": "Nollpunktens timme · Inne vid Valvet Altrims tröskel",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "Du står äntligen mitt på **Tröskelstenen**, den vida, mörka häll som lagts framför **Valvet Altrim** långt innan ett enda kungarike på kontinenten hade fått sitt namn. Bakom dig rasar ännu den artonde skälvningens vita slöjor fram genom dalgången — men alldeles vid din rygg, i det svala gyllene återskenet från den trettio meter höga stenbågen, sluter sig ekot av alla fem föregående bärare samman i en tyst, obruten halvcirkel.\n\nDu ser dem bara som stilla, lugna konturer i skymningsljuset, men du känner varje en av dem ända in i hjärtat: stjärnvakten från **Umbryt**, djupvandraren från **Malgurd** och **Skarntal**, vågfararen från **Sundvar** och **Taravoss**, stigfinnaren från **Veyrdhal** och eldvittnet från **Askravel** och **Bragenor**. Tio osynliga, varma händer tycks vila lätt mot dina axlar när du lyfter foten mot bågens ljus.",
+      "text": "Du står äntligen mitt på **Tröskelstenen**, den vida, mörka häll som lagts framför **Valvet Altrim** långt innan ett enda kungarike på kontinenten hade fått sitt namn. Bakom dig rasar ännu den artonde skälvningens vita slöjor fram genom dalgången — men alldeles vid din rygg, i det svala gyllene återskenet från den trettio meter höga stenbågen, sluter sig ekot av alla fem föregående bärare samman i en tyst, obruten halvcirkel.\n\nDu ser dem bara som stilla, lugna konturer i skymningsljuset, men du känner varje en av dem ända in i hjärtat: **{{bok1_barare}}** från **Umbryt**, **{{bok2_barare}}** från **Malgurd** och **Skarntal**, **{{bok3_barare}}** från **Sundvar** och **Taravoss**, **{{bok4_barare}}** från **Veyrdhal** och **{{bok5_barare}}** från **Askravel** och **Bragenor**. Tio osynliga, varma händer tycks vila lätt mot dina axlar när du lyfter foten mot bågens ljus.",
       "val": [
         {
           "text": "Kliv över Tröskelstenen och stig rakt in genom Valvet Altrim",

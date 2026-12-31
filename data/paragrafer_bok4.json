@@ -58,7 +58,7 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Gryning",
       "kartpunkt": "veyrdhal",
       "musik": "assets/musik/Vedmarken.mp3",
-      "text": "Tullgalejan *Skärbrytaren* från **Sundvar** lägger till utan ett enda onödigt ljud mot de alghala ekpålarna. Från däck hoppar den ärrade styrmannen **Kornel** i land och håller upp den gröna gränslyktan medan han stöttar en darrande, utmattad kustbärare vid namn **Solvik** över relingen. Solviks ullrock dryper av kallt skum och knäna viker sig mot bryggplankorna, men ur bröstfickan drar han fram en tung, vaxad lädertub och ett smalt, svalt metallstift.\n\n”**Altronds kartrulle** och **silverstiftet**”, viskar Solvik hest och lägger dem säkert i dina händer. ”Åtta skälvningar har redan skakat berggrunden. Från Umbryt, Malgurd, Taravoss och Sundvars fyrbåkar har **Gränslyktorna** fört rullen hit. Ta **Veyrdhals rotbäring** uppe i **Rieldhavr** och bär den österut genom **Dalviren** mot **Askravels** glöd innan nästa skälvning sliter upp marken!” Kornel slår igen lyktskärmen med ett kort klick. ”Bort från stranden nu — vi hörde tunga steg bland granarna när vi gled in!”",
+      "text": "Tullgalejan *Skärbrytaren* från **Sundvar** lägger till utan ett enda onödigt ljud mot de alghala ekpålarna. Från däck hoppar den ärrade styrmannen **Kornel** i land och håller upp den gröna gränslyktan medan han stöttar en darrande, utmattad kustbärare vid namn **{{bok3_barare}}** över relingen. {{bok3_barare_genitiv}} ullrock dryper av kallt skum och knäna viker sig mot bryggplankorna, men ur bröstfickan drar han fram en tung, vaxad lädertub och ett smalt, svalt metallstift.\n\n”**Altronds kartrulle** och **silverstiftet**”, viskar {{bok3_barare}} hest och lägger dem säkert i dina händer. ”Åtta skälvningar har redan skakat berggrunden. Från Umbryt, Malgurd, Taravoss och Sundvars fyrbåkar har **Gränslyktorna** fört rullen hit. Ta **Veyrdhals rotbäring** uppe i **Rieldhavr** och bär den österut genom **Dalviren** mot **Askravels** glöd innan nästa skälvning sliter upp marken!” Kornel slår igen lyktskärmen med ett kort klick. ”Bort från stranden nu — vi hörde tunga steg bland granarna när vi gled in!”",
       "effekter": {
         "ge_foremal": [
           "Altronds kartrulle",
@@ -73,7 +73,7 @@
       },
       "val": [
         {
-          "text": "Kontrollera vaxförseglingen tillsammans med Solvik och tacka för att rullen korsat sundet torr och oskadd",
+          "text": "Kontrollera vaxförseglingen tillsammans med {{bok3_barare}} och tacka för att rullen korsat sundet torr och oskadd",
           "notis": "Öppnat av Rullen till Veyrdhal (Bok III) · Ger +1 på ditt nästa prov",
           "krav": {
             "kronikemarke": "RULLEN_TILL_VEYRDHAL"

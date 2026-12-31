@@ -55,7 +55,7 @@
       "tid": "Den tredje dagen i tredje höstmånaden · Gryning",
       "kartpunkt": "askravel",
       "musik": "assets/musik/Askravel.mp3",
-      "text": "Under den bärnstensfärgade lyktans flämtande oljelåga faller kuriren framstupa mot de asktäckta stenplattorna. Han heter **Halvor** och kommer från skogslandet **Veyrdhal**; hans gröna yllekappa är fläckad av rök, blod och torr barrjord, och axeln bär ett fult skärsår från en bronsklinga. Med skälvande fingrar lossar han en tung, vaxad lädertub från bröstremmen tillsammans med ett smalt, svalt stift av mörkt himmelsjärn.\n\n”**Altronds kartrulle** och **Silverstiftet**”, flämtar Halvor och trycker dem hårt i dina händer. ”Elva skälvningar har redan gått genom berggrunden. Stiftet smiddes en gång i era ugnar här i **Askravel** — bär kartan upp till **Brakons Urstäde** i **Glodvar**, mät in **Askravels bäring** och för den sedan vidare över **Glödklyftan** mot **Altarg** och **Bragenor** innan nästa skälvning sliter upp jorden!” Han drar efter andan och pekar skrämt uppför basaltvägen. ”Akta dig — både mörka smedsspejare och **Timravars** stumma askjägare lurade redan i skåran där uppe!”",
+      "text": "Under den bärnstensfärgade lyktans flämtande oljelåga faller kuriren framstupa mot de asktäckta stenplattorna. Han heter **{{bok4_barare}}** och kommer från skogslandet **Veyrdhal**; hans gröna yllekappa är fläckad av rök, blod och torr barrjord, och axeln bär ett fult skärsår från en bronsklinga. Med skälvande fingrar lossar han en tung, vaxad lädertub från bröstremmen tillsammans med ett smalt, svalt stift av mörkt himmelsjärn.\n\n”**Altronds kartrulle** och **Silverstiftet**”, flämtar {{bok4_barare}} och trycker dem hårt i dina händer. ”Elva skälvningar har redan gått genom berggrunden. Stiftet smiddes en gång i era ugnar här i **Askravel** — bär kartan upp till **Brakons Urstäde** i **Glodvar**, mät in **Askravels bäring** och för den sedan vidare över **Glödklyftan** mot **Altarg** och **Bragenor** innan nästa skälvning sliter upp jorden!” Han drar efter andan och pekar skrämt uppför basaltvägen. ”Akta dig — både mörka smedsspejare och **Timravars** stumma askjägare lurade redan i skåran där uppe!”",
       "effekter": {
         "ge_foremal": [
           "Altronds kartrulle",
@@ -63,14 +63,14 @@
         ],
         "ge_ledtrad": {
           "id": "halvors_budskap",
-          "rubrik": "Halvors budskap vid bärnstenslyktan",
+          "rubrik": "{{bok4_barare_genitiv}} budskap vid bärnstenslyktan",
           "plats": "Bärnstenslyktan vid Dalvirens stenbro",
-          "text": "Kuriren Halvor förde Altronds kartrulle och Silverstiftet ur Veyrdhal. Du måste ta dig upp till Glodvar, mäta in Askravels bäring vid Brakons Urstäde och varna Smidesrådet innan den tolfte skälvningen slår."
+          "text": "Kuriren {{bok4_barare}} förde Altronds kartrulle och Silverstiftet ur Veyrdhal. Du måste ta dig upp till Glodvar, mäta in Askravels bäring vid Brakons Urstäde och varna Smidesrådet innan den tolfte skälvningen slår."
         }
       },
       "val": [
         {
-          "text": "Syna den obrutna vaxförseglingen tillsammans med Halvor och tacka för att kartrullen korsat Dalviren hel",
+          "text": "Syna den obrutna vaxförseglingen tillsammans med {{bok4_barare}} och tacka för att kartrullen korsat Dalviren hel",
           "notis": "Öppnat av Rullen mot Askravel (Bok IV) · Ger +1 på ditt nästa prov",
           "krav": {
             "kronikemarke": "RULLEN_MOT_ASKRAVEL"
@@ -83,7 +83,7 @@
           "goto": 5
         },
         {
-          "text": "Nämna ryktet om striden på Dalvirens stenbro — Halvor räcker dig vördnadsfullt sin sista dolda flaska vyrk",
+          "text": "Nämna ryktet om striden på Dalvirens stenbro — {{bok4_barare}} räcker dig vördnadsfullt sin sista dolda flaska vyrk",
           "notis": "Öppnat av Skogshärföraren fälld (Bok IV) · Ger +1 vyrk",
           "krav": {
             "kronikemarke": "SKOGSHÄRFÖRAREN_FÄLLD"
