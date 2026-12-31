@@ -2024,9 +2024,11 @@
 }
 
 .ow-place-title {
-  padding: 0.95rem 3.2rem;
+  padding: 2.1rem 13% 2.3rem;
   margin: 0.45rem auto 0.55rem !important;
-  max-width: 560px;
+  max-width: 600px;
+  line-height: 1.2;
+  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.78);
   background-image: url("../assets/grafik/ui/ram_vildmark.jpg");
   background-image: image-set(
     url("../assets/grafik/ui/ram_vildmark.webp") type("image/webp") 1x,
@@ -2083,7 +2085,8 @@
 
 @media (max-width: 640px) {
   .ow-place-title {
-    padding: 0.8rem 2rem;
+    padding: 1.6rem 12.5% 1.75rem;
+    font-size: clamp(1.18rem, 4.8vw, 1.45rem);
   }
   .ow-body .strid-kort::before {
     max-height: 84px;
