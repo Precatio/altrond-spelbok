@@ -433,6 +433,43 @@ const Spelbok = (() => {
     else if (senastValdBok === 'bok2' && (admin || avkl.includes('bok1'))) startBok = 'bok2';
     await valjBok(startBok, false);
     renderaBokhylla();
+
+    // Direktlänk till specifik bok & paragraf (t.ex. ?bok=bok1&p=54 för att testa gåtor/pussel direkt!)
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const reqBok = params.get('bok');
+      const reqP = parseInt(params.get('p') || '', 10);
+      if (reqP > 0) {
+        if (reqBok && ['bok1', 'bok2', 'bok3', 'bok4', 'bok5', 'bok6'].includes(reqBok)) {
+          await valjBok(reqBok, false);
+        }
+        if (hamtaParagraf(reqP)) {
+          let k = KaraktarManager.laddaKaraktar();
+          let s = laddaSpelState();
+          if (!k && bokData) {
+            const mf = bokData.minnesankare_forslag || {};
+            k = KaraktarManager.skapaKaraktar({
+              namn: (bokData.namnforslag && bokData.namnforslag[0]) || 'Sorin',
+              utseende: '',
+              kallId: bokData.kall[0].id,
+              fardighetIds: [bokData.fardigheter[0].id, bokData.fardigheter[2].id],
+              dragIds: [],
+              minnen: {
+                namn: (mf.namn && mf.namn[0]) || 'Elora',
+                hantverk: (mf.hantverk && mf.hantverk[0]) || 'Karta & stift',
+                hemlighet: (mf.hemlighet && mf.hemlighet[0]) || 'Södra valvet'
+              },
+              startKronikemarken: []
+            });
+          }
+          spelState = s || { paragrafId: reqP, besokta: [] };
+          visaSida('spel');
+          gaTillParagraf(reqP);
+          return;
+        }
+      }
+    } catch (e) {}
+
     visaSida('titel');
   }
 
