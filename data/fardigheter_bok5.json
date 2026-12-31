@@ -5,7 +5,7 @@
     "titel": "Klyftan och runorna",
     "undertitel": "Askravel → Altarg & Bragenor",
     "rike": "Askravel → Altarg & Bragenor",
-    "sattningar": "Sättningarna 26–28",
+    "sattningar": "Skälvningarna 12–14",
     "tagline": "Vid en bärnstensfärgad gränslykta nedanför Dalvirens stenbro har Altronds kartrulle och silverstiftet återvänt till eldens eget land — men vulkanen Brakko bolmar lila rök och Altargs urrunor svettas vatten.\nKliv in i Glodvars basaltugnar, vandra över Altargs dimhöljda höglandsplatå och bär kartan genom Bragenors skaldesalar fram till frostskogens isblå lykta mot Isvaldrim.",
     "nasta_bok": "Bok VI: Nollpunkten (Isvaldrim → Eryndral → Altrum)",
     "slut_guda_id": 349,
@@ -14,15 +14,22 @@
   "prolog": {
     "eyebrow": "ALTROND • BOK V • PROLOG",
     "titel": "Om elden som formar och stenen som minns",
-    "undertitel": "Ur Brakon-tavlorna i Glodvar och Altarg-rådets stenannaler — när rök och runor varslar om tjugosjätte sättningen",
+    "undertitel": "Ur Brakon-tavlorna i Glodvar och Altarg-rådets stenannaler — när rök och runor varslar om tolfte skälvningen",
     "stycken": [
       "Öster om Dalvirens mörka granraviner, där skogens fuktiga skugga plötsligt tar slut mot fält av sprucken basalt och glödande aska, reser sig eldsmedernas rike **Askravel** under vulkanen **Brakko**. Här regerar inga kungar vid tunga ektavlor; ugnarna och gjutformarna ärvs från mor till dotter i slutna smedjelinjer, och makten vägs med hammarslag mot **Brakons Urstäde** i bergsfästningen **Glodvar**. Det var i dessa basaltugnar som ditt **silverstift** en gång smiddes av mörkt himmelsjärn under **Brakon**, som skapar genom att förtära. Men nu är Smidesrådet kluvet: den reformvänliga Smidsfursten **Ravalkima Brandgyrkím** vill öppna handeln och gälda rikets gamla skulder till Cavrallon, medan hennes kusindotter **Glódkím Kráskónkím** samlar de slutna ugnshusen för att låsa malmportarna.",
       "Norr om askslätterna och bortom den djupa **Glödklyftan** reser sig **Altargs** karga, vindpinade högland. Här vakar stenläsarna under **Stenvisman Gorm Tromkyn** över trettiotvå resta minnesblock och trehundrafyrtiofyra slipade urrunor som enligt lagen binder bergets raseri. Än längre mot norr öppnar sig **Bragenors** gröna mellanland och vägskälsstaden **Bragi-häll**, där **Skaldemästare Bragi Skaldar V** håller eldarna tända i gästgivargårdarna och där kvädena och **Urlutan** bär minnet av hela Altronds historia från släktled till släktled.",
-      "Tjugofem tunga **sättningar** har redan gått genom kontinentens berggrund sedan natten då **Orunvel** slocknade över Umbryt. Från stjärnskådarnas torn, genom Skarntals djupa gruvor och Cavrallons grotthamn, över Taravoss och Sundvars stillnade tidvatten och genom Veyrdhals försvinnande skogsstigar har **Altronds kartrulle** och **silverstiftet** burits från hand till hand genom **Gränslyktornas** tysta kedja — till priset av både blod och minnen.",
-      "Nu är det sen höst, och järtecken hopar sig i tre riken på en gång. Över vulkanen **Brakko** stiger en sällsynt lila rök som inget släktled sett sedan Eldstormen i Glodvar; på **Altargs** höglandsplatå har urrunorna börjat svettas svalt vatten var sjunde timme; och i **Bragi-häll** sägs det att gamla hjältekväden plötsligt får nya, okända verser i skaldernas munnar. Vid den bärnstensfärgade gränslyktan nedanför Dalvirens stenbro vilar en sotig lädertub med världens karta — och djupt under basalten samlar sig den tjugosjätte sättningen."
+      "Elva tunga **skälvningar** har redan gått genom kontinentens berggrund sedan natten då **Orunvel** slocknade över Umbryt. Från stjärnskådarnas torn, genom Skarntals djupa gruvor och Cavrallons grotthamn, över Taravoss och Sundvars stillnade tidvatten och genom Veyrdhals försvinnande skogsstigar har **Altronds kartrulle** och **silverstiftet** burits från hand till hand genom **Gränslyktornas** tysta kedja — till priset av både blod och minnen.",
+      "Nu är det sen höst, och järtecken hopar sig i tre riken på en gång. Över vulkanen **Brakko** stiger en sällsynt lila rök som inget släktled sett sedan Eldstormen i Glodvar; på **Altargs** höglandsplatå har urrunorna börjat svettas svalt vatten var sjunde timme; och i **Bragi-häll** sägs det att gamla hjältekväden plötsligt får nya, okända verser i skaldernas munnar. Vid den bärnstensfärgade gränslyktan nedanför Dalvirens stenbro vilar en sotig lädertub med världens karta — och djupt under basalten samlar sig den tolfte skälvningen."
     ]
   },
-  "namnforslag": ["Rava", "Brakor", "Krimma", "Tromir", "Vila", "Gormen"],
+  "namnforslag": [
+    "Rava",
+    "Brakor",
+    "Krimma",
+    "Tromir",
+    "Vila",
+    "Gormen"
+  ],
   "kall": [
     {
       "id": "smaltbarare",
@@ -52,7 +59,7 @@
       "start_vyrk": 1,
       "start_silver": 3,
       "start_proviant": 2,
-      "beskrivning": "Du tyder höglandets trehundrafyrtiofyra urrunor med mejsel och bergkristall och hör när urberget spänner sig inför skred och sättningar.",
+      "beskrivning": "Du tyder höglandets trehundrafyrtiofyra urrunor med mejsel och bergkristall och hör när urberget spänner sig inför skred och skälvningar.",
       "skuld": "När urrunorna på Altargs platå började svettas lila vatten trotsade du rådets tystnad och begav dig ensam söderut mot Askravel för att söka sanningen bakom röken från Brakko.",
       "start_foremal": [
         "Obsidianmejsel (+1 skada)",
@@ -88,7 +95,7 @@
     {
       "id": "brakons_eld",
       "namn": "Brakons elddisciplin",
-      "beskrivning": "Smedernas urgamla kraft att tämja lågor, motstå skräck och binda sinnet fast mot sättningarnas glömska (+2 vid vilje-, ritual- och eldsprov)."
+      "beskrivning": "Smedernas urgamla kraft att tämja lågor, motstå skräck och binda sinnet fast mot skälvningarnas glömska (+2 vid vilje-, ritual- och eldsprov)."
     },
     {
       "id": "klyftklattring",
@@ -124,13 +131,45 @@
     ]
   },
   "bok4_import_marken": [
-    { "id": "RULLEN_MOT_ASKRAVEL", "namn": "Rullen mot Askravel", "effekt": "Kartan anlände oskadd till den bärnstensfärgade lyktan (+1 på ditt första mätprov vid Urstädet)." },
-    { "id": "LERVENNIAS_EKNOT", "namn": "Lervennias eknöt (Veyrdhal)", "effekt": "Grenstings väktartecken väger tungt inför Smidsfurst Ravalkima och Stenvisman Gorm." },
-    { "id": "GRENMORS_STAL", "namn": "Grenmórs stål", "effekt": "Askravels klyftspejare känner igen Östra Grenättens märke och släpper dig förbi spärren." },
-    { "id": "LIFS_KARTA", "namn": "Lifs rottunnelkarta", "effekt": "Vandraren Lifs anteckningar avslöjar en dold bergsspringa förbi Glódkíms vägspärr." },
-    { "id": "MORVYRENS_LYKTA", "namn": "Morvyrens gnistglas", "effekt": "Urlyktans svala sken håller Timravars askjägare borta i Glödklyftans rök." },
-    { "id": "SKOGENS_MINNE", "namn": "Skogens minne", "effekt": "Vedrasils förankring skyddar ditt sinne under den tjugosjätte sättningen i Glodvar." },
-    { "id": "DRELVELNS_SKULD", "namn": "Drelvelns skuld", "effekt": "Ditt avslöjande av förräderiet i Veyrdhal hjälper dig genomskåda Glódkíms pakt i Smidesrådet." },
-    { "id": "SKOGSHÄRFÖRAREN_FÄLLD", "namn": "Skogshärföraren fälld", "effekt": "Ryktet om striden på Dalvirens stenbro fyller både smeder och skalder med vördnad." }
+    {
+      "id": "RULLEN_MOT_ASKRAVEL",
+      "namn": "Rullen mot Askravel",
+      "effekt": "Kartan anlände oskadd till den bärnstensfärgade lyktan (+1 på ditt första mätprov vid Urstädet)."
+    },
+    {
+      "id": "LERVENNIAS_EKNOT",
+      "namn": "Lervennias eknöt (Veyrdhal)",
+      "effekt": "Grenstings väktartecken väger tungt inför Smidsfurst Ravalkima och Stenvisman Gorm."
+    },
+    {
+      "id": "GRENMORS_STAL",
+      "namn": "Grenmórs stål",
+      "effekt": "Askravels klyftspejare känner igen Östra Grenättens märke och släpper dig förbi spärren."
+    },
+    {
+      "id": "LIFS_KARTA",
+      "namn": "Lifs rottunnelkarta",
+      "effekt": "Vandraren Lifs anteckningar avslöjar en dold bergsspringa förbi Glódkíms vägspärr."
+    },
+    {
+      "id": "MORVYRENS_LYKTA",
+      "namn": "Morvyrens gnistglas",
+      "effekt": "Urlyktans svala sken håller Timravars askjägare borta i Glödklyftans rök."
+    },
+    {
+      "id": "SKOGENS_MINNE",
+      "namn": "Skogens minne",
+      "effekt": "Vedrasils förankring skyddar ditt sinne under den tolfte skälvningen i Glodvar."
+    },
+    {
+      "id": "DRELVELNS_SKULD",
+      "namn": "Drelvelns skuld",
+      "effekt": "Ditt avslöjande av förräderiet i Veyrdhal hjälper dig genomskåda Glódkíms pakt i Smidesrådet."
+    },
+    {
+      "id": "SKOGSHÄRFÖRAREN_FÄLLD",
+      "namn": "Skogshärföraren fälld",
+      "effekt": "Ryktet om striden på Dalvirens stenbro fyller både smeder och skalder med vördnad."
+    }
   ]
 }

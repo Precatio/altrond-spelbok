@@ -135,7 +135,7 @@ const SamtalsMotor = (() => {
       titel: 'Före detta vägvakt med ärrad sköld',
       biomer: ['hogland', 'gruva', 'ruin', 'vulkan', 'is'],
       utseende: 'Högrest kvinna med kortklippt grått hår, ärr över kindbenet och en väloljad basaltklinga vid höften.',
-      intro: 'Uppe på ett vindpinat krön står en ensam krigarkvinna och spejar ned över dalgången innan hon vänder sig lugnt mot dig när du närmar dig. Hennes hållning är vaken men avspänd; handen vilar bredvid snarare än på svärdsfästet.\n\n”Det är lugnare på vägarna sedan sättningarna upphörde, men ödemarken glömmer inte sina tänder,” säger hon med klar, saklig röst. ”Astrid heter jag. Slå dig ned en stund om du vill höra vad som rör sig i passen — och om du själv kan konsten att köpslå eller hitta rätt i obanad mark, betalar jag gärna för goda råd inför min färd söderut.”',
+      intro: 'Uppe på ett vindpinat krön står en ensam krigarkvinna och spejar ned över dalgången innan hon vänder sig lugnt mot dig när du närmar dig. Hennes hållning är vaken men avspänd; handen vilar bredvid snarare än på svärdsfästet.\n\n”Det är lugnare på vägarna sedan skälvningarna upphörde, men ödemarken glömmer inte sina tänder,” säger hon med klar, saklig röst. ”Astrid heter jag. Slå dig ned en stund om du vill höra vad som rör sig i passen — och om du själv kan konsten att köpslå eller hitta rätt i obanad mark, betalar jag gärna för goda råd inför min färd söderut.”',
       kan_lara_ut: { fardighet: 'strid', pris: 12, text: 'Astrid ställer upp sig på grusplanen med två torra enestavar och nöter fotarbete med dig tills svetten lackar. Du lär dig att stjäla fiendens räckvidd med ett enda kort sidosteg istället för att bara lita på rå kraft.' },
       vill_lara: { fardighet: 'handel', minNiva: 4, lon: 14 },
       koper_tagg: 'skinn',
@@ -428,7 +428,7 @@ const SamtalsMotor = (() => {
 
   const LOKALA_RYKTEN = [
     (p, ars) => `”Här i ${p.namn} talar alla om hur ${ars.namn.toLowerCase()}en sätter sin prägel på vägarna just nu — ${ars.underrubrik.toLowerCase()}.”`,
-    (p) => `”Har du märkt hur livligare handeln blivit i ${p.namn} sedan sättningarna stillnade? Ändå finns det gamla skulder och glömda platser bortom murarna som folk helst bara viskar om.”`,
+    (p) => `”Har du märkt hur livligare handeln blivit i ${p.namn} sedan skälvningarna stillnade? Ändå finns det gamla skulder och glömda platser bortom murarna som folk helst bara viskar om.”`,
     (p) => `”Om du har ett par dagars proviant i ränseln borde du ta en titt på vildmarken och äventyrsplatserna en bit från ${p.namn} — flera resande har återvänt med sällsynta fynd ur gamla valv och träsk.”`,
     (p) => `”Känner du till Altronds vandrande mästare? De byter stad var tredje eller fjärde dag — blir man vän med dem slår de ibland följe på de farligare lederna.”`
   ];

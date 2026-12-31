@@ -29,13 +29,87 @@ const Spelbok = (() => {
 
   const UNLOCK_KEY = 'altrond_avklarade_bocker';
 
+  const MAX_SKALVNINGAR = 18;
+
+  const GRUNDTAL_ORD = [
+    'noll', 'en', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio',
+    'tio', 'elva', 'tolv', 'tretton', 'fjorton', 'femton', 'sexton', 'sjutton', 'arton'
+  ];
+
+  const ORDNINGSTAL_ORD = [
+    'ingen', 'första', 'andra', 'tredje', 'fjärde', 'femte', 'sjätte', 'sjunde', 'åttonde', 'nionde',
+    'tionde', 'elfte', 'tolfte', 'trettonde', 'fjortonde', 'femtonde', 'sextonde', 'sjuttonde', 'artonde', 'nittonde'
+  ];
+
+  function storBegynnelse(str) {
+    return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+  }
+
+  function hamtaAktuellaSkalvningar() {
+    const cfg = (typeof KaraktarManager !== 'undefined' && KaraktarManager.hamtaAktivBokKonfig)
+      ? KaraktarManager.hamtaAktivBokKonfig()
+      : null;
+    let n = (cfg && typeof cfg.startSkalvningar === 'number') ? cfg.startSkalvningar : 0;
+    if (spelState && typeof spelState.skalvningar === 'number' && spelState.skalvningar > n) {
+      n = spelState.skalvningar;
+    }
+    if (Array.isArray(allaParagrafer) && spelState && Array.isArray(spelState.besokta)) {
+      for (const bid of spelState.besokta) {
+        const p = allaParagrafer.find(x => x.id === bid);
+        if (p && typeof p.skalvning_nr === 'number' && p.skalvning_nr > n) {
+          n = p.skalvning_nr;
+        }
+      }
+    }
+    if (aktuellParagraf && typeof aktuellParagraf.skalvning_nr === 'number' && aktuellParagraf.skalvning_nr > n) {
+      n = aktuellParagraf.skalvning_nr;
+    }
+    return Math.max(0, Math.min(MAX_SKALVNINGAR, n));
+  }
+
+  function interpoleraSkalvningar(text) {
+    if (!text || typeof text !== 'string' || !text.includes('{{')) return text;
+    const n = hamtaAktuellaSkalvningar();
+    const kvar = Math.max(0, MAX_SKALVNINGAR - n);
+    const grundOrd = GRUNDTAL_ORD[n] || String(n);
+    const senasteOrd = ORDNINGSTAL_ORD[n] || `${n}:e`;
+    const nastaOrd = ORDNINGSTAL_ORD[Math.min(MAX_SKALVNINGAR, n + 1)] || `${n + 1}:e`;
+    const kvarOrd = GRUNDTAL_ORD[kvar] || String(kvar);
+    const skalvFras = n === 0 ? 'inga skälvningar' : (n === 1 ? 'en skälvning' : `${grundOrd} skälvningar`);
+    const kvarFras = kvar === 0 ? 'inga skälvningar kvar' : (kvar === 1 ? 'en skälvning kvar' : `${kvarOrd} skälvningar kvar`);
+
+    const karta = {
+      skalvningar: String(n),
+      skalvningar_ord: grundOrd,
+      Skalvningar_ord: storBegynnelse(grundOrd),
+      skalvningar_fras: skalvFras,
+      Skalvningar_fras: storBegynnelse(skalvFras),
+      senaste_skalvning: senasteOrd,
+      Senaste_skalvning: storBegynnelse(senasteOrd),
+      senaste_skalvning_nr: String(n),
+      nasta_skalvning: nastaOrd,
+      Nasta_skalvning: storBegynnelse(nastaOrd),
+      kvar_skalvningar: String(kvar),
+      kvar_skalvningar_ord: kvarOrd,
+      Kvar_skalvningar_ord: storBegynnelse(kvarOrd),
+      kvar_skalvningar_fras: kvarFras,
+      Kvar_skalvningar_fras: storBegynnelse(kvarFras),
+      max_skalvningar: String(MAX_SKALVNINGAR),
+      max_skalvningar_ord: GRUNDTAL_ORD[MAX_SKALVNINGAR]
+    };
+
+    return text.replace(/\{\{([a-zA-Z0-9_]+)\}\}/g, (match, nyckel) => (
+      Object.prototype.hasOwnProperty.call(karta, nyckel) ? karta[nyckel] : match
+    ));
+  }
+
   const SERIE_BOCKER = [
     {
       id: 'bok1',
       nummer: 'Bok I',
       titel: 'En slocknad stjärna',
       rike: 'Umbryt → Nedrynn',
-      meta: '350 paragrafer · Sättning 14–15',
+      meta: '350 paragrafer · Skälvning 1–2',
       omslag: 'assets/bilder/precatio5592_fantasy_landscape_portray_the_sacred_temple_of_D_206dc1a8-9a09-4582-b1ed-b9fe6f48afb1_0.jpg',
       kraver: null,
       spelbar: true
@@ -45,7 +119,7 @@ const Spelbok = (() => {
       nummer: 'Bok II',
       titel: 'Under Malgurds sten',
       rike: 'Skarntal → Cavrallon',
-      meta: '350 paragrafer · Sättning 16–19',
+      meta: '350 paragrafer · Skälvning 3–5',
       omslag: 'assets/bilder/precatio5592_A_majestic_mountain_landscape_with_towering_snow_44e83909-0822-4582-a2e4-d2c8182da17f_0.jpg',
       kraver: 'bok1',
       kraverNamn: 'Bok I',
@@ -56,7 +130,7 @@ const Spelbok = (() => {
       nummer: 'Bok III',
       titel: 'Där tidvattnet stannar',
       rike: 'Taravoss → Sundvar',
-      meta: '350 paragrafer · Sättning 20–22',
+      meta: '350 paragrafer · Skälvning 6–8',
       omslag: 'assets/bilder/precatio5592_A_dramatic_seascape_of_narrow_straits_and_stormy_dde6c8c2-ad8b-41d2-997a-7967f001ed33_2.jpg',
       kraver: 'bok2',
       kraverNamn: 'Bok II',
@@ -67,7 +141,7 @@ const Spelbok = (() => {
       nummer: 'Bok IV',
       titel: 'De bortglömda stigarna',
       rike: 'Veyrdhal → Dalviren',
-      meta: '350 paragrafer · Sättning 23–25',
+      meta: '350 paragrafer · Skälvning 9–11',
       omslag: 'assets/bilder/precatio5592_A_fantasy_landscape_dark_woods_big_tree_houses_-_764ff26a-d4cc-4778-a6d5-c652d8573a3a_1.jpg',
       kraver: 'bok3',
       kraverNamn: 'Bok III',
@@ -78,7 +152,7 @@ const Spelbok = (() => {
       nummer: 'Bok V',
       titel: 'Klyftan och runorna',
       rike: 'Askravel → Altarg & Bragenor',
-      meta: '350 paragrafer · Sättning 26–28',
+      meta: '350 paragrafer · Skälvning 12–14',
       omslag: 'assets/bilder/precatio5592_Fantasy_landscape_a_barren_land_of_burnt_ember_a_94e8a064-b08f-4861-ae81-d5653f370598_0.jpg',
       kraver: 'bok4',
       kraverNamn: 'Bok IV',
@@ -89,7 +163,7 @@ const Spelbok = (() => {
       nummer: 'Bok VI',
       titel: 'Nollpunkten',
       rike: 'Isvaldrim → Eryndral → Altrum',
-      meta: '350 paragrafer · Sättning 29–32',
+      meta: '350 paragrafer · Skälvning 15–18',
       omslag: 'assets/bilder/precatio5592_A_castle_made_of_ice_shimmering_ice_blue_halls_c_41ea5300-2c2d-497a-a943-03ed48a82006_1.jpg',
       kraver: 'bok5',
       kraverNamn: 'Bok V',
@@ -423,7 +497,7 @@ const Spelbok = (() => {
     } else {
       document.title = 'ALTROND · Bok I: En slocknad stjärna';
       if (tagEl) {
-        tagEl.innerHTML = 'I natt slocknade Orunvel i norrhimlen och den fjortonde sättningen gick genom Umbryts berggrund.<br>En interaktiv roman i sex böcker — där du styr handlingen, kliver in i en ny människa i varje bok<br>och bär världens karta vidare innan glömskan tar vid.';
+        tagEl.innerHTML = 'I natt slocknade Orunvel i norrhimlen och den första skälvningen gick genom Umbryts berggrund.<br>En interaktiv roman i sex böcker — där du styr handlingen, kliver in i en ny människa i varje bok<br>och bär världens karta vidare innan glömskan tar vid.';
       }
       if (fotEl) fotEl.innerHTML = `ALTROND &bull; UMBRYT &rarr; NEDRYNN &bull; BOK I AV VI`;
     }
@@ -838,6 +912,7 @@ const Spelbok = (() => {
       return;
     }
 
+    const skalvFore = hamtaAktuellaSkalvningar();
     aktuellParagraf = para;
     const redanBesokt = spelState.besokta.includes(id);
     spelState.paragrafId = id;
@@ -849,9 +924,19 @@ const Spelbok = (() => {
         if (eff.kronikemarke === 'RULLEN_OFLÄCKAD' && k && k.modifieringar.rulle_skadad) {
           delete eff.kronikemarke;
         }
+        if (eff.ge_ledtrad) {
+          const lista = Array.isArray(eff.ge_ledtrad) ? eff.ge_ledtrad : [eff.ge_ledtrad];
+          eff.ge_ledtrad = lista.map(l => ({
+            ...l,
+            rubrik: interpoleraSkalvningar(l.rubrik),
+            text: interpoleraSkalvningar(l.text)
+          }));
+        }
         KaraktarManager.applicera(eff);
       }
     }
+    const skalvEfter = hamtaAktuellaSkalvningar();
+    spelState.skalvningar = skalvEfter;
     sparaSpelState(spelState);
     const nyaNatur = KaraktarManager.skannaOchUpptackNatur(para);
     uppdateraSidebar();
@@ -859,6 +944,11 @@ const Spelbok = (() => {
     if (!KaraktarManager.arVidLiv() && !para.slut) {
       visaDodSkarm();
       return;
+    }
+
+    if (skalvEfter > skalvFore && !para.slut) {
+      const ord = ORDNINGSTAL_ORD[skalvEfter] || `${skalvEfter}:e`;
+      visaToast(`✦ Skälvning i berggrunden — Den ${ord} skälvningen (${skalvEfter} / ${MAX_SKALVNINGAR})`, 'gold');
     }
 
     if (nyaNatur.length > 0 && !para.slut) {
@@ -930,7 +1020,7 @@ const Spelbok = (() => {
     },
     {
       id: 'vatfloden', namn: 'Vatlandet & Vatfloden', rike: 'Umbryt → Nedrynn', x: 71.5, y: 70.5, ikon: 'trask', bok1: true,
-      text: 'De låga saltängarna och den breda flodleden norrut. Under den fjortonde sättningen stannade tidvattnet — och floden vände sitt lopp upp mot inlandet.'
+      text: 'De låga saltängarna och den breda flodleden norrut. Under den första skälvningen stannade tidvattnet — och floden vände sitt lopp upp mot inlandet.'
     },
     {
       id: 'vattubagen', namn: 'Vattubågen', rike: 'Nedrynns gräns', x: 70.5, y: 65.5, ikon: 'ruin', bok1: true,
@@ -954,7 +1044,7 @@ const Spelbok = (() => {
     },
     {
       id: 'varghaulfjorden', namn: 'Varghaulfjorden', rike: 'Bok III · Den blottade havsbottnen', x: 40, y: 74, ikon: 'hamn', bok3: true,
-      text: 'Sydfjorden där Varghaul den Trotslöse vägrar tull och den tjugonde sättningen blottar urgamla skeppsvrak.'
+      text: 'Sydfjorden där Varghaul den Trotslöse vägrar tull och den sjätte skälvningen blottar urgamla skeppsvrak.'
     },
     {
       id: 'sundvar', namn: 'Sundvar · Fyrbåksön', rike: 'Bok III · Mål vid basaltfyrarna', x: 51, y: 71, ikon: 'hamn', bok3: true,
@@ -982,7 +1072,7 @@ const Spelbok = (() => {
     },
     {
       id: 'isvaldrim', namn: 'Isvaldrim · Frim-hall', rike: 'Bok VI · Nollpunkten', x: 44, y: 15, ikon: 'is', bok6: true,
-      text: 'Den sprickande isens kust och Rimrådets isfästning i glaciärklyftan, där den första sättningen gick genom berggrunden i fjol.'
+      text: 'Den sprickande isens kust och Rimrådets isfästning i glaciärklyftan, där de första tecknen på skälvningarna kändes i fjol.'
     },
     {
       id: 'eryndral', namn: 'Eryndral · Vosstemplet', rike: 'Bok VI · Klockbergen', x: 59, y: 25, ikon: 'stad', bok6: true,
@@ -990,7 +1080,7 @@ const Spelbok = (() => {
     },
     {
       id: 'altrum', namn: 'Altrum · Valvet (Altrim)', rike: 'Bok VI · Kontinentens mittpunkt & mål', x: 55, y: 35, ikon: 'ruin', bok6: true,
-      text: 'Den trettio meter höga, sömlösa svarta stenbågen i världens hjärta, där De Sex Trimarernas andetag möts och där den trettioandra sättningen avgör vad som ska bestå.'
+      text: 'Den trettio meter höga, sömlösa svarta stenbågen i världens hjärta, där De Sex Trimarernas andetag möts och där den artonde skälvningen avgör vad som ska bestå.'
     },
     // Omgivande kända platser ur Altronds atlas (synkade med Fria stigar)
     { id: 'koppargapet', namn: 'Koppargapet', rike: 'Trimfjälls pass', x: 37, y: 30, ikon: 'gruva', text: 'Bergsby och smältugnar vid klyftan mellan Askravels vulkanhalvö och Skarntals klanhallar.' },
@@ -1113,7 +1203,7 @@ const Spelbok = (() => {
   }
 
   function formatInline(text) {
-    return text
+    return interpoleraSkalvningar(text || '')
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\*([^*]+)\*/g, '<em>$1</em>');
   }
@@ -1143,14 +1233,18 @@ const Spelbok = (() => {
 
     const stycken = renderaTextBlock(para.text);
 
+    const paraTitel = interpoleraSkalvningar(para.titel || '');
+    const paraBildtext = interpoleraSkalvningar(para.bildtext || '');
+    const paraTid = interpoleraSkalvningar(para.tid || '');
+
     const bildHtml = para.bild ? `
       <figure class="para-bild">
-        <img src="${para.bild}" alt="${para.bildtext || para.titel}" loading="lazy">
-        ${para.bildtext ? `<figcaption>${para.bildtext}</figcaption>` : ''}
+        <img src="${para.bild}" alt="${escapeAttr(paraBildtext || paraTitel)}" loading="lazy">
+        ${paraBildtext ? `<figcaption>${paraBildtext}</figcaption>` : ''}
       </figure>
     ` : '';
 
-    const tidHtml = para.tid ? `<div class="para-tid">${para.tid}</div>` : '';
+    const tidHtml = paraTid ? `<div class="para-tid">${paraTid}</div>` : '';
     const npcPort = (!para.bild && typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaBokNpcPortratt(para) : null;
     const npcMarginHtml = npcPort ? `
       <figure class="para-npc-margin">
@@ -1197,7 +1291,7 @@ const Spelbok = (() => {
         <span class="para-nummer" aria-label="Paragraf ${para.id}">${para.id}</span>
         ${para.plats ? `<span class="para-plats">${para.plats}</span>` : ''}
       </div>
-      <h1 class="para-titel">${para.titel}</h1>
+      <h1 class="para-titel">${paraTitel}</h1>
       ${tidHtml}
       ${bildHtml}
       <div class="para-text">${npcMarginHtml}${stycken}</div>
@@ -1266,7 +1360,7 @@ const Spelbok = (() => {
     }
     if (effekter.ge_ledtrad) {
       const lista = Array.isArray(effekter.ge_ledtrad) ? effekter.ge_ledtrad : [effekter.ge_ledtrad];
-      rader.push(`Ny anteckning i fältboken: ${lista.map(l => l.rubrik).join(', ')}`);
+      rader.push(`Ny anteckning i fältboken: ${lista.map(l => interpoleraSkalvningar(l.rubrik)).join(', ')}`);
     }
     if (effekter.kronikemarke) {
       rader.push(`Krönikemärke: ${effekter.kronikemarke.replace(/_/g, ' ')}`);
@@ -1286,7 +1380,7 @@ const Spelbok = (() => {
     const listan = val.map((v, idx) => {
       const disabled = !v.tillganglig ? 'disabled' : '';
       const notisHtml = v.notis
-        ? `<span class="val-notis">${v.notis}</span>`
+        ? `<span class="val-notis">${interpoleraSkalvningar(v.notis)}</span>`
         : '';
       const kravHtml = v.kravText
         ? `<span class="val-krav ${!v.tillganglig ? 'misslyckad' : ''}">${v.kravText}</span>`
@@ -1368,7 +1462,7 @@ const Spelbok = (() => {
       <div class="slag-modal">
         <div class="slag-header">
           <h2>Glömskan drar förbi</h2>
-          <p>Välj vilket av dina Minnesankare du offrar till sättningen. Det stryks för gott från din handlingstavla.</p>
+          <p>Välj vilket av dina Minnesankare du offrar till skälvningen. Det stryks för gott från din handlingstavla.</p>
         </div>
         <div style="margin-top:1.25rem">${knappar}</div>
       </div>
@@ -1770,8 +1864,8 @@ const Spelbok = (() => {
     const modal = skapaModal('strid-modal-bg', `
       <div class="slag-modal">
         <div class="slag-header">
-          <h2>${slagData.rubrik || 'Färdighetsprov'}</h2>
-          <p>${slagData.beskrivning || ''}</p>
+          <h2>${interpoleraSkalvningar(slagData.rubrik || 'Färdighetsprov')}</h2>
+          <p>${interpoleraSkalvningar(slagData.beskrivning || '')}</p>
         </div>
         <div class="slag-info">
           <div class="slag-stat"><span class="slag-stat-label">${statNamn}</span><span class="slag-stat-value">${typStat}</span></div>
@@ -1886,6 +1980,25 @@ const Spelbok = (() => {
     }
     document.getElementById('kp-number').textContent = `${k.stats.KP} / ${k.stats.KP_MAX}`;
 
+    // Världens skälvningar (0 / 18 -> 18 / 18)
+    const skalvNr = hamtaAktuellaSkalvningar();
+    const skalvTalEl = document.getElementById('sid-sattningar-tal');
+    const skalvFillEl = document.getElementById('sid-sattningar-fill');
+    const skalvDetEl = document.getElementById('sid-sattningar-detalj');
+    if (skalvTalEl) skalvTalEl.textContent = `${skalvNr} / ${MAX_SKALVNINGAR}`;
+    if (skalvFillEl) skalvFillEl.style.width = `${Math.round((skalvNr / MAX_SKALVNINGAR) * 100)}%`;
+    if (skalvDetEl) {
+      const kvarSkalv = Math.max(0, MAX_SKALVNINGAR - skalvNr);
+      if (skalvNr === 0) {
+        skalvDetEl.textContent = `Första skälvningen väntar · ${MAX_SKALVNINGAR} kvar till Nollpunkten`;
+      } else if (kvarSkalv > 0) {
+        const ord = ORDNINGSTAL_ORD[skalvNr] || `${skalvNr}:e`;
+        skalvDetEl.textContent = `Senaste: ${ord} · ${kvarSkalv} kvar till Nollpunkten`;
+      } else {
+        skalvDetEl.textContent = 'Den artonde och sista skälvningen har fallit.';
+      }
+    }
+
     // Gudabundenhet (5 pips + kroppsligt tecken & aktiv effekt)
     const steg = KaraktarManager.hamtaGudabundenhetSteg();
     const bundEl = document.getElementById('sid-bundenhet');
@@ -1914,7 +2027,7 @@ const Spelbok = (() => {
     if (minEl) {
       minEl.innerHTML = k.minnen.map(m => {
         const tip = m.glomt
-          ? 'Detta minne har slukats av sättningarna och öppnar inte längre sina vägar i berättelsen.'
+          ? 'Detta minne har slukats av skälvningarna och öppnar inte längre sina vägar i berättelsen.'
           : `Aktivt Minnesankare (${m.etikett}): förankrar ditt sinne mot Glömskan och öppnar särskilda val.`;
         return `
           <div class="memory-item has-tip${m.glomt ? ' glomt' : ''}" tabindex="0" data-tip="${escapeAttr(tip)}">
@@ -2494,10 +2607,10 @@ const Spelbok = (() => {
     let arVald = false;
     const siffror = StridSystem.hamtaSlumptabell(true);
 
-    if (titelEl) titelEl.textContent = konfig && konfig.rubrik ? konfig.rubrik : 'Slumptabell';
+    if (titelEl) titelEl.textContent = konfig && konfig.rubrik ? interpoleraSkalvningar(konfig.rubrik) : 'Slumptabell';
     if (beskEl) {
       beskEl.textContent = konfig && konfig.beskrivning
-        ? konfig.beskrivning
+        ? interpoleraSkalvningar(konfig.beskrivning)
         : 'Blunda och välj en av de trettiosex rutorna för att dra en ödessiffra mellan 1 och 6 — precis som i en klassisk spelbok.';
     }
     if (stangBtn) stangBtn.style.visibility = konfig ? 'hidden' : 'visible';
@@ -2508,7 +2621,7 @@ const Spelbok = (() => {
         utfallEl.innerHTML = konfig.utfall.map((u, i) => `
           <div class="slump-utfall-rad" data-utfall-idx="${i}">
             <span class="slump-intervall">${u.min === u.max ? u.min : `${u.min}–${u.max}`}</span>
-            <span>${u.text}</span>
+            <span>${interpoleraSkalvningar(u.text)}</span>
           </div>
         `).join('');
       } else {
@@ -2538,7 +2651,7 @@ const Spelbok = (() => {
           });
         }
         if (resEl) {
-          resEl.innerHTML = `<div class="slump-svar">Ödessiffra: <strong>${siffra}</strong> — ${match.text}</div>`;
+          resEl.innerHTML = `<div class="slump-svar">Ödessiffra: <strong>${siffra}</strong> — ${interpoleraSkalvningar(match.text)}</div>`;
         }
         setTimeout(() => {
           dialog.close();

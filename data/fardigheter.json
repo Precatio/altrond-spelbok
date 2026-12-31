@@ -3,9 +3,16 @@
     "nummer": "Bok I",
     "titel": "En slocknad stjärna",
     "rike": "Umbryt → Nedrynn",
-    "sattningar": "Den fjortonde och femtonde sättningen"
+    "sattningar": "Den första och andra skälvningen"
   },
-  "namnforslag": ["Sorin", "Maren", "Tavel", "Idra", "Veren", "Nira"],
+  "namnforslag": [
+    "Sorin",
+    "Maren",
+    "Tavel",
+    "Idra",
+    "Veren",
+    "Nira"
+  ],
   "kall": [
     {
       "id": "kartritare",
@@ -15,7 +22,11 @@
       "ks": 5,
       "sk": 9,
       "kp": 20,
-      "start_foremal": ["Silverstift", "Mässingsastrolabium", "Vyrkflaska (2 doser)"],
+      "start_foremal": [
+        "Silverstift",
+        "Mässingsastrolabium",
+        "Vyrkflaska (2 doser)"
+      ],
       "start_vyrk": 2,
       "start_silver": 4,
       "start_proviant": 2,
@@ -29,7 +40,11 @@
       "ks": 7,
       "sk": 7,
       "kp": 24,
-      "start_foremal": ["Blå oljelykta", "Kort ekklubba (+1 skada)", "Tjärad läderrock (+1 skydd)"],
+      "start_foremal": [
+        "Blå oljelykta",
+        "Kort ekklubba (+1 skada)",
+        "Tjärad läderrock (+1 skydd)"
+      ],
       "start_vyrk": 0,
       "start_silver": 6,
       "start_proviant": 2,
@@ -43,7 +58,11 @@
       "ks": 6,
       "sk": 8,
       "kp": 22,
-      "start_foremal": ["Skarp benkniv (+1 skada)", "Nystan av blått lin", "Skifferkarta över bakgatorna"],
+      "start_foremal": [
+        "Skarp benkniv (+1 skada)",
+        "Nystan av blått lin",
+        "Skifferkarta över bakgatorna"
+      ],
       "start_vyrk": 0,
       "start_silver": 2,
       "start_proviant": 3,

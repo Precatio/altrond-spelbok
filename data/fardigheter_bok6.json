@@ -5,8 +5,8 @@
     "titel": "Nollpunkten",
     "undertitel": "Isvaldrim → Eryndral → Altrum",
     "rike": "Isvaldrim → Eryndral → Altrum",
-    "sattningar": "Sättningarna 29–32",
-    "tagline": "Under Frostskogens rimvita björkar har en ensam isblå gränslykta fört Altronds kartrulle och silverstiftet in i den sista etappen — bara fyra sättningar återstår innan världens andetag sluter sig.\nKorsa Isvaldrims sprickande glaciärer, klättra upp till Eryndrals öppna klocktempel och bär hela kontinentens karta rakt in i Valvet Altrim, där De Sex Trimarernas krafter möts i Nollpunkten.",
+    "sattningar": "Skälvningarna 15–18",
+    "tagline": "Under Frostskogens rimvita björkar har en ensam isblå gränslykta fört Altronds kartrulle och silverstiftet in i den sista etappen — bara fyra skälvningar återstår innan världens andetag sluter sig.\nKorsa Isvaldrims sprickande glaciärer, klättra upp till Eryndrals öppna klocktempel och bär hela kontinentens karta rakt in i Valvet Altrim, där De Sex Trimarernas krafter möts i Nollpunkten.",
     "nasta_bok": "Krönikans fullbordan · Altronds nya tidsålder",
     "slut_guda_id": 349,
     "slut_glomska_id": 350
@@ -14,15 +14,22 @@
   "prolog": {
     "eyebrow": "ALTROND • BOK VI • PROLOG",
     "titel": "Om tystnaden i världens mittpunkt",
-    "undertitel": "Ur Isul-runorna i Frim-hall, Eryndrals klockannaler och Altrums gamla krönika — inför de fyra sista sättningarna",
+    "undertitel": "Ur Isul-runorna i Frim-hall, Eryndrals klockannaler och Altrums gamla krönika — inför de fyra sista skälvningarna",
     "stycken": [
-      "Längst i norr, där Nordanhavet fryser till blå packis och polarnattens tjugofyra stjärnbilder speglar sig i drivisen, ligger glaciärriket **Isvaldrim**. Här finns inga kungar — makten bärs av **Rimrådet** i den uthuggna isfästningen **Frim-hall**, där Talaren **Frimvel Isuldrimras** vakar över **Urnarvalstandens Stjärnkarta** och den kalla vilan under **Isuldral**, som fryser tiden i väntan. Det var vid denna sprickande kust som den allra första sättningen hördes i fjol; nu rapporterar **Rul-ättens** vandrare att de hemliga sjöarna under inlandsisen i **Isulvar** har börjat stiga.",
+      "Längst i norr, där Nordanhavet fryser till blå packis och polarnattens tjugofyra stjärnbilder speglar sig i drivisen, ligger glaciärriket **Isvaldrim**. Här finns inga kungar — makten bärs av **Rimrådet** i den uthuggna isfästningen **Frim-hall**, där Talaren **Frimvel Isuldrimras** vakar över **Urnarvalstandens Stjärnkarta** och den kalla vilan under **Isuldral**, som fryser tiden i väntan. Det var vid denna sprickande kust som de första tecknen på skälvningarna hördes i fjol; nu rapporterar **Rul-ättens** vandrare att de hemliga sjöarna under inlandsisen i **Isulvar** har börjat stiga.",
       "Söder om glaciärpassen reser sig **Eryndrals** hisnande fjälltoppar, där Klockorden under den åttioårige **Högpräst Skyrdrel II Eryndaril** vakar i det öppna, taklösa templet **Eryndral-Voss**. Här hänger den sju ton tunga storklockan **Klár-häll** och silverklockan **Skýr-häll** i tretton bronsportaler — och sedan förra vintern har klockorna börjat tona av sig själva mitt i stjärnklara nätter, i exakt samma djupa resonans som nu sprider sig från kontinentens mittpunkt.",
       "Ty längst inne i **Altrums** dimklädda, vapenfria dalgång står **Valvet Altrim** — den trettio meter höga, sömlösa svarta stenbåge utan ett enda mejselmärke där **De Sex Trimarernas** första utandning möttes till jämnvikt, vaktad av **Överväktare Altros Tedroskaras**. Det var här som tre arméer drabbades av glömska under Valvkrigen för fyrahundrafemtiofem år sedan, då hela folket **Timravar** löstes upp ur historien — och det är hit **Mästaren i norr** nu leder sina sista grå skaror för att hinna före dig till Tröskelstenen.",
-      "Tjugoåtta sättningar har redan gått genom berggrunden sedan natten då **Orunvel** slocknade över Umbryt. Fem skilda bärare — genom Umbryt och Nedrynn, genom Skarntals gruvor och Cavrallon, över Taravoss och Sundvars sund, genom Veyrdhals bortglömda stigar och över Askravels glöd, Altargs runor och Bragenors sånger — har burit **Altronds kartrulle** och **silverstiftet** till den isblå gränslyktan i Frostskogen. Nu är det din tur att bära hela världens minne ända in i **Nollpunkten** före den trettioandra sättningen."
+      "Fjorton skälvningar har redan gått genom berggrunden sedan natten då **Orunvel** slocknade över Umbryt. Fem skilda bärare — genom Umbryt och Nedrynn, genom Skarntals gruvor och Cavrallon, över Taravoss och Sundvars sund, genom Veyrdhals bortglömda stigar och över Askravels glöd, Altargs runor och Bragenors sånger — har burit **Altronds kartrulle** och **silverstiftet** till den isblå gränslyktan i Frostskogen. Nu är det din tur att bära hela världens minne ända in i **Nollpunkten** före den artonde skälvningen."
     ]
   },
-  "namnforslag": ["Isul", "Frima", "Klara", "Rulor", "Nevra", "Skyra"],
+  "namnforslag": [
+    "Isul",
+    "Frima",
+    "Klara",
+    "Rulor",
+    "Nevra",
+    "Skyra"
+  ],
   "kall": [
     {
       "id": "stjarnskada",
@@ -52,7 +59,7 @@
       "start_vyrk": 1,
       "start_silver": 3,
       "start_proviant": 2,
-      "beskrivning": "Du hör skillnad på ren fjällklang och sättningarnas eko, och bär Klockordens tysta disciplin som ett värn mot glömska och bländverk.",
+      "beskrivning": "Du hör skillnad på ren fjällklang och skälvningarnas eko, och bär Klockordens tysta disciplin som ett värn mot glömska och bländverk.",
       "skuld": "När Storklockan Klár-häll började tona av sig själv slöt du dig i hemlighet till Himdar-skolans varningsringare; ordens äldsta sände dig norrut till Isvaldrim i botgöring.",
       "start_foremal": [
         "Stämstav i silver (+1 skada)",
@@ -88,7 +95,7 @@
     {
       "id": "klockresonans",
       "namn": "Klockresonans & tystnadsbön",
-      "beskrivning": "Eryndrals urgamla akustiska disciplin som driver undan Timravars skuggor och binder minnet fast under de sista sättningarna (+2 vid vilje-, ritual- och resonansprov)."
+      "beskrivning": "Eryndrals urgamla akustiska disciplin som driver undan Timravars skuggor och binder minnet fast under de sista skälvningarna (+2 vid vilje-, ritual- och resonansprov)."
     },
     {
       "id": "glaciarklattring",
@@ -124,13 +131,45 @@
     ]
   },
   "bok5_import_marken": [
-    { "id": "RULLEN_MOT_ISVALDRIM", "namn": "Rullen mot Isvaldrim", "effekt": "Kartan anlände oskadd till den isblå gränslyktan (+1 på ditt första mätprov i Frim-hall)." },
-    { "id": "ASKRAVELS_BÄRING", "namn": "Askravels bäring", "effekt": "Brakkos glödbäring väger upp Isuldrals köld när de sista linjerna läggs ihop i Altrim." },
-    { "id": "RAVALKIMAS_SIGILL", "namn": "Ravalkimas sigill (Askravel)", "effekt": "Smidsfurstens obsidiansigill imponerar på både Rimrådet och sändebuden vid Stora Valvtinget." },
-    { "id": "ALTARGS_BÄRING", "namn": "Altargs bäring", "effekt": "Höglandets urrunor stämmer överens med Eryndrals klocktoner och visar vägen mot Tröskelstenen." },
-    { "id": "GORMS_MEJSEL", "namn": "Gorms mejsel (Altarg)", "effekt": "Stenvisman Gorms välsignelse öppnar dolda rum i Altrums Djuparkiv." },
-    { "id": "BRAGENORS_BÄRING", "namn": "Bragenors bäring", "effekt": "Mellanlandets bäring fullbordar kartans södra och östra halvcirkel i Nollpunkten." },
-    { "id": "BRAGIS_SÅNG", "namn": "Bragis sång (Bragenor)", "effekt": "Urlutans levande melodi skingrar Timravars tystnad och stärker ditt sinne mot glömskan." },
-    { "id": "ASKFURSTEN_FÄLLD", "namn": "Askfursten fälld", "effekt": "Ryktet om striden på Norra Gränsbron går före dig och får Mästarens ryttare att tveka." }
+    {
+      "id": "RULLEN_MOT_ISVALDRIM",
+      "namn": "Rullen mot Isvaldrim",
+      "effekt": "Kartan anlände oskadd till den isblå gränslyktan (+1 på ditt första mätprov i Frim-hall)."
+    },
+    {
+      "id": "ASKRAVELS_BÄRING",
+      "namn": "Askravels bäring",
+      "effekt": "Brakkos glödbäring väger upp Isuldrals köld när de sista linjerna läggs ihop i Altrim."
+    },
+    {
+      "id": "RAVALKIMAS_SIGILL",
+      "namn": "Ravalkimas sigill (Askravel)",
+      "effekt": "Smidsfurstens obsidiansigill imponerar på både Rimrådet och sändebuden vid Stora Valvtinget."
+    },
+    {
+      "id": "ALTARGS_BÄRING",
+      "namn": "Altargs bäring",
+      "effekt": "Höglandets urrunor stämmer överens med Eryndrals klocktoner och visar vägen mot Tröskelstenen."
+    },
+    {
+      "id": "GORMS_MEJSEL",
+      "namn": "Gorms mejsel (Altarg)",
+      "effekt": "Stenvisman Gorms välsignelse öppnar dolda rum i Altrums Djuparkiv."
+    },
+    {
+      "id": "BRAGENORS_BÄRING",
+      "namn": "Bragenors bäring",
+      "effekt": "Mellanlandets bäring fullbordar kartans södra och östra halvcirkel i Nollpunkten."
+    },
+    {
+      "id": "BRAGIS_SÅNG",
+      "namn": "Bragis sång (Bragenor)",
+      "effekt": "Urlutans levande melodi skingrar Timravars tystnad och stärker ditt sinne mot glömskan."
+    },
+    {
+      "id": "ASKFURSTEN_FÄLLD",
+      "namn": "Askfursten fälld",
+      "effekt": "Ryktet om striden på Norra Gränsbron går före dig och får Mästarens ryttare att tveka."
+    }
   ]
 }

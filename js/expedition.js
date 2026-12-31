@@ -122,7 +122,7 @@ const ExpeditionMotor = (() => {
         },
         {
           rubrik: 'Skikt III · Borgens gömda skattkammare',
-          text: (p) => `Längst nere i hjärtat av ${p.namn} öppnar sig ett smalt, sömlöst stenvälvt rum som mirakulöst motstått både havet, tiden och sättningarna. En ensam bronslykta hänger ännu i en oxiderad kedja, och på ett lågt stenbord vilar en förseglad mässingscylinder bredvid ett skrin av tjärad ek.\n\nTystnaden är tung som bly; du känner hur varje fotsteg ekar tillbaka från väggarna som om själva stenen höll andan inför vad du tar härifrån.`,
+          text: (p) => `Längst nere i hjärtat av ${p.namn} öppnar sig ett smalt, sömlöst stenvälvt rum som mirakulöst motstått både havet, tiden och skälvningarna. En ensam bronslykta hänger ännu i en oxiderad kedja, och på ett lågt stenbord vilar en förseglad mässingscylinder bredvid ett skrin av tjärad ek.\n\nTystnaden är tung som bly; du känner hur varje fotsteg ekar tillbaka från väggarna som om själva stenen höll andan inför vad du tar härifrån.`,
           val: [
             { text: 'Lös upp låsmekanismen och bärga skrinets innehåll med varsam hand', fardighet: 'hantverk', svarighet: 11 },
             { text: 'Läs de gamla ristningarna på väggen innan du tömmer stenbordet', fardighet: 'vildmark', svarighet: 11 }
