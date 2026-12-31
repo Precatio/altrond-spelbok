@@ -1113,7 +1113,12 @@
             "fardighet_bonus": "glaciarklattring",
             "svarighet": 11,
             "lyckad_goto": 35,
-            "misslyckad_goto": 37
+            "misslyckad_goto": 38,
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -2
+              }
+            }
           }
         },
         {
@@ -3929,15 +3934,15 @@
     },
     {
       "id": 140,
-      "titel": "Vid foten av Eryndrals trappor",
-      "plats": "Eryndral · Den första bronsportalen",
+      "titel": "Vid Snöpassets yttersta portsten",
+      "plats": "Eryndral · Snöpassets södra utgång",
       "tid": "Dagen efter den tjugonionde sättningen · Tidig fjällskymning",
       "kartpunkt": "eryndral",
       "musik": "assets/musik/Eryndras.mp3",
-      "text": "Framför dig reser sig den första av **Eryndrals** tretton väldiga bronsportaler, grönärgad av århundradens skarpa fjällvindar men ännu blanksliten längs stentröskeln av oräkneliga pilgrimer och vandrare. Bortom det mörka valvet vindlar sig de snöklädda, helt taklösa stentrapporna rakt upp mot den klarnande kvällshimlen och **Eryndral-Voss**, där den åttioårige **Högpräst Skyrdrel II Eryndaril** ännu vakar i skuggan av den mäktiga storklockan **Klár-häll**.\n\nDu stannar ett kort ögonblick, rätar på dina trötta axlar och känner varje tings levande tyngd vid din sida: **Altronds kartrulle** torr och hel i sitt fodral, **silverstiftet** svalt vid ditt hjärta och den stilla värmen från **Isulvars** källa ännu levande i ditt sinne. Ovanför dig dallrar plötsligt en späd, glasklar silverton från den mindre klockan **Skýr-häll** — en tyst hälsning genom fjällskymningen, eller en sista varning innan den trettionde sättningen skakar bergen.",
+      "text": "Framför dig reser sig den tunga gränsbågen vid **Snöpassets** övre krön — den sista portstenen innan **Eryndrals** fjällryggar och de tretton bronsportalerna högt upp mot molnen vid **Eryndral-Voss**, där den åttioårige **Högpräst Skyrdrel II Eryndaril** ännu vakar i skuggan av den mäktiga storklockan **Klár-häll**.\n\nDu stannar ett kort ögonblick, rätar på dina trötta axlar och känner varje tings levande tyngd vid din sida: **Altronds kartrulle** torr och hel i sitt fodral, **silverstiftet** svalt vid ditt hjärta och den stilla värmen från **Isulvars** källa ännu levande i ditt sinne. Ovanför dig dallrar plötsligt en späd, glasklar silverton från den mindre klockan **Skýr-häll** — en tyst hälsning genom fjällskymningen, eller en sista varning innan den trettionde sättningen skakar bergen.",
       "val": [
         {
-          "text": "Stig in under den första bronsportalen och inled uppstigningen till Eryndrals klocktempel",
+          "text": "Kliv upp över den sista iskammen ur Snöpasset och inled uppstigningen mot Eryndrals klocktempel",
           "goto": 141
         }
       ]
@@ -5855,15 +5860,15 @@
     },
     {
       "id": 210,
-      "titel": "Inför Altrums dalgång",
-      "plats": "Eryndral · Norra gränspelarna mot Altrum",
+      "titel": "Inför nedstigningen mot Altrum",
+      "plats": "Eryndral · Krönet ovanför Södra klocktornet",
       "tid": "Första vintermånaden · Nattens inbrott",
       "kartpunkt": "eryndral",
       "musik": "assets/musik/Eryndras.mp3",
-      "text": "Den långa, branta granittrappan planar äntligen ut bland frostbitna alar, tysta hasselsnår och låga, drivande dimstråk vid dalens norra rand. Rakt framför dig över stigen reser sig två höga, släta och helt omärkta pelare av svart sten utan ett enda huggmärke — den urgamla gränsen in till Altrum, den vapenfria dalgången i kontinentens hjärta. Luften här nere är märkligt vindstilla och bär en sval, metallisk renhet som får hårstråna på dina underarmar att resa sig under ärmen.\n\nBortom de mörka, tysta trädkronorna skymtar den väldiga, sömlösa bågen av Valvet Altrim mot den stjärnklara natthimlen, där De Sex Trimarernas krafter möts i Nollpunkten. Trettio sättningar ligger nu bakom dig, bara två återstår innan allt avgörs, och Mästarens ryttare är redan på väg. Med Eryndrals bäring, Skyrdrels klocksigill och hela världens minne tryggt i dina händer tar du steget in i Altrum.",
+      "text": "Vinden över **Eryndrals** övre terrasser stillnar långsamt när kvällsmörkret sluter sig kring de frostbitna bronsbågarna. Långt under molnhavet i söder, dold bakom drivande dimbankar och tysta skogssluttningar, vilar **Altrum** — den vapenfria dalgången i kontinentens hjärta där två släta svarta gränspelare och **Valvet Altrims** sömlösa båge väntar.\n\nTrettio sättningar ligger nu bakom dig, bara två återstår innan allt avgörs, och Mästarens ryttare är redan på väg. Med Eryndrals bäring, Skyrdrels klocksigill och hela världens minne tryggt i dina händer går du bort mot det yttersta södra klocktornet för att börja nedstigningen.",
       "val": [
         {
-          "text": "Kliv förbi de svarta gränspelarna ned i Altrums dimklädda, vapenfria dalgång",
+          "text": "Gå ut till Eryndrals yttersta södra klocktorn och inled nedstigningen mot Altrums dalgång",
           "notis": "Fortsätter in i Akt IV · Altrums dalgång och Valvet Altrim",
           "goto": 211
         }
@@ -6579,7 +6584,12 @@
             "svarighet": 12,
             "beskrivning": "Nattspanaren går bara två alnar förbi ditt gömställe med dragen dolk och lyssnar ut i dimman.",
             "lyckad_goto": 236,
-            "misslyckad_goto": 237
+            "misslyckad_goto": 235,
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -1
+              }
+            }
           }
         }
       ]
@@ -6601,7 +6611,7 @@
         {
           "text": "Dra dig tillbaka längs väktarstigen mot bäckens vadställe före gryningen",
           "notis": "Mot vaktstigen och övergivna spår",
-          "goto": 236
+          "goto": 232
         },
         {
           "text": "Undersök den kvarglömda skinnpåsen i murens skugga innan du lämnar platsen",
@@ -6659,7 +6669,7 @@
       "tid": "Den tolfte dagen i första vintermånaden · Tidig gryning",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "När stillheten åter sänker sig över vadstället har nattspanaren antingen fallit bland stenarna eller flytt hals över huvud in i daldimman och lämnat efter sig sin stulna börda i det våta strandgruset. Du böjer dig ned och löser läderremmarna kring den hoprullade manteln — en kraftigt fodrad, gråvit **Arkivväktarens kappa** med finvävt, skyddande silverfoder över skuldrorna som bär Altrums gamla väktarsöm och står emot både isande frost och snabba dolkhugg.\n\nInstucken i ett dolt innerveck finner du också ett halvt rivet skriftblad fyllt av skarpa anteckningar om hur sändebudens ordenstecken granskas vid tingets port. Medan himlen sakta ljusnar till blygrå gryning sveper du den varma, tunga kappan över axlarna; den känns märkligt riktig, som om den väntat på en bärare med ett sista ärende in mot dalens hjärta.",
+      "text": "När stillheten åter sänker sig över vadstället har nattspanaren antingen besegrats, tvingats på flykt eller slunkit vidare i brådska ut i daldimman och lämnat efter sig en stulen börda i det våta strandgruset. Du böjer dig ned och löser läderremmarna kring den hoprullade manteln — en kraftigt fodrad, gråvit **Arkivväktarens kappa** med finvävt, skyddande silverfoder över skuldrorna som bär Altrums gamla väktarsöm och står emot både isande frost och snabba dolkhugg.\n\nInstucken i ett dolt innerveck finner du också ett halvt rivet skriftblad fyllt av skarpa anteckningar om hur sändebudens ordenstecken granskas vid tingets port. Medan himlen sakta ljusnar till blygrå gryning sveper du den varma, tunga kappan över axlarna; den känns märkligt riktig, som om den väntat på en bärare med ett sista ärende in mot dalens hjärta.",
       "effekter": {
         "ge_foremal": "Arkivväktarens kappa (+2 skydd)"
       },
@@ -7828,15 +7838,15 @@
     },
     {
       "id": 280,
-      "titel": "Framför Valvet Altrim",
-      "plats": "Altrum · Valvet Altrims tröskel",
+      "titel": "Utbrottet mot Valvet Altrim",
+      "plats": "Altrum · Övre arkivtrappan mot Valvet Altrim",
       "tid": "Den tolfte kvällen i första vintermånaden · Skymning före den sista sättningen",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "Luften vid **Valvet Altrims** väldiga fot smakar av urtid, kallt vinterregn och rent stjärnljus. Bakom dina axlar ligger hela **Altrond** i kvällningens rök och tystnad — tolv riken, sex skilda bärare, trettioett slag genom jordens djup, från **Orunvels** slocknade glöd över **Umbryt** till **Isvaldrims** sprickande packis, **Eryndrals** sjungande klocktorn och den brinnande tingsgård där **Överväktare Altros** ännu håller stånd.\n\nRakt framför dig står **Mästare Voran av Timravar**, lika ensam och djupt märkt av fyrahundrafemtiofem års tyst sorg som den svarta stenbågen bakom hans rygg, medan mörkret kring den trettioandra och allra sista sättningen redan samlar sin oerhörda tyngd under era fötter. Du sluter handen fast om **Altronds kartrulle**, **silverstiftet** och **Tröskelnyckeln i obsidian**, andas in den kalla stillheten och tar det avgörande steget över gränsen mot **Nollpunkten**.",
+      "text": "Kalkdamm och kallt vinterregn slår emot dig när du äntligen kämpar dig ut ur det skakade Djuparkivet efter den trettioförsta sättningen. Bakom dina axlar ligger hela **Altrond** i kvällningens rök och tystnad — tolv riken, sex skilda bärare, trettioett slag genom jordens djup, från **Orunvels** slocknade glöd över **Umbryt** till **Isvaldrims** sprickande packis, **Eryndrals** sjungande klocktorn och den brinnande tingsgård där **Överväktare Altros** ännu håller stånd.\n\nLångt bort över den dimhöljda slätten, under en tunn månskära, reser sig nu **Valvet Altrims** svarta båge — och bortom Timravars ryckande led anar du **Mästare Vorans** skugga vid Tröskelstenen. Du sluter handen fast om **Altronds kartrulle**, **silverstiftet** och **Tröskelnyckeln i obsidian** och tar steget ut på arkivtrappan mot den sista etappen.",
       "val": [
         {
-          "text": "Stig fram till Tröskelstenen och möt Mästare Voran under Valvet Altrim",
+          "text": "Kliv ut på den spruckna arkivtrappan och inled den sista marschen över slätten mot Valvet Altrim",
           "notis": "Vidare till Akt V — Den trettioandra sättningen och Nollpunkten",
           "goto": 281
         }
@@ -8236,7 +8246,7 @@
           "krav": {
             "kronikemarke": "BRAGENORS_BÄRING"
           },
-          "goto": 294
+          "goto": 298
         },
         {
           "text": "Sänd ut en djup, ren klangton genom pelargården för att splittra deras stumma samordning",

@@ -2095,10 +2095,10 @@
       "id": 71,
       "titel": "Ut genom Glodvars norra malmport",
       "plats": "Askravel · Glodvars norra malmport",
-      "tid": "Den tjugofemte eftermiddagen i andra höstmånaden · Sen eftermiddag",
+      "tid": "Den tredje kvällen i tredje höstmånaden · Sen skymning",
       "kartpunkt": "askravel",
       "musik": "assets/musik/Askravel.mp3",
-      "text": "Järnkättingarna i **Glodvars** norra malmport rasslar tungt när du kliver ut över den sotsvarta tröskeln och lämnar smideshallarnas dån bakom dig. Den tjugosjätte sättningen har nyss dragit bort under fästningens grunder, men i berget bakom dig dröjer ännu en låg, het efterdyning, och ugnstornens gluggar bolmar tjock lila rök mot en lågt hängande, blodröd höstsol. Under dina sulor knastrar nysprungen vulkanaska blandad med skarpa skärvor av sprucken basalt, och luften bär en bitter, metallisk smak av svavel och kallnande slagg som lägger sig torr över läpparna.\n\nLångt i norr skär **Glödklyftan** som ett rykande ärr genom slätten, och bortom dess smala basaltbro anas bara en blek, sval vägg av moln där **Altargs** högland reser sig. Du rätar på lädertuben med **Altronds kartrulle** vid sidan och känner **silverstiftets** tyngd. Inifrån fästningen ljuder redan gälla kopparhorn — **Glódkíms** ryttare har upptäckt att porten öppnats.",
+      "text": "När du stiger ned från utsiktskrönet och korsar den yttre vakttröskeln bakom **Glodvars** norra malmport rasslar de tunga järnkättingarna igen bakom din rygg. Den tjugosjätte sättningen har nyss dragit bort under fästningens grunder, men i berget bakom dig dröjer ännu en låg, het efterdyning, och ugnstornens gluggar bolmar tjock lila rök mot en lågt hängande, blodröd höstsol. Under dina sulor knastrar nysprungen vulkanaska blandad med skarpa skärvor av sprucken basalt, och luften bär en bitter, metallisk smak av svavel och kallnande slagg som lägger sig torr över läpparna.\n\nLångt i norr skär **Glödklyftan** som ett rykande ärr genom slätten, och bortom dess smala basaltbro anas bara en blek, sval vägg av moln där **Altargs** högland reser sig. Du rätar på lädertuben med **Altronds kartrulle** vid sidan och känner **silverstiftets** tyngd. Inifrån fästningen ljuder redan gälla kopparhorn — **Glódkíms** ryttare har upptäckt att porten öppnats.",
       "val": [
         {
           "text": "Visa Smidsfurst Ravalkimas tunga obsidiansigill för den gamle slaggmästaren i portvalvet innan gallret fälls",
@@ -3961,7 +3961,7 @@
         },
         {
           "text": "Lägg 3 silvermynt som gränspant på vågstenen och låt väktarna noggrant syna din packning",
-          "notis": "Kostar 3 silver · Ger granskning i portvalvet",
+          "notis": "Kostar 3 silver · Ger säker passage genom portvalvet",
           "krav": {
             "silver": 3
           },
@@ -3970,7 +3970,7 @@
               "silver": -3
             }
           },
-          "goto": 137
+          "goto": 138
         }
       ]
     },
@@ -6410,8 +6410,8 @@
         },
         {
           "text": "Pressa dig rakt igenom klyftporten med sänkt huvud ut mot björkdungens lä",
-          "notis": "Fortsätt genast ned i dalens första björkdunge",
-          "goto": 224
+          "notis": "Fortsätt genast vidare utan vila mot dalens stenbäck",
+          "goto": 225
         }
       ]
     },
@@ -6429,7 +6429,12 @@
           "notis": "Fortsätt mot stenbäcken och dalens monument",
           "goto": 225
         }
-      ]
+      ],
+      "effekter": {
+        "modifiera": {
+          "KP": 1
+        }
+      }
     },
     {
       "id": 225,
@@ -7942,7 +7947,10 @@
         {
           "text": "Tryck dig platt i den kalla mossan och förlita dig på mörkret och björksnårens skugga",
           "notis": "Försök hålla dig gömd för patrullen",
-          "goto": 277
+          "goto": 277,
+          "krav": {
+            "ej_besokt": 277
+          }
         }
       ]
     },
@@ -8039,14 +8047,14 @@
     },
     {
       "id": 281,
-      "titel": "Frostmorgon vid Bragi-hälls flodkrök",
-      "plats": "Bragenor · Flodkröken nedanför Bragi-häll",
-      "tid": "Den tjugosjätte morgonen i andra höstmånaden · Tidig gryning",
+      "titel": "Frostmorgon vid Norra flodkröken",
+      "plats": "Bragenor · Norra flodkrökens färjeutpost",
+      "tid": "Den tionde dagen i tredje höstmånaden · Tidig morgon",
       "kartpunkt": "bragenor",
       "musik": "assets/musik/Altharg.mp3",
       "bild": "assets/bilder/precatio5592_A_fantasy_landscape_sunny_medieval_city_--sref_h_3930a8e2-2d8a-4e4c-b455-6f3873648970_1.jpg",
       "bildtext": "Bragi-hälls höga torn och gästgivargårdar vid flodkröken, där morgondimman lyfter inför den sista etappen mot norr.",
-      "text": "En tunn, bitande rimfrost har lagt sig över **Bragi-hälls** tjärade bryggor och de branta timmertaken ovanför flodkröken när du lämnar gästgivargårdarnas sista slocknande eldar bakom dig. Långt nere i dalgången vilar den breda gränsfloden under ett mjölkvitt täcke av morgondimma, och bara de högsta tornspirorna och rökplymerna från bageriernas ugnar reser sig över diset i gryningens bleka guld. I den vaxade lädertuben mot ditt bröst bär du nu både **Altronds kartrulle** och **silverstiftet**, märkta av **Glodvars** basaltugnar, **Altargs** urrunor och **Bragenors** urkväden.\n\nBortom den norra flodkröken väntar den sista, stränga etappen innan gränsen mot polarriket **Isvaldrim** — där en ensam isblå gränslykta och en kurir i vita renpälsar sägs vaka under rimfrostiga björkar. Men redan nu driver en mörk, skarp tjärdoft upp över kajstenarna från färjeläget nedströms, helt olik stadens milda morgonrök och varmt bakat bröd.",
+      "text": "En tunn, bitande rimfrost har lagt sig över den norra flodkrökens tjärade färjebrygga och de branta timmertaken vid **Bragenors** yttersta gränsutpost när du stiger ned från klipphyllan längs dalbäcken. Framför dig flyter den breda gränsfloden under ett mjölkvitt täcke av morgondimma med skarpa isflak drivande från norr, och bara de sista utposternas rökplymer och höga vaktlyktor reser sig över diset i gryningens bleka guld. I den vaxade lädertuben mot ditt bröst bär du nu både **Altronds kartrulle** och **silverstiftet**, märkta av **Glodvars** basaltugnar, **Altargs** urrunor och **Bragenors** urkväden.\n\nBortom den norra flodkröken breder **Frostskogen** ut sig inför den sista, stränga etappen mot **Norra Gränsbron** och polarriket **Isvaldrim** — där en ensam isblå gränslykta och en kurir i vita renpälsar sägs vaka under rimfrostiga björkar. Men redan nu driver en mörk, skarp tjärdoft upp över stenstranden från färjeläget nedströms, helt olik morgonens klara vedrök.",
       "val": [
         {
           "text": "Sök upp Skaldemästare Bragis väntande bardfölje vid den inre ekbryggan",
@@ -8094,11 +8102,11 @@
     {
       "id": 282,
       "titel": "Skaldernas morgonfölje vid bryggan",
-      "plats": "Bragenor · Den inre ekbryggan i Bragi-häll",
-      "tid": "Den tjugosjätte morgonen i andra höstmånaden · Tidig gryning",
+      "plats": "Bragenor · Östra ekbryggan vid Norra flodkröken",
+      "tid": "Den tionde dagen i tredje höstmånaden · Tidig morgon",
       "kartpunkt": "bragenor",
       "musik": "assets/musik/Altharg.mp3",
-      "text": "Vid den frostvita ekbryggan nedanför **Skaldemästare Bragi Skaldar V:s** stora sal står redan tre unga vandringsbarder svepta i grå yllekappor, med årorna lindade i vadmal så att inte ett enda klirrande ljud ska slå mot relingen. Den äldsta av dem, en senig kvinna med frost i flätorna och en kort askbåge över ryggen, räcker dig en varm läderflaska med kryddig **ljungtinktur** och en duk med nybakat havrebröd. *Skaldemästaren sände oss före tuppgället,* viskar hon medan ni skjuter ut den smala flodbåten i den täta dimman.\n\nLågt, nästan ohörbart över årtullarnas dämpade gnekande, sjunger de tre barderna en gammal resesång som binder morgonens klara luft omkring er och sköljer bort den sista tröttheten ur dina leder. Strax före kröken stannar barden årorna och pekar tyst mot rödglödande gnistor som dansar genom diset borta vid norra färjeläget.",
+      "text": "Vid den frostvita ekbryggan vid norra utposten väntar redan tre unga vandringsbarder som **Skaldemästare Bragi Skaldar V** sänt i förväg svepta i grå yllekappor, med årorna lindade i vadmal så att inte ett enda klirrande ljud ska slå mot relingen. Den äldsta av dem, en senig kvinna med frost i flätorna och en kort askbåge över ryggen, räcker dig en varm läderflaska med kryddig **ljungtinktur** och en duk med nybakat havrebröd. *Skaldemästaren sände oss före tuppgället,* viskar hon medan ni skjuter ut den smala flodbåten i den täta dimman.\n\nLågt, nästan ohörbart över årtullarnas dämpade gnekande, sjunger de tre barderna en gammal resesång som binder morgonens klara luft omkring er och sköljer bort den sista tröttheten ur dina leder. Strax före kröken stannar barden årorna och pekar tyst mot rödglödande gnistor som dansar genom diset borta vid norra färjeläget.",
       "effekter": {
         "ge_foremal": "Ljungtinktur",
         "modifiera": {
@@ -8122,8 +8130,8 @@
     {
       "id": 283,
       "titel": "Stadsvaktens tecken vid tullsundet",
-      "plats": "Bragenor · Tullsundets vaktkur nedanför Bragi-häll",
-      "tid": "Den tjugosjätte morgonen i andra höstmånaden · Tidig gryning",
+      "plats": "Bragenor · Tullsundets utpostkur vid Norra flodkröken",
+      "tid": "Den tionde dagen i tredje höstmånaden · Tidig morgon",
       "kartpunkt": "bragenor",
       "musik": "assets/musik/Altharg.mp3",
       "text": "Utanför tullsundets stenkur brinner en skärmad kolpanna där två brynjeklädda stadsvakter står lutade mot sina tunga pikar. Så snart hamnkaptenen känner igen ditt ansikte i skenet skingras all misstänksamhet, och han sträcker fram en tung, iskallt skimrande mässingslykta vars slipade blå glas ännu bär spår av nordlig sot. *Efter att du slet masken av den falske skalden i gästgivargården lade vi bakhåll vid östra piren i natt,* berättar han med dämpad, sträv röst. *Två av Mästarens förryttare hann fly norrut mot färjeläget, men den tredje tappade sin signalutrustning och en liten börs med silver i brådskan.*\n\nHan lägger mynten och lyktan i dina händer och nickar allvarligt norrut mot den mörka röken som nu vältrar fram över vattnet. *De försöker bränna färjepråmen innan du hinner över kröken. Ta kanotstigen längs vasskanten, så kommer du bakom deras ryggar.*",

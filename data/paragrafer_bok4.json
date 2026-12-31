@@ -320,7 +320,7 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Morgon",
       "kartpunkt": "veyrdhal",
       "musik": "assets/musik/Vedmarken.mp3",
-      "text": "Ditt sista, välriktade utfall slår vapnet ur motståndarens grepp och tvingar angriparna bakåt mellan de mossiga stammarna. **Brask** stannar flämtande med ena handen mot ett rispat ok och stirrar med ens klarsynt på din skogsklädsel och din lugna hållning: ”Du är ju ingen nordlig plundrare... vem lurade ut oss hit i gryningen?” Hans blick flackar skrämt mot granmörkret bakom sig — men där står ingen längre. **Timravars** stumme skogsspejare har glidit bort i dimman lika ljudlöst som den kom.\n\nVakterna drar sig tysta och skamsna åt sidan utan lust att lyfta spjuten på nytt. Vid en mossig rot glimmar en blank silverpenning som lossnat ur en uppriven bältespung; du plockar tyst upp den, känner att lädertuben ligger hel vid ditt bröst och ser dig om mot vägen upp i ekkronorna.",
+      "text": "Ditt sista, välriktade utfall bryter motståndarens anfall och tvingar angriparen tillbaka mellan de mossiga stammarna. Ropen och fotstegen längs den våta kuststigen dör ut i granmörkret; gränsvakterna drar sig tyst tillbaka när de inser sitt misstag, och av **Timravars** stumme skogsspejare återstår bara ett hastigt falnande spår i den frostiga mossan.\n\nVakterna drar sig tysta och skamsna åt sidan utan lust att lyfta spjuten på nytt. Vid en mossig rot glimmar en blank silverpenning som lossnat ur en uppriven bältespung; du plockar tyst upp den, känner att lädertuben ligger hel vid ditt bröst och ser dig om mot vägen upp i ekkronorna.",
       "effekter": {
         "modifiera": {
           "silver": 1
@@ -520,7 +520,7 @@
             "fardighet_bonus": "rotlyssning",
             "svarighet": 10,
             "lyckad_goto": 19,
-            "misslyckad_goto": 20
+            "misslyckad_goto": 18
           }
         },
         {
@@ -4200,7 +4200,7 @@
       "val": [
         {
           "text": "Gå med värkande axel bort mot vaktposternas inre spång för att föras in i kronbyn",
-          "goto": 144
+          "goto": 145
         }
       ]
     },
@@ -5818,7 +5818,7 @@
       "tid": "Den tjugofjärde dagen i andra höstmånaden · Tidig morgon",
       "kartpunkt": "dalviren",
       "musik": "assets/musik/Myrkvidr.mp3",
-      "text": "En hal, rimfrosttäckt tallflisa glider plötsligt undan under din blöta stövelklack och slår med ett hårt, ekande klapprande ned mot en nyss fälld stam i diket. Ögonblicket efter svänger den bakerste spejaren runt på hälen, slår upp mässingsskärmen på sin hornlykta och fångar hela din framåtlutade gestalt i ett blekt, avslöjande sken mitt bland stubbarna.\n\n\"Stanna genast där du står, spion!\" vrålar han hest och sätter av rakt upp över spånbacken med fällt askspjut och blottade tänder, medan hans båda kamrater längre bort längs släpvägen tvärvänder och kastar sig efter i tungt, flämtande språng genom lermodden. Ska du slippa bli nedtvingad i smutsen måste du antingen möta den främste förföljaren öga mot öga eller kasta dig upp över timmerbråten innan hela laget hinner ikapp dig.",
+      "text": "Ett skarpt, avslöjande ljud bland stammarna och det rimfrostiga riset skär plötsligt rakt genom morgontystnaden. Ögonblicket efter svänger den bakerste spejaren runt på hälen, slår upp mässingsskärmen på sin hornlykta och fångar hela din framåtlutade gestalt i ett blekt, avslöjande sken mitt bland stubbarna.\n\n\"Stanna genast där du står, spion!\" vrålar han hest och sätter av rakt upp över spånbacken med fällt askspjut och blottade tänder, medan hans båda kamrater längre bort längs släpvägen tvärvänder och kastar sig efter i tungt, flämtande språng genom lermodden. Ska du slippa bli nedtvingad i smutsen måste du antingen möta den främste förföljaren öga mot öga eller kasta dig upp över timmerbråten innan hela laget hinner ikapp dig.",
       "val": [
         {
           "text": "Möt den främste gränsvakten med draget vapen innan hans kamrater hinner fram",
@@ -6600,7 +6600,7 @@
         },
         {
           "text": "Spilla ingen tid på ord utan störta ljudlöst efter legoknekten direkt ned mot vinschschaktet",
-          "goto": 235
+          "goto": 236
         }
       ]
     },
@@ -6802,7 +6802,7 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Midnatt",
       "kartpunkt": "dalviren",
       "musik": "assets/musik/Myrkvidr.mp3",
-      "text": "Med blixtsnabb, sval skärpa läser du spelet mellan kätting, spänning och axel i det rökiga mörkret. Du slår in en kort, kraftig ekspak under den gnisslande backspärren, bänder loss Koldirs närmaste järnkil i ett enda mäktigt ryck och låter den frigjorda motviktslinan piska tillbaka i ett vinande bågslag. Lösändan sopar benen rakt undan både den storväxte livvakten och den gällt skrikande tornskrivaren i samma hjärtslag, så båda tumlar handlöst nedför stentrappan rakt mot **Varnoks** framrusande hillebarder!\n\nDet väldiga kugghjulet saktar långsamt in med ett djupt, tryggt suckande och vilar åter helt och oskatt i sina smorda järnlager. Spån och varm tjärdoft sjunker sakta mot stengolvet medan huskarlarna slår rep kring de besegrade förrädarna, och Varnok möter din blick med en kort, oförställd nick av aktning.",
+      "text": "Med blixtsnabb, sval skärpa läser du spelet mellan kätting, spänning och axel i det rökiga mörkret. Vare sig du bänder loss Koldirs järnkil ur kugghjulet med en kort ekspak eller fäller motviktsbommen rakt ned från tvärbjälkarna, piskar kraften tillbaka i ett vinande slag. Lösändan sopar benen rakt undan både den storväxte livvakten och den gällt skrikande tornskrivaren i samma hjärtslag, så båda tumlar handlöst nedför stentrappan rakt mot **Varnoks** framrusande hillebarder!\n\nDet väldiga kugghjulet saktar långsamt in med ett djupt, tryggt suckande och vilar åter helt och oskatt i sina smorda järnlager. Spån och varm tjärdoft sjunker sakta mot stengolvet medan huskarlarna slår rep kring de besegrade förrädarna, och Varnok möter din blick med en kort, oförställd nick av aktning.",
       "val": [
         {
           "text": "Stig upp mot galleriet där Grenmel av Grenmór redan väntar på ditt besked",
@@ -6817,7 +6817,7 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Midnatt",
       "kartpunkt": "dalviren",
       "musik": "assets/musik/Myrkvidr.mp3",
-      "text": "Den oljiga järnkilen slinter snöpligt undan ditt grepp i samma sekund som det väldiga hjulet rycker till, och en rakbladsvass metallkant skär en brännande skåra längs din underarm medan flisor av splittrad ek sprutar över golvet! Du kastar dig undan i sista bråkdelen av en sekund innan de malande kuggarnas tänder nyper tag i din ärm, men missen har kostat dig både fotfäste och oersättliga hjärtslag.\n\n**Förrädarens livvakt** skrattar strävt bakom sin svarta ylleschal och störtar rakt mot dig genom det virvlande sågspånet med den krokiga huggkniven höjd för ett skoningslöst dråpslag. Bakom hans rygg flämtar **Koldir** av svettig, febrig iver medan han bänder hårt med järnspettet för att slå ur den sista sprinten ur vinschaxeln — nu finns ingen väg förbi hård, omedelbar kamp!",
+      "text": "Greppet slinter snöpligt mot det oljiga järnet och ekvirket i samma sekund som vinschverket rycker till, och en rakbladsvass metallkant skär en brännande skåra längs din underarm medan flisor av splittrad ek sprutar över golvet! Du kastar dig undan i sista bråkdelen av en sekund innan de malande kuggarnas tänder nyper tag i din ärm, men missen har kostat dig både fotfäste och oersättliga hjärtslag.\n\n**Förrädarens livvakt** skrattar strävt bakom sin svarta ylleschal och störtar rakt mot dig genom det virvlande sågspånet med den krokiga huggkniven höjd för ett skoningslöst dråpslag. Bakom hans rygg flämtar **Koldir** av svettig, febrig iver medan han bänder hårt med järnspettet för att slå ur den sista sprinten ur vinschaxeln — nu finns ingen väg förbi hård, omedelbar kamp!",
       "effekter": {
         "modifiera": {
           "KP": -2

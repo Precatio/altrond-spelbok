@@ -1487,7 +1487,7 @@
             "motstandare_kp": 12,
             "motstandare_skada": 3,
             "seger_goto": 54,
-            "flykt_goto": 55,
+            "flykt_goto": 183,
             "flykt_KP_kostnad": 3
           }
         }
@@ -1762,7 +1762,7 @@
       "text": "Vakterna vid vaktbommen stelnar till på fläcken — vare sig det är det rätta lösenordet som skär genom fackelröken, Jarnkhals eget järnsigill, det violetta fraktbrevet eller det kalla, främmande blåskenet från Grudvars fackelsten som får blodet att isa sig i deras ådror. En av männen släpper tvärt skaftet på sin stridsyxa. Utan ett ord av invändning lyfter två av knektarna undan den tunga järnbommen och kliver långt tillbaka mot den fuktiga bergväggen utan att våga möta din blick.\n\n”Passera fort”, muttrar förmannen lågt med sträv röst och spottar vidskepligt i stenkrosset vid sin stövelspets. Med lugna, avmätta steg går du förbi vaktposten och följer den brant sluttande rälstunneln västerut genom tjärlukten tills fackelskenet öppnar sig mot det växande dånet av spårväxlar och forsande vatten vid **Svartvattnets växelstation**.",
       "val": [
         {
-          "text": "Fortsätt västerut där tunneln mynnar ut över Klyftvävarnas djup",
+          "text": "Fortsätt västerut in mot fackelskenet i Svartvattnets växelstation",
           "goto": 205
         }
       ],
@@ -1777,7 +1777,7 @@
       "text": "Du smyger fram i skuggan av den lastade malmvagnen, sätter klacken mot järnspärren och slår med en hård, välriktad spark bromshaken ur sitt grepp medan du i samma rörelse svingar dig ned bland malmsäckarna i vagnens flak. De tunga järnhjulen sätter genast fart nedför den branta lutningen med ett öronbedövande, skärande gnissel mot skenorna som får vita gnistor att spruta bakom dina axlar.\n\nI rasande fart klyver vagnen Jarnkhals träbom i ett exploderande moln av flisor och järnbeslag medan de tre vakterna skrikande kastar sig platt mot bergväggarna för att rädda livet. Tunnelns tjärfacklor smälter samman till ett enda gult eldband när du susar genom röken som en avfyrad pil. Just innan spåret planar ut framför den stora, fackelbelysta rälshallen kastar du dig mjukt över kanten och rullar oskadd in i skuggan vid **Svartvattnets växelstation**.",
       "val": [
         {
-          "text": "Stig fram till kanten av Klyftvävarnas svindlande grottklyfta",
+          "text": "Stig fram ur skuggan in i Svartvattnets växelstation",
           "goto": 205
         }
       ],
@@ -1822,7 +1822,7 @@
             "motstandare_kp": 13,
             "motstandare_skada": 3,
             "seger_goto": 67,
-            "flykt_goto": 68,
+            "flykt_goto": 205,
             "flykt_KP_kostnad": 3
           }
         }
@@ -1843,7 +1843,7 @@
       },
       "val": [
         {
-          "text": "Fortsätt ut mot Klyftvävarnas grottklyfta",
+          "text": "Fortsätt västerut längs spåret mot Svartvattnets växelstation",
           "goto": 205
         }
       ],
@@ -3663,7 +3663,7 @@
       "val": [
         {
           "text": "Lämna skuldbörsen och återvänd till Stora Korsvalvet",
-          "goto": 144
+          "goto": 143
         }
       ],
       "musik": "assets/musik/Skarnhelm.mp3"
@@ -7737,8 +7737,19 @@
       "text": "Du slår upp den tunga, mörka kappkragen mot draget ur gränden, lämnar Klan Jarnkhals fackelbelysta granitportar bakom din rygg och låter genast stegen falla in i samma tunga, vardagliga takt som hos smederna och malmbärarna på väg ned mot Stora Korsvalvet. Det jämna skramlet från järnskodda skottkärror fulla av råmalm och den täta doften av svett, kolstybb och varm smörjolja sluter sig snabbt omkring dig som en välkommen, skyddande slöja i det dunkla valvet.\n\nUnder ylletyget slår hjärtat fortfarande hårt mot revbenen, men slagen är jämna, lugna och stadiga. Få utomstående i hela Altrond har någonsin smugit sig förbi Gondryn Jarnkhals bäst betalda knektar och sett vad som döljer sig bakom de rödsvarta veporna — ännu färre har klivit rakt in i fiendens eget näste och gått därifrån helskinnade i natten.",
       "val": [
         {
-          "text": "Gå vidare in mot Stora Korsvalvet",
+          "text": "Känn efter Gondryns kalla järnsigill i innerfickan och smyg ut mot Stora Korsvalvet",
+          "notis": "Kräver Gondryns järnsigill",
+          "krav": {
+            "foremal": "Gondryns järnsigill"
+          },
           "goto": 303
+        },
+        {
+          "text": "Lämna Klan Jarnkhals sal bakom dig och smält in i sorlet vid Stora Korsvalvet",
+          "krav": {
+            "ej_foremal": "Gondryns järnsigill"
+          },
+          "goto": 302
         }
       ]
     },
@@ -8647,7 +8658,7 @@
           "goto": 342
         },
         {
-          "text": "Tacka och skynda genast ned till Kavelkajen",
+          "text": "Tacka och dra dig undan en stund i det tysta sidogalleriet före Kavelkajen",
           "goto": 341
         }
       ]

@@ -438,7 +438,7 @@
       "titel": "Förföljare på stranden",
       "plats": "Umbryt · Den svarta tidvattensstranden",
       "tid": "Fjärde natten i andra höstmånaden · Gryningens rand",
-      "text": "Kylan från havet har satt sig i dina knogar. Just när du lutar dig fram för att läsa vinkeln mot *Isuldrals Öga* slinter fingrarna mot den daggvåta metallen, och mässingsastrolabiet slår med ett skarpt, klart klangljud mot obsidianstenen.\n\nÖver den onaturligt döda bukten bär ljudet som ett pistolskott.\n\nDu hinner knappt rycka åt dig instrumentet och stoppa ned rullen innan skuggorna uppe på klippkrönet sätter fart. Först tror du att det är Oros stadsvakter, men ingen ropar något kommando och inga lyktor svänger i mörkret. I stället glider tre långa, grå gestalter nedför den branta slänten med en skrämmande, jämn snabbhet — utan att halka i rullstenen, utan att flämta i kylan. Deras ärgade bronsbrynjor gnisslar knappt när de når den svarta sanden och sprider ut sig i en vid halvcirkel för att skära av vägen in mot staden.\n\nDet är **Timravar**. De Namnlösa har nått kusten.\n\nBara trettio steg österut gapar det låga, mörka valvet där Umbryts gamla vattenrännor mynnar ut i strandklipporna. Om du når dit före dem kan du slinka undan in mot flodvägen. Annars återstår bara den smala stentrappan vid Veloruns tempel där du åtminstone har stenpelarna i ryggen.",
+      "text": "Kylan från havet har satt sig i dina knogar. Ett skarpt, ekande ljud mot strandstenarna — vare sig ett slintande mässingsinstrument mot obsidianen eller en lös sten när du bryter fram ur timmerupplagen — skär som ett piskslag över den onaturligt döda bukten.\n\nDu hinner knappt trycka kartrullen hårdare mot bröstet innan skuggorna uppe på klippkrönet sätter fart. Först tror du att det är Oros stadsvakter, men ingen ropar något kommando och inga lyktor svänger i mörkret. I stället glider tre långa, grå gestalter nedför den branta slänten med en skrämmande, jämn snabbhet — utan att halka i rullstenen, utan att flämta i kylan. Deras ärgade bronsbrynjor gnisslar knappt när de når den svarta sanden och sprider ut sig i en vid halvcirkel för att skära av vägen in mot staden.\n\nDet är **Timravar**. De Namnlösa har nått kusten.\n\nBara trettio steg österut gapar det låga, mörka valvet där Umbryts gamla vattenrännor mynnar ut i strandklipporna. Om du når dit före dem kan du slinka undan in mot flodvägen. Annars återstår bara den smala stentrappan vid Veloruns tempel där du åtminstone har stenpelarna i ryggen.",
       "val": [
         {
           "text": "Kasta dig fram över de hala strandklipporna och sprinta mot de gamla vattenrännornas mynning",
@@ -541,7 +541,7 @@
         {
           "text": "Håll ögonen på den tysta floddimman när Svalan glider in mot Rörvikens vassbälten",
           "notis": "Färden norrut längs Vatfloden (Akt II · Väg A)",
-          "goto": 206
+          "goto": 66
         }
       ],
       "kartpunkt": "vatfloden",
@@ -590,9 +590,9 @@
       "text": "Vid middagstid lättar dimman en aning — inte nog för att visa solen, men nog för att du skall se hur floden under din köl har förändrats.\n\nFörst tror du att armarna äntligen vant sig vid rodden, ty motströmmen släpper plötsligt sitt tunga tag om skrovet. Du lyfter årorna ur vattnet för att hämta andan, och båten fortsätter ändå att glida framåt.\n\nVattnet kring fören har lagt sig blankt som gjutet tenn. Ett knippe gula al-löv som drev förbi dig söderut för en timme sedan vänder sakta i en trög virvel och börjar driva *uppför* floden, norrut mot inlandet och bergen. Hela Vatfloden har börjat rinna baklänges, som om något långt uppe i Altronds hjärta sög tillbaka vattnet ur kusterna inför ett nytt andetag.\n\nFramför dig smalnar dalen brant in mellan mörka, mossklädda granithällar. Där, tvärs över den trånga klyftan, spänner **Vattubågen** — den väldiga stenakvedukten som restes i Grundäldern och nu halvt störtat samman i dånande kaskader och djupa stenhöljor — sina spruckna valvbågar över vattnet. I vanliga fall är den här passagen porten in mot Nedrynns hjärta och kvarnstaden Slussvar en halv mil längre fram.\n\nMen högt uppe på den smala, spruckna stenbron ser du redan fem orörliga, grå silhuetter utspridda mot den disiga himlen. De har tagit den kortare vägen över höjdryggen och väntar redan på dig. Nere vid vattenytan gapar de gamla, låga sidovalven där det bakvända vattnet slår i vita virvlar mot mossiga stenpelare; till höger reser sig en brant, granklädd bergsslänt som slingrar sig högt ovanför fallen.",
       "val": [
         {
-          "text": "Styr vidare uppför den bakvända strömmen mot Rörviken och gränsslussen vid Vatrynn",
+          "text": "Styr vidare uppför den bakvända strömmen in mot Vattubågens dånande klyfta",
           "notis": "Färden norrut längs Vatfloden (Akt II · Väg A)",
-          "goto": 206
+          "goto": 78
         }
       ],
       "kartpunkt": "vatfloden",
@@ -651,10 +651,10 @@
       "titel": "Bakhåll vid forsen",
       "plats": "Nedrynn · Nedanför Vattubågen",
       "tid": "Den femte dagen i andra höstmånaden · Eftermiddag",
-      "text": "Pråmen *Svalan* gungar tungt när den bakvända strömmen driver skrovet in under de skuggiga stenvalven vid Vattubågen. Kalarin står bredbent vid rorkulten och ropar korta order åt sina män för att hålla fören fri från bropelarna — just när tunga järnkrokar med grova rep plötsligt faller som svart regn ned från brokrönet ovanför er.\n\nTvå änterhakar biter sig fast i relingen med ett knastrande ljud av splittrad ek. Pråmen vrids våldsamt halvt tvärs i forsen; rågsäckar rasar över däcket. Kalarin svär grovt, drar sin korta båtyxa ur bältet och hugger av den främsta linan i ett enda kraftfullt slag — men i samma sekund svingar sig två långa, grå gestalter i ärgad bronsbrynja ljudlöst ned på det våta pråmdäcket.\n\nBesättningen ryggar tillbaka med höjda båtshakar. Men de Namnlösa kastar inte ens en blick åt sjömännen eller lasten. Deras utslätade ansikten vänder sig samtidigt rakt mot dig — eller snarare mot den oljade lädertuben vid ditt bälte. Den främste lyfter ett tungt, ärgat kortsvärd ur en annan tidsålder och kliver stadigt över det krängande däcket. På bröstplåten fladdrar en smal, nyskriven pappersremsa fäst med svart tråd.\n\nDu har ingen väg bakåt mot det virvlande vattnet. Antingen möter du dem sida vid sida med Kalarin på de hala plankorna, eller så vänder du dig mot forsen och viskar en bön till Rauma, den aldrig stillnande strömmen, för att slita pråmen loss.",
+      "text": "Pråmen *Svalan* gungar tungt när den bakvända strömmen driver skrovet in under de skuggiga stenvalven vid Vattubågen. Kalarin står bredbent vid rorkulten och ropar korta order åt sina män för att hålla fören fri från bropelarna — just när tunga järnkrokar med grova rep plötsligt faller som svart regn ned från brokrönet ovanför er.\n\nTvå änterhakar biter sig fast i relingen med ett knastrande ljud av splittrad ek. Pråmen vrids våldsamt halvt tvärs i forsen; rågsäckar rasar över däcket. Kalarin svär grovt, drar sin korta båtyxa ur bältet och hugger av den främsta linan i ett enda kraftfullt slag — men i samma sekund svingar sig två långa, grå gestalter i ärgad bronsbrynja ljudlöst ned på det våta pråmdäcket.\n\nVattnet skummar kring relingen medan de Namnlösa kliver över borden utan att kasta en blick åt något annat än målet. Deras utslätade ansikten vänder sig samtidigt rakt mot dig — eller snarare mot den oljade lädertuben vid ditt bälte. Den främste lyfter ett tungt, ärgat kortsvärd ur en annan tidsålder och kliver stadigt över det krängande däcket. På bröstplåten fladdrar en smal, nyskriven pappersremsa fäst med svart tråd.\n\nDu har ingen väg bakåt mot det virvlande vattnet. Antingen möter du krigaren på de hala plankorna, eller så vänder du dig mot forsen och viskar en bön till Rauma, den aldrig stillnande strömmen, för att slita farkosten loss.",
       "val": [
         {
-          "text": "Ställ dig skuldra mot skuldra med skepparen Kalarin och möt krigaren på det våta däcket",
+          "text": "Håll balansen på de våta plankorna och möt krigaren i närstrid",
           "notis": "Närstrid mot en äntrande krigare av Timravar",
           "strid": {
             "aktiv": true,
@@ -867,10 +867,10 @@
     },
     {
       "id": 30,
-      "titel": "Tråden håller",
+      "titel": "Ankaret håller",
       "plats": "Nedrynn · Slussvars yttersta brygga",
       "tid": "Den sjätte kvällen i andra höstmånaden · Skymning",
-      "text": "Medan den femtonde sättningen rullar in över floddalen och får Slussvars trettiotvå vattenhjul att stanna i ett långt, skärande stön, sluter du hela handen kring lädertuben — och känner den skarpa, kalla skärningen av knuten mot din tumme.\n\nEloras ord ekar klara och trotsiga genom huvudet: *En tråd som väl slagits in med bommen håller ihop stycket även när varpen glesnar.*\n\nDen kalla strömmen av glömska drar över dina ögonlock, söker efter en lös ände i ditt sinne, glider förbi — och får inget fäste. När sättningen äntligen ebbar ut söderut över Vatlandet och fåglarna försiktigt vaknar i vassen, står du ännu stadigt på korgbrons blöta brädor med hela ditt minne i behåll.\n\nI skymningsljuset kliver Gundir av Kalskar närmare. Hans sotmörka blick stannar ett ögonblick vid de tre prydliga varven av blått silke runt lädertuben, och en knappt märkbar nick rör vid hans skäggiga haka.\n\n”Gott hantverk”, säger skarnirn med tyst vördnad. ”Sådant känner vi igen i bergen. Den som knöt den där visste vad hon gjorde.”",
+      "text": "Medan den femtonde sättningen rullar in över floddalen och får Slussvars trettiotvå vattenhjul att stanna i ett långt, skärande stön, håller du stadigt tag i det fäste du bar med dig från kusten — vare sig det är Eloras blå vävarknut runt lädertuben, gamle Gerds snidade ekbricka mot bröstet eller den bittra hettan från din sista klunk vyrk som fryser tankarna klara.\n\nDen kalla strömmen av glömska drar över dina ögonlock, söker efter en lös ände i ditt sinne, glider förbi — och får inget fäste. När sättningen äntligen ebbar ut söderut över Vatlandet och fåglarna försiktigt vaknar i vassen, står du ännu stadigt på korgbrons blöta brädor med hela ditt minne i behåll.\n\nI skymningsljuset kliver Gundir av Kalskar närmare. Hans sotmörka blick stannar ett ögonblick vid din stadiga hand på lädertuben, och en knappt märkbar nick rör vid hans skäggiga haka.\n\n”Ett stadigt sinne och gott fäste”, säger skarnirn med tyst vördnad. ”Sådant känner vi igen i bergen. Den som burit rullen hit visste vad hon gjorde.”",
       "val": [
         {
           "text": "Veckla ut hörnet av kalvskinnet, rista ditt sista märke och lämna över rullen till Gundir",
@@ -1259,7 +1259,12 @@
             "fardighet_bonus": "skuggor",
             "svarighet": 10,
             "lyckad_goto": 36,
-            "misslyckad_goto": 47
+            "misslyckad_goto": 36,
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -2
+              }
+            }
           }
         },
         {
@@ -1273,7 +1278,7 @@
             "motstandare_kp": 10,
             "motstandare_skada": 2,
             "seger_goto": 36,
-            "flykt_goto": 47,
+            "flykt_goto": 36,
             "flykt_KP_kostnad": 2
           }
         }
@@ -1831,8 +1836,8 @@
       },
       "val": [
         {
-          "text": "Styr släpjollen norrut när Vatfloden börjar vända sitt lopp mot bergen",
-          "goto": 206
+          "text": "Styr släpjollen norrut genom Rörvikens dimma när Vatfloden vänder sitt lopp mot bergen",
+          "goto": 66
         }
       ]
     },
@@ -2406,7 +2411,7 @@
       "plats": "Nedrynn · Södra inloppet till Vattubågen",
       "tid": "Den sjätte dagen i andra höstmånaden · Tidig eftermiddag",
       "kartpunkt": "vattubagen",
-      "text": "Ju längre norrut båten bär dig, desto brantare reser sig de mörka, mossklädda granithällarna på ömse sidor om Vatfloden. Dimman hänger som slöjor mellan de höga granarna, och det dova bruset långt framför dig växer hastigt till ett mäktigt, rullande dån.\n\nFramför nästa flodkrök tornar **Vattubågen** upp sig: Grundälderns spruckna, mossgröna stenakvedukt som spänner sina väldiga valv tvärs över forsarna och de djupa, skummande stenhöljorna. I vattnet omkring dig virvlar kvistar och skum i bakvända, onaturliga strömmar som drar rakt in under bropelarna. Fastkilat mot den östra stenpelarens våta granitkant, högt över normalvattenståndet, sitter ett mansbrett, blekgrått och benhårt fjäll — ett nyligen ömsat ryggfjäll från en **flodvältare** som skrapat sin väldiga kropp genom valvet innan strömmen vände och lämnat långa, vita skåror i den gamla stenen.\n\nHögt uppe på den smala stenbron skymtar redan stilla, grå silhuetter i dimman — spejare som väntar på varje båt från Umbryt. Nere vid vattenytan gapar de mörka sidovalven, och längs östra stranden leder en brant, granklädd klippstig upp mot bergskammen ovanför fallen.",
+      "text": "Ju längre norrut floden bär din farkost — vare sig du hållit dig på vattnet hela vägen eller stött ut i en övergiven strandeka nedanför brinken — desto brantare reser sig de mörka, mossklädda granithällarna på ömse sidor om Vatfloden. Dimman hänger som slöjor mellan de höga granarna, och det dova bruset långt framför dig växer hastigt till ett mäktigt, rullande dån.\n\nFramför nästa flodkrök tornar **Vattubågen** upp sig: Grundälderns spruckna, mossgröna stenakvedukt som spänner sina väldiga valv tvärs över forsarna och de djupa, skummande stenhöljorna. I vattnet omkring dig virvlar kvistar och skum i bakvända, onaturliga strömmar som drar rakt in under bropelarna. Fastkilat mot den östra stenpelarens våta granitkant, högt över normalvattenståndet, sitter ett mansbrett, blekgrått och benhårt fjäll — ett nyligen ömsat ryggfjäll från en **flodvältare** som skrapat sin väldiga kropp genom valvet innan strömmen vände och lämnat långa, vita skåror i den gamla stenen.\n\nHögt uppe på den smala stenbron skymtar redan stilla, grå silhuetter i dimman — spejare som väntar på varje båt från Umbryt. Nere vid vattenytan gapar de mörka sidovalven, och längs östra stranden leder en brant, granklädd klippstig upp mot bergskammen ovanför fallen.",
       "val": [
         {
           "text": "Följ Tolvir av Veraus råd — håll båten tätt mot östra klippväggen och styr rakt in under det lägsta sidovalvet",
@@ -2450,8 +2455,8 @@
       },
       "val": [
         {
-          "text": "Styr båten vidare in mot Slussvars trettiotvå vattenkvarnar",
-          "goto": 23
+          "text": "Styr båten vidare från Vattubågens norra sida mot Slussvars trettiotvå vattenkvarnar",
+          "goto": 111
         }
       ]
     },
@@ -2908,7 +2913,12 @@
             "fardighet_bonus": "skuggor",
             "svarighet": 10,
             "lyckad_goto": 216,
-            "misslyckad_goto": 86
+            "misslyckad_goto": 216,
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -3
+              }
+            }
           }
         },
         {
@@ -3071,19 +3081,19 @@
             "typ": "skicklighet",
             "fardighet_bonus": "stjarnlasning",
             "svarighet": 11,
-            "lyckad_goto": 102,
-            "misslyckad_goto": 101
-          },
-          "effekter_val": {
-            "kronikemarke": "KLINTENS_MÄTNING",
-            "modifiera": {
-              "nasta_slag_bonus": 2
-            },
-            "ge_ledtrad": {
-              "id": "klintens_matning",
-              "rubrik": "Klintens bäring mot Slussvar och Trimfjäll",
-              "plats": "Båktornets krön",
-              "text": "Från det gamla båktornet ritade du in Vatflodens och Vattubågens sanna läge med silverstiftet på Altronds kartrulle."
+            "lyckad_goto": 105,
+            "misslyckad_goto": 101,
+            "lyckad_effekter": {
+              "kronikemarke": "KLINTENS_MÄTNING",
+              "modifiera": {
+                "nasta_slag_bonus": 2
+              },
+              "ge_ledtrad": {
+                "id": "klintens_matning",
+                "rubrik": "Klintens bäring mot Slussvar och Trimfjäll",
+                "plats": "Båktornets krön",
+                "text": "Från det gamla båktornet ritade du in Vatflodens och Vattubågens sanna läge med silverstiftet på Altronds kartrulle."
+              }
             }
           }
         },
@@ -3519,10 +3529,10 @@
       "plats": "Nedrynn · Underjordiska dräneringsgången",
       "tid": "Den femte dagen i andra höstmånaden · Sen eftermiddag",
       "kartpunkt": "vattubagen",
-      "text": "Bolk lyfter undan en lös, halvt murad skifferplatta i valvets norra vägg och blottar en låg, torr inspektionsgång huggen rakt genom klippan. ”Gå fyrahundra steg rakt fram tills du känner lukten av nymalet mjöl och vått trä”, brummar han. ”Där mynnar gången rakt ovanför Slussvars södra damm, förbi de värsta lerbrinkarna. Gå varsamt, ytfolk — och glöm inte hur marken känns under sulorna.”\n\nDu kryper in i den svala stengången. Tio minuter senare öppnar sig ett lågt busksnår mot det grå eftermiddagsljuset, och rakt framför dig breder kvarnstaden **Slussvar** ut sig i dalgången.",
+      "text": "Bolk lyfter undan en lös, halvt murad skifferplatta i valvets norra vägg och blottar en låg, torr inspektionsgång huggen rakt genom klippan. ”Gå fyrahundra steg rakt fram tills du känner lukten av nymalet mjöl och vått trä”, brummar han. ”Där mynnar gången rakt vid Övre Kvarndalen och Vattunäs, förbi de värsta lerbrinkarna längs vägen mot Slussvar. Gå varsamt, ytfolk — och glöm inte hur marken känns under sulorna.”\n\nDu kryper in i den svala stengången. Tio minuter senare öppnar sig ett lågt busksnår mot det grå eftermiddagsljuset, och framför dig öppnar sig **Övre Kvarndalen** och färjebyn **Vattunäs**, med Slussvars fjärran rökslingor ännu en halvdags färd längre norrut.",
       "val": [
         {
-          "text": "Kliv ut ur busksnåret och närma dig Övre Kvarndalen och Vattunäss södra infart i skymningen",
+          "text": "Kliv ut ur busksnåret och närma dig Övre Kvarndalen och Vattunäs södra infart i skymningen",
           "goto": 271
         }
       ]
@@ -3736,10 +3746,10 @@
       "plats": "Nedrynn · Norr om kvarnrännan",
       "tid": "Den femte dagen i andra höstmånaden · Skymningens rand",
       "kartpunkt": "slussvar",
-      "text": "Du slår ifrån hårt med höger stövel i bjälkens ytterkant, flyger ett kort, hisnande ögonblick genom det kalla stänket och landar rullande och oskadd på de våta brädorna på norra sidan. Flottarpojken där nere tappar hakan och ger ifrån sig ett beundrande visslande genom dimman.\n\nUtan att förlora en enda minut reser du dig, borstar av kappan och skyndar vidare den sista korta sträckan in mot Slussvars yttre dammport.",
+      "text": "Du slår ifrån hårt med höger stövel i bjälkens ytterkant, flyger ett kort, hisnande ögonblick genom det kalla stänket och landar rullande och oskadd på de våta brädorna på norra sidan. Flottarpojken där nere tappar hakan och ger ifrån sig ett beundrande visslande genom dimman.\n\nUtan att förlora en enda minut reser du dig, borstar av kappan och skyndar vidare den sista korta sträckan norrut mot färjebyn **Vattunäs** i Övre Kvarndalen, sista etappen före Slussvars dammar.",
       "val": [
         {
-          "text": "Fortsätt fram till infarten till kvarnstaden Övre Kvarndalen och Vattunäs",
+          "text": "Fortsätt fram till infarten vid Övre Kvarndalen och Vattunäs",
           "goto": 271
         }
       ]
@@ -3758,7 +3768,7 @@
       },
       "val": [
         {
-          "text": "Skaka vattnet ur kappan och gå vidare in mot Övre Kvarndalen och Vattunäss yttre tullport",
+          "text": "Skaka vattnet ur kappan och gå vidare in mot Övre Kvarndalen och Vattunäs södra infart",
           "goto": 271
         }
       ]
@@ -3815,11 +3825,11 @@
     },
     {
       "id": 132,
-      "titel": "Skymning över trettiotvå kvarnar",
+      "titel": "Skymning över Övre Kvarndalen",
       "plats": "Nedrynn · Södra strandbrinken vid Slussvar",
       "tid": "Den femte kvällen i andra höstmånaden · Skymningens början",
       "kartpunkt": "slussvar",
-      "text": "När du kliver av flotten på norra sidan breder **Slussvar** ut sig i all sin mörka, knarrande storhet framför dig. Det är en stad byggd mer på vatten än på jord: trettiotvå tjärsvärtade vattenkvarnar klättrar på väldiga ekpålar över flodkröken, sammanbundna av höga, gungande korgbroar, trånga timmermagasin och spända linbanor där mjölsäckar hänger stilla i dimman.\n\nLyktor tänds i fönstren ett efter ett, och från stadens yttersta gränsbrygga i norr anar du redan den mörka silhuetten av bergen som leder upp mot Skarntal.",
+      "text": "När du kliver av flotten på norra sidan öppnar sig **Övre Kvarndalen** i det grå skymningsljuset. Långt bortom Kvarnåsens mörka rygg stiger redan de första smala rökstrimmorna från **Slussvars** trettiotvå vattenkvarnar, men här nere vid flodkröken ligger ännu **Vattunäs** — den sista färjebyn och kvarnplatsen där vandrare samlar krafter innan bergsvägen och dammarna tar vid.\n\nLyktor tänds i fönstren ett efter ett längs strandbrinken, och bortom åsarna i norr anar du redan den mörka silhuetten av bergen som leder upp mot Skarntal.",
       "val": [
         {
           "text": "Gå fram mot infarten till Övre Kvarndalen och Vattunäs i det tätnande skymningsdiset",
@@ -4610,7 +4620,7 @@
             "motstandare_kp": 14,
             "motstandare_skada": 3,
             "seger_goto": 334,
-            "flykt_goto": 27,
+            "flykt_goto": 165,
             "flykt_KP_kostnad": 3
           }
         }
@@ -5319,12 +5329,12 @@
             "fardighet_bonus": "kall_skarpa",
             "svarighet": 10,
             "lyckad_goto": 188,
-            "misslyckad_goto": 192
-          },
-          "effekter_val": {
-            "ge_foremal": "Änterhake och hamparep",
-            "modifiera": {
-              "silver": 2
+            "misslyckad_goto": 192,
+            "lyckad_effekter": {
+              "ge_foremal": "Änterhake och hamparep",
+              "modifiera": {
+                "silver": 2
+              }
             }
           }
         },
@@ -5692,7 +5702,7 @@
                 "min": 5,
                 "max": 6,
                 "text": "Bakom bonaden finner du en dold arkivariedörr som leder rakt ut på klippstigen mot stranden!",
-                "goto": 175
+                "goto": 12
               }
             ]
           }
@@ -7406,7 +7416,7 @@
       "plats": "Nedrynn · Utanför vasshuggarkojan",
       "tid": "Den femte kvällen i andra höstmånaden · Skymning",
       "kartpunkt": "vatfloden",
-      "text": "En murken algren brister med ett skarpt knak under din häl. I samma sekund slår vingar vilt upp ur vassen och försvinner som mörka skuggor ut över den stigande myrdimman, medan harens vita svans försvinner in bland täta enbuskar. En rå, piskande regnskur faller åter ur skyn.\n\nUtan mat i magen kryper höstkylan rakt in under manteln. Hungern gnager ihåligt under revbenen och stjäl både värme och kraft ur dina axlar när du slänger ränseln över ryggen och tvingar dina stela ben ut mot Dimmossens mörka spångar.",
+      "text": "Skymningen tätnar över myrkanterna utan att du fått en enda varm bit i magen — vare sig viltet skrämdes bort av en brusten algren i vassen eller brådskan drev dig vidare tomhänt. En rå, piskande regnskur faller åter ur skyn.\n\nUtan mat i magen kryper höstkylan rakt in under manteln. Hungern gnager ihåligt under revbenen och stjäl både värme och kraft ur dina axlar när du slänger ränseln över ryggen och tvingar dina stela ben ut mot Dimmossens mörka spångar.",
       "effekter": {
         "modifiera": {
           "KP": -3
@@ -9211,11 +9221,11 @@
     },
     {
       "id": 336,
-      "titel": "Rent språng över forsdånet",
+      "titel": "Säkert över forsdånet",
       "plats": "Nedrynn · Norra Holmens södra landfäste",
       "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
       "kartpunkt": "slussvar",
-      "text": "Du tajmar vågens lyft på bråkdelen av en sekund, kastar dig spänstigt över den svepande järnbommen och landar stadigt på den våta granithällen på andra sidan raset. Bakom dig sliter strömmen med sig de sista brädorna av dammspången ut i mörkret — vägen tillbaka till Slussvar är nu avskuren. Bara fyrtornsholmen och yttersta korgbron skiljer dig från Gundirs blå lykta.",
+      "text": "Du tajmar forsens hävning på bråkdelen av en sekund — vare sig i ett spänstigt språng över den svepande järnbommen eller med åran djupt i bakvattnet — och når stadigt den våta granithällen på andra sidan raset. Bakom dig sliter strömmen med sig de sista brädorna av dammspången ut i mörkret — vägen tillbaka till Slussvar är nu avskuren. Bara fyrtornsholmen och yttersta korgbron skiljer dig från Gundirs blå lykta.",
       "val": [
         {
           "text": "Fortsätt fram mot fyrtornet på Norra Holmen",
@@ -9229,7 +9239,7 @@
       "plats": "Nedrynn · Norra Holmens södra landfäste",
       "tid": "Den sjätte kvällen i andra höstmånaden · Mörkningen",
       "kartpunkt": "slussvar",
-      "text": "En iskall, skummande vågkam slår rakt över brädan i samma sekund du tar sats och sopar dig hårt in mot pråmens tjärade reling! Du får ett smärtsamt slag över revbenen och blir genomblöt upp till midjan innan du lyckas häva dig upp på Norra Holmens kalla granitstrand. Lädertuben är hel — men kölden biter hårt när du stapplar vidare mot fyrtornet.",
+      "text": "En iskall, skummande vågkam slår rakt in över forsrännan i värsta tänkbara ögonblick och kastar dig hårt mot det tjärade träet och de våta stenpelarna! Du får ett smärtsamt slag över revbenen och blir genomblöt upp till midjan innan du lyckas häva dig upp på Norra Holmens kalla granitstrand. Lädertuben är hel — men kölden biter hårt när du stapplar vidare mot fyrtornet.",
       "effekter": {
         "modifiera": {
           "KP": -2

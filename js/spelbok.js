@@ -1802,6 +1802,18 @@ const Spelbok = (() => {
         `;
         setTimeout(() => {
           document.body.removeChild(modal);
+          if (res.lyckad && slagData.lyckad_effekter) {
+            KaraktarManager.applicera(slagData.lyckad_effekter);
+            uppdateraSidebar();
+          }
+          if (!res.lyckad && slagData.misslyckad_effekter) {
+            KaraktarManager.applicera(slagData.misslyckad_effekter);
+            uppdateraSidebar();
+          }
+          if (!res.lyckad && slagData.misslyckad_glomska) {
+            visaGlomskeModal(slagData.misslyckad_goto);
+            return;
+          }
           gaTillParagraf(res.lyckad ? slagData.lyckad_goto : slagData.misslyckad_goto);
         }, 1400);
       }, 500);

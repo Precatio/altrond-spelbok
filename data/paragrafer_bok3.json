@@ -306,7 +306,7 @@
       "tid": "Den tolfte morgonen i andra höstmånaden · Morgon",
       "kartpunkt": "taravoss",
       "musik": "assets/musik/Tharavos.mp3",
-      "text": "Ditt sista utfall driver änterdolken ur **Bramms** hand så att stålet skramlar iväg över de våta gatstenarna och plumpar ned i dyn vid bryggkanten. Med blödande underarm och svärande röst drar sig den enögde knivmannen baklänges uppför trappan tillsammans med sin omtöcknade kumpan. Uppe vid valvbågen dröjer **Timravars** bronsklädde spejare kvar ett enda ljudlöst ögonblick, betraktar dig ur sin namnlösa tomhet och glider sedan sidledes in i dimman som rök över kallt vatten.\n\nUte på den smala, djupa rännan håller **Tarekha av Taravoss** in åran och ropar dämpat över det stilla vattnet: ”Bra kämpat! Jag för Marnak i skydd och lappar Vindskär vid södra vågbrytaren. Sköt dina ärenden i Tarahavn — när du är redo för sydfjorden väntar jag där!” På kajstenen bredvid en avbruten bältesrem glimmar ett silvermynt som du tyst stoppar på dig.",
+      "text": "Ditt sista, avgörande utfall bryter motståndarens gard och tvingar angriparen tillbaka över de våta stenarna vid bryggkanten. Ropen från kajtrappan tystnar lika hastigt som de börjat, och den kalla, grå skuggan från **Timravar** glider till sist ljudlöst undan i hamndimman som rök över stilla vatten.\n\nUte på den smala, djupa rännan håller **Tarekha av Taravoss** in åran och ropar dämpat över det stilla vattnet: ”Bra kämpat! Jag för Marnak i skydd och lappar Vindskär vid södra vågbrytaren. Sköt dina ärenden i Tarahavn — när du är redo för sydfjorden väntar jag där!” På kajstenen bredvid en avbruten bältesrem glimmar ett silvermynt som du tyst stoppar på dig.",
       "effekter": {
         "modifiera": {
           "silver": 1
@@ -506,7 +506,7 @@
             "fardighet_bonus": "stromlasning",
             "svarighet": 10,
             "lyckad_goto": 19,
-            "misslyckad_goto": 20
+            "misslyckad_goto": 18
           }
         },
         {
@@ -2001,7 +2001,7 @@
       "plats": "Varghaulfjorden · Ombord på fjordslupen Skumvinge",
       "tid": "Den tolfte eftermiddagen i andra höstmånaden · Skymning",
       "kartpunkt": "varghaulfjorden",
-      "text": "Tarahavns stenpirar och rökiga fiskrökerier krymper bakom aktern när fjordslupen **Skumvinge** glider ut i **Varghaulfjordens** trånga mynning. På båda sidor reser sig regnsvarta basaltväggar rakt ur djupet, krönta av låga, vindpinade tallar som lutar inåt land. Skepparen **Bram av Tirven** står bredbent vid rorkulten med blicken naglad vid vattenytan, och inne i styrhyttens skugga hummar det spända, torkade stämbandet från en **Tidvattenvarg** i sin mässingsram — navigatörsgillets urgamla stormvarnare, som annars bara sjunger före ett hårt lufttrycksfall, darrar nu med ett oavbrutet, sjukt brummande.\n\nVattnet står redan fyra alnar lägre än normalt lågvatten, så att en bred bård av slemmig grönalg och frilagda blåmusslor glänser längs strandklipporna. Inte en mås skriker över fjorden; i stället glider ett par slanka, sälliknande skuggor ljudlöst ned från en blottad tånghylla och försvinner i det blytunga vattnet. Seglet hänger slappt i luften som luktar av jäst tång och uppriven bottendy, och djupt under ekbordläggningen känns en dov spänning — som om hela fjordens grund höll andan inför ett slag.",
+      "text": "Ute vid det yttersta skäret bordar du den bredbukade fjordslupen **Skumvinge**, dit kapten **Tarekha** fört dig med *Vindskär* för att den tyngre kölen ska klara de mörka vågorna och bränningarna söderut. Tarahavns stenpirar och rökiga fiskrökerier krymper bakom aktern när fjordslupen **Skumvinge** glider ut i **Varghaulfjordens** trånga mynning. På båda sidor reser sig regnsvarta basaltväggar rakt ur djupet, krönta av låga, vindpinade tallar som lutar inåt land. Skepparen **Bram av Tirven** står bredbent vid rorkulten med blicken naglad vid vattenytan, och inne i styrhyttens skugga hummar det spända, torkade stämbandet från en **Tidvattenvarg** i sin mässingsram — navigatörsgillets urgamla stormvarnare, som annars bara sjunger före ett hårt lufttrycksfall, darrar nu med ett oavbrutet, sjukt brummande.\n\nVattnet står redan fyra alnar lägre än normalt lågvatten, så att en bred bård av slemmig grönalg och frilagda blåmusslor glänser längs strandklipporna. Inte en mås skriker över fjorden; i stället glider ett par slanka, sälliknande skuggor ljudlöst ned från en blottad tånghylla och försvinner i det blytunga vattnet. Seglet hänger slappt i luften som luktar av jäst tång och uppriven bottendy, och djupt under ekbordläggningen känns en dov spänning — som om hela fjordens grund höll andan inför ett slag.",
       "val": [
         {
           "text": "Luta dig ut över förstäven och läs de knappt synliga krusningarna i det stillastående djupet",
@@ -2893,7 +2893,7 @@
       "val": [
         {
           "text": "Fiska försiktigt upp proviantpåsen och flaskan ur den obevakade sjösäcken utan att väcka kaparnas uppmärksamhet",
-          "notis": "Fingerfärdighet (SK) · Bonus från Hamnlist & tyst handel",
+          "notis": "Fingerfärdighet (SK) · Bonus från Hamnlist · Lyckat prov ger +1 proviant och +1 vyrk",
           "strid_slag": {
             "rubrik": "Vittja kaparens sjösäck i mörkret",
             "beskrivning": "Minsta skrapande sten från hyllan får tre berusade kapare att kasta sig om med dragna knivar.",
@@ -2901,7 +2901,13 @@
             "fardighet_bonus": "hamnlist",
             "svarighet": 10,
             "lyckad_goto": 106,
-            "misslyckad_goto": 103
+            "misslyckad_goto": 103,
+            "lyckad_effekter": {
+              "modifiera": {
+                "proviant": 1,
+                "vyrk": 1
+              }
+            }
           }
         },
         {
@@ -2921,7 +2927,7 @@
       "plats": "Varghaulfjorden · Saltklippornas klyfta",
       "tid": "Den tolfte kvällen i andra höstmånaden · Tidig natt",
       "kartpunkt": "varghaulfjorden",
-      "text": "En spröd, saltfrätt skiva kalksten ger plötsligt vika under din stövel och rasar utför den branta sluttningen med ett skarpt, ekande skrammel som bryter kvällstystnaden. Inom ett enda andetag slår det röda fackelskenet rakt upp mot ditt ansikte. Två av **Varghauls plundrare** svär högt och kastar sig smidigt uppför den knastrande saltsluttningen med blottade änterhuggare och snikna, grymma flin.\n\n”En tjuv och spion från Tarahavn!” vrålar den främste av dem, en senig, ärrad sjöman med en lång vit knivskåra tvärs över kinden och tunga järnringar i bältet. ”Töm varenda ficka och kasta ned lädertuben så kanske vi låter dig gå härifrån med stövlarna kvar!” Det finns inte längre utrymme för några fler lögner eller förhandlingar här bland de vassa kalkblocken — bara snabb klinga eller en våghalsig flykt ut mot de mörka snäckbankarna.",
+      "text": "Ett skarpt skrammel av lös kalksten eller ett hårt, oförsonligt ord bryter kvällstystnaden på ett ögonblick — och det röda fackelskenet slår rakt mot ditt ansikte. Två av **Varghauls plundrare** svär högt och kastar sig smidigt uppför den knastrande saltsluttningen med blottade änterhuggare och snikna, grymma flin.\n\n”En tjuv och spion från Tarahavn!” vrålar den främste av dem, en senig, ärrad sjöman med en lång vit knivskåra tvärs över kinden och tunga järnringar i bältet. ”Töm varenda ficka och kasta ned lädertuben så kanske vi låter dig gå härifrån med stövlarna kvar!” Det finns inte längre utrymme för några fler lögner eller förhandlingar här bland de vassa kalkblocken — bara snabb klinga eller en våghalsig flykt ut mot de mörka snäckbankarna.",
       "val": [
         {
           "text": "Möt Varghauls plundrare bland saltklipporna",
@@ -6510,7 +6516,7 @@
       "tid": "Den fjortonde dagen i andra höstmånaden · Skymning",
       "kartpunkt": "sundvar",
       "musik": "assets/musik/Sunnarith.mp3",
-      "text": "Kansliskrivaren drar en ljudlig, motvillig suck, stämplar en liten åttkantig kopparbricka med Sundvars fyrtecken och nickar kort mot vakterna som lyfter sina blänkande hillebarder. Innanför den tunga, järnbeslagna ekporten sjunker hamnens vilda larm plötsligt bort som bakom en tjock klippvägg. Du vandrar in i en hög, sval pelargång i slipad svart basalt där sekler gamla sjökort i graverad koppar hänger längs väggarna bredvid prydliga rader av välputsade, kalibrerade mässingsvågar som vakar över sundets handel.\n\nLängst fram i det dämpade skenet från oljelamporna skymtar de slutna dubbeldörrarna till Rådssalen där Överkonsuln håller audiens. Men just när du passerar ett snidat mässingsgaller på västra väggen hör du två låga, upprörda röster från bokhållarnas inre kammare: någon nämner tullskrivare **Malvens** namn, omskrivna skeppslistor och ett mörkt, flagglöst skrov som väntar i kvällsdimman.",
+      "text": "Vare sig du släppts in genom den stora ekporten med en nystämplad kopparbricka eller slunkit in via lotsarnas mörka sidogång, så sjunker hamnens vilda larm plötsligt bort som bakom en tjock klippvägg. Du vandrar in i en hög, sval pelargång i slipad svart basalt där sekler gamla sjökort i graverad koppar hänger längs väggarna bredvid prydliga rader av välputsade, kalibrerade mässingsvågar som vakar över sundets handel.\n\nLängst fram i det dämpade skenet från oljelamporna skymtar de slutna dubbeldörrarna till Rådssalen där Överkonsuln håller audiens. Men just när du passerar ett snidat mässingsgaller på västra väggen hör du två låga, upprörda röster från bokhållarnas inre kammare: någon nämner tullskrivare **Malvens** namn, omskrivna skeppslistor och ett mörkt, flagglöst skrov som väntar i kvällsdimman.",
       "val": [
         {
           "text": "Dröj kvar i skuggan av en pelare och lyssna uppmärksamt vid mässingsgallret innan du går vidare",
@@ -7220,12 +7226,12 @@
     },
     {
       "id": 257,
-      "titel": "Linsens klara guldstråle",
+      "titel": "Fyrens klara guldstråle",
       "plats": "Sundvar · Stora Basaltfyrens lyktrunda",
       "tid": "Den fjortonde dagen i andra höstmånaden · Kväll",
       "kartpunkt": "sundvar",
       "musik": "assets/musik/Sunnarith.mp3",
-      "text": "Så snart linsen sitter stadigt låst i mässingsramen och du vrider upp kranen från cisternen rinner tjock, bärnstensfärgad valtran åter fritt och jämnt ned i det stora bronskaret. Du slår gnista med flintstålet — och lågan flammar omedelbart upp med en varm, mäktig kraft som smälter rimfrosten av glaskupolens rutor i rinnande strimmor! Genom det perfekt riktade glaset samlas elden till en bred, rent **gyllene ljuspelare** som skär likt en blank svärdsklinga genom den tätaste sjödimman ända ut bortom Skärs-grynnornas yttersta rev.\n\nEn djup, jordnära värme sköljer över ditt ansikte och driver ut den sista kylan ur märgen och axlarna. Långt nere från Fyrbåksöns hamnbassäng och de räddade handelsskeppen ute i mörkret stiger ett dånande, mångstämmigt jubel som bärs av kvällsvinden ända upp till tornets topp — Sundvars sanna ljus vakar åter över havet!",
+      "text": "Så snart kranen från cisternen vrids upp — buren antingen av Mäster Olens slipade prisma i mässingsramen eller av den uråldriga värme som svarar på din tysta bön — rinner tjock, bärnstensfärgad valtran åter fritt ned i det stora bronskaret. Lågan flammar omedelbart upp med en varm, mäktig kraft som smälter rimfrosten av kupolens rutor och samlar elden till en bred, rent **gyllene ljuspelare** som skär likt en blank svärdsklinga genom den tätaste sjödimman ända ut bortom Skärs-grynnornas yttersta rev.\n\nEn djup, jordnära värme sköljer över ditt ansikte och driver ut den sista kylan ur märgen och axlarna. Långt nere från Fyrbåksöns hamnbassäng och de räddade handelsskeppen ute i mörkret stiger ett dånande, mångstämmigt jubel som bärs av kvällsvinden ända upp till tornets topp — Sundvars sanna ljus vakar åter över havet!",
       "effekter": {
         "kronikemarke": "FYRBÅKENS_LJUS",
         "modifiera": {
@@ -7718,7 +7724,7 @@
       "tid": "Den fjortonde dagen i andra höstmånaden · Kväll",
       "kartpunkt": "sundvar",
       "musik": "assets/musik/Sunnarith.mp3",
-      "text": "Ett knarrande, löst plankstycke under din klack avslöjar dig en bråkdel av en sekund för tidigt. Sabotören snurrar runt med ett ilsket, kattlikt väsande och slänger sig undan så att glasflaskan med eldolja rullar bort i en mjuk driva av färskt sågspån utan att spricka. Med vilda, trängda ögon och blottade tänder höjer han den korta, tandade repkniven och gör ett blixtsnabbt, svepande utfall mot din mage — fast besluten att röja dig ur vägen och sätta eld på aktern innan varvsfolket hinner fram till undsättning.\n\nMellan de smala, höga staplarna av nysågad kärnek är utrymmet trångt, rökigt och förrädiskt halt av utspilld, seg tjära. Fackelskenet från takbjälkarna kastar fladdrande skuggor mellan tunnorna medan du höjer garden för att oskadliggöra mannen här och nu innan han hinner skada **Skärbrytaren**.",
+      "text": "Ett skarpt ljud mellan staplarna — vare sig en knarrande planka under klacken eller ditt eget varnande utrop — får sabotören att reagera på bråkdelen av en sekund. Sabotören snurrar runt med ett ilsket, kattlikt väsande och slänger sig undan så att glasflaskan med eldolja rullar bort i en mjuk driva av färskt sågspån utan att spricka. Med vilda, trängda ögon och blottade tänder höjer han den korta, tandade repkniven och gör ett blixtsnabbt, svepande utfall mot din mage — fast besluten att röja dig ur vägen och sätta eld på aktern innan varvsfolket hinner fram till undsättning.\n\nMellan de smala, höga staplarna av nysågad kärnek är utrymmet trångt, rökigt och förrädiskt halt av utspilld, seg tjära. Fackelskenet från takbjälkarna kastar fladdrande skuggor mellan tunnorna medan du höjer garden för att oskadliggöra mannen här och nu innan han hinner skada **Skärbrytaren**.",
       "val": [
         {
           "text": "Möt Malvens varvssabotör i den trånga gången mellan tjärtunnorna",
@@ -7926,10 +7932,10 @@
       "tid": "Den fjortonde dagen i andra höstmånaden · Sen skymning",
       "kartpunkt": "sundvar",
       "musik": "assets/musik/Sunnarith.mp3",
-      "text": "Skymningen faller djupt stålblå över **Fyrbåksöns inre hamn**, och luften kallnar hastigt medan de sista måsarna tystnar över de svarta murkrönen. Framför fören reser sig den väldiga **Vattenporten**: två massiva tornpelare i huggen basalt förenade av en hög valvbåge där beckfacklor flammar rött mot mörkret, och tvärs över den smala utfarten spänner den tunga, tjäresvarta järnkättingen som skiljer Sundvars trygga bassäng från det öppna södra havet.\n\nNu slår skymningsklockan tre djupa, sjungande slag som rullar tungt ut över den stilla bassängen. De stora spelen uppe i murvalvet börjar gnissla och rassla, och den grova järnkättingen sjunker sakta, länk för länk, ned under den oljigt blanka vattenytan. Högt bakom din rygg vakar Sundvars väldiga basaltfyrar över inloppet. Långt i söder, bortom den tätnande kvällsdimman och det stillastående tidvattnet, väntar **Veyrdhals** mörka skogskust och nästa hårda prövning för dig och Altronds kartrulle.",
+      "text": "Skymningen faller djupt stålblå över **Fyrbåksöns inre hamn**, och luften kallnar hastigt medan de sista måsarna tystnar över de svarta murkrönen. Framför fören reser sig den väldiga **Vattenporten**: två massiva tornpelare i huggen basalt förenade av en hög valvbåge där beckfacklor flammar rött mot mörkret, och tvärs över den smala utfarten spänner den tunga, tjäresvarta järnkättingen som skiljer Sundvars trygga bassäng från det öppna södra havet.\n\nNu slår skymningsklockan tre djupa, sjungande slag som rullar tungt ut över den stilla bassängen. De stora spelen uppe i murvalvet börjar gnissla och rassla, och den grova järnkättingen sjunker sakta, länk för länk, ned under den oljigt blanka vattenytan. Högt bakom din rygg vakar Sundvars väldiga basaltfyrar över inloppet. Långt i söder, bortom den tätnande kvällsdimman och det stillastående tidvattnet, väntar **Veyrdhals** mörka skogskust och nästa hårda prövning för dig och Altronds kartrulle.\n\nMen just när portkättingen börjar sänkas skär låga varningssignaler in från de yttersta reven: tre flagglösa krigsskrov med mörkröda segel har glidit fram utanför yttre portbågen. För att inte leda **Skärbrytaren** rakt i ett stängt bakhåll kommer du och kapten **Bram Vatmar** överens om att hans förste styrman **Rorik av Vatmar** håller galejan redo innanför valvet medan du ror före i en låg, tyst roddbåt i dimman för att säkra den yttre vattenporten.",
       "val": [
         {
-          "text": "Lyft Överkonsul Sundvars tullsigill mot portvakterna när kättingen sjunker, och segla med full heder ut i södra sundet",
+          "text": "Lyft Överkonsul Sundvars tullsigill mot portvakterna och ro ut i skymningen för att säkra yttre Vattenporten",
           "krav": {
             "kronikemarke": "SUNDVARS_TULLSIGILL"
           },
@@ -7937,7 +7943,7 @@
           "goto": 281
         },
         {
-          "text": "Ställ dig vid kapten Bram Vatmars sida på Skärbrytarens akterdäck när den snabba tullgalejan glider tyst genom Vattenporten",
+          "text": "Ta Skärbrytarens snabba, tjärade roddbåt efter Bram Vatmars sista nick och glid ut mot yttre Vattenporten",
           "krav": {
             "kronikemarke": "SKÄRBRYTARENS_PASSAGE"
           },
@@ -7945,7 +7951,7 @@
           "goto": 281
         },
         {
-          "text": "Kasta en sista blick upp mot Stora Basaltfyrens gyllene ljuspelare som du själv återväckt, och styr ut i dess trygga sken",
+          "text": "Kasta en sista blick upp mot Stora Basaltfyrens gyllene ljuspelare och ro ut i dess sken mot yttre Vattenporten",
           "krav": {
             "kronikemarke": "FYRBÅKENS_LJUS"
           },
@@ -7953,7 +7959,7 @@
           "goto": 281
         },
         {
-          "text": "Spänn lädertuben säkert över ryggen och glid ut under Vattenportens tunga valv mot det öppna södra havet",
+          "text": "Spänn lädertuben säkert över ryggen och ro tyst ut under portvalvet mot yttre Vattenporten",
           "goto": 281
         }
       ]
@@ -9086,7 +9092,7 @@
       "tid": "Den femtonde natten i andra höstmånaden · Gryningens rand",
       "kartpunkt": "sundvar",
       "musik": "assets/musik/Sunnarith.mp3",
-      "text": "Med all kraft som finns kvar i dina sargade armar driver du in det avgörande slaget rakt genom sprickan i Sjöfältherrens saltfrätta bröstplåt! Inget skrik lämnar den uråldrige krigarens mun — bara ett djupt, ihåligt sus som när en sjunken skeppsklocka brister i mörkt vatten. Hans järnglav glider ur de styvnande fingrarna, änterbryggans bärbjälkar knäcks på mitten och **Timravars Sjöfältherre** faller baklänges ned i den svarta, kokande skuggan mellan skroven.\n\nMed ens släpper den tysta fasa som tyngt hela kajen. Bara två famnar ut i rännan glider **Skärbrytaren** förbi i hög fart, och vid relingen sträcker **Rorik av Vatmar** och två starka roddare ut sina armar mot dig medan skummet redan börjar stiga längs stenmuren. Du tar två snabba steg längs den rämnande kajen och slänger dig ut över vattnet.",
+      "text": "Vare sig det är din klingas sista, avgörande utfall genom sprickan i den saltfrätta bröstplåten eller **Raumas** plötsliga, rasande djupström som sliter plankorna undan hans stövlar, så brister Sjöfältherrens kraft i ett enda ögonblick! Inget skrik lämnar den uråldrige krigarens mun — bara ett djupt, ihåligt sus som när en sjunken skeppsklocka brister i mörkt vatten. Hans järnglav glider ur de styvnande fingrarna, änterbryggans bärbjälkar knäcks på mitten och **Timravars Sjöfältherre** faller baklänges ned i den svarta, kokande skuggan mellan skroven.\n\nMed ens släpper den tysta fasa som tyngt hela kajen. Bara två famnar ut i rännan glider **Skärbrytaren** förbi i hög fart, och vid relingen sträcker **Rorik av Vatmar** och två starka roddare ut sina armar mot dig medan skummet redan börjar stiga längs stenmuren. Du tar två snabba steg längs den rämnande kajen och slänger dig ut över vattnet.",
       "val": [
         {
           "text": "Ta tag i Roriks utsträckta händer och kliv ombord på Skärbrytaren",
@@ -9259,7 +9265,8 @@
             "fardighet_bonus": "havssang",
             "svarighet": 10,
             "lyckad_goto": 330,
-            "misslyckad_goto": 331
+            "misslyckad_goto": 331,
+            "misslyckad_glomska": true
           }
         },
         {

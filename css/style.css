@@ -3842,3 +3842,236 @@ body.drawer-scroll-lock {
     height: 88px;
   }
 }
+
+/* ============================================================
+   UI-ORNAMENT & KAPITELFRISER (GRAFIK/UI)
+   Handgraverade avdelare, pergamentramar och stenreliefer
+   ============================================================ */
+
+/* 1. Sepiabläck-avdelare (startsida, prolog, sektioner) */
+.rule-ornament {
+  display: block;
+  height: 44px;
+  max-width: 420px;
+  width: min(92%, 420px);
+  margin: 1.15rem auto 1.35rem;
+  background-image: url("../assets/grafik/ui/avdelare_fin.png");
+  background-image: image-set(
+    url("../assets/grafik/ui/avdelare_fin.webp") type("image/webp") 1x,
+    url("../assets/grafik/ui/avdelare_fin@2x.webp") type("image/webp") 2x,
+    url("../assets/grafik/ui/avdelare_fin.png") type("image/png") 1x,
+    url("../assets/grafik/ui/avdelare_fin@2x.png") type("image/png") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  mix-blend-mode: multiply;
+}
+.rule-ornament::before,
+.rule-ornament::after,
+.rule-ornament span {
+  display: none;
+}
+
+.ow-section-divider .rule-ornament {
+  height: 48px;
+  max-width: 440px;
+  background-image: url("../assets/grafik/ui/avdelare_slut.png");
+  background-image: image-set(
+    url("../assets/grafik/ui/avdelare_slut.webp") type("image/webp") 1x,
+    url("../assets/grafik/ui/avdelare_slut@2x.webp") type("image/webp") 2x,
+    url("../assets/grafik/ui/avdelare_slut.png") type("image/png") 1x,
+    url("../assets/grafik/ui/avdelare_slut@2x.png") type("image/png") 2x
+  );
+}
+
+/* 2. §-nummer infattat i snidad stenmedaljong */
+.para-nummer {
+  width: min(390px, 100%);
+  aspect-ratio: 875 / 214;
+  min-height: 76px;
+  margin: 0 auto 0.55rem;
+  padding: 0 36%;
+  gap: 0;
+  font-size: clamp(0.92rem, 2.2vw, 1.18rem);
+  letter-spacing: 0.05em;
+  color: var(--ink-black);
+  text-shadow: 0 1px 0 rgba(255, 250, 238, 0.72);
+  background-image: url("../assets/grafik/ui/medalj_paragraf.jpg");
+  background-image: image-set(
+    url("../assets/grafik/ui/medalj_paragraf.webp") type("image/webp") 1x,
+    url("../assets/grafik/ui/medalj_paragraf@2x.webp") type("image/webp") 2x,
+    url("../assets/grafik/ui/medalj_paragraf.jpg") type("image/jpeg") 1x,
+    url("../assets/grafik/ui/medalj_paragraf@2x.jpg") type("image/jpeg") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  mix-blend-mode: multiply;
+}
+.para-nummer::before,
+.para-nummer::after {
+  display: none;
+}
+
+/* 3. Graverad sepiabläck-avdelare ovanför val och scenbrytningar */
+.val-sektion {
+  border-top: none;
+  padding-top: 0.45rem;
+}
+.val-sektion::before {
+  content: '';
+  display: block;
+  width: min(440px, 94%);
+  height: 36px;
+  margin: 0 auto 1.1rem;
+  background-image: url("../assets/grafik/ui/avdelare_val.png");
+  background-image: image-set(
+    url("../assets/grafik/ui/avdelare_val.webp") type("image/webp") 1x,
+    url("../assets/grafik/ui/avdelare_val@2x.webp") type("image/webp") 2x,
+    url("../assets/grafik/ui/avdelare_val.png") type("image/png") 1x,
+    url("../assets/grafik/ui/avdelare_val@2x.png") type("image/png") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  mix-blend-mode: multiply;
+}
+
+.para-avdelare {
+  border: none;
+  width: min(320px, 84%);
+  height: 28px;
+  margin: 1.5rem auto;
+  background-image: url("../assets/grafik/ui/avdelare_val.png");
+  background-image: image-set(
+    url("../assets/grafik/ui/avdelare_val.webp") type("image/webp") 1x,
+    url("../assets/grafik/ui/avdelare_val@2x.webp") type("image/webp") 2x,
+    url("../assets/grafik/ui/avdelare_val.png") type("image/png") 1x,
+    url("../assets/grafik/ui/avdelare_val@2x.png") type("image/png") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  mix-blend-mode: multiply;
+}
+
+/* 4. Klassisk pergamentkartusch kring Prolog- och Karaktärsrubriker */
+.prolog-title,
+.page-header h1 {
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.05rem 3.2rem;
+  background-image: url("../assets/grafik/ui/ram_klassisk.jpg");
+  background-image: image-set(
+    url("../assets/grafik/ui/ram_klassisk.webp") type("image/webp") 1x,
+    url("../assets/grafik/ui/ram_klassisk@2x.webp") type("image/webp") 2x,
+    url("../assets/grafik/ui/ram_klassisk.jpg") type("image/jpeg") 1x,
+    url("../assets/grafik/ui/ram_klassisk@2x.jpg") type("image/jpeg") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  mix-blend-mode: multiply;
+}
+
+/* 5. Dialogrubriker med graverad bokram */
+.dialog-header {
+  padding: 1.15rem 3.1rem 1rem 3.25rem;
+  background-color: var(--paper-base);
+  background-image: url("../assets/grafik/ui/ram_dialog.jpg");
+  background-image: image-set(
+    url("../assets/grafik/ui/ram_dialog.webp") type("image/webp") 1x,
+    url("../assets/grafik/ui/ram_dialog@2x.webp") type("image/webp") 2x,
+    url("../assets/grafik/ui/ram_dialog.jpg") type("image/jpeg") 1x,
+    url("../assets/grafik/ui/ram_dialog@2x.jpg") type("image/jpeg") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+/* 6. Mörk stenrelief som kröner Stridsmodalen */
+.strid-modal-bg .strid-modal::before {
+  content: '';
+  display: block;
+  width: 100%;
+  aspect-ratio: 857 / 233;
+  max-height: 118px;
+  border-bottom: 1px solid var(--rule-dark);
+  background-image: url("../assets/grafik/ui/fris_strid.jpg");
+  background-image: image-set(
+    url("../assets/grafik/ui/fris_strid.webp") type("image/webp") 1x,
+    url("../assets/grafik/ui/fris_strid@2x.webp") type("image/webp") 2x,
+    url("../assets/grafik/ui/fris_strid.jpg") type("image/jpeg") 1x,
+    url("../assets/grafik/ui/fris_strid@2x.jpg") type("image/jpeg") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+/* 7. Hornprydd dödskallerelief över Dödsskärmen */
+.death-screen::before {
+  content: '';
+  display: block;
+  width: min(500px, 90vw);
+  aspect-ratio: 880 / 250;
+  border: 1px solid var(--rule-dark);
+  box-shadow: 0 6px 24px rgba(24, 18, 10, 0.25);
+  background-image: url("../assets/grafik/ui/fris_dod.jpg");
+  background-image: image-set(
+    url("../assets/grafik/ui/fris_dod.webp") type("image/webp") 1x,
+    url("../assets/grafik/ui/fris_dod@2x.webp") type("image/webp") 2x,
+    url("../assets/grafik/ui/fris_dod.jpg") type("image/jpeg") 1x,
+    url("../assets/grafik/ui/fris_dod@2x.jpg") type("image/jpeg") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+/* 8. Trimarernas stenmask som kröner Krönikekortet vid bokslut */
+.relay-card::before {
+  content: '';
+  display: block;
+  width: 100%;
+  aspect-ratio: 880 / 238;
+  max-height: 120px;
+  margin-bottom: 1rem;
+  border: 1px solid var(--rule-dark);
+  background-image: url("../assets/grafik/ui/fris_gud.jpg");
+  background-image: image-set(
+    url("../assets/grafik/ui/fris_gud.webp") type("image/webp") 1x,
+    url("../assets/grafik/ui/fris_gud@2x.webp") type("image/webp") 2x,
+    url("../assets/grafik/ui/fris_gud.jpg") type("image/jpeg") 1x,
+    url("../assets/grafik/ui/fris_gud@2x.jpg") type("image/jpeg") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+@media (max-width: 640px) {
+  .rule-ornament {
+    height: 34px;
+    margin: 0.9rem auto 1.05rem;
+  }
+  .para-nummer {
+    width: min(300px, 96%);
+    min-height: 66px;
+    font-size: 0.94rem;
+    padding: 0 34%;
+  }
+  .prolog-title,
+  .page-header h1 {
+    padding: 0.85rem 2.1rem;
+  }
+  .dialog-header {
+    padding: 0.95rem 2.3rem 0.9rem 2.35rem;
+  }
+  .strid-modal-bg .strid-modal::before {
+    max-height: 86px;
+  }
+}

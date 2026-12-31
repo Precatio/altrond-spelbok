@@ -865,6 +865,8 @@ const FriaStigar = (() => {
     if (bildWrap) bildWrap.style.display = plats.bild ? '' : 'none';
 
     // Plats-huvud
+    const placeHdrEl = document.querySelector('.ow-place-header');
+    if (placeHdrEl) placeHdrEl.classList.toggle('mytisk', !!plats.mytisk);
     document.getElementById('ow-plats-rike').textContent = plats.rike || plats.namn;
     const faraEl = document.getElementById('ow-plats-fara');
     faraEl.textContent = `Fara ${plats.fara}/5`;
