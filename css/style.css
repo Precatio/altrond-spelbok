@@ -4246,10 +4246,16 @@ h1, h2, h3, h4, h5, h6,
   text-transform: none;
 }
 
-.sidebar-section-header h3 {
-  font-size: 0.96rem;
+.sidebar-section-header h3,
+.ow-sidebar .sidebar-section-header h3,
+.drawer-mobile-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  font-synthesis-weight: auto;
+  -webkit-text-stroke: 0.35px currentColor;
   letter-spacing: 0.05em;
   line-height: 1.22;
+  color: var(--ink-black);
 }
 
 .val-sektion h3 {
@@ -4267,7 +4273,6 @@ h1, h2, h3, h4, h5, h6,
 
 .drawer-mobile-title {
   font-size: 1.08rem;
-  letter-spacing: 0.05em;
 }
 
 .bookmark-section-title {
