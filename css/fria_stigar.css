@@ -1311,8 +1311,9 @@
 }
 
 .ow-map-pin.pin-mytisk .pin-label {
+  font-family: var(--font-title);
   color: #f9e6b3;
-  font-weight: 600;
+  font-weight: 400;
   -webkit-text-stroke: 2.5px #1a1026;
 }
 
@@ -1398,30 +1399,35 @@
   color: #1a1104;
 }
 
-/* Kompakt etikett under ikonen — skalar snyggt och täcker inte kartan */
+/* Kompakt etikett under ikonen — samma H1-typsnitt som sajten */
 .ow-map-pin .pin-label {
-  font-size: 0.62rem;
-  line-height: 1.05;
-  letter-spacing: 0.03em;
-  -webkit-text-stroke: 2.3px #120d08;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 0.68rem;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  -webkit-text-stroke: 2.4px #120d08;
   text-align: center;
-  max-width: 96px;
+  max-width: 108px;
   overflow: hidden;
   text-overflow: ellipsis;
   pointer-events: none;
 }
 
 .ow-map-pin.pin-vildmark .pin-label {
-  font-size: 0.58rem;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 0.62rem;
   color: #ece4d0;
 }
 
 .ow-map-pin.pin-aktiv .pin-label,
 .ow-map-pin.pin-mal .pin-label,
 .ow-map-pin.selected .pin-label {
+  font-family: var(--font-title);
+  font-weight: 400;
   color: #ffe89e;
-  font-weight: 700;
-  -webkit-text-stroke: 2.7px #120d08;
+  -webkit-text-stroke: 2.8px #120d08;
 }
 
 /* Smart etikettvisning: på utzoomat läge syns viktiga namn, vid inzoomning syns alla! */
