@@ -426,11 +426,28 @@ const SamtalsMotor = (() => {
     'drar sin kappa tätare om axlarna i kvällskylan utanför porten och nickar stilla åt dig'
   ];
 
+  const SPRAK_HALSNING_BIOM = {
+    kust:    { sprak: 'Raumish', fras: 'Rau-mir haum!', oversatt: 'Lugnt tidvatten i hamn!' },
+    flod:    { sprak: 'Flod-Raumish', fras: 'Vath-haum mir!', oversatt: 'Klar ström vid bryggan!' },
+    skog:    { sprak: 'Vedral', fras: 'Thael riel-val.', oversatt: 'Lyssna till rotens stam.' },
+    gruva:   { sprak: 'Skarric', fras: 'Skarn gund-khal kar!', oversatt: 'Berget håller sina hallar!' },
+    vulkan:  { sprak: 'Askric', fras: 'Krim-glod rav!', oversatt: 'Skärpa ur glöden!' },
+    hogland: { sprak: 'Altargisk Norghim', fras: 'Gond-rund hrak.', oversatt: 'Stenens runa består.' },
+    is:      { sprak: 'Frimvel', fras: 'Umbr vel-orun.', oversatt: 'Natten bär vandraren.' },
+    ruin:    { sprak: 'Altrimal', fras: 'Altrim dros kar.', oversatt: 'Valvet håller tröskeln sluten.' }
+  };
+
   const LOKALA_RYKTEN = [
     (p, ars) => `”Här i ${p.namn} talar alla om hur ${ars.namn.toLowerCase()}en sätter sin prägel på vägarna just nu — ${ars.underrubrik.toLowerCase()}.”`,
     (p) => `”Har du märkt hur livligare handeln blivit i ${p.namn} sedan skälvningarna stillnade? Ändå finns det gamla skulder och glömda platser bortom murarna som folk helst bara viskar om.”`,
     (p) => `”Om du har ett par dagars proviant i ränseln borde du ta en titt på vildmarken och äventyrsplatserna en bit från ${p.namn} — flera resande har återvänt med sällsynta fynd ur gamla valv och träsk.”`,
-    (p) => `”Känner du till Altronds vandrande mästare? De byter stad var tredje eller fjärde dag — blir man vän med dem slår de ibland följe på de farligare lederna.”`
+    (p) => `”Känner du till Altronds vandrande mästare? De byter stad var tredje eller fjärde dag — blir man vän med dem slår de ibland följe på de farligare lederna.”`,
+    () => `”De äldste sjunger ännu om Valvkrigen år 455 före Valvet — natten då det sjunde stjärnhuset Timrakroken föll och Väktare Tedroskar förseglade Altrim i fyrtio år till priset av sina drömmar.”`,
+    () => `”Uppe i Skarntal talar gruvfolket fortfarande vördsamt om Gondtal den Enande, som räddade trehundrafyrtio gruvarbetare ur ett rasat schakt och avslutade de hundraåriga Hallkrigen med Malgurd-pakten.”`,
+    () => `”Sjömän från Taravoss dricker alltid en skål för prästinnan Tavrinaur, som bilade Fjordlordskrigen — Raumas Sorg — mitt under en tredagarsstorm. Men säg aldrig 'Jarnund' till någon från Cavrallon!”`,
+    () => `”I Veyrdhal och Dalviren minns skogsfolket ännu Skuggbrotet år 471 före Valvet, när hela kronbyn tömdes ned i rottunnlarna och besegrade en fientlig här utan ett enda öppet slag.”`,
+    () => `”Höglandsborna i Altarg svär på att runläsaren Ogdrun vandrade fem hela år över stäppen efter Den Stora Riden för att köpa tillbaka de sista brända stenbitarna av stenringen Runtaril.”`,
+    () => `”Bland klockbröderna i Eryndral påminner man alltid lärlingarna om Himdar-schismet, då tre urklockor krossades i inbördesstrid innan den klara silverklockan Skyrhäll göts som fredstecken.”`
   ];
 
   const INLARNING_MALL = {
@@ -515,9 +532,13 @@ const SamtalsMotor = (() => {
       const utseende = pick(rng, UTSEENDEN);
       const akt = pick(rng, arKvall ? AKTIVITETER_KVALL : AKTIVITETER_DAG);
       const persId = `dyn_${hashStr(fullNamn + yrke.titel).toString(36)}`;
+      const sprakH = SPRAK_HALSNING_BIOM[biom];
+      const sprakInled = (sprakH && rng() < 0.55)
+        ? `”${sprakH.fras}” hälsar ${fn} först på ${sprakH.sprak} (${sprakH.oversatt.toLowerCase()}), innan hen slår om till allmän tunga: `
+        : '';
       const besokText = arBesokare
-        ? `”Själv kom jag hit från ${ursprungNamn} för ett par dagar sedan,” säger ${fn} och sträcker på axlarna. ”Har du färska nyheter från vägarna, eller kanske något att byta eller lära ut?”`
-        : `”Man ser genast på stövlarna när någon varit ute på riktiga vägar bortom ${plats.namn},” säger ${fn} med en lätt nick. ”Slå dig ned en stund om du har tid att byta ett ord eller två.”`;
+        ? `${sprakInled}”Själv kom jag hit från ${ursprungNamn} för ett par dagar sedan,” säger ${fn} och sträcker på axlarna. ”Har du färska nyheter från vägarna, eller kanske något att byta eller lära ut?”`
+        : `${sprakInled}”Man ser genast på stövlarna när någon varit ute på riktiga vägar bortom ${plats.namn},” säger ${fn} med en lätt nick. ”Slå dig ned en stund om du har tid att byta ett ord eller två.”`;
 
       resultat.push({
         id: persId,

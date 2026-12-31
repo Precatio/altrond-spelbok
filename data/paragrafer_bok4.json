@@ -1374,7 +1374,7 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Middag",
       "kartpunkt": "veyrdhal",
       "musik": "assets/musik/Vedmarken.mp3",
-      "text": "Framför den höga, mossklädda **monoliten** står prästinnan **Tamdryl Rotvelyn** helt orörlig i ljungen. Hon är spenslig men rakryggad som en ung, obruten gran, klädd i grovt, mörkgrönt linne med små utskurna pärlor av vit björknäver inflätade i sitt långa, mörka hår. Hennes smala vänsterhand vilar lätt mot det kalla, bleka sken som kryper långsamt genom stenens fuktiga mossa. När du stannar tre steg bort vänder hon sina skarpt grå, outgrundliga ögon mot dig — och hennes blick faller genast på den dolda konturen av **Altronds kartrulle** vid ditt bröst.\n\n”Så fann du till sist vägen hit ned under de svarta granarna”, säger Tamdryl stilla, utan vare sig förvåning eller brådska. ”Du bär något under din kappa som hela **Veyrdhals** rotsystem känt sedan gryningen — ett pergament som ännu minns vad världen håller på att glömma. Kom närmare stenen, men sätt varje fot varligt.”",
+      "text": "Framför den höga, mossklädda **monoliten** står prästinnan **Tamdryl Rotvelyn** helt orörlig i ljungen. Hon är spenslig men rakryggad som en ung, obruten gran, klädd i grovt, mörkgrönt linne med små utskurna pärlor av vit björknäver inflätade i sitt långa, mörka hår. Hennes smala vänsterhand vilar lätt mot det kalla, bleka sken som kryper långsamt genom stenens fuktiga mossa. När du stannar tre steg bort vänder hon sina skarpt grå, outgrundliga ögon mot dig — och hennes blick faller genast på den dolda konturen av **Altronds kartrulle** vid ditt bröst.\n\n”Så fann du till sist vägen hit ned under de svarta granarna”, säger Tamdryl stilla, utan vare sig förvåning eller brådska. ”Du bär något under din kappa som hela **Veyrdhals** rotsystem känt sedan gryningen — ett pergament som ännu minns vad världen håller på att glömma. Kom närmare stenen, men sätt varje fot varligt.”\n\nPrästinnan Tamdryl lägger handflatan mot monolitens svala bark och hälsar dig på mjuk, fallande *Vedral*:\n\n{{sprak|Vedral|”Thael riel-val, mael dael-mieth.”|”Lyssna till rotens stam; vila stilla i skuggdimman.”}}\n\nSedan skiftar hon till allmän tunga: ”Ända sedan *Rieldas* sammankallade det första Grenstinget i Grundäldern har denna lund känt varje steg som kliver mellan stammarna.”",
       "val": [
         {
           "text": "Stig närmare och fråga Tamdryl varför Vedrasils skog sluter sina egna stigar och håller kvar sina löv",
@@ -1631,7 +1631,7 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Förmiddag",
       "kartpunkt": "veyrdhal",
       "musik": "assets/musik/Vedmarken.mp3",
-      "text": "På en uppröjd, stenig ås där Rieldhavrs yttersta ekar möter den branta sluttningen ned mot ravinen reser sig **Östra Grenättens läger** i skarpt, högljutt trots mot **Västra Roträttens** stilla ordning. Här luktar luften inte söt lindblom och sval mossa, utan nyklyvd tall, rå kåda, svettigt läder, bitande eldrök och slipat järn. Nyligen fällda granstockar med droppande snittytor och tunga, grovhuggna granitblock ligger staplade längs en spetsig timmerpalissad — första början till de stenfästningar som krigsledaren **Grenmel av Grenmór** vill resa mot öster.\n\nKring rykande järnfat vässar bistra, härdade gränsvakter sina skogsyxor och långa jaktknivar med skarpa, rytmiska tag mot brynstenen. Vid lägerporten kastar två vakter i tjocka, barkfodrade läderharnesk kalla, prövande blickar mot din mantel; ingen från kronbyn släpps lättvindigt in bland Grenmels män utan starkt tecken, eget mod eller mycket vassa ögon.",
+      "text": "På en uppröjd, stenig ås där Rieldhavrs yttersta ekar möter den branta sluttningen ned mot ravinen reser sig **Östra Grenättens läger** i skarpt, högljutt trots mot **Västra Roträttens** stilla ordning. Här luktar luften inte söt lindblom och sval mossa, utan nyklyvd tall, rå kåda, svettigt läder, bitande eldrök och slipat järn. Nyligen fällda granstockar med droppande snittytor och tunga, grovhuggna granitblock ligger staplade längs en spetsig timmerpalissad — första början till de stenfästningar som krigsledaren **Grenmel av Grenmór** vill resa mot öster.\n\nKring rykande järnfat vässar bistra, härdade gränsvakter sina skogsyxor och långa jaktknivar med skarpa, rytmiska tag mot brynstenen. Vid lägerporten kastar två vakter i tjocka, barkfodrade läderharnesk kalla, prövande blickar mot din mantel; ingen från kronbyn släpps lättvindigt in bland Grenmels män utan starkt tecken, eget mod eller mycket vassa ögon.\n\nRunt eldarna talar Östra Grenättens väktare ännu med skarp rörelse om *Axars och Rötternas Krig* (495–432 f.V.), då Nordhargs härar högg sig in i skogsbrynet och *Drelvens förräderi* år 438 f.V. brände ett ärr i skogens minne som inte ens *Freden vid Gräns-Eken* helt förmådde läka.",
       "val": [
         {
           "text": "Nämn din seger över Varghauls sjöhövding ute i Sundvars vatten och kliv rakryggad fram till portvakterna",
@@ -2933,8 +2933,52 @@
       "plats": "Veyrdhal · Krigsgömman under de förstenade rötterna",
       "tid": "Den tjugoandra kvällen i andra höstmånaden · Sen skymning",
       "kartpunkt": "veyrdhal",
-      "text": "Under ett kolossalt valv av grå, förstenade ekrötter öppnar sig en låg, kallmurad bunker av lagd skiffer — en kvarleva från **Axars och Rötternas krig** för fyra århundraden sedan, då Veyrdhals bågskyttar och fällmakare höll Nordhargs tunga yxhärar stången i mörkret. Inne i det torra, källarsvala rummet ligger rostätna nordhargyxor med uråldriga pilspetsar av grönpatinerat järn fortfarande fastkilade i de förmultnade skaften.\n\nLängst in mot den våta bergväggen står två ting som överlevt fyra sekel av fukt och tystnad: en tung, tjärad cederkista lindad med ärgade bronsband, och intill den en rest skiffersten täckt av vittrad skrift på gammal vedral där förrädaren **Drelvens** skamliga namn syns djupt inhugget i stenen. Skuggorna tätnar snabbt utanför valvet medan skymningen övergår i natt, och luften drar kallt längs anklarna. En enda omsorgsfull granskning hinner du med innan mörkret sluter hela ravinen omkring dig.",
+      "text": "Under ett kolossalt valv av grå, förstenade ekrötter öppnar sig en låg, kallmurad bunker av lagd skiffer — en kvarleva från **Axars och Rötternas krig** för fyra århundraden sedan, då Veyrdhals bågskyttar och fällmakare höll Nordhargs tunga yxhärar stången i mörkret. Inne i det torra, källarsvala rummet ligger rostätna nordhargyxor med uråldriga pilspetsar av grönpatinerat järn fortfarande fastkilade i de förmultnade skaften.\n\nLängst in mot den våta bergväggen står två ting som överlevt fyra sekel av fukt och tystnad: en tung, tjärad cederkista lindad med ärgade bronsband, och intill den en rest skiffersten täckt av vittrad skrift på gammal vedral där förrädaren **Drelvens** skamliga namn syns djupt inhugget i stenen. Skuggorna tätnar snabbt utanför valvet medan skymningen övergår i natt, och luften drar kallt längs anklarna. En enda omsorgsfull granskning hinner du med innan mörkret sluter hela ravinen omkring dig.\n\nBland de förstenade rötterna skymtar ett gammalt sigill från *Freden vid Gräns-Eken* (432 f.V.), inristat på ren *Vedral* utan ett enda hårt stoppljud.",
       "val": [
+        {
+          "text": "Tyd Gräns-Ekens gamla Vedral-sigill bland de förstenade rötterna",
+          "notis": "Gåta & språkpussel (använd Fältboken → Språk & Krönika)",
+          "krav": {
+            "ej_lost_pussel": "pussel_bok4_rotgomma"
+          },
+          "pussel": {
+            "id": "pussel_bok4_rotgomma",
+            "rubrik": "Gräns-Ekens stengåta",
+            "sprak_tag": "Vedral & Exonymer",
+            "fras": "Thael riel-val — vel av Dalvel!",
+            "beskrivning": "Tre snidade barkpluggar låser en gammal krigsgömma från 432 f.V. Vilken stad kallar skogsfolket *Dalvel* (”Nattögat”) på Vedral, och vad betyder roten *riel-*?",
+            "ledtrad": "Tips: Slå upp Vedral (kärnrötter & exonym) i Fältboken → Språk & Krönika.",
+            "alternativ": [
+              {
+                "text": "Umbryt kallas Dalvel — och *riel-* betyder rot/ursprung",
+                "ratt": true,
+                "svar": "De tre barkpluggarna lossnar mjukt utan ett knak! I den torra rotgömman finner du en burk äkta **Verau-kåda (+5 KP)**, **3 silvermynt** och **+2 på nästa slag**."
+              },
+              {
+                "text": "Skarntal kallas Dalvel — och *riel-* betyder järnport",
+                "ratt": false,
+                "svar": "Fel plugg rubbar en gammal törnefälla som river upp din underarm (**−2 KP**) innan luckan slår igen."
+              },
+              {
+                "text": "Isvaldrim kallas Dalvel — och *riel-* betyder kärnis",
+                "ratt": false,
+                "svar": "En gammal sporsäck brister när fel plugg dras ut och får dig att hosta våldsamt (**−2 KP**)."
+              }
+            ],
+            "lyckad_effekter": {
+              "ge_foremal": "Verau-kåda (+5 KP)",
+              "modifiera": {
+                "silver": 3,
+                "nasta_slag_bonus": 2
+              }
+            },
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -2
+              }
+            }
+          }
+        },
         {
           "text": "Undersök cederkistans gamla bronsband efter dolda fjäderfällor och bänd upp locket varsamt",
           "notis": "Hantverksprov (SK) · Bonus från Trädhantverk & fällor",
@@ -4251,7 +4295,7 @@
       "tid": "Den tjugotredje dagen i andra höstmånaden · Skymning",
       "kartpunkt": "dalviren",
       "musik": "assets/musik/Myrkvidr.mp3",
-      "text": "I hjärtat av **kronbyn Morvyren** möts sju mäktiga ekars grenkronor kring en bred, svagt sviktande plattform av handbilade ekplankor. Mitt över torget, upphängd i en mörk järnvagga från den högsta klykan, svävar den uråldriga **Urlyktan av mörkt glas**. Utan olja, veke eller rök strålar den ett svalt, klarnande grönt sken över spåntak, hamprep och de fåordiga kronbor som tyst binder om sina vindsäkrade luckor inför natten.\n\nLångt nere under golvspringorna skymtar den svarta bäcken genom drivande dimstråk. Innan du stiger ned i de hemliga rottunnlarna österut mot **Dalviren** har du ännu tid att söka råd, förstärka din packning och höra vad som rör sig under rötterna. Tre vägar öppnar sig från plattformen — och i öster leder den branta rottrappan ned mot jätteekens väldiga ingångsport.",
+      "text": "I hjärtat av **kronbyn Morvyren** möts sju mäktiga ekars grenkronor kring en bred, svagt sviktande plattform av handbilade ekplankor. Mitt över torget, upphängd i en mörk järnvagga från den högsta klykan, svävar den uråldriga **Urlyktan av mörkt glas**. Utan olja, veke eller rök strålar den ett svalt, klarnande grönt sken över spåntak, hamprep och de fåordiga kronbor som tyst binder om sina vindsäkrade luckor inför natten.\n\nLångt nere under golvspringorna skymtar den svarta bäcken genom drivande dimstråk. Innan du stiger ned i de hemliga rottunnlarna österut mot **Dalviren** har du ännu tid att söka råd, förstärka din packning och höra vad som rör sig under rötterna. Tre vägar öppnar sig från plattformen — och i öster leder den branta rottrappan ned mot jätteekens väldiga ingångsport.\n\nEn äldre korgvävare vid Urlyktan lutar sig fram och viskar en välsignelse på *Dalvisk*:\n\n{{sprak|Dalvisk (Syd-Vedral)|”Indr-riel vaer, lir mael.”|”Underjordens rot ger hägn; saven stillnar.”}}\n\n”Så viskade våra förfäder under *Skuggbrotet* år 471 före Valvet”, tillägger han på allmän tunga, ”när hela kronbyn tömdes ned i rottunnlarna och besegrade en hel invasionshär utan ett enda öppet fältslag.”",
       "val": [
         {
           "text": "Gå över den östra gångbron till Kronornas Råd, där den stiglöse vandraren Lif väntar",
@@ -6465,8 +6509,52 @@
       "tid": "Den tjugoandra dagen i andra höstmånaden · Sen kväll",
       "kartpunkt": "dalviren",
       "musik": "assets/musik/Myrkvidr.mp3",
-      "text": "Du står mitt på **fästningsgården i Dalviren**, där upptrampad lera, färskt skiffergrus och våta granrisbäddar sträcker sig mellan de nymurade gråstensväggarna. I facklornas flackande sken kastar fästningens unga stenverk långa, kantiga skuggor över tunga virkeskärror, smidesstäd och lågmälda vaktlag. Överallt i luften vibrerar en dov spänning inför morgondagen — som om hela dalen höll andan mellan skogens försvinnande stigar och mörkret bortom den östra ravinen.\n\nTre skilda kvarter öppnar sig kring borggården innan gryningsljuset tvingar dig vidare mot Dalvirens stenbro: i mitten reser sig **Vakttornet** där Grenmel håller sitt sena rådslag; i norr leder en smal sidoport ut till **De fällda jättarnas glänta** bland stubbar och dimma; och i söder glöder **Timmerbanan, fältköket och smedjan**. Längst i öster vilar den mäktiga östra porten ännu hårt sluten mot granravinen.",
+      "text": "Du står mitt på **fästningsgården i Dalviren**, där upptrampad lera, färskt skiffergrus och våta granrisbäddar sträcker sig mellan de nymurade gråstensväggarna. I facklornas flackande sken kastar fästningens unga stenverk långa, kantiga skuggor över tunga virkeskärror, smidesstäd och lågmälda vaktlag. Överallt i luften vibrerar en dov spänning inför morgondagen — som om hela dalen höll andan mellan skogens försvinnande stigar och mörkret bortom den östra ravinen.\n\nTre skilda kvarter öppnar sig kring borggården innan gryningsljuset tvingar dig vidare mot Dalvirens stenbro: i mitten reser sig **Vakttornet** där Grenmel håller sitt sena rådslag; i norr leder en smal sidoport ut till **De fällda jättarnas glänta** bland stubbar och dimma; och i söder glöder **Timmerbanan, fältköket och smedjan**. Längst i öster vilar den mäktiga östra porten ännu hårt sluten mot granravinen.\n\nPå fästningsgården hör du en spejare nämna stjärnskådarnas kuststad vid skogsfolkets eget namn — *Dalvel*, ”Nattögat” — och peka mot en mossig lönnlucka vid murens rot, märkt med *Indravels* gamla rotchiffer.",
       "val": [
+        {
+          "text": "Lös Indravels rotchiffer vid fästningsgårdens mossiga lucka",
+          "notis": "Gåta & språkpussel (använd Fältboken → Språk & Krönika)",
+          "krav": {
+            "ej_lost_pussel": "pussel_bok4_rottunnel"
+          },
+          "pussel": {
+            "id": "pussel_bok4_rottunnel",
+            "rubrik": "Indravels rotchiffer",
+            "sprak_tag": "Dalvisk & Skuggbrotet",
+            "fras": "Mael dael-mieth — 471 f.V.",
+            "beskrivning": "På luckan syns tre symboler. Vad hände i Dalviren år 471 f.V., och vad betyder de mjuka Vedral-rötterna *mael-* och *dael-*?",
+            "ledtrad": "Tips: Slå upp Vedral och händelsen 471 f.V. i Fältboken → Språk & Krönika.",
+            "alternativ": [
+              {
+                "text": "Skuggbrotet (kronbyn tömdes ned i rottunnlarna) — *mael-* = stillhet, *dael-* = skugga",
+                "ratt": true,
+                "svar": "Luckan glider upp helt ljudlöst! Där nere göms en väktardepå: du tar tillvara **2 Proviant**, **1 dos vyrk** och **+2 på ditt nästa slag**."
+              },
+              {
+                "text": "Himdar-schismet (tre urklockor krossades) — *mael-* = malm, *dael-* = eld",
+                "ratt": false,
+                "svar": "Träregeln knäpper till och krossar en bitter kådblåsa över dina händer (**−1 KP**)."
+              },
+              {
+                "text": "De Tre Havens Krig — *mael-* = tidvatten, *dael-* = storm",
+                "ratt": false,
+                "svar": "Fel symbol — luckan låser sig tvärt i mörkret (**−1 KP**)."
+              }
+            ],
+            "lyckad_effekter": {
+              "modifiera": {
+                "proviant": 2,
+                "vyrk": 1,
+                "nasta_slag_bonus": 2
+              }
+            },
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -1
+              }
+            }
+          }
+        },
         {
           "text": "Stig uppför stentrapporna till Vakttornet där Grenmel av Grenmór och befälhavare Varnok håller nattligt rådslag",
           "krav": {
@@ -7986,7 +8074,7 @@
       "tid": "Den tjugonde natten i andra höstmånaden · Sen natt",
       "kartpunkt": "dalviren",
       "musik": "assets/musik/Myrkvidr.mp3",
-      "text": "De sista knotiga stammarna i **Myrkvedens** utkant viker plötsligt åt sidan, och marken störtar rakt ned i ett svindlande, dimfyllt svalg. Framför dig välver sig **Dalvirens** väldiga naturliga stenbro i en enda väldig båge av grå urbergsgranit över granravinen, omslingrad av sekelgamla granrötter som hänger ned i det bleka mörkret likt tysta rep. Långt där nere brusar en skummande bergsbäck osynlig genom mjölkvita slöjor, medan vinden bär en helt ny, oväntad doft från östra sidan klyftan: svag värme av torr aska och fjärran smidesrök.\n\nMen stenbron står inte obevakad. Bortom bågens höga krön skymtar kalla, glödlösa skuggor i förstenad, mossbevuxen brons, och vaksamma bågskyttar rör sig ljudlöst mellan de svarta granarna. Natten är ännu djup och dina ben värker efter marschen från **Veyrdhal**; under rötterna till vänster öppnar sig den smala stigen ned mot **Klippgrottans** skydd, där en vandrare kan samla kraft före genombrottet.",
+      "text": "De sista knotiga stammarna i **Myrkvedens** utkant viker plötsligt åt sidan, och marken störtar rakt ned i ett svindlande, dimfyllt svalg. Framför dig välver sig **Dalvirens** väldiga naturliga stenbro i en enda väldig båge av grå urbergsgranit över granravinen, omslingrad av sekelgamla granrötter som hänger ned i det bleka mörkret likt tysta rep. Långt där nere brusar en skummande bergsbäck osynlig genom mjölkvita slöjor, medan vinden bär en helt ny, oväntad doft från östra sidan klyftan: svag värme av torr aska och fjärran smidesrök.\n\nMen stenbron står inte obevakad. Bortom bågens höga krön skymtar kalla, glödlösa skuggor i förstenad, mossbevuxen brons, och vaksamma bågskyttar rör sig ljudlöst mellan de svarta granarna. Natten är ännu djup och dina ben värker efter marschen från **Veyrdhal**; under rötterna till vänster öppnar sig den smala stigen ned mot **Klippgrottans** skydd, där en vandrare kan samla kraft före genombrottet.\n\nPå stenbrons östra bröstvärn möts två tungomål i samma stenblock: skogsfolkets ljusa *Vedral* på västra sidan och vulkanfolkets korthuggna *Askric* på den östra — en gränsristning lika gammal som *Grundäldern*.",
       "val": [
         {
           "text": "Glid ljudlöst ned längs den mossklädda klippavsatsen mot Klippgrottans skydd",

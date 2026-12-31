@@ -1177,6 +1177,11 @@ const Spelbok = (() => {
       const ok = !spelState.besokta.includes(krav.ej_besokt);
       return { ok, text: ok ? null : 'Du har redan besökt denna plats' };
     }
+    if (krav.ej_lost_pussel) {
+      const losta = Array.isArray(spelState.lostaPussel) ? spelState.lostaPussel : [];
+      const ok = !losta.includes(krav.ej_lost_pussel);
+      return { ok, text: ok ? null : 'Du har redan prövat denna gåta' };
+    }
     if (krav.max_gudabundenhet !== undefined) {
       const ok = k.stats.gudabundenhet <= krav.max_gudabundenhet;
       return { ok, text: ok ? null : `Kräver högst ${krav.max_gudabundenhet} Gudabundenhet` };
@@ -1208,12 +1213,95 @@ const Spelbok = (() => {
       .replace(/\*([^*]+)\*/g, '<em>$1</em>');
   }
 
+  const SPRAK_KODEX = [
+    {
+      namn: 'Altrimal',
+      riken: 'Altrum · Djuparkivets sakrala fornspråk',
+      rytm: 'Jämn, högtidlig och vokalbalanserad betoning på näst sista stavelsen (al-TRIM, al-TROND).',
+      rotter: 'alt- (mitt/stillhet), rim- (valv), rond- (krets), dros- (tröskel), kar- (bära), vael- (skåda).',
+      fras: 'Altrim dros kar, rond vael.',
+      oversatt: 'Valvet håller tröskeln sluten; världen vakar.'
+    },
+    {
+      namn: 'Frimvel & Syd-Frimvel',
+      riken: 'Isvaldrim & Umbryt',
+      rytm: 'Klara, hållna vokaler och ekonomiska ord bärbara över polaris och nattdimma.',
+      rotter: 'frim- (kärnis), vel- (ensam vandrare), isul- (väntan), umbr- (klar natt), orun- (stjärnvarv).',
+      fras: 'Umbr vel-orun, frim eim kar.',
+      oversatt: 'Natten bär stjärnvandraren; frosten gömmer andetaget.'
+    },
+    {
+      namn: 'Skarric',
+      riken: 'Skarntal, Cavrallon & Eryndral',
+      rytm: 'Korthugget, stenfast och konsonantrikt — slutar nästan alltid skarpt på konsonant.',
+      rotter: 'skarn- (urberg/malm), gund- (djup), khal- (hall), jorn- (järn), klar- (ren ton), kavr- (grotta).',
+      fras: 'Skarn gund-khal kar! (Exonym för Cavrallon: Jarnund — en grov förolämpning.)',
+      oversatt: 'Berget håller sina djupa hallar!'
+    },
+    {
+      namn: 'Raumish',
+      riken: 'Taravoss, Sundvar & Nedrynn',
+      rytm: 'Öppna, strömmande vokaler som bär långt över vågor, hamnkajer och flodkrökar.',
+      rotter: 'rau- (svall), tha- (kurs), sau- (salt/hav), mir- (tidvatten), haum- (hamn), vath- (flodarm).',
+      fras: 'Rau-mir haum, tha-ver sau!',
+      oversatt: 'Lugnt tidvatten i hamn, klar kurs över djupet!'
+    },
+    {
+      namn: 'Vedral & Dalvisk',
+      riken: 'Veyrdhal & Dalviren (Myrkveden)',
+      rytm: 'Fallande, mjuk lövrytm med ljusa vokaler — saknar hårda stoppljud.',
+      rotter: 'val- (levande stam), riel- (rot), lir- (sav), mieth- (dimma), mael- (stillhet), dael- (skugga).',
+      fras: 'Thael riel-val, mael dael-mieth. (Exonym för Umbryt: Dalvel — ”Nattögat”.)',
+      oversatt: 'Lyssna till rotens stam; vila stilla i skuggdimman.'
+    },
+    {
+      namn: 'Askric',
+      riken: 'Askravel & Basaltklyftan',
+      rytm: 'Hetsiga, slående stavelser utan prydnader — smidets resultat ställs först i meningen.',
+      rotter: 'brak- (eldsmide), glod- (glöd), rav- (hammarslag), krim- (skärpa), brond- (det fullkomliga ögonblicket).',
+      fras: 'Krim-glod rav, brak brond!',
+      oversatt: 'Skärpan slås ur glöden — elden når sitt fullkomliga ögonblick!'
+    },
+    {
+      namn: 'Norghim & Altargisk',
+      riken: 'Altarg & Norra höglandet',
+      rytm: 'Tungt, markbundet och rakt med mörka vokaler och betoning på första stavelsen.',
+      rotter: 'gor- (uthållig), dun- (grå/still), kord- (gräns), gond- (klippa), rund- (ristning), hrak- (kvarvara).',
+      fras: 'Gond-rund hrak, gor kord.',
+      oversatt: 'Stenens runa består; uthållig vakt vid gränsen.'
+    }
+  ];
+
+  const KRONIKA_TIDSLINJE = [
+    { ar: 'Trimäldern · Otid', rubrik: 'Andedragens begynnelse & Altrimils korsning', text: 'De Sex Trimarerna andas mot samma punkt och Altrim bildas. Altrimil den Korsande kliver genom Valvet och dikterar Den Oläsliga Skriften.' },
+    { ar: 'ca 1 380–920 f.V. · Grundäldern', rubrik: 'Städerna och arkiven grundas', text: 'Altrimis instiftar Valvets Rind och vapenförbudet i Altrum. Malgurd hugger ut Skarntals sju klanhallar, Rieldas sammankallar första Grenstinget i Veyrdhal, Taravel kartlägger Taravoss sju fjordar och Umbrym reser Umbriatornet.' },
+    { ar: 'ca 840 f.V. · Grundäldern', rubrik: 'Ravalkims brand & Smidesrådets födelse', text: 'Ravalkim den Förstörande lägger halva Glodvar i aska. Velon Cavrellin leder de sista cavrallonska fångarna i frihet och det matrilinjära ugnssystemet befästs i Askravel.' },
+    { ar: '612–538 f.V. · Stridens Ålder', rubrik: 'Fjordlordskrigen (Raumas Sorg)', text: 'Blodig fejd i Taravoss sedan Huset Tirven bränt Havnimir-templet. Bilagd av prästinnan Tavrinaur under tredagarsstormen med Havnitsavtalet.' },
+    { ar: '584–468 f.V. · Stridens Ålder', rubrik: 'Hallkrigen & Malgurd-pakten', text: 'Hundraårig strid mellan Skarntals klanhallar och Slaget vid Svarthällan (542 f.V.). Avslutas först när Gondtal den Enande räddar 340 gruvarbetare vid Jarnkhal-kollapsen.' },
+    { ar: '518–471 f.V. · Stridens Ålder', rubrik: 'Himdar-schismet, Axars och Rötternas Krig & Skuggbrotet', text: 'Tre urklockor krossas i Eryndral innan silverklockan Skyrhäll gjuts. Nordharg och Veyrdhal strider i sextio år (Drelvens förräderi 438 f.V.), och i Dalviren töms en hel kronby ned i rottunnlarna under Skuggbrotet.' },
+    { ar: '455 f.V. · Stridens Ålder', rubrik: 'Valvkrigen & Det Första Minneskriget', text: 'Erövrarfolket Timravar tågar mot Altrim. Det sjunde stjärnhuset Timrakroken faller in i Det Svarta Ögat (Det Lila Ärret) och fyrtiotusen krigare blir De Namnlösa. Väktare Tedroskar förseglar Valvet i fyrtio år till priset av sina drömmar.' },
+    { ar: '439–241 f.V. · Stridens Ålder', rubrik: 'De Tre Havens Krig, Malmkrisen & Den Stora Riden', text: 'Raumas vända tidvatten sänker arton tullgalejor vid Sundvar (439 f.V.). Brandgyr sluter Malm-gränsavtalet (364 f.V.). Stäpphärar bränner stenringen i Altarg (284 f.V.) innan runläsaren Ogdrun senare köper tillbaka de sista stenbitarna.' },
+    { ar: '120 f.V. – Nuet · Valvets Ålder', rubrik: 'Mirvel överges & De arton skälvningarna', text: 'Den sjunde fjorden Mirvel överges. Kartritaren Hallvar dör på Korp-passet (16 f.V.). Nu slocknar stjärnan Orunvel och de arton skälvningarna drar igång.' }
+  ];
+
+  function renderaSprakBlock(sprak, fras, oversatt) {
+    return `
+      <div class="para-sprak-block">
+        <div class="para-sprak-head"><span class="para-sprak-tag">${formatInline(sprak.trim())}</span></div>
+        <div class="para-sprak-orig">${formatInline(fras.trim())}</div>
+        <div class="para-sprak-oversatt">— ${formatInline(oversatt.trim())}</div>
+      </div>
+    `;
+  }
+
   function renderaTextBlock(text) {
     return text.split('\n\n')
       .map(s => s.trim())
       .filter(Boolean)
       .map(block => {
         if (block === '---') return '<hr class="para-avdelare">';
+        const sm = block.match(/^\{\{sprak\|([^|]+)\|([^|]+)\|([^}]+)\}\}$/);
+        if (sm) return renderaSprakBlock(sm[1], sm[2], sm[3]);
         if (block.startsWith('>')) {
           const rader = block.split('\n')
             .map(r => r.replace(/^>\s?/, '').trim())
@@ -1221,6 +1309,9 @@ const Spelbok = (() => {
             .map(r => `<p>${formatInline(r)}</p>`)
             .join('');
           return `<blockquote class="para-citat">${rader}</blockquote>`;
+        }
+        if (block.includes('{{sprak|')) {
+          return block.replace(/\{\{sprak\|([^|]+)\|([^|]+)\|([^}]+)\}\}/g, (_, sp, fr, ov) => renderaSprakBlock(sp, fr, ov));
         }
         return `<p>${formatInline(block)}</p>`;
       })
@@ -1388,8 +1479,8 @@ const Spelbok = (() => {
       const badgeHtml = (v.notis || v.kravText)
         ? `<span class="val-meta">${notisHtml}${kravHtml}</span>`
         : '';
-      const ikon = v.strid ? '†' : v.strid_slag ? '◈' : v.guda_akallan ? '✦' : '›';
-      const extraKlass = v.guda_akallan ? ' val-akallan' : v.glomske_val ? ' val-glomska' : '';
+      const ikon = v.strid ? '†' : v.pussel ? '❖' : v.strid_slag ? '◈' : v.guda_akallan ? '✦' : '›';
+      const extraKlass = v.guda_akallan ? ' val-akallan' : v.glomske_val ? ' val-glomska' : v.pussel ? ' val-pussel' : '';
       return `
         <button class="val-knapp${extraKlass}" data-val-idx="${idx}" ${disabled}>
           <span class="val-arrow">${ikon}</span>
@@ -1430,12 +1521,107 @@ const Spelbok = (() => {
           gaTillParagraf(valt.goto);
         } else if (valt.strid && valt.strid.aktiv) {
           visaStridModal(valt.strid);
+        } else if (valt.pussel) {
+          visaPusselModal(valt.pussel);
         } else if (valt.strid_slag) {
           visaSlagModal(valt.strid_slag);
         } else if (valt.slump) {
           visaSlumptabellDialog(valt.slump);
         } else {
           gaTillParagraf(valt.goto);
+        }
+      });
+    });
+  }
+
+  // ============================================================
+  // GÅTOR & SPRÅKPUSSEL (MED FÄLTBOKEN SOM UPPSLAGSVERK)
+  // ============================================================
+  function visaPusselModal(pusselData) {
+    if (!pusselData) return;
+
+    const altHtml = (pusselData.alternativ || []).map((a, idx) => `
+      <button type="button" class="val-knapp" data-pussel-alt="${idx}" style="margin-bottom:0.5rem">
+        <span class="val-arrow">❖</span>
+        <span class="val-innehall"><span class="val-text">${formatInline(a.text)}</span></span>
+      </button>
+    `).join('');
+
+    const modal = skapaModal('strid-modal-bg', `
+      <div class="slag-modal pussel-modal">
+        <div class="slag-header">
+          <div class="dialog-eyebrow">❖ GÅTA &amp; SPRÅKPUSSEL &bull; ${pusselData.sprak_tag || 'Altronds tungomål'}</div>
+          <h2>${interpoleraSkalvningar(pusselData.rubrik || 'En gåta i stenen')}</h2>
+          <p>${formatInline(pusselData.beskrivning || '')}</p>
+        </div>
+        ${pusselData.fras ? `
+          <div class="pussel-fras-box">
+            <div class="para-sprak-orig">”${formatInline(pusselData.fras)}”</div>
+          </div>
+        ` : ''}
+        <div class="pussel-ledtrad-rad">
+          <span>${formatInline(pusselData.ledtrad || 'Tips: Slå upp rötter, exonymer och årtal i Fältbokens flik Språk & Krönika.')}</span>
+          <button type="button" class="btn btn-sm" id="btn-pussel-faltbok">📖 Öppna Språk &amp; Krönika</button>
+        </div>
+        <div id="pussel-val-wrap">${altHtml}</div>
+        <div id="pussel-resultat-wrap" style="display:none"></div>
+      </div>
+    `);
+    document.body.appendChild(modal);
+
+    modal.querySelector('#btn-pussel-faltbok')?.addEventListener('click', () => {
+      visaAnteckningarDialog('sprak');
+    });
+
+    modal.querySelectorAll('[data-pussel-alt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.pusselAlt, 10);
+        const alt = (pusselData.alternativ || [])[idx];
+        if (!alt) return;
+
+        if (pusselData.id) {
+          if (!Array.isArray(spelState.lostaPussel)) spelState.lostaPussel = [];
+          if (!spelState.lostaPussel.includes(pusselData.id)) {
+            spelState.lostaPussel.push(pusselData.id);
+            sparaSpelState(spelState);
+          }
+        }
+
+        if (alt.ratt && pusselData.lyckad_effekter) {
+          KaraktarManager.applicera(pusselData.lyckad_effekter);
+          uppdateraSidebar();
+        } else if (!alt.ratt && pusselData.misslyckad_effekter) {
+          KaraktarManager.applicera(pusselData.misslyckad_effekter);
+          uppdateraSidebar();
+        }
+
+        const valWrap = modal.querySelector('#pussel-val-wrap');
+        const resWrap = modal.querySelector('#pussel-resultat-wrap');
+        if (valWrap) valWrap.style.display = 'none';
+        if (resWrap) {
+          resWrap.style.display = 'block';
+          resWrap.innerHTML = `
+            <div class="pussel-svar-box${alt.ratt ? '' : ' fel'}">
+              <strong>${alt.ratt ? '✦ Rätt tydning!' : '× Fel tydning'}</strong>
+              <p style="margin:0.4rem 0 0">${formatInline(alt.svar || '')}</p>
+            </div>
+            <div class="slag-actions" style="margin-top:0.85rem">
+              <button type="button" class="btn btn-primary" id="btn-pussel-vidare">Fortsätt berättelsen ›</button>
+            </div>
+          `;
+          resWrap.querySelector('#btn-pussel-vidare')?.addEventListener('click', () => {
+            document.body.removeChild(modal);
+            if (!KaraktarManager.arVidLiv()) {
+              visaDodSkarm();
+              return;
+            }
+            const malGoto = alt.ratt ? pusselData.lyckad_goto : pusselData.misslyckad_goto;
+            if (malGoto) {
+              gaTillParagraf(malGoto);
+            } else if (aktuellParagraf) {
+              renderaParagraf(aktuellParagraf);
+            }
+          });
         }
       });
     });
@@ -2540,7 +2726,7 @@ const Spelbok = (() => {
     sattKartZoom(1);
   }
 
-  function visaAnteckningarDialog() {
+  function visaAnteckningarDialog(startTab = 'faltbok') {
     const dialog = document.getElementById('dialog-anteckningar');
     const k = KaraktarManager.hamtaKaraktar();
     if (!dialog || !k) return;
@@ -2624,6 +2810,53 @@ const Spelbok = (() => {
     if (textarea) {
       textarea.value = k.egna_anteckningar || '';
     }
+
+    // Språk & Krönika-fliken (laddas en gång)
+    const sprakEl = document.getElementById('sprak-kodex-lista');
+    if (sprakEl && !sprakEl.dataset.laddad) {
+      sprakEl.dataset.laddad = '1';
+      sprakEl.innerHTML = SPRAK_KODEX.map(sp => `
+        <article class="sprak-kort">
+          <div class="sprak-kort-meta">${sp.riken}</div>
+          <h3>${sp.namn}</h3>
+          <p>${sp.rytm}</p>
+          <p><strong>Kärnrötter:</strong> ${sp.rotter}</p>
+          <div class="sprak-exempel">
+            <em>”${sp.fras}”</em>
+            <span>— ${sp.oversatt}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+    const tidsEl = document.getElementById('tidslinje-lista');
+    if (tidsEl && !tidsEl.dataset.laddad) {
+      tidsEl.dataset.laddad = '1';
+      tidsEl.innerHTML = KRONIKA_TIDSLINJE.map(t => `
+        <article class="tidslinje-post">
+          <div class="tidslinje-ar">${t.ar}</div>
+          <h4>${t.rubrik}</h4>
+          <p>${t.text}</p>
+        </article>
+      `).join('');
+    }
+
+    // Flikväxling i Reseanteckningar
+    const tabBtns = dialog.querySelectorAll('[data-ant-tab]');
+    const pFalt = document.getElementById('ant-panel-faltbok');
+    const pSprak = document.getElementById('ant-panel-sprak');
+    const sattAktivFlik = (val) => {
+      tabBtns.forEach(b => {
+        const act = b.dataset.antTab === val;
+        b.classList.toggle('active', act);
+        b.setAttribute('aria-selected', String(act));
+      });
+      if (pFalt) pFalt.classList.toggle('active', val === 'faltbok');
+      if (pSprak) pSprak.classList.toggle('active', val === 'sprak');
+    };
+    tabBtns.forEach(btn => {
+      btn.onclick = () => sattAktivFlik(btn.dataset.antTab);
+    });
+    sattAktivFlik(startTab === 'sprak' ? 'sprak' : 'faltbok');
 
     dialog.showModal();
   }

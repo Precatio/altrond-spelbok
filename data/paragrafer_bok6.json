@@ -8,7 +8,7 @@
       "tid": "Den tjugosjätte natten i andra höstmånaden · Frostskymning",
       "kartpunkt": "isvaldrim",
       "musik": "assets/musik/Isvaldrim.mp3",
-      "text": "Rimfrosten knarrar sprött under dina sälskinnsstövlar när du stannar vid **Frostskogens** yttersta nordbryn. Över tundran har polarnattens tjugofyra stjärnbilder klarnat mot en himmel så mörk som djup kärnis, och som stjärnskådare ur **Isul-ätten** ser du genast vad ingen i byarna vågar nämna högt: Nordanstjärnan drar ett hårsmån ur sin gamla ränna medan blå drivrök stiger ur sprickorna mot kusten. Kylan biter genom den vita sälskinnskoftan, och din benkompass vilar kall mot höften.\n\nÄnda sedan i våras, då du bröt **Smält-kustens Avtal** genom att gömma en förfrusen skeppsbruten från **Taravoss** vid din sältranseld, har **Rimrådets** äldsta bevakat varje steg du tagit i **Frim-hall** med isig tystnad. Därför stelnar andedräkten på dina läppar när den **isblå gränslyktan** flammar upp två gånger mellan björkstammarna nedanför slänten. Någon stapplar ut ur mörkret och sjunker ned i drivsnön med en vaxad lädertub mot bröstet.",
+      "text": "Rimfrosten knarrar sprött under dina sälskinnsstövlar när du stannar vid **Frostskogens** yttersta nordbryn. Över tundran har polarnattens tjugofyra stjärnbilder klarnat mot en himmel så mörk som djup kärnis, och som stjärnskådare ur **Isul-ätten** ser du genast vad ingen i byarna vågar nämna högt: Nordanstjärnan drar ett hårsmån ur sin gamla ränna medan blå drivrök stiger ur sprickorna mot kusten. Kylan biter genom den vita sälskinnskoftan, och din benkompass vilar kall mot höften.\n\nÄnda sedan i våras, då du bröt **Smält-kustens Avtal** genom att gömma en förfrusen skeppsbruten från **Taravoss** vid din sältranseld, har **Rimrådets** äldsta bevakat varje steg du tagit i **Frim-hall** med isig tystnad. Därför stelnar andedräkten på dina läppar när den **isblå gränslyktan** flammar upp två gånger mellan björkstammarna nedanför slänten. Någon stapplar ut ur mörkret och sjunker ned i drivsnön med en vaxad lädertub mot bröstet.\n\nEn rimfrosttäckt gränsvakt ur Rimrådet böjer tyst huvudet i hälsning på klar, ekonomisk *Frimvel*:\n\n{{sprak|Frimvel|”Umbr vel-orun, frim eim kar.”|”Natten bär stjärnvandraren; frosten gömmer andetaget.”}}\n\nSedan slår han lågmält om till allmän tunga: ”Sexton år har gått sedan kartritaren *Hallvar av Vat-Avel* gick under i snöstormen på Korp-passet. Må din rulle nå längre än hans.”",
       "val": [
         {
           "text": "Spänn benkompassen vid bältet och skynda utför den rimfrostiga slänten mot den isblå gränslyktan",
@@ -1598,7 +1598,7 @@
       "tid": "Den tjugoåttonde dagen i andra höstmånaden · Skymning",
       "kartpunkt": "isvaldrim",
       "musik": "assets/musik/Isvaldrim.mp3",
-      "text": "Ett hjärtskärande, genomträngande skrik sliter upp den tusenåriga blå glaciärisen från botten av ravinen ända upp till stjärngluggen — **den femtonde skälvningen** slår rakt in under **Frim-hall**! Hela ispalatset häver sig i en tung, utdragen skälvning som stiger rakt genom dina sulor; väldiga istappar bryts loss från valvet och regnar ned som glasklara spjut mot golvet, och mitt framför **Glaciärsätet** öppnar sig en mörk, ångande spricka där det tunga, dånande mullet från **Isulvars** stigande vatten ekar upp ur djupet.\n\nJust när den första skälvningen dör bort i en isande, andlös tystnad ljuder inga krigshorn över den skakande stenbron utanför — bara det hårda, taktfast skrapande rasslet av frusna bronsstövlar. **Timravars isjägare** stormar rakt in genom det spruckna ingångsvalvet medan **Talaren Frimvel** och hans väktare drar sina narvalstandsspjut för att skydda **Urnarvalstandens Stjärnkarta**!",
+      "text": "Ett hjärtskärande, genomträngande skrik sliter upp den tusenåriga blå glaciärisen från botten av ravinen ända upp till stjärngluggen — **den femtonde skälvningen** slår rakt in under **Frim-hall**! Hela ispalatset häver sig i en tung, utdragen skälvning som stiger rakt genom dina sulor; väldiga istappar bryts loss från valvet och regnar ned som glasklara spjut mot golvet, och mitt framför **Glaciärsätet** öppnar sig en mörk, ångande spricka där det tunga, dånande mullet från **Isulvars** stigande vatten ekar upp ur djupet.\n\nJust när den första skälvningen dör bort i en isande, andlös tystnad ljuder inga krigshorn över den skakande stenbron utanför — bara det hårda, taktfast skrapande rasslet av frusna bronsstövlar. **Timravars isjägare** stormar rakt in genom det spruckna ingångsvalvet medan **Talaren Frimvel** och hans väktare drar sina narvalstandsspjut för att skydda **Urnarvalstandens Stjärnkarta**!\n\nTalaren Frimvel reser narvalstandsspjutet och ropar grundarens ed på *Frimvel* — samma ord som *Frimvel den Förste* uttalade när Rimrådet stiftades i Grundäldern: *”Isul-frim kar! Ingen fot av glömska över vår is!”*",
       "effekter": {
         "ge_ledtrad": {
           "id": "tjugonionde_sattningen_frimhall",
@@ -5322,8 +5322,52 @@
       "tid": "Första vintermånaden · Den sextonde skälvningen",
       "kartpunkt": "eryndral",
       "musik": "assets/musik/Eryndras.mp3",
-      "text": "Med ett fruktansvärt, benmärgande brak sjunker hela Vosstind en tvärhand i urberget! Långt nere i de djupa dalarna spricker fjällsjöarnas metertjocka is på en och samma sekund i väldiga, blixtrande geometriska stjärnmönster som glöder i det koboltblå ljuset likt ristat silver. Ovanför ditt huvud slungas Storklockan Klár-häll i full, svindlande svängning av själva skälvningens våld — och en enda mäktig, sjungande bronsklang slår ut över halva kontinenten, en djup, ren varning som rullar rakt mot Valvet Altrim i söder.\n\nJust i samma kaotiska ögonblick, medan ismoln och stendamm virvlar över tempelplanen, stormar Timravars Klockkrossare in genom de östra bronsportalerna! Med blyfodrade järnsläggor lyfta över sina sotiga axlar kastar de sig rakt mot den sju ton tunga storklockan — fast beslutna att upprepa Himdar-schismets gamla helgerån och krossa bronset innan dess varning når Altrum.",
+      "text": "Med ett fruktansvärt, benmärgande brak sjunker hela Vosstind en tvärhand i urberget! Långt nere i de djupa dalarna spricker fjällsjöarnas metertjocka is på en och samma sekund i väldiga, blixtrande geometriska stjärnmönster som glöder i det koboltblå ljuset likt ristat silver. Ovanför ditt huvud slungas Storklockan Klár-häll i full, svindlande svängning av själva skälvningens våld — och en enda mäktig, sjungande bronsklang slår ut över halva kontinenten, en djup, ren varning som rullar rakt mot Valvet Altrim i söder.\n\nJust i samma kaotiska ögonblick, medan ismoln och stendamm virvlar över tempelplanen, stormar Timravars Klockkrossare in genom de östra bronsportalerna! Med blyfodrade järnsläggor lyfta över sina sotiga axlar kastar de sig rakt mot den sju ton tunga storklockan — fast beslutna att upprepa Himdar-schismets gamla helgerån och krossa bronset innan dess varning når Altrum.\n\nKlockordens bröder stämmer in i en skarpt skärande klangvers på *Höjd-Skarric*:\n\n{{sprak|Höjd-Skarric|”Klar-skyr il, gund-skarn mael!”|”Ren höjdklang ljuder; urberget stillnar!”}}\n\nIntill klockrepets pelare vilar en förseglad mässingsask från *Himdar-schismet* (518–481 f.V.), då tre urklockor krossades.",
       "val": [
+        {
+          "text": "Öppna Klockordens mässingsask genom att lösa Himdar-gåtan",
+          "notis": "Gåta & språkpussel (använd Fältboken → Språk & Krönika)",
+          "krav": {
+            "ej_lost_pussel": "pussel_bok6_klockorden"
+          },
+          "pussel": {
+            "id": "pussel_bok6_klockorden",
+            "rubrik": "Klockordens klanggåta",
+            "sprak_tag": "Höjd-Skarric & Himdar-schismet",
+            "fras": "Klar-skyr il — 518–481 f.V.",
+            "beskrivning": "Mässingsasken bär två små bronskläppar och en inskription från *Himdar-schismet*. Vilken berömd silverklocka göts i Eryndral efter att tre urklockor krossats, och vad betyder rötterna *klar-* och *skarn-*?",
+            "ledtrad": "Tips: Slå upp Skarric och Himdar-schismet i Fältboken → Språk & Krönika.",
+            "alternativ": [
+              {
+                "text": "Silverklockan Skyrhäll — och *klar-* = ren ton, *skarn-* = urberg/malm",
+                "ratt": true,
+                "svar": "Asken klingar rent som en stämgaffel och öppnar sig! Du finner **2 Proviant**, **1 dos vyrk** och en klangstyrka som ger **+2 på ditt nästa slag**."
+              },
+              {
+                "text": "Storklockan Gondklingan — och *klar-* = is, *skarn-* = vind",
+                "ratt": false,
+                "svar": "En skärande missklang skakar händerna så att du ryggar tillbaka (**−2 KP**) och asken sluter sig."
+              },
+              {
+                "text": "Bronsklockan Saurhaum — och *klar-* = hav, *skarn-* = salt",
+                "ratt": false,
+                "svar": "Fel klang — låset biter till och rispar dina fingrar (**−2 KP**)."
+              }
+            ],
+            "lyckad_effekter": {
+              "modifiera": {
+                "proviant": 2,
+                "vyrk": 1,
+                "nasta_slag_bonus": 2
+              }
+            },
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -2
+              }
+            }
+          }
+        },
         {
           "text": "Kasta dig över den gungande graniten för att spärra den smala stenbron fram till Klár-hälls sockel",
           "notis": "Balansprov (SK) · Bonus från Glaciärklättring & köldhärdighet",
@@ -6957,7 +7001,7 @@
       "tid": "Den tolfte dagen i första vintermånaden · Förmiddag",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "När du kliver ut på de blankslitna, fuktiga granithällarna i rundelns mitt möter **Överväktare Altros Tedroskaras** dig med en blick så gammal och märkt av ansvar att den tycks se rakt genom århundraden. Hans grå ögon sjunker för ett enda, nästan omärkligt ögonblick ned till det nötta läderfodralet mot ditt bröst, och en svag, mänsklig lättnad mjukar upp de djupa vecken kring hans mun.\n\n\"Sex skilda händer hela vägen från **Umbryts** kajer till **Isvaldrims** is och **Eryndrals** klockor,\" viskar han så lågt att bara du hör orden medan sändebuden sorlar i bakgrunden. \"Du kom i den allra sista timmen, bärare. Den sjuttonde skälvningen stiger redan som ett mörkt tidvatten genom berggrunden, och jag fruktar att den här dalens fred inte överlever middagen. Följ mig ned i **Djuparkivet** innan tingets tvister brister — där måste du få veta sanningen om vår fiende på kammarna.\"",
+      "text": "När du kliver ut på de blankslitna, fuktiga granithällarna i rundelns mitt möter **Överväktare Altros Tedroskaras** dig med en blick så gammal och märkt av ansvar att den tycks se rakt genom århundraden. Hans grå ögon sjunker för ett enda, nästan omärkligt ögonblick ned till det nötta läderfodralet mot ditt bröst, och en svag, mänsklig lättnad mjukar upp de djupa vecken kring hans mun.\n\n\"Sex skilda händer hela vägen från **Umbryts** kajer till **Isvaldrims** is och **Eryndrals** klockor,\" viskar han så lågt att bara du hör orden medan sändebuden sorlar i bakgrunden. \"Du kom i den allra sista timmen, bärare. Den sjuttonde skälvningen stiger redan som ett mörkt tidvatten genom berggrunden, och jag fruktar att den här dalens fred inte överlever middagen. Följ mig ned i **Djuparkivet** innan tingets tvister brister — där måste du få veta sanningen om vår fiende på kammarna.\"\n\nÖverväktare Altros Tedroskaras lägger handflatan mot sitt bröst och hälsar dig först på högtidlig *Altrimal*:\n\n{{sprak|Altrimal|”Altrim dros kar, rond vael.”|”Valvet håller tröskeln sluten; världen vakar.”}}\n\n”Förlåt en gammal arkivarie”, säger han mjukt på allmän tunga. ”Ända sedan *Altrimis* instiftade Valvets Rind och vapenförbudet här i dalen för fjortonhundra år sedan har vår ordens första hälsning alltid uttalats på det gamla språket.”",
       "val": [
         {
           "text": "Följ Överväktare Altros genom den tunga bronsporten ned i Djuparkivet",
@@ -7040,8 +7084,51 @@
       "tid": "Den tolfte dagen i första vintermånaden · Förmiddag",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "Bakom en manshög, grönärgad bronsport i tingsbyggnadens tunga sockel störtar en bred spiraltrappa djupt ned i självt urberget under dalgången. Här nere i **Djuparkivet** slår en orörlig, källarsval luft emot dig, mättad av åldrigt bivax, järngallbläck och kalla, mörka blyplattor som klär varje djupare lagvalv. Just utanför **Överväktare Altros** oljelampa rasslar plötsligt en handfull svärmande, metallglänsande **Arkivmal** förbi i skuggan innan de tvärt väjer undan för blyets giftiga yta — de fruktade parasiter som på några minuter kan förtära både pergament, bläck och tunn mässing om en enda tätning brister.\n\nMedan Altros går några tysta steg före fångar lampskenet en smal, blyfodrad och djupt igensatt sidonisch bakom en pelare. Dess ärgade bronslås pryds av en sprucken krona och årtalet fyrahundrafemtiofem före Valvets slutande — **Tedroskar I:s** förseglade krönikekammare, stängd ända sedan **Valvkrigens** sista dygn då ett helt rike försvann.",
+      "text": "Bakom en manshög, grönärgad bronsport i tingsbyggnadens tunga sockel störtar en bred spiraltrappa djupt ned i självt urberget under dalgången. Här nere i **Djuparkivet** slår en orörlig, källarsval luft emot dig, mättad av åldrigt bivax, järngallbläck och kalla, mörka blyplattor som klär varje djupare lagvalv. Just utanför **Överväktare Altros** oljelampa rasslar plötsligt en handfull svärmande, metallglänsande **Arkivmal** förbi i skuggan innan de tvärt väjer undan för blyets giftiga yta — de fruktade parasiter som på några minuter kan förtära både pergament, bläck och tunn mässing om en enda tätning brister.\n\nMedan Altros går några tysta steg före fångar lampskenet en smal, blyfodrad och djupt igensatt sidonisch bakom en pelare. Dess ärgade bronslås pryds av en sprucken krona och årtalet fyrahundrafemtiofem före Valvets slutande — **Tedroskar I:s** förseglade krönikekammare, stängd ända sedan **Valvkrigens** sista dygn då ett helt rike försvann.\n\nÖver *Tedroskar I:s* förseglade port står ett dubbelt sigill i obsidian och silver — ett minnesprov från år 455 f.V. som enbart släpper förbi den som känner både *Altrimal* och Valvkrigens pris.",
       "val": [
+        {
+          "text": "Lös Tedroskars dubbla sigill på Djuparkivets väktarnisch",
+          "notis": "Gåta & språkpussel (använd Fältboken → Språk & Krönika)",
+          "krav": {
+            "ej_lost_pussel": "pussel_bok6_tedroskar"
+          },
+          "pussel": {
+            "id": "pussel_bok6_tedroskar",
+            "rubrik": "Tedroskars sigill i Djuparkivet",
+            "sprak_tag": "Altrimal & Valvkrigen 455 f.V.",
+            "fras": "Altrim dros kar · 455 f.V.",
+            "beskrivning": "Inskriptionen frågar: vilket personligt pris betalade Väktare *Tedroskar* år 455 före Valvet när han gick in i Altrim och förseglade det i fyrtio år — och vad betyder *Altrimal*-rötterna *alt-* och *dros-*?",
+            "ledtrad": "Tips: Slå upp Altrimal och Valvkrigen (455 f.V.) i Fältboken → Språk & Krönika.",
+            "alternativ": [
+              {
+                "text": "Han förlorade förmågan att drömma — och *alt-* = mitt/stillhet, *dros-* = tröskel",
+                "ratt": true,
+                "svar": "Obsidiansigillet glider isär i tystnad! Inuti väktarnischen vilar en gyllene **Stjärnsvamp** (+5 KP vid användning) och en sällsam klarhet (**+2 på ditt nästa slag**)."
+              },
+              {
+                "text": "Han förlorade synen — och *alt-* = eld, *dros-* = hammarslag",
+                "ratt": false,
+                "svar": "En kall arkivvåg slår mot ditt bröst (**−2 KP**) och sigillet stelnar obevekligt i stenen."
+              },
+              {
+                "text": "Han förlorade rösten — och *alt-* = hav, *dros-* = tidvatten",
+                "ratt": false,
+                "svar": "Fel tydning — nischen stänger sig med ett tungt stenljud (**−2 KP**)."
+              }
+            ],
+            "lyckad_effekter": {
+              "ge_foremal": "Stjärnsvamp",
+              "modifiera": {
+                "nasta_slag_bonus": 2
+              }
+            },
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -2
+              }
+            }
+          }
+        },
         {
           "text": "Använd Stenvisman Gorms kunskap om urstenens fogar för att öppna sidonischen ljudlöst",
           "notis": "Öppnas av Gorms mejsel · Omedelbart tillträde till Tedroskar I:s krönika",
@@ -8989,7 +9076,7 @@
       "tid": "Artonde skälvningens gryning · Vid Tröskelstenen",
       "kartpunkt": "altrum",
       "musik": "assets/musik/Altum.mp3",
-      "text": "**Mästare Voran av Timravar** lägger sin järnhandskade hand stilla på det nötta svärdsfästet och talar med en klar, djupt uttröttad röst som bär utan ansträngning över den svarta hällen. *Fyrahundrafemtiofem år,* säger han lågt. *Vet du hur det känns att se ett helt folk utplånas ur människors minne? Inte bara våra borgar, våra murar och våra kungar — våra mödrars vaggvisor, namnen på våra floder, själva ordet **Timravar** skars bort från varje karta och krönika som om vi aldrig hade andats. Om världen nu ska sluta sig i tystnad, låt då hela **Altrond** dela den vita glömska ni dömde oss till.*\n\nBakom hans skuldra flämtar bågens gyllene rand till med ett skarpare sken, och djupt nere under dalgångens berg börjar den **artonde skälvningen** långsamt stiga som en stum, ostoppbar flodvåg mot plattformen.",
+      "text": "**Mästare Voran av Timravar** lägger sin järnhandskade hand stilla på det nötta svärdsfästet och talar med en klar, djupt uttröttad röst som bär utan ansträngning över den svarta hällen. *Fyrahundrafemtiofem år,* säger han lågt. *Vet du hur det känns att se ett helt folk utplånas ur människors minne? Inte bara våra borgar, våra murar och våra kungar — våra mödrars vaggvisor, namnen på våra floder, själva ordet **Timravar** skars bort från varje karta och krönika som om vi aldrig hade andats. Om världen nu ska sluta sig i tystnad, låt då hela **Altrond** dela den vita glömska ni dömde oss till.*\n\nBakom hans skuldra flämtar bågens gyllene rand till med ett skarpare sken, och djupt nere under dalgångens berg börjar den **artonde skälvningen** långsamt stiga som en stum, ostoppbar flodvåg mot plattformen.\n\nMästare Vorans röst skälver ett enda hjärtslag när han viskar ett sönderbrutet minnesord på gammal *Altrimal* — *”Timrakroken… vael or…”* — om det sjunde stjärnhuset som föll i Det Svarta Ögat år 455 före Valvet och efterlämnade Det Lila Ärret.",
       "val": [
         {
           "text": "Uttala den fulla sanningen ur Altrums Djuparkiv om hur Timravar offrades och lova att återföra ert namn på kartan",

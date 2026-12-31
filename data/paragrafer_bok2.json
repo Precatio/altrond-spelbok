@@ -8,7 +8,7 @@
       "kartpunkt": "skarntal",
       "bild": "assets/bilder/precatio5592_A_fantasy_landscape_heavy_snow_camera_perspectiv_baf59b1a-83ee-4cdc-b929-7b7d4a52df47_0.jpg",
       "bildtext": "Skarntals höga stenbro över klyftan mot Trimfjälls snöklädda pass.",
-      "text": "Nordanvinden biter som kallt stål över **Skarntals södra gränsbro**, den smala valvbåge av mörk granit som förbinder Nedrynns skogsraviner med Trimfjälls västra bergsarm. Som **djupgångare av Klan Kalskar** känner du bergets tystnad bättre än någon ovansides storm — ändå har något tvingat dig upp ur ventilationsschaktet i natt.\n\nRedan två gånger sedan mörkningen har en dov, långdragen skälvning dragit genom bropelarna och fått de frusna järnkramporna att jämra sig. Långt nere i dalen lyser inga facklor i Nedrynn; bara yrsnö och svarta grankronor rör sig i mörkret.\n\nPlötsligt bryter en ensam, snötyngd gestalt fram ur drevet vid brons södra ände. Han stödjer sig tungt på en järnskodd malmstav, andas i korta, rosslande stötar och håller en tjock, oljad **lädertub** krampaktigt tryckt mot bröstet. Du känner genast igen hans breda axlar och den sotgrå manteln: det är **Gundir av Kalskar**, klanens egen kurir som red ned till Slussvar för tre dygn sedan — och i hans vänstra skuldra sitter det avbrutna skaftet av ett kort bronsspjut.",
+      "text": "Nordanvinden biter som kallt stål över **Skarntals södra gränsbro**, den smala valvbåge av mörk granit som förbinder Nedrynns skogsraviner med Trimfjälls västra bergsarm. Som **djupgångare av Klan Kalskar** känner du bergets tystnad bättre än någon ovansides storm — ändå har något tvingat dig upp ur ventilationsschaktet i natt.\n\nRedan två gånger sedan mörkningen har en dov, långdragen skälvning dragit genom bropelarna och fått de frusna järnkramporna att jämra sig. Långt nere i dalen lyser inga facklor i Nedrynn; bara yrsnö och svarta grankronor rör sig i mörkret.\n\nPlötsligt bryter en ensam, snötyngd gestalt fram ur drevet vid brons södra ände. Han stödjer sig tungt på en järnskodd malmstav, andas i korta, rosslande stötar och håller en tjock, oljad **lädertub** krampaktigt tryckt mot bröstet. Du känner genast igen hans breda axlar och den sotgrå manteln: det är **Gundir av Kalskar**, klanens egen kurir som red ned till Slussvar för tre dygn sedan — och i hans vänstra skuldra sitter det avbrutna skaftet av ett kort bronsspjut.\n\nMed en hes utandning pressar Gundir fram klanernas gamla nödhälsning på korthugget *Skarric*:\n\n{{sprak|Skarric|”Skarn gund-khal kar — kartan till Malgurd!”|”Berget håller sina djupa hallar — för kartan in i Malgurd!”}}\n\nSedan slår han mödosamt över till allmän tunga och viskar att inte sedan *Malgurd den Djupgrävande* högg ut de sju klanhallarna har fiender vågat jaga en kurir så nära gränsbron.",
       "val": [
         {
           "text": "Rusa ut på den isiga bron och fånga upp Gundir innan han faller i snödrivan",
@@ -548,7 +548,7 @@
       "kartpunkt": "skarntal",
       "bild": "assets/bilder/precatio5592_Underground_halls_glowing_with_forge_fires_mole-_71a1af5b-94dc-4e69-b8ba-635fa68c2cdd_0.jpg",
       "bildtext": "De höga, rökfyllda granitvalven och glödande fyrfaten i Malgurds inre klanhallar.",
-      "text": "Du står mitt i **Stora Korsvalvet** — hjärtat i den underjordiska fästningsstaden **Malgurd**, där sju väldiga, stenhuggna hallar strålar ut som ekrar i mörk granit under tusen alnar berg. Hundra fot upp i det välvda taket hänger långa smideskättingar i röken; längs pelarna brinner tunga fyrfat av rödglödande svartkol, och luften skälver ständigt av hammarslag mot städ och dånet från de stora bälgarna.\n\nÄndå ligger en tung oro över staden efter den tredje skälvningen. Skarnir hälsar varandra tyst med upplyfta, ärrade handflator, och Jarnkhals beväpnade knektar patrullerar allt tätare kring de övre trapporna. Innan du stiger ned i de djupa orterna för att nå Jarnkhals hemliga tunnel mot Cavrallon kan du utforska Malgurds klanhallar — bland annat:\n\n- **De Tysta Biblioteken**, där Malgurds stjärn- och bergrullar finns instansade i mässingsplattor.\n- **Kalskars stora smedja**, där du kan rusta dig, köpa färdkost eller hjälpa vid himmelsjärnsstädet.\n- **Granitsätets förhall**, där Furste Skarnile den Fjärde och Gondryn Jarnkhals män håller råd.\n- **Härdbärarnas smältschakt**, där en av de värmeätande jätterustningarna nyss stannat mitt i luftgången.",
+      "text": "Du står mitt i **Stora Korsvalvet** — hjärtat i den underjordiska fästningsstaden **Malgurd**, där sju väldiga, stenhuggna hallar strålar ut som ekrar i mörk granit under tusen alnar berg. Hundra fot upp i det välvda taket hänger långa smideskättingar i röken; längs pelarna brinner tunga fyrfat av rödglödande svartkol, och luften skälver ständigt av hammarslag mot städ och dånet från de stora bälgarna.\n\nÄndå ligger en tung oro över staden efter den tredje skälvningen. Skarnir hälsar varandra tyst med upplyfta, ärrade handflator, och Jarnkhals beväpnade knektar patrullerar allt tätare kring de övre trapporna. Innan du stiger ned i de djupa orterna för att nå Jarnkhals hemliga tunnel mot Cavrallon kan du utforska Malgurds klanhallar — bland annat:\n\n- **De Tysta Biblioteken**, där Malgurds stjärn- och bergrullar finns instansade i mässingsplattor.\n- **Kalskars stora smedja**, där du kan rusta dig, köpa färdkost eller hjälpa vid himmelsjärnsstädet.\n- **Granitsätets förhall**, där Furste Skarnile den Fjärde och Gondryn Jarnkhals män håller råd.\n- **Härdbärarnas smältschakt**, där en av de värmeätande jätterustningarna nyss stannat mitt i luftgången.\n\nLängs de höga granitpelarna löper ärgade bronsband som ännu bär minnet av de hundraåriga *Hallkrigen* (584–468 f.V.) och *Slaget vid Svarthällan* — kriget som först tog slut när *Gondtal den Enande* räddade trehundrafyrtio instängda gruvarbetare ur Jarnkhals rasade schakt och slöt *Malgurd-pakten*.",
       "val": [
         {
           "text": "Gå in genom de tunga filtdörrarna till De Tysta Biblioteken för att mäta in Malgurds sanna bäring på kartrullen",
@@ -924,8 +924,52 @@
       "plats": "Skarntal · Furste Skarniles förhall i Malgurd",
       "tid": "Den nionde dagen i andra höstmånaden · Eftermiddag",
       "kartpunkt": "skarntal",
-      "text": "Högt uppe i klanhallarnas nordligaste sal vilar **Granitsätet** — en stram, dyster tronsal utan guld, sammet eller tapeter, huggen ur ett enda mäktigt stycke svart diabas där fackelskenet blänker kallt längs de blankslipade väggarna. I den breda förhallen står två grupper vända mot varandra i knivskarp, spänd tystnad: den sjuttioårige **Furste Skarnile den Fjärdes** egna gråklädda husvakter med händerna vilande på svärdshjalten, och tre högdragna sändebud från klansöverhuvudet **Gondryn Jarnkhal**, klädda i tungt guldbroderade kappor från Cavrallon som skär skarpt mot salens svarta sten.\n\nFursten själv sitter ensam på en låg stenbänk vid sidopelaren med trötta men vaksamma ögon fästa i golvet. Du har en enda chans: träda rakt fram inför Skarnile med sanningen om kartrullen och den tredje skälvningen — eller tjuvlyssna på Jarnkhals män för att snappa upp lösenordet till deras hemliga västtunnel.",
+      "text": "Högt uppe i klanhallarnas nordligaste sal vilar **Granitsätet** — en stram, dyster tronsal utan guld, sammet eller tapeter, huggen ur ett enda mäktigt stycke svart diabas där fackelskenet blänker kallt längs de blankslipade väggarna. I den breda förhallen står två grupper vända mot varandra i knivskarp, spänd tystnad: den sjuttioårige **Furste Skarnile den Fjärdes** egna gråklädda husvakter med händerna vilande på svärdshjalten, och tre högdragna sändebud från klansöverhuvudet **Gondryn Jarnkhal**, klädda i tungt guldbroderade kappor från Cavrallon som skär skarpt mot salens svarta sten.\n\nFursten själv sitter ensam på en låg stenbänk vid sidopelaren med trötta men vaksamma ögon fästa i golvet. Du har en enda chans: träda rakt fram inför Skarnile med sanningen om kartrullen och den tredje skälvningen — eller tjuvlyssna på Jarnkhals män för att snappa upp lösenordet till deras hemliga västtunnel.\n\nBortom pelarna hör du två av Gondryn Jarnkhals vakter spotta fram det förbjudna öknamnet *Jarnund* om hamnstaden Cavrallon — en förolämpning på *Skarric* som mer än en gång bragt klanerna till knivblad. Vid sidoporten sitter en gammal hallväktare som prövar främlingar på både tunga och krönika.",
       "val": [
+        {
+          "text": "Besvara den gamle hallväktarens prövning på Skarric och klanhistoria",
+          "notis": "Gåta & språkpussel (använd Fältboken → Språk & Krönika)",
+          "krav": {
+            "ej_lost_pussel": "pussel_bok2_klanport"
+          },
+          "pussel": {
+            "id": "pussel_bok2_klanport",
+            "rubrik": "Klanportens lösenord",
+            "sprak_tag": "Skarric & Hallkrigen",
+            "fras": "Skarn gund-khal kar — ej Jarnund!",
+            "beskrivning": "Den gamle väktaren sänker hillebarden och granskar dig under buskiga bryn: ”Om du verkligen hör hemma under berget: vilket rike kallas hånfullt *Jarnund* på Skarric, och vilken furste slöt Malgurd-pakten efter att ha räddat 340 gruvarbetare?”",
+            "ledtrad": "Tips: Slå upp Skarric-exonymen och Hallkrigen i Fältboken → Språk & Krönika.",
+            "alternativ": [
+              {
+                "text": "”Cavrallon bär det förbjudna öknamnet — och Gondtal den Enande slöt Malgurd-pakten!”",
+                "ratt": true,
+                "svar": "Väktaren nickar med djup respekt och drar fram en liten skinnpung ur bältet: ”Du känner stenen och dess minne.” Han skänker dig **4 silvermynt**, en dos **vyrk** och ett vakttips som ger **+2 på ditt nästa slag**."
+              },
+              {
+                "text": "”Askravel kallas Jarnund — och Ravalkim den Förstörande slöt pakten!”",
+                "ratt": false,
+                "svar": "Väktaren spottar ilsket i stendammet och knuffar dig bryskt bort från porten (**−2 KP**): ”En främling som inte ens kan Hallkrigen!”"
+              },
+              {
+                "text": "”Taravoss kallas Jarnund — och Taravel Styrmannen slöt pakten!”",
+                "ratt": false,
+                "svar": "”Sjösnack i granithallen!” fräser väktaren och slår skaftet i golvet så att du tvingas rygga tillbaka (**−2 KP**)."
+              }
+            ],
+            "lyckad_effekter": {
+              "modifiera": {
+                "silver": 4,
+                "vyrk": 1,
+                "nasta_slag_bonus": 2
+              }
+            },
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -2
+              }
+            }
+          }
+        },
         {
           "text": "Stig öppet fram inför Furste Skarnile den Fjärde, visa silverstiftet och berätta om Gundir och de arton skälvningarna",
           "goto": 33
@@ -1524,7 +1568,7 @@
       "plats": "Skarntal · Urbergssalen under Trimfjäll",
       "tid": "Den tionde dagen i andra höstmånaden · Under jord",
       "kartpunkt": "skarntal",
-      "text": "Sprickan vidgar sig till en hisnande, naturlig katedral av svart pelarbasalt där taket försvinner i beckmörker. Luften här nere är uråldrig och stilla som en brunn.\n\nPlötsligt rullar **den fjärde skälvningen** rakt genom hela salen! Det är inget kort ryck utan ett långsamt, mäktigt skred i själva urberget. Och mitt framför dina vidgade ögon lösgör sig en tio alnar hög, bredaxlad gestalt av sprucken, mörk granit rakt ur den norra pelarväggen: en levande **Valdrimyr**, en del av bergets eget andedrag som vaknat ur tusen års vila!\n\nDess röst hörs inte i öronen utan känns som långsamma, djupa slag genom sulorna och bröstbenet: *”Vem bär stjärnsilver och glömska genom Skarns ben?”*\n\nSamtidigt känner du den kalla tystnaden efter den fjärde skälvningen slita i ditt eget minne.",
+      "text": "Sprickan vidgar sig till en hisnande, naturlig katedral av svart pelarbasalt där taket försvinner i beckmörker. Luften här nere är uråldrig och stilla som en brunn.\n\nPlötsligt rullar **den fjärde skälvningen** rakt genom hela salen! Det är inget kort ryck utan ett långsamt, mäktigt skred i själva urberget. Och mitt framför dina vidgade ögon lösgör sig en tio alnar hög, bredaxlad gestalt av sprucken, mörk granit rakt ur den norra pelarväggen: en levande **Valdrimyr**, en del av bergets eget andedrag som vaknat ur tusen års vila!\n\nDess röst hörs inte i öronen utan känns som långsamma, djupa slag genom sulorna och bröstbenet: *”Vem bär stjärnsilver och glömska genom Skarns ben?”*\n\nSamtidigt känner du den kalla tystnaden efter den fjärde skälvningen slita i ditt eget minne.\n\nDjupare än alla mänskliga röster stiger urbergets långsamma *Skarric* upp genom sulorna:\n\n{{sprak|Skarric|”Mald-skarn hrak, gund-khal dros.”|”Malm och urberg består; djupets hall sluter sig.”}}",
       "val": [
         {
           "text": "Håll upp Arkivets svarta obsidianskärva från Umbryt och svara Valdrimyr med långsamma knackningar mot graniten",
@@ -2149,7 +2193,7 @@
       "kartpunkt": "cavrallon",
       "bild": "assets/bilder/precatio5592_A_rugged_coastal_landscape_with_deep_fjords_and__ac1f38dc-83e4-40b1-a258-117392b0ebdb_2.jpg",
       "bildtext": "Cavrennis klyftfjord och skeppen som ligger klara att löpa ut mot Taravoss i kvällsdimman.",
-      "text": "Hela den väldiga bergsklyftan öppnar sig framför dig likt käften på en sovande havsjätte: **Cavrennis**, Cavrallons berömda grotthamn. Under hundra alnar av välvd granit glöder sjökanaler upplysta av blå lysmossa och hundra skeppslyktor, och längst ute i den dimhöljda klyftmynningen mot öppet hav ligger två snabba, tvåmastade fartyg förtöjda vid yttersta piren — och i aktern på den närmaste lyser en ensam, klar **violett gränslykta** — tecknet på att kaptenen hållit sin släkts gamla löfte och ligger redo att löpa ut i **Taravoss** stormiga fjordar.\n\nMen vattnet inne i hamnbassängen stiger och sjunker redan oroligt i skarpa, onaturliga vågor — **den femte skälvningen** är minuter borta. Och på kajen nedanför dig vimlar det av vakter i både Handelsgillets kappor och **Gondryn Jarnkhals** röda hammarband som letar efter en flykting från Malgurd!\n\nDu måste nå smuggelkatamaranen **Vindskär** och hennes skepperska **Tarekha av Taravoss** vid yttersta Kavelkajen innan Kavelportarna stängs för natten.",
+      "text": "Hela den väldiga bergsklyftan öppnar sig framför dig likt käften på en sovande havsjätte: **Cavrennis**, Cavrallons berömda grotthamn. Under hundra alnar av välvd granit glöder sjökanaler upplysta av blå lysmossa och hundra skeppslyktor, och längst ute i den dimhöljda klyftmynningen mot öppet hav ligger två snabba, tvåmastade fartyg förtöjda vid yttersta piren — och i aktern på den närmaste lyser en ensam, klar **violett gränslykta** — tecknet på att kaptenen hållit sin släkts gamla löfte och ligger redo att löpa ut i **Taravoss** stormiga fjordar.\n\nMen vattnet inne i hamnbassängen stiger och sjunker redan oroligt i skarpa, onaturliga vågor — **den femte skälvningen** är minuter borta. Och på kajen nedanför dig vimlar det av vakter i både Handelsgillets kappor och **Gondryn Jarnkhals** röda hammarband som letar efter en flykting från Malgurd!\n\nDu måste nå smuggelkatamaranen **Vindskär** och hennes skepperska **Tarekha av Taravoss** vid yttersta Kavelkajen innan Kavelportarna stängs för natten.\n\nEn gammal lastmästare vid hamnbassängen höjer handen i hälsning på mjukare *Fjord-Skarric* — *”Kavr-haum mir, främling”* — innan han slår om till allmän tunga: ”Cavrennis har överlevt värre knipor förr! Minns *Cavrellin Dubbelbryten* för fyrahundra år sedan, som slöt hemliga fredsavtal med tre stormakter på en gång och ändå höll grotthamnen fri.”",
       "val": [
         {
           "text": "Sök upp skuggbörsen i de mörkvioletta glashantverkarnas gränd och tala med Lyria Cavrellindís om fri lejd till kajen",
@@ -3985,7 +4029,7 @@
       "plats": "Skarntal · Kormaks varma källa i Basaltgalleriet",
       "tid": "Den nionde natten i andra höstmånaden · Sen kväll",
       "kartpunkt": "skarntal",
-      "text": "Den varma, salta svampbuljongen sprider en djup, lugnande värme genom hela bröstkorgen och stillar skakningarna efter fallet i hissen. Medan ångan driver stilla mot pelartaket sjunger gamle **Kormak** två långsamma, djupa strofer av den äldsta **Gruvsången** — om hur **De Sex Trimarerna** andades fram berget och hur *Skarn* aldrig sviker den som lyssnar till stenens tystnad.\n\n”Hör noga på en gammal blind karl innan du går ned i de ljusdöda schakten”, säger han allvarligt. ”I **tredje kröken** strax nedanför mitt galleri har den tredje skälvningen pressat upp en tung, luktlös ficka av **dödlig gruvgas** över golvet. Den som går rakt fram med sänkt huvud kvävs på tio steg — men klättrar du upp längs den höga bärbjälken eller följer den svaga kalla dragströmmen under taket klarar du dig helskinnad. Innan du går kan jag skänka dig antingen min gamla flaska **vyrk**, eller lära dig den **sjunde vilostrof** som får både Grudvar och bergets skälvningar att svara dig milt.”",
+      "text": "Den varma, salta svampbuljongen sprider en djup, lugnande värme genom hela bröstkorgen och stillar skakningarna efter fallet i hissen. Medan ångan driver stilla mot pelartaket sjunger gamle **Kormak** två långsamma, djupa strofer av den äldsta **Gruvsången** — om hur **De Sex Trimarerna** andades fram berget och hur *Skarn* aldrig sviker den som lyssnar till stenens tystnad.\n\n”Hör noga på en gammal blind karl innan du går ned i de ljusdöda schakten”, säger han allvarligt. ”I **tredje kröken** strax nedanför mitt galleri har den tredje skälvningen pressat upp en tung, luktlös ficka av **dödlig gruvgas** över golvet. Den som går rakt fram med sänkt huvud kvävs på tio steg — men klättrar du upp längs den höga bärbjälken eller följer den svaga kalla dragströmmen under taket klarar du dig helskinnad. Innan du går kan jag skänka dig antingen min gamla flaska **vyrk**, eller lära dig den **sjunde vilostrof** som får både Grudvar och bergets skälvningar att svara dig milt.”\n\nKormak knäpper långsamt med fingrarna mot en gammal malmsten där en tvåspråkig smidesvers ristades under *Hallkrigens* sista år — en gåta som hans lärlingar brukade lösa innan de fick bära egen gruvlampa.",
       "effekter": {
         "modifiera": {
           "KP": 2
@@ -3998,6 +4042,50 @@
         }
       },
       "val": [
+        {
+          "text": "Tyd smidesversen på Kormaks gamla malmsten",
+          "notis": "Gåta & språkpussel (använd Fältboken → Språk & Krönika)",
+          "krav": {
+            "ej_lost_pussel": "pussel_bok2_kormak"
+          },
+          "pussel": {
+            "id": "pussel_bok2_kormak",
+            "rubrik": "Kormaks klanggåta",
+            "sprak_tag": "Skarric & Askric",
+            "fras": "Jorn-khal kar, krim-glod brond.",
+            "beskrivning": "Kormak ler blint: ”Två folk möttes vid denna åder — Skarntal och Askravel. Tyd vad orden *jorn-khal* (Skarric) och *krim-glod brond* (Askric) står för, så får du öppna min gamla förrådslåda.”",
+            "ledtrad": "Tips: Slå upp kärnrötterna för Skarric (jorn-, khal-) och Askric (krim-, glod-, brond-) i Fältboken.",
+            "alternativ": [
+              {
+                "text": "”Järnhallen består; skärpan i glöden når sitt fullkomliga ögonblick”",
+                "ratt": true,
+                "svar": "”Skarpare öra än halva klanrådet!” skrattar Kormak och skjuter fram sitt järnskodda skrin: du bärgar **3 silvermynt**, **1 Proviant** och **+2 på nästa slag**."
+              },
+              {
+                "text": "”Vattenporten öppnas; dimman täcker roten”",
+                "ratt": false,
+                "svar": "Kormak skakar stilla på huvudet och låter locket ligga stängt — din gissning kostade värdefull tid i den tunga gruvluften (**−1 KP**)."
+              },
+              {
+                "text": "”Isens väntan; stjärnan slocknar i natten”",
+                "ratt": false,
+                "svar": "”Det är nordbornas tunga, inte bergets”, suckar Kormak milt medan kylan i galleriet biter (**−1 KP**)."
+              }
+            ],
+            "lyckad_effekter": {
+              "modifiera": {
+                "silver": 3,
+                "proviant": 1,
+                "nasta_slag_bonus": 2
+              }
+            },
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -1
+              }
+            }
+          }
+        },
         {
           "text": "Be Kormak lära dig den uråldriga sjunde vilostrofen ur Gruvsången (+2 nästa prov & Kormaks sång)",
           "notis": "Ger +2 till nästa prov och Krönikemärket Kormaks sång",

@@ -392,7 +392,7 @@
       "musik": "assets/musik/Tharavos.mp3",
       "bild": "assets/bilder/precatio5592_fantasy_medieval_city_harbour_area_medieval_sail_c78834d4-741e-47a2-ad24-e5f8f0161663_2.jpg",
       "bildtext": "Fjordrådets kajer och skeppsvarven i Tarahavn i det stilla gryningsdiset.",
-      "text": "Du står mitt på **Stora Fjordtorget**, Tarahavns mäktiga stenlagda hjärta där ett jättelikt kompassrosmönster av ljus kalksten och svart basalt breder ut sig under dina stövlar. Annars sjuder torget av fiskrop, skeppsklockor och lastkärror — men idag dämpar alla sina röster som inne i ett sjukhus, medan måsarna sitter stumma på takåsarna i väntan på ett tidvatten som aldrig vänder.\n\nInnan du söker upp **Tarekha** och den lappade katamaranen **Vindskär** vid den södra vågbrytaren för avfärden mot sydfjorden kan du besöka stadens fyra viktigaste kvarter: **Fjordrådet** där Överkonsul Tiran vakar över Kölstolen och Taravels astrolabium; **Huset Tirvens skeppsvarv** där skeppsbyggaren Orik rustar sjömän; **Raumas Stora Havstempel** där Huset Havnimir bevakar det sällsamma vattnet ur Mirvel-fjorden; samt **Huset Trossavels sjölånebank och skuggkaj**, där smugglare och låneskrivare håller nyckeln till Skärs-grynnornas sjökort.",
+      "text": "Du står mitt på **Stora Fjordtorget**, Tarahavns mäktiga stenlagda hjärta där ett jättelikt kompassrosmönster av ljus kalksten och svart basalt breder ut sig under dina stövlar. Annars sjuder torget av fiskrop, skeppsklockor och lastkärror — men idag dämpar alla sina röster som inne i ett sjukhus, medan måsarna sitter stumma på takåsarna i väntan på ett tidvatten som aldrig vänder.\n\nInnan du söker upp **Tarekha** och den lappade katamaranen **Vindskär** vid den södra vågbrytaren för avfärden mot sydfjorden kan du besöka stadens fyra viktigaste kvarter: **Fjordrådet** där Överkonsul Tiran vakar över Kölstolen och Taravels astrolabium; **Huset Tirvens skeppsvarv** där skeppsbyggaren Orik rustar sjömän; **Raumas Stora Havstempel** där Huset Havnimir bevakar det sällsamma vattnet ur Mirvel-fjorden; samt **Huset Trossavels sjölånebank och skuggkaj**, där smugglare och låneskrivare håller nyckeln till Skärs-grynnornas sjökort.\n\nÖver fiskborden och trossbuntarna klingar Tarahavns vokalrika *Raumish*:\n\n{{sprak|Raumish|”Rau-mir haum, tha-ver sau!”|”Lugnt tidvatten i hamn, klar kurs över djupet!”}}\n\nEn gråskäggig båtbyggare pekar mot torgets äldsta stenpelare, rest till minne av *Taravel Styrmannen* som kartlade de sju fjordarna år 1 120 före Valvet och *Havnitsmötet* som gav kontinenten dess första farledsfred.",
       "val": [
         {
           "text": "Gå uppför de breda basalttrapporna till Fjordrådet och sök audiens hos Överkonsul Tiran av Raumdaval",
@@ -578,7 +578,7 @@
       "tid": "Den tolfte morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "taravoss",
       "musik": "assets/musik/Tharavos.mp3",
-      "text": "Innan Överkonsuln hinner svara kliver kansler **Vemor av Suldral** ett steg framåt och slår sin tunna silverstav hårt i kalkstensplattan så att ekot skär genom salen. ”Ett vackert sätt att slingra sig undan en rak fråga!” fräser han med vass, kylig röst. ”Tarahavn kryllar redan av Varghauls spioner, smugglare med oförtullad last och gamla oförrätter som ännu inte sonats i rådsboken. Varför skall Fjordrådet blotta sina hemligheter om den övergivna Mirvel-fjorden och sina torninstrument för en kringdrivare som inte ens visat sitt ärende eller lagt fram ett godkänt sigill?”\n\nÖverkonsul **Tiran av Raumdaval** lutar hakan lugnt mot sina knäppta, ärrade händer och iakttar dig under buskiga ögonbryn. Du märker genast att han inte delar kanslerns blinda hårdhet, men att han prövar dig i tystnad — han vill se om du bär både ryggrad och verklig kunskap värdig **Havn-avtalet** innan han öppnar dörren upp mot Rådstornet.",
+      "text": "Innan Överkonsuln hinner svara kliver kansler **Vemor av Suldral** ett steg framåt och slår sin tunna silverstav hårt i kalkstensplattan så att ekot skär genom salen. ”Ett vackert sätt att slingra sig undan en rak fråga!” fräser han med vass, kylig röst. ”Tarahavn kryllar redan av Varghauls spioner, smugglare med oförtullad last och gamla oförrätter som ännu inte sonats i rådsboken. Varför skall Fjordrådet blotta sina hemligheter om den övergivna Mirvel-fjorden och sina torninstrument för en kringdrivare som inte ens visat sitt ärende eller lagt fram ett godkänt sigill?”\n\nÖverkonsul **Tiran av Raumdaval** lutar hakan lugnt mot sina knäppta, ärrade händer och iakttar dig under buskiga ögonbryn. Du märker genast att han inte delar kanslerns blinda hårdhet, men att han prövar dig i tystnad — han vill se om du bär både ryggrad och verklig kunskap värdig **Havn-avtalet** innan han öppnar dörren upp mot Rådstornet.\n\nStämningen i rådssalen är tät av gamla oförrätter. Ännu femhundra år efter *Fjordlordskrigen* — som sjöfolket kallar *Raumas Sorg* (612–538 f.V.), då Huset Tirven brände Havnimir-templet och prästinnan *Tavrinaur* först under tredagarsstormen lyckades tvinga fram *Havnitsavtalet* — sitter husens stolthet löst under ytan.",
       "val": [
         {
           "text": "Stäm upp de urgamla orden ur Havn-avtalets sjöed så att tystnad och vördnad lägger sig över salen",
@@ -1316,8 +1316,52 @@
       "tid": "Den tolfte morgonen i andra höstmånaden · Middag",
       "kartpunkt": "taravoss",
       "musik": "assets/musik/Tharavos.mp3",
-      "text": "Under den höga, mörka basaltkupolen brinner inte en enda fackla — ändå ligger ett sällsamt, blekblått ljus över pelarna och över den resliga kvinnan som står ensam vid altarets mitt. **Överprästinnan Mirela av Havnimir** har silvervitt hår samlat i en enkel knut och en lång mantel av djupblått linne med vit saltkant längst ned. Framför henne, på en trefot av slipad svart sten, vilar en vid, hamrad silverskål fylld till brädden med vatten ur norra **Mirvel-fjorden**.\n\nVattnet i skålen är overkligt att betrakta. Trots att rummet är råkallt stiger en tunn, varm ånga från ytan, och det självlysande, blekblå vattnet rör sig långsamt i stadiga spiraler inåt mot skålens mitt utan att någon hand rört kärlet. Mirela lyfter sina ljusa, outgrundliga ögon mot dig. ”Du bär något ur berget och stjärnorna under din rock”, säger hon mjukt. ”Kom närmare — och se hur havet självt svarar på denna morgon.”",
+      "text": "Under den höga, mörka basaltkupolen brinner inte en enda fackla — ändå ligger ett sällsamt, blekblått ljus över pelarna och över den resliga kvinnan som står ensam vid altarets mitt. **Överprästinnan Mirela av Havnimir** har silvervitt hår samlat i en enkel knut och en lång mantel av djupblått linne med vit saltkant längst ned. Framför henne, på en trefot av slipad svart sten, vilar en vid, hamrad silverskål fylld till brädden med vatten ur norra **Mirvel-fjorden**.\n\nVattnet i skålen är overkligt att betrakta. Trots att rummet är råkallt stiger en tunn, varm ånga från ytan, och det självlysande, blekblå vattnet rör sig långsamt i stadiga spiraler inåt mot skålens mitt utan att någon hand rört kärlet. Mirela lyfter sina ljusa, outgrundliga ögon mot dig. ”Du bär något ur berget och stjärnorna under din rock”, säger hon mjukt. ”Kom närmare — och se hur havet självt svarar på denna morgon.”\n\nÖverprästinnan doppar fingrarna i det kalla vattnet från den sjunde fjorden *Mirvel* — övergiven sedan år 120 före Valvet — och viskar en gammal saltbön på *Raumish* innan hon slår om till allmän tunga: *”Mir-sau vael, avo-haum.”* Hon visar dig en inristad saltplatta vid skålens fot.",
       "val": [
+        {
+          "text": "Tyd Havnimirs saltplatta vid vattenskålens fot",
+          "notis": "Gåta & språkpussel (använd Fältboken → Språk & Krönika)",
+          "krav": {
+            "ej_lost_pussel": "pussel_bok3_havnimir"
+          },
+          "pussel": {
+            "id": "pussel_bok3_havnimir",
+            "rubrik": "Havnimirs saltgåta",
+            "sprak_tag": "Raumish & Fjordhistoria",
+            "fras": "Rau-mir · Tha-ver · Haum — 439 f.V.",
+            "beskrivning": "Prästinnan frågar stilla: ”Vilken innebörd bär dessa tre Raumish-ord, och vilket historiskt sjöslag år 439 f.V. fick arton tullgalejor att gå under i Raumas vända tidvatten?”",
+            "ledtrad": "Tips: Slå upp Raumish-rötterna (rau-, mir-, tha-, haum-) och år 439 f.V. i Fältboken → Språk & Krönika.",
+            "alternativ": [
+              {
+                "text": "”Tidvattnets svall · kurs över djupet · hamn” — och De Tre Havens Krig vid Sundvar",
+                "ratt": true,
+                "svar": "Prästinnan ler varmt och öppnar en saltförseglad nisch i altaret: du erhåller styrkande **Ambertångste**, **3 silvermynt** och **+2 på ditt nästa slag**."
+              },
+              {
+                "text": "”Glödande smide · hammarslag · ugn” — och Malm- och Vulkankrisen",
+                "ratt": false,
+                "svar": "Saltvattnet i skålen skälver kallt över dina fingrar (**−2 KP**) och prästinnan sluter stilla altarnischen."
+              },
+              {
+                "text": "”Kärnis · ensam vandrare · natt” — och Den Stora Riden",
+                "ratt": false,
+                "svar": "”Du läser fel kusts minne”, viskar prästinnan beklagande medan kylan från Mirvel-skålen biter i dig (**−2 KP**)."
+              }
+            ],
+            "lyckad_effekter": {
+              "ge_foremal": "Ambertångste",
+              "modifiera": {
+                "silver": 3,
+                "nasta_slag_bonus": 2
+              }
+            },
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -2
+              }
+            }
+          }
+        },
         {
           "text": "Stig fram intill silverskålen och fråga överprästinnan Mirela vad som håller på att vakna under Mirvel-fjorden",
           "goto": 46
@@ -1571,7 +1615,7 @@
       "tid": "Den tolfte morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "taravoss",
       "musik": "assets/musik/Tharavos.mp3",
-      "text": "Under **Huset Trossavels** smala, skuggiga valvarkader hänger tunga kopparvågar alldeles stilla ovanför järnbeslagna ekportar, och ekot av dina stövlar klingar skarpt mellan de fuktiga kalkstenspelarna. Här innanför förvaras halva Taravoss sjöförsäkringar, koggbrev, bottenlån och skuldregister — och strax nedanför arkadens mörka baktrappa öppnar sig **Skuggkajen**, en låg, dimhöljd sidobrygga där skepp utan rådsflagg i alla tider gjort upp sina tysta affärer bortom Fjordrådets vakna blickar.\n\nFramför sjölånebankens stora port står två bistra, fåordiga valvväktare i mörkgrå rockar och granskar varje besökare från topp till tå med kalla, beräknande ögon. Nere under kajvalvet skymtar ett fladdrande lyktsken där garvade kanalrännare och smugglare skramlar med bentärningar runt en uppochnedvänd silltunna — och bland dem sägs både sanningen om **Varghauls falska fraktsedlar** och ett sällsynt sjökort över **Skärs-grynnorna** byta ägare.",
+      "text": "Under **Huset Trossavels** smala, skuggiga valvarkader hänger tunga kopparvågar alldeles stilla ovanför järnbeslagna ekportar, och ekot av dina stövlar klingar skarpt mellan de fuktiga kalkstenspelarna. Här innanför förvaras halva Taravoss sjöförsäkringar, koggbrev, bottenlån och skuldregister — och strax nedanför arkadens mörka baktrappa öppnar sig **Skuggkajen**, en låg, dimhöljd sidobrygga där skepp utan rådsflagg i alla tider gjort upp sina tysta affärer bortom Fjordrådets vakna blickar.\n\nFramför sjölånebankens stora port står två bistra, fåordiga valvväktare i mörkgrå rockar och granskar varje besökare från topp till tå med kalla, beräknande ögon. Nere under kajvalvet skymtar ett fladdrande lyktsken där garvade kanalrännare och smugglare skramlar med bentärningar runt en uppochnedvänd silltunna — och bland dem sägs både sanningen om **Varghauls falska fraktsedlar** och ett sällsynt sjökort över **Skärs-grynnorna** byta ägare.\n\nVid portvalvet hör du en tullskrivare kalla Sundvar vid dess gamla *Raumish*-namn *Saurhaum* — ”Fyrtornsviken” — och muttra att ingen sett ett sådant skymningstidvatten sedan *De Tre Havens Krig* år 439 före Valvet, då arton tullgalejor slukades i en enda vändning.",
       "val": [
         {
           "text": "Visa fram den mörkvioletta sidenremsan av Lyrias lejd från Cavrallon för bankens valvväktare",
@@ -6455,7 +6499,7 @@
       "musik": "assets/musik/Sunnarith.mp3",
       "bild": "assets/bilder/precatio5592_fantasy_landscape_medieval_sail_barges_large_woo_25224843-4ded-4c62-8dbb-1bfbc4863820_2.jpg",
       "bildtext": "Fyrbåksöns tvillingtorn reser sig svarta mot aftonhimlen medan skeppen samlas framför Sundvars tullport.",
-      "text": "Du står mitt på **Fyrbåksöns** breda, regnblanka tullkaj — knutpunkten som i århundraden har styrt varje köl mellan Taravoss fjordar och de södra haven. Luften är tung av tjära, våt sten, brinnande valtran och skarp sjörök, och längs stenbassängen ligger stora segelpråmar och handelskogger tätt förtöjda i väntan på att den nedfällda **Vattenporten** ska öppnas mot söder. Över hela ön vilar en spänd, laddad oro: sjömän pekar viskande upp mot det stora fyrtornet, tullvakter skyndar mellan portarna, och vattnet i bassängen ligger fortfarande skrämmande lågt sedan tidvattnet stannade.\n\nInnan du ger dig av ut genom Vattenporten mot **Veyrdhals** skogskust kan du utforska tre viktiga delar av Fyrbåksön:\n\n- **Konsulspalatset Sundvar-rind**, där Överkonsul Sundvar Sartovvarin vakar över tullsigillet och Faros-kompassen.\n- **Stora Basaltfyren**, där tvåhundra mörka stentrappsteg leder upp till mässingsspeglarna och det kalla lila skenet.\n- **Dimlotsarnas källare & Kölvarvet**, där Vatmar-ätten samlas, handel sker och tullgalejan Skärbrytaren rustas för avfärd.",
+      "text": "Du står mitt på **Fyrbåksöns** breda, regnblanka tullkaj — knutpunkten som i århundraden har styrt varje köl mellan Taravoss fjordar och de södra haven. Luften är tung av tjära, våt sten, brinnande valtran och skarp sjörök, och längs stenbassängen ligger stora segelpråmar och handelskogger tätt förtöjda i väntan på att den nedfällda **Vattenporten** ska öppnas mot söder. Över hela ön vilar en spänd, laddad oro: sjömän pekar viskande upp mot det stora fyrtornet, tullvakter skyndar mellan portarna, och vattnet i bassängen ligger fortfarande skrämmande lågt sedan tidvattnet stannade.\n\nInnan du ger dig av ut genom Vattenporten mot **Veyrdhals** skogskust kan du utforska tre viktiga delar av Fyrbåksön:\n\n- **Konsulspalatset Sundvar-rind**, där Överkonsul Sundvar Sartovvarin vakar över tullsigillet och Faros-kompassen.\n- **Stora Basaltfyren**, där tvåhundra mörka stentrappsteg leder upp till mässingsspeglarna och det kalla lila skenet.\n- **Dimlotsarnas källare & Kölvarvet**, där Vatmar-ätten samlas, handel sker och tullgalejan Skärbrytaren rustas för avfärd.\n\nTullväktaren på piren synar ditt skrov och ropar skarpt på kärv kust-*Raumish*:\n\n{{sprak|Raumish|”Saur-haum kord, mir-sau vael!”|”Stormhamnens gräns — tidvattnet ser allt!”}}\n\nDärefter byter han bryskt till allmän tunga och frågar efter skeppspass och ärende på Fyrbåksön.",
       "val": [
         {
           "text": "Gå uppför de breda basalttrapporna till Konsulspalatset Sundvar-rind för att söka audiens och mäta in sundets bäring",
@@ -6928,8 +6972,52 @@
       "tid": "Den fjortonde dagen i andra höstmånaden · Tidig kväll",
       "kartpunkt": "sundvar",
       "musik": "assets/musik/Sunnarith.mp3",
-      "text": "På Fyrbåksöns yttersta västra klippspets, där de tunga brottsjöarna slår rakt in från öppna sundet och saltskummet står som vit rök i vinden, reser sig **Stora Basaltfyren** — en mäktig, kolsvart pelare huggen i tjocka stenblock som försvinner högt upp i kvällsdimman. Ovanför dig kastar den väldiga glaskupolen sitt sjuka, kalla **lila sken** ut över Skärs-grynnornas rev, och tvåhundra mörka, nötta stentrappsteg väntar innanför den tunga järnporten som egendomligt nog står lämnad på glänt i stormvinden.\n\nJust innanför den våta tröskeln, halvt gömd i en hal pöl av utspilld, kallnande valtran, ligger en äldre fyrvaktare bakbunden vid en grov järnring i stenmuren. Han lever och flämtar svagt med en färsk, mörk blånad över pannan, och hans skrämda blick flyger oavbrutet upp mot spiraltrappans svarta schakt ovanför er.",
+      "text": "På Fyrbåksöns yttersta västra klippspets, där de tunga brottsjöarna slår rakt in från öppna sundet och saltskummet står som vit rök i vinden, reser sig **Stora Basaltfyren** — en mäktig, kolsvart pelare huggen i tjocka stenblock som försvinner högt upp i kvällsdimman. Ovanför dig kastar den väldiga glaskupolen sitt sjuka, kalla **lila sken** ut över Skärs-grynnornas rev, och tvåhundra mörka, nötta stentrappsteg väntar innanför den tunga järnporten som egendomligt nog står lämnad på glänt i stormvinden.\n\nJust innanför den våta tröskeln, halvt gömd i en hal pöl av utspilld, kallnande valtran, ligger en äldre fyrvaktare bakbunden vid en grov järnring i stenmuren. Han lever och flämtar svagt med en färsk, mörk blånad över pannan, och hans skrämda blick flyger oavbrutet upp mot spiraltrappans svarta schakt ovanför er.\n\nInvid Stora Basaltfyrens tunga bronsdörr sitter en ärgad nödplatta från *De Tre Havens Krig*, märkt med tre ord på *Raumish* och en gammal gåta för fyrvaktare.",
       "val": [
+        {
+          "text": "Öppna fyrvaktarens nödlåda genom att tyda bronsplattans gåta",
+          "notis": "Gåta & språkpussel (använd Fältboken → Språk & Krönika)",
+          "krav": {
+            "ej_lost_pussel": "pussel_bok3_fyrbak"
+          },
+          "pussel": {
+            "id": "pussel_bok3_fyrbak",
+            "rubrik": "Fyrbåkens bronsplatta",
+            "sprak_tag": "Raumish & Fjordlordskrigen",
+            "fras": "Tavrinaur · Saurhaum · Havnitsavtalet",
+            "beskrivning": "Nödlådans mässingsskiva kräver rätt historisk nyckel: vem var *Tavrinaur* och hur bilades *Fjordlordskrigen (Raumas Sorg)*?",
+            "ledtrad": "Tips: Läs om Fjordlordskrigen (612–538 f.V.) i Fältboken → Språk & Krönika.",
+            "alternativ": [
+              {
+                "text": "Prästinnan som bilade Fjordlordskrigen under tredagarsstormen med Havnitsavtalet",
+                "ratt": true,
+                "svar": "Mässingsregeln slår upp rent! I fyrvaktarens nödlåda finner du **2 Proviant**, **4 silvermynt** och torra tändstickor som ger **+2 på ditt nästa slag**."
+              },
+              {
+                "text": "Skaldemästaren som skrev Urkvädena i Bragenor efter Den Stora Riden",
+                "ratt": false,
+                "svar": "Skivan hakar fast och en rostig spärr skär dig över knogen (**−2 KP**)."
+              },
+              {
+                "text": "Smidsfurstinnan som lade halva Glodvar i aska under Grundäldern",
+                "ratt": false,
+                "svar": "Fel kombination — lådan slår igen med ett skrammel och klämmer dina fingrar (**−2 KP**)."
+              }
+            ],
+            "lyckad_effekter": {
+              "modifiera": {
+                "proviant": 2,
+                "silver": 4,
+                "nasta_slag_bonus": 2
+              }
+            },
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -2
+              }
+            }
+          }
+        },
         {
           "text": "Skär loss den skadade fyrvaktarens rep och lyssna snabbt till vad som hänt i tornet innan du klättrar upp",
           "goto": 246

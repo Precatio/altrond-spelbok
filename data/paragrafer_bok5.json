@@ -8,7 +8,7 @@
       "tid": "Den tredje dagen i tredje höstmånaden · Gryning",
       "kartpunkt": "askravel",
       "musik": "assets/musik/Askravel.mp3",
-      "text": "Röd vulkanaska knastrar sprött under dina sulor när du lutar dig mot det svarta bröstvärnet ovanför **Dalvirens** djupa stenbro. Som **smältbärare av Brandgyrs ugnshus** i **Glodvar** har du sedan barnsben kunnat läsa eldens humör i luftens hetta, och den här kalla höstmorgonen känns vinden helt fel. Högst upp över **vulkanen Brakkos** tandade kraterkam vältrar sig en tung, sällsynt **lila rök** som ingen gammal ugnsmästare sett sedan Eldstormen i Glodvar. Svavellukten biter skarpt i svalget trots morgonkylan som drar upp ur skogsravinen bakom dig.\n\nSedan i somras, då du i hemlighet hjälpte en skuldsatt glasblåsare från Cavrallon att fly undan kusindottern **Glódkím Kráskónkíms** låsta gjutkammare, har de konservativa ugnshusen bara väntat på en förevändning att beröva ditt hus dess Hammarröst. Därför stelnar du tvärt när ett svagt, välbekant **bärnstensfärgat** sken flammar till nere vid stenbrons östra fäste. Ur skogsbrynets skugga vacklar en sotig, haltande gestalt fram mot gränslyktan med båda händerna krampaktigt pressade över en vaxad lädertub.",
+      "text": "Röd vulkanaska knastrar sprött under dina sulor när du lutar dig mot det svarta bröstvärnet ovanför **Dalvirens** djupa stenbro. Som **smältbärare av Brandgyrs ugnshus** i **Glodvar** har du sedan barnsben kunnat läsa eldens humör i luftens hetta, och den här kalla höstmorgonen känns vinden helt fel. Högst upp över **vulkanen Brakkos** tandade kraterkam vältrar sig en tung, sällsynt **lila rök** som ingen gammal ugnsmästare sett sedan Eldstormen i Glodvar. Svavellukten biter skarpt i svalget trots morgonkylan som drar upp ur skogsravinen bakom dig.\n\nSedan i somras, då du i hemlighet hjälpte en skuldsatt glasblåsare från Cavrallon att fly undan kusindottern **Glódkím Kráskónkíms** låsta gjutkammare, har de konservativa ugnshusen bara väntat på en förevändning att beröva ditt hus dess Hammarröst. Därför stelnar du tvärt när ett svagt, välbekant **bärnstensfärgat** sken flammar till nere vid stenbrons östra fäste. Ur skogsbrynets skugga vacklar en sotig, haltande gestalt fram mot gränslyktan med båda händerna krampaktigt pressade över en vaxad lädertub.\n\nUgnsvakten slår knuten näve mot sitt bröstharnesk och ropar kort på slående *Askric*:\n\n{{sprak|Askric|”Krim-glod rav, brak brond!”|”Skärpan slås ur glöden — elden når sitt fullkomliga ögonblick!”}}\n\nSedan växlar hon hest till allmän tunga: ”Inte sedan *Ravalkim den Förstörande* lade halva Glodvar i aska för åttahundra år sedan har klyftan darrat så här i gryningen.”",
       "val": [
         {
           "text": "Spänn den basaltfodrade smedskappan tätt och skynda utför den branta askstigen ned till den bärnstensfärgade gränslyktan",
@@ -1623,7 +1623,7 @@
       "tid": "Den tredje dagen i tredje höstmånaden · Sen eftermiddag",
       "kartpunkt": "askravel",
       "musik": "assets/musik/Askravel.mp3",
-      "text": "Hela **Glodvar** kastar sig i sidled med en kraft som slår dig hårt mot den kolsvarta murväggen! Stora skärvor av krossad basalt lossnar ur valvtaket och dundrar ned i bärgången i ett moln av kvävande grått damm. Men värre än stenraset är det som kommer sekunderna efter skälvningen: en isande, bottenlös tystnad som tränger rakt igenom ben och hud och lägger sina kalla fingrar kring ditt eget minne! **Den tolfte skälvningen** drar över berget, och den hungrar efter allt som inte bundits hårt nog fast.\n\nDu kramar lädertuben med **Altronds kartrulle** så hårt mot bröstet att knogarna vitnar, men samtidigt känner du hur dina egna käraste minnen — namn, röster, ansikten — börjar lösas upp som bläck i regn. Du måste förankra ditt sinne i samma andetag innan tomheten slukar en bit av dig!",
+      "text": "Hela **Glodvar** kastar sig i sidled med en kraft som slår dig hårt mot den kolsvarta murväggen! Stora skärvor av krossad basalt lossnar ur valvtaket och dundrar ned i bärgången i ett moln av kvävande grått damm. Men värre än stenraset är det som kommer sekunderna efter skälvningen: en isande, bottenlös tystnad som tränger rakt igenom ben och hud och lägger sina kalla fingrar kring ditt eget minne! **Den tolfte skälvningen** drar över berget, och den hungrar efter allt som inte bundits hårt nog fast.\n\nDu kramar lädertuben med **Altronds kartrulle** så hårt mot bröstet att knogarna vitnar, men samtidigt känner du hur dina egna käraste minnen — namn, röster, ansikten — börjar lösas upp som bläck i regn. Du måste förankra ditt sinne i samma andetag innan tomheten slukar en bit av dig!\n\nGenom rökdiset vrålar en gammal smidesmästare att bergtrycket påminner om *Malm- och Vulkankrisen* (388–364 f.V.), då vulkanen Brakko själv tvang *Brandgyr den Enande* och Skarntals furste att sluta *Malm-gränsavtalet*.",
       "val": [
         {
           "text": "Kalla fram Skogens minne från Vedrasils urgamla rot och låt dess stilla fäste hålla ditt sinne helt",
@@ -4079,7 +4079,7 @@
       "tid": "Den tjugosjätte kvällen i andra höstmånaden · Tidig natt",
       "kartpunkt": "altarg",
       "musik": "assets/musik/Altharg.mp3",
-      "text": "Du tar steget in under det tunga, daggvåta stenvalvet vid **Altargs Gränsport** mellan de skyhöga, dimhöljda bergsväggarna. Bakom din rygg sänks det tunga järngallret sakta tillbaka ned i sin skåra med en dov, slutgiltig duns, och som avskuret med en kniv dör vulkanen **Brakkos** avlägsna muller och **Askravels** heta, brännande svavelvind helt bort i tystnaden bakom fjällryggen.\n\nFramför dig öppnar sig en bred, gammal stenlagd höglandsväg som vindlar ut i tät, mjölkvit dimma över vida, fuktiga hedar av mörk ljung och våt grå granit. En sval, frisk ljungvind sveper över ditt ansikte och sköljer de sista flagorna av vulkanaska från din panna. Bortom skymningens drivande molnslöjor väntar **Altargs** trettiotvå resta minnesblock, de svettande urrunorna — och **Stenvisman Gorm Tromkyn**, medan ännu en tung skälvning redan samlar sig djupt under berget.",
+      "text": "Du tar steget in under det tunga, daggvåta stenvalvet vid **Altargs Gränsport** mellan de skyhöga, dimhöljda bergsväggarna. Bakom din rygg sänks det tunga järngallret sakta tillbaka ned i sin skåra med en dov, slutgiltig duns, och som avskuret med en kniv dör vulkanen **Brakkos** avlägsna muller och **Askravels** heta, brännande svavelvind helt bort i tystnaden bakom fjällryggen.\n\nFramför dig öppnar sig en bred, gammal stenlagd höglandsväg som vindlar ut i tät, mjölkvit dimma över vida, fuktiga hedar av mörk ljung och våt grå granit. En sval, frisk ljungvind sveper över ditt ansikte och sköljer de sista flagorna av vulkanaska från din panna. Bortom skymningens drivande molnslöjor väntar **Altargs** trettiotvå resta minnesblock, de svettande urrunorna — och **Stenvisman Gorm Tromkyn**, medan ännu en tung skälvning redan samlar sig djupt under berget.\n\nVid höglandspassets första råsten möter du en väderbiten gränsvakt som hälsar med mörk, markbunden *Altargisk Norghim*:\n\n{{sprak|Altargisk Norghim|”Gond-rund hrak, gor kord.”|”Stenens runa består; uthållig vakt vid gränsen.”}}\n\nHan byter långsamt till allmän tunga och nickar mot platån: ”Under *Den Stora Riden* brände stäpphärarna hela stenringen *Runtaril* — men runläsaren *Ogdrun* vandrade fem hela år på stäppen för att köpa tillbaka de sista stenbitarna. Altarg glömmer aldrig vad som huggits i granit.”",
       "val": [
         {
           "text": "Följ den dimhöljda höglandsvägen norrut mot Altargs runplatå och Stenvisman Gorm Tromkyn",
@@ -5624,8 +5624,52 @@
       "tid": "Den tjugoåttonde dagen i andra höstmånaden · Skymning",
       "kartpunkt": "altarg",
       "musik": "assets/musik/Altharg.mp3",
-      "text": "**Den trettonde skälvningen** slår till med full, fruktansvärd kraft rakt genom **Stenkrigens klyfta**! Hela dalbottnen sjunker med en våldsam, knakande stöt medan de höga rasbranterna på båda sidor spyr fram dånande skurar av krossad basalt och kvävande, grått stendamm. Stenbågsruinen gungar hotfullt ovanför ert huvud, och Runbrytarens vettskrämda drängar flyr skrikande söderut genom dimman för att inte begravas levande under fallande klippblock.\n\nMen mitt i det tunga bergsdånet stiger den fasansfulla, ljudlösa underström du fruktar allra mest: **glömskevågen**. Som en isande dimhand trevar den rakt in bakom dina ögon, hungrig efter ditt namn, ditt hantverk och ansiktena på dem du lovat minnas. Du pressar **Altronds kartrulle** hårt mot bröstet och måste omedelbart välja hur du håller ditt sinne helt genom skälvningen. Varken skrik eller stenras når längre dina öron — bara glömskans kalla sus inne i ditt eget huvud.",
+      "text": "**Den trettonde skälvningen** slår till med full, fruktansvärd kraft rakt genom **Stenkrigens klyfta**! Hela dalbottnen sjunker med en våldsam, knakande stöt medan de höga rasbranterna på båda sidor spyr fram dånande skurar av krossad basalt och kvävande, grått stendamm. Stenbågsruinen gungar hotfullt ovanför ert huvud, och Runbrytarens vettskrämda drängar flyr skrikande söderut genom dimman för att inte begravas levande under fallande klippblock.\n\nMen mitt i det tunga bergsdånet stiger den fasansfulla, ljudlösa underström du fruktar allra mest: **glömskevågen**. Som en isande dimhand trevar den rakt in bakom dina ögon, hungrig efter ditt namn, ditt hantverk och ansiktena på dem du lovat minnas. Du pressar **Altronds kartrulle** hårt mot bröstet och måste omedelbart välja hur du håller ditt sinne helt genom skälvningen. Varken skrik eller stenras når längre dina öron — bara glömskans kalla sus inne i ditt eget huvud.\n\nMitt i klyftan lyser en bronsklädd offerlucka i rött sken — ena halvan bär *Askric*, den andra *Norghim* — rest till minne av förbundet mellan vulkanen och höglandet.",
       "val": [
+        {
+          "text": "Öppna stenringens tvåspråkiga bronslucka med rätt tydning",
+          "notis": "Gåta & språkpussel (använd Fältboken → Språk & Krönika)",
+          "krav": {
+            "ej_lost_pussel": "pussel_bok5_urruna"
+          },
+          "pussel": {
+            "id": "pussel_bok5_urruna",
+            "rubrik": "Stenringens tvåspråkiga sigill",
+            "sprak_tag": "Askric, Norghim & Den Stora Riden",
+            "fras": "Gond-rund hrak · Krim-glod rav",
+            "beskrivning": "För att lösa sigillet måste du tyda rötterna *gond-rund* (Norghim) och *krim-glod* (Askric) — samt ange vilken runläsare som köpte tillbaka Runtarils brända stenbitar efter Den Stora Riden.",
+            "ledtrad": "Tips: Slå upp Norghim, Askric och Den Stora Riden i Fältboken → Språk & Krönika.",
+            "alternativ": [
+              {
+                "text": "”Klipprunan består” & ”glödens skärpa” — runläsaren Ogdrun",
+                "ratt": true,
+                "svar": "Bronsluckan springer upp med en ren, djup ton! Där inne finner du värmande **Eldsliljasalva**, **4 silvermynt** och **+2 på nästa slag**."
+              },
+              {
+                "text": "”Savens krona” & ”havets kurs” — prästinnan Tavrinaur",
+                "ratt": false,
+                "svar": "Hett svaveldamm pyser ut ur springan och svider i ögon och lungor (**−2 KP**)."
+              },
+              {
+                "text": "”Kärnisens väntan” & ”klockans ton” — Väktare Tedroskar",
+                "ratt": false,
+                "svar": "Bronsplattan bränner hett mot handflatan (**−2 KP**) och förseglas igen."
+              }
+            ],
+            "lyckad_effekter": {
+              "ge_foremal": "Eldsliljasalva",
+              "modifiera": {
+                "silver": 4,
+                "nasta_slag_bonus": 2
+              }
+            },
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -2
+              }
+            }
+          }
+        },
         {
           "text": "Håll upp Gorms bergkristallslins mot runornas kalla lila sken så att det rena ljuset förankrar ditt minne",
           "notis": "Öppnat av Gorms bergkristallslins · Skyddar dina Minnesankare helt",
@@ -7644,8 +7688,52 @@
       "tid": "Den åttonde dagen i tredje höstmånaden · Midnatt",
       "kartpunkt": "bragenor",
       "musik": "assets/musik/Altharg.mp3",
-      "text": "Högst upp i **Bragi-hälls** äldsta, tjockmurade stenflygel råder en djup och vördnadsfull midnattsstillhet som doftar svagt av gammalt bivax, knarrande läderband och torkad lavendel. På ett brett, mörknat ekbord i skenet av sex stadiga vaxljus öppnar **Skaldemästare Bragi** ett rikt bronsbeslaget skrin och rullar varsamt ut **Urkvädenas Pergament** — de trettiotvå ursprungliga hjältekväden som tecknats ned och vårdats sedan **Bragi I:s** och **Bragi II:s** dagar. Intill ljusen står dessutom skaldernas egen varma glaslykta med en silvervingad **Eko-fjäril**; i värmen från vaxlågorna slår nattfjärilens tunna vingmembran stilla och låter en glasklar, hundraårig strof ur ett gammalt kväde klinga genom kammaren — en oförvanskad röst från dalens forntid som sjunger om stjärnvinklar, flodkrökar och vägen mot norr.\n\nI pergamentets marginaler löper fina, nästan osynliga bläckstreck som anger exakta avstånd mellan mellanlandets gamla hällar. Du lägger försiktigt ut **Altronds kartrulle** bredvid pergamentet och drar fram ditt svala **silverstift**. Stiftets spets dras nästan av sig själv mot skärningspunkten mellan **Altargs** karga högland och **Bragenors** flodkrök, som om världen själv längtade efter att linjen skulle dras färdigt.",
+      "text": "Högst upp i **Bragi-hälls** äldsta, tjockmurade stenflygel råder en djup och vördnadsfull midnattsstillhet som doftar svagt av gammalt bivax, knarrande läderband och torkad lavendel. På ett brett, mörknat ekbord i skenet av sex stadiga vaxljus öppnar **Skaldemästare Bragi** ett rikt bronsbeslaget skrin och rullar varsamt ut **Urkvädenas Pergament** — de trettiotvå ursprungliga hjältekväden som tecknats ned och vårdats sedan **Bragi I:s** och **Bragi II:s** dagar. Intill ljusen står dessutom skaldernas egen varma glaslykta med en silvervingad **Eko-fjäril**; i värmen från vaxlågorna slår nattfjärilens tunna vingmembran stilla och låter en glasklar, hundraårig strof ur ett gammalt kväde klinga genom kammaren — en oförvanskad röst från dalens forntid som sjunger om stjärnvinklar, flodkrökar och vägen mot norr.\n\nI pergamentets marginaler löper fina, nästan osynliga bläckstreck som anger exakta avstånd mellan mellanlandets gamla hällar. Du lägger försiktigt ut **Altronds kartrulle** bredvid pergamentet och drar fram ditt svala **silverstift**. Stiftets spets dras nästan av sig själv mot skärningspunkten mellan **Altargs** karga högland och **Bragenors** flodkrök, som om världen själv längtade efter att linjen skulle dras färdigt.\n\nSkaldemästare Bragi slår ett klart ackord på urlutan och sjunger en gammal kvädesrad om *Velon Cavrellin*, som ledde de sista fångarna ut ur Askravel efter *Ravalkims brand* ca 840 f.V. — och prövar gärna gästens öra för gamla tungomål.",
       "val": [
+        {
+          "text": "Anta Skaldemästare Bragis språk- och krönikegåta",
+          "notis": "Gåta & språkpussel (använd Fältboken → Språk & Krönika)",
+          "krav": {
+            "ej_lost_pussel": "pussel_bok5_urkvade"
+          },
+          "pussel": {
+            "id": "pussel_bok5_urkvade",
+            "rubrik": "Skaldemästarens krönikeprov",
+            "sprak_tag": "Kvädisk & Malmkrisen",
+            "fras": "Ravalkim · Brandgyr · 364 f.V.",
+            "beskrivning": "Bragi knäpper en silversträng och ler: ”Säg mig, bärare av kalvskinn: vad avslutade *Brandgyr den Enande* år 364 före Valvet — och hur skiljer sig Askrics ordföljd från allmän tunga?”",
+            "ledtrad": "Tips: Slå upp Askric och årtalet 364 f.V. i Fältboken → Språk & Krönika.",
+            "alternativ": [
+              {
+                "text": "Malm-gränsavtalet efter Malm- och Vulkankrisen — och i Askric ställs smidets resultat alltid först",
+                "ratt": true,
+                "svar": "Bragi brister ut i ett hjärtligt skratt och skänker dig skaldens reseväska: **3 silvermynt**, **1 dos vyrk** och **+2 på ditt nästa slag**."
+              },
+              {
+                "text": "Havnitsavtalet efter Fjordlordskrigen — och Askric saknar hårda konsonanter",
+                "ratt": false,
+                "svar": "”Nej, det är Vedral som saknar hårda stoppljud!” ler Bragi milt men låter gåvan stanna på hyllan (**−1 KP** av trötthet i diskussionen)."
+              },
+              {
+                "text": "Stjärnavtalet i Umbryt — och Askric talas bara i polarisen",
+                "ratt": false,
+                "svar": "Bragi skakar beklagande på huvudet och lägger undan lutan (**−1 KP**)."
+              }
+            ],
+            "lyckad_effekter": {
+              "modifiera": {
+                "silver": 3,
+                "vyrk": 1,
+                "nasta_slag_bonus": 2
+              }
+            },
+            "misslyckad_effekter": {
+              "modifiera": {
+                "KP": -1
+              }
+            }
+          }
+        },
         {
           "text": "Ställ din egen Eko-fjäril i glaslykta bredvid vaxljusen så att de båda nattfjärilarnas vingekon stämmer in i det gamla kvädet och leder silverstiftet utan darrning",
           "notis": "Kräver: Eko-fjäril i glaslykta · Ristar in Bragenors bäring rent utan slag",
@@ -9174,7 +9262,7 @@
       "tid": "Den tjugosjätte dagen i andra höstmånaden · Den fjortonde skälvningen",
       "kartpunkt": "bragenor",
       "musik": "assets/musik/Altharg.mp3",
-      "text": "**Den fjortonde skälvningen** slår till med en våldsamhet som får själva himlavalvet att tyckas rämna! Under dina stövlar skriker graniten, breda sprickor skjuter som svarta blixtar tvärs över vägbanan, och långt där nere händer det ofattbara: **gränsälven fryser mitt i sitt lopp**! Med ett öronbedövande knakande av krossat glas stelnar skummande forsar och virvlande vågor på några få hjärtslag till svart, knivskarp is där vitt skum står fruset i luften som utskuret ben.\n\nSedan sveper den vita, kvävande och helt luftlösa tystnaden in som alltid följer en tung skälvning — en isande tomhet som inte bara biter i skinnet utan tränger rakt in i dina innersta tankar och sliter obarmhärtigt efter namnen, hantverket och hemligheterna som binder dig vid livet och din resa. Du måste finna fast fäste i samma ögonblick innan glömskan löser upp ditt sinne!",
+      "text": "**Den fjortonde skälvningen** slår till med en våldsamhet som får själva himlavalvet att tyckas rämna! Under dina stövlar skriker graniten, breda sprickor skjuter som svarta blixtar tvärs över vägbanan, och långt där nere händer det ofattbara: **gränsälven fryser mitt i sitt lopp**! Med ett öronbedövande knakande av krossat glas stelnar skummande forsar och virvlande vågor på några få hjärtslag till svart, knivskarp is där vitt skum står fruset i luften som utskuret ben.\n\nSedan sveper den vita, kvävande och helt luftlösa tystnaden in som alltid följer en tung skälvning — en isande tomhet som inte bara biter i skinnet utan tränger rakt in i dina innersta tankar och sliter obarmhärtigt efter namnen, hantverket och hemligheterna som binder dig vid livet och din resa. Du måste finna fast fäste i samma ögonblick innan glömskan löser upp ditt sinne!\n\nPå Norra Gränsbrons frusna slutsten har någon i forna tider huggit in Askravels gamla namn för polarriket i norr: *Koldrav* — ”Det släckta städet”.",
       "val": [
         {
           "text": "Slå an Urlutans silversträng så att en enda ren, levande ton klyver den vita tystnaden",

@@ -4308,3 +4308,220 @@ h1, h2, h3, h4, h5, h6,
   line-height: 1.38;
   color: var(--ink-muted);
 }
+
+/* ============================================================
+   SPRÅKFRASER (MED ÖVERSÄTTNING UNDERTILL), GÅTOR & SPRÅKFLIK
+   ============================================================ */
+.para-sprak-block {
+  margin: 1rem 0 1.15rem;
+  padding: 0.72rem 1rem 0.75rem 1.05rem;
+  background: rgba(139, 105, 52, 0.07);
+  border-left: 3px solid var(--ink-gold);
+  border-top: 1px dotted var(--rule-faint);
+  border-bottom: 1px dotted var(--rule-faint);
+}
+
+.para-sprak-head {
+  margin-bottom: 0.22rem;
+}
+
+.para-sprak-tag {
+  font-family: var(--font-title);
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  color: var(--ink-gold-dim);
+  background: var(--paper-card);
+  border: 1px solid var(--rule-mid);
+  padding: 0.08rem 0.45rem;
+  display: inline-block;
+}
+
+.para-sprak-orig {
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink-black);
+  line-height: 1.48;
+}
+
+.para-sprak-oversatt {
+  margin-top: 0.24rem;
+  padding-left: 0.65rem;
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  color: var(--ink-sepia);
+  line-height: 1.45;
+}
+
+.val-knapp.val-pussel {
+  border-left: 3px solid var(--ink-gold);
+  background: rgba(139, 105, 52, 0.06);
+}
+
+.pussel-modal {
+  max-width: 580px;
+}
+
+.pussel-fras-box {
+  margin: 0.85rem 0;
+  padding: 0.8rem 1rem;
+  background: rgba(139, 105, 52, 0.09);
+  border: 1px solid var(--rule-mid);
+  border-left: 3px solid var(--ink-gold);
+  text-align: center;
+}
+
+.pussel-fras-box .para-sprak-orig {
+  font-size: 1.16rem;
+}
+
+.pussel-ledtrad-rad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin: 0.65rem 0 0.95rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--paper-base);
+  border: 1px dotted var(--rule-mid);
+  font-size: 0.86rem;
+  color: var(--ink-sepia);
+}
+
+.pussel-svar-box {
+  margin: 0.9rem 0;
+  padding: 0.8rem 0.95rem;
+  border-left: 3px solid var(--ink-gold);
+  background: rgba(139, 105, 52, 0.08);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.pussel-svar-box.fel {
+  border-left-color: var(--ink-red);
+  background: rgba(140, 38, 28, 0.07);
+}
+
+.notebook-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 1.35rem 0;
+  background: var(--paper-base);
+  border-bottom: 1px solid var(--rule-faint);
+}
+
+.notebook-tab-btn {
+  padding: 0.45rem 0.95rem;
+  font-family: var(--font-title);
+  font-size: 0.86rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-mist);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.notebook-tab-btn.active {
+  color: var(--ink-black);
+  background: var(--paper-card);
+  border-color: var(--rule-mid);
+  border-bottom: 1px solid var(--paper-card);
+}
+
+.notebook-tab-panel {
+  display: none;
+}
+
+.notebook-tab-panel.active {
+  display: block;
+}
+
+.notebook-tab-panel.notebook-layout.active {
+  display: grid;
+}
+
+.sprak-kodex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.45rem;
+}
+
+.sprak-kort {
+  background: var(--paper-card);
+  border: 1px solid var(--rule-mid);
+  padding: 0.8rem 0.95rem;
+}
+
+.sprak-kort-meta {
+  font-family: var(--font-title);
+  font-size: 0.74rem;
+  letter-spacing: 0.07em;
+  color: var(--ink-gold-dim);
+  margin-bottom: 0.15rem;
+}
+
+.sprak-kort h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+  color: var(--ink-black);
+}
+
+.sprak-kort p {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink-sepia);
+}
+
+.sprak-exempel {
+  margin-top: 0.45rem;
+  padding: 0.4rem 0.6rem;
+  background: rgba(139, 105, 52, 0.06);
+  border-left: 2px solid var(--ink-gold);
+  font-size: 0.87rem;
+  line-height: 1.4;
+}
+
+.sprak-exempel em {
+  color: var(--ink-black);
+  display: block;
+}
+
+.tidslinje-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tidslinje-post {
+  background: var(--paper-card);
+  border: 1px solid var(--rule-faint);
+  border-left: 3px solid var(--ink-red);
+  padding: 0.65rem 0.85rem;
+}
+
+.tidslinje-ar {
+  font-family: var(--font-title);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-red);
+}
+
+.tidslinje-post h4 {
+  margin: 0.1rem 0 0.2rem;
+  font-size: 0.98rem;
+  color: var(--ink-black);
+}
+
+.tidslinje-post p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink-sepia);
+}
