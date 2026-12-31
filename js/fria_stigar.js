@@ -4196,6 +4196,7 @@ const FriaStigar = (() => {
     }
 
     const arGenomsok = varelse.plundring_typ === 'genomsok';
+    const arBarga = varelse.plundring_typ === 'barga';
     let extraGjord = false;
     let extraMeddelande = '';
     const tagnaNamn = [];
@@ -4206,10 +4207,11 @@ const FriaStigar = (() => {
       const rader = [];
 
       if (silverKvar > 0) {
+        const silverTitel = varelse.skatt_etikett || 'Silvermynt &amp; myntpung';
         rader.push(`
           <div class="ow-loot-row">
             <div>
-              <strong>Silvermynt &amp; myntpung</strong>
+              <strong>${silverTitel}</strong>
               <div class="ow-loot-sub">${silverKvar} silvermynt (Ag)</div>
             </div>
             <button type="button" class="btn btn-primary btn-sm" id="ow-loot-ta-silver">Ta ${silverKvar} Ag</button>
@@ -4221,25 +4223,32 @@ const FriaStigar = (() => {
         const def = hamtaForemalDef(p.id);
         if (!def) return;
         const stat = def.skada ? `⚔ +${def.skada} skada` : (def.skydd ? `🛡 +${def.skydd} skydd` : `värd ~${def.pris} Ag`);
+        const gBild = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(def.namn, def.kategori) : '';
         rader.push(`
           <div class="ow-loot-row${p.tagen ? ' is-taken' : ''}">
-            <div>
-              <strong>${esc(def.namn)}</strong> <small>(${esc(stat)})</small>
-              <div class="ow-loot-sub">${esc(def.info)}</div>
+            <div class="gear-row-lead">
+              ${gBild ? `<img src="${gBild}" alt="${esc(def.namn)}" data-bild-titel="${esc(def.namn)}" data-bild-info="${esc(def.info)}" data-bild-kategori="Byte" title="Klicka för att visa större bild" class="gear-thumb gear-thumb-md" loading="lazy">` : ''}
+              <div>
+                <strong>${esc(def.namn)}</strong> <small>(${esc(stat)})</small>
+                <div class="ow-loot-sub">${esc(def.info)}</div>
+              </div>
             </div>
             <button type="button" class="btn btn-sm" data-ta-loot="${idx}" ${p.tagen ? 'disabled' : ''}>${p.tagen ? 'Taget ✓' : 'Ta'}</button>
           </div>
         `);
       });
 
-      const fardId = arGenomsok ? 'vildmark' : 'jakt';
+      const fardId = arGenomsok ? 'vildmark' : (arBarga ? 'hantverk' : 'jakt');
       const extraKnappText = arGenomsok
         ? `🔍 Genomsök packning &amp; dolda fickor (Vildmark · svårighet 8)`
-        : `🔪 Flå &amp; skär tillvara på bytet (Jakt · svårighet 8)`;
+        : arBarga
+          ? `🔧 Bärga metall &amp; delar ur vraket (Hantverk · svårighet 8)`
+          : `🔪 Flå &amp; skär tillvara på bytet (Jakt · svårighet 8)`;
+      const segerEtikett = arGenomsok ? '✦ SEGER &bull; PLUNDRA DEN FALLNE' : '✦ SEGER &bull; TA TILLVARA PÅ BYTET';
 
       modal.innerHTML = `
         <div class="strid-kort">
-          <div class="dialog-eyebrow">✦ SEGER &bull; PLUNDRA DEN FALLNE</div>
+          <div class="dialog-eyebrow">${segerEtikett}</div>
           <h2 style="font-family:var(--font-title);margin:0.2rem 0 0.35rem">${esc(varelse.namn)} ligger fallen</h2>
           <p style="font-style:italic;margin:0 0 0.85rem;color:var(--ink-muted)">Stillheten sänker sig efter striden. Du böjer dig ned för att bärga vad som kan tas tillvara innan du drar vidare.</p>
           ${extraMeddelande ? `<div class="ow-mark-reaction" style="margin:0 0 0.75rem">${extraMeddelande}</div>` : ''}

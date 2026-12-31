@@ -1647,17 +1647,39 @@ const Spelbok = (() => {
 
     function visaStridPlundring() {
       const fNamn = (stridData.motstandare_namn || '').toLowerCase();
-      const arBest = /varg|panter|orm|grip|mask|drake|rocka|vältare|krypare|bock|ulv|tjur|slukare|vävare|mal/.test(fNamn);
-      let silverKvar = Math.floor(Math.random() * 5) + 2;
+      const arBest = /varg|ulv|askhund|asklo|panter|orm|grip|mask|drake|rocka|vältare|krypare|bock|tjur|slukare|vävare|mal|mossgestalt|järnväktare/.test(fNamn);
+      const arKonstrukt = /järnväktare/.test(fNamn);
+      let silverKvar = arBest ? 0 : (Math.floor(Math.random() * 5) + 2);
       const byten = [];
 
       if (arBest) {
-        const bestPool = fNamn.includes('rocka')
-          ? ['Strömrocksgift (+2 skada i strid)', 'Proviant']
-          : fNamn.includes('krypare')
-            ? ['Rotkrypargift (+2 skada i strid)', 'Verau-kåda (+5 KP)']
-            : ['Proviant', 'Skugglavendel (+4 KP)', 'Ambertångste (+4 KP)'];
-        byten.push({ namn: bestPool[Math.floor(Math.random() * bestPool.length)], typ: 'item', tagen: false });
+        if (/rimulv/.test(fNamn)) {
+          byten.push({ namn: 'Rimulvsfäll', sub: 'Tjock, glasklar polarvargspäls (värdefull i handeln)', typ: 'item', tagen: false });
+          byten.push({ namn: 'Färskt viltkött', gerProviant: 1, sub: 'Skärs ned till +1 Proviant i packningen', typ: 'proviant', tagen: false });
+        } else if (/varg|ulv|askhund/.test(fNamn)) {
+          byten.push({ namn: 'Ulvfäll', sub: 'Tät, väderbiten vargfäll som värmer om natten', typ: 'item', tagen: false });
+          byten.push({ namn: 'Färskt vargkött', gerProviant: 1, sub: 'Skärs ned till +1 Proviant för lägerelden', typ: 'proviant', tagen: false });
+        } else if (/panter|asklo/.test(fNamn)) {
+          byten.push({ namn: 'Vitpanterfäll', sub: 'Ljudlös, snövit bergspäls av högt värde', typ: 'item', tagen: false });
+          byten.push({ namn: 'Färskt viltkött', gerProviant: 1, sub: 'Skärs ned till +1 Proviant för färden', typ: 'proviant', tagen: false });
+        } else if (/rocka/.test(fNamn)) {
+          byten.push({ namn: 'Strömrocksgift (+2 skada i strid)', sub: 'Självlysande giftkörtel för klingan', typ: 'item', tagen: false });
+          byten.push({ namn: 'Färskt fiskkött', gerProviant: 1, sub: 'Skärs ned till +1 Proviant', typ: 'proviant', tagen: false });
+        } else if (/krypare/.test(fNamn)) {
+          byten.push({ namn: 'Rotkrypargift (+2 skada i strid)', sub: 'Giftkörtel från Myrkvedens jättetusenfoting', typ: 'item', tagen: false });
+          byten.push({ namn: 'Verau-kåda (+5 KP)', sub: 'Kåda fastnad på skalet från urskogens rötter', typ: 'item', tagen: false });
+        } else if (/vävare/.test(fNamn)) {
+          byten.push({ namn: 'Blindvävarsilke', sub: 'Stålstarka silkestrådar från grottspindeln', typ: 'item', tagen: false });
+          byten.push({ namn: 'Blå lysmossa', sub: 'Självlysande grottmossa ur dess bo', typ: 'item', tagen: false });
+        } else if (/järnväktare/.test(fNamn)) {
+          byten.push({ namn: 'Urkol i järndosa', sub: 'Glödhett smideskol ur rustningens inre härd', typ: 'item', tagen: false });
+        } else if (/mossgestalt/.test(fNamn)) {
+          byten.push({ namn: 'Skuggsvamp', sub: 'Mörklila skogssvamp ur mossans veck', typ: 'item', tagen: false });
+          byten.push({ namn: 'Valvmossa', sub: 'Silvrigt glimmande urtidsmossa', typ: 'item', tagen: false });
+        } else {
+          byten.push({ namn: 'Färskt viltkött', gerProviant: 1, sub: 'Skärs ned till +1 Proviant för färden', typ: 'proviant', tagen: false });
+          byten.push({ namn: 'Rotkrasse', sub: 'Näringsrik rot från bestens stråk', typ: 'item', tagen: false });
+        }
       } else {
         const humPool = ['Proviant', 'Verau-kåda (+5 KP)', 'Eldsliljasalva (+5 KP)', 'Vyrk (+2 nästa slag)'];
         byten.push({ namn: humPool[Math.floor(Math.random() * humPool.length)], typ: 'item', tagen: false });
@@ -1682,24 +1704,29 @@ const Spelbok = (() => {
         }
         byten.forEach((b, idx) => {
           const gBild = (typeof TuschGalleri !== 'undefined' && TuschGalleri.hamtaForemalsBild) ? TuschGalleri.hamtaForemalsBild(b.namn) : '';
+          const subText = b.sub || (b.namn === 'Proviant' ? 'Läggs till dina ransoner' : 'Packas i din ränsel / vapen');
           rader.push(`
             <div class="bk-loot-row${b.tagen ? ' is-taken' : ''}">
               <div class="gear-row-lead">
                 ${gBild ? `<img src="${gBild}" alt="" class="gear-thumb gear-thumb-md" loading="lazy">` : ''}
-                <div><strong>${b.namn}</strong><div class="bk-loot-sub">${b.namn === 'Proviant' ? 'Läggs till dina ransoner' : 'Packas i din ränsel / vapen'}</div></div>
+                <div><strong>${b.namn}</strong><div class="bk-loot-sub">${subText}</div></div>
               </div>
               <button type="button" class="btn btn-sm" data-bk-loot="${idx}" ${b.tagen ? 'disabled' : ''}>${b.tagen ? 'Taget ✓' : 'Ta'}</button>
             </div>
           `);
         });
 
-        const sokKnapp = arBest
-          ? '🔪 Skär tillvara på bytet (1T6 + SK ≥ 9)'
-          : '🔍 Genomsök packning & fickor (1T6 + SK ≥ 9)';
+        const sokKnapp = arKonstrukt
+          ? '🔧 Bänd upp rustningsplåten (1T6 + SK ≥ 9)'
+          : arBest
+            ? '🔪 Flå & skär tillvara på bytet (1T6 + SK ≥ 9)'
+            : '🔍 Genomsök packning & fickor (1T6 + SK ≥ 9)';
+
+        const rubrikTag = arBest ? '✦ SEGER &bull; TA TILLVARA PÅ BYTET' : '✦ SEGER &bull; PLUNDRA DEN FALLNE';
 
         modal.querySelector('.strid-modal').innerHTML = `
           <div class="strid-header">
-            <div class="dialog-eyebrow">✦ SEGER &bull; PLUNDRA DEN FALLNE</div>
+            <div class="dialog-eyebrow">${rubrikTag}</div>
             <h2>${stridData.motstandare_namn} ligger fallen</h2>
             <p>Du drar efter andan efter drabbningen och ser vad som kan tas tillvara innan du fortsätter berättelsen.</p>
           </div>
@@ -1715,8 +1742,8 @@ const Spelbok = (() => {
         const plockaItem = (b) => {
           if (b.tagen) return;
           b.tagen = true;
-          if (b.namn === 'Proviant') {
-            KaraktarManager.uppdateraStat('proviant', 1);
+          if (b.namn === 'Proviant' || b.typ === 'proviant' || b.gerProviant) {
+            KaraktarManager.uppdateraStat('proviant', b.gerProviant || 1);
           } else {
             KaraktarManager.laggTillForemal(b.namn);
           }
@@ -1754,10 +1781,18 @@ const Spelbok = (() => {
           const t = StridSystem.kastT6();
           const tot = t + (nuK?.stats?.SK || 6);
           if (tot >= 9) {
-            const exSil = Math.floor(Math.random() * 5) + 3;
-            silverKvar += exSil;
-            byten.push({ namn: 'Proviant', typ: 'item', tagen: false });
-            sokMsg = `<strong>Skarp blick (${t} + SK ${nuK?.stats?.SK || 6} = ${tot} ≥ 9)!</strong> Du finner ytterligare <strong>${exSil} silver</strong> samt <strong>1 Proviant</strong>.`;
+            if (arKonstrukt) {
+              byten.push({ namn: 'Urkol i järndosa', sub: 'Extra smideskol bärgat ur järnrustningen', typ: 'item', tagen: false });
+              sokMsg = `<strong>Skicklig hand (${t} + SK ${nuK?.stats?.SK || 6} = ${tot} ≥ 9)!</strong> Under den spruckna bröstplåten bärgar du ytterligare en dosa <strong>Urkol</strong>.`;
+            } else if (arBest) {
+              byten.push({ namn: 'Extra viltkött', gerProviant: 1, sub: 'Skärs ned till +1 extra Proviant', typ: 'proviant', tagen: false });
+              sokMsg = `<strong>Skicklig hand (${t} + SK ${nuK?.stats?.SK || 6} = ${tot} ≥ 9)!</strong> Du skär rent och tar tillvara ytterligare <strong>1 Proviant</strong> färskt kött utan att skada bytet.`;
+            } else {
+              const exSil = Math.floor(Math.random() * 5) + 3;
+              silverKvar += exSil;
+              byten.push({ namn: 'Proviant', typ: 'item', tagen: false });
+              sokMsg = `<strong>Skarp blick (${t} + SK ${nuK?.stats?.SK || 6} = ${tot} ≥ 9)!</strong> Du finner ytterligare <strong>${exSil} silver</strong> samt <strong>1 Proviant</strong>.`;
+            }
           } else {
             sokMsg = `<strong>Inget mer funnet (${t} + SK ${nuK?.stats?.SK || 6} = ${tot} < 9).</strong> Inget ytterligare av värde går att rädda.`;
           }

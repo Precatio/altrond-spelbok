@@ -6508,8 +6508,12 @@
       "beskrivning": "Ett lågbent, slemtäckt sumpkräk med bred paddelkäke som kastar sig ur vassruggen när fotsteg närmar sig strandbanken.",
       "byten": [
         {
+          "id": "viltkott",
+          "chans": 0.8
+        },
+        {
           "id": "silvergadda",
-          "chans": 0.75
+          "chans": 0.7
         },
         {
           "id": "rotkrasse",
@@ -6517,10 +6521,10 @@
         }
       ],
       "silver": [
-        1,
-        4
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "vild_gravarg",
@@ -6535,22 +6539,18 @@
       "byten": [
         {
           "id": "vargskinn",
-          "chans": 0.8
+          "chans": 0.9
         },
         {
           "id": "viltkott",
-          "chans": 0.7
-        },
-        {
-          "id": "proviant",
-          "chans": 0.25
+          "chans": 0.85
         }
       ],
       "silver": [
         0,
-        2
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "tidvattenvarg",
@@ -6565,22 +6565,22 @@
       "byten": [
         {
           "id": "vargskinn",
+          "chans": 0.85
+        },
+        {
+          "id": "viltkott",
           "chans": 0.75
         },
         {
           "id": "ambertang",
-          "chans": 0.7
-        },
-        {
-          "id": "ambertangste",
-          "chans": 0.35
+          "chans": 0.55
         }
       ],
       "silver": [
-        2,
-        6
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "stromrocka",
@@ -6595,7 +6595,11 @@
       "byten": [
         {
           "id": "stromrocksgadd",
-          "chans": 0.85
+          "chans": 0.9
+        },
+        {
+          "id": "stromrocksgift",
+          "chans": 0.6
         },
         {
           "id": "fjordtorsk",
@@ -6603,10 +6607,10 @@
         }
       ],
       "silver": [
-        2,
-        5
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "flodvaltare",
@@ -6621,18 +6625,22 @@
       "byten": [
         {
           "id": "flodvaltarfjall",
-          "chans": 0.85
+          "chans": 0.9
+        },
+        {
+          "id": "viltkott",
+          "chans": 0.75
         },
         {
           "id": "silvergadda",
-          "chans": 0.7
+          "chans": 0.65
         }
       ],
       "silver": [
-        3,
-        9
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "klyftvavare",
@@ -6647,18 +6655,18 @@
       "byten": [
         {
           "id": "blindvavarsilke",
-          "chans": 0.8
+          "chans": 0.85
         },
         {
           "id": "lysmossa",
-          "chans": 0.65
+          "chans": 0.7
         }
       ],
       "silver": [
-        4,
-        10
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "vitpanter",
@@ -6673,18 +6681,18 @@
       "byten": [
         {
           "id": "vitpanterfall",
-          "chans": 0.85
+          "chans": 0.9
         },
         {
           "id": "viltkott",
-          "chans": 0.7
+          "chans": 0.8
         }
       ],
       "silver": [
-        2,
-        6
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "jarnvaktare",
@@ -6703,7 +6711,11 @@
         },
         {
           "id": "urkol",
-          "chans": 0.75
+          "chans": 0.8
+        },
+        {
+          "id": "himmelsjarn",
+          "chans": 0.45
         },
         {
           "id": "glodhammare",
@@ -6712,17 +6724,13 @@
         {
           "id": "smedsforlade",
           "chans": 0.25
-        },
-        {
-          "id": "himmelsjarn",
-          "chans": 0.35
         }
       ],
       "silver": [
-        8,
-        16
+        0,
+        0
       ],
-      "plundring_typ": "genomsok"
+      "plundring_typ": "barga"
     },
     {
       "id": "blindvavare",
@@ -6745,10 +6753,10 @@
         }
       ],
       "silver": [
-        5,
-        11
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "rotkrypare",
@@ -6763,18 +6771,22 @@
       "byten": [
         {
           "id": "rotkryparskal",
-          "chans": 0.85
+          "chans": 0.9
+        },
+        {
+          "id": "rotkrypargift",
+          "chans": 0.55
         },
         {
           "id": "skuggsvamp",
-          "chans": 0.7
+          "chans": 0.65
         }
       ],
       "silver": [
-        4,
-        10
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "tradslukare",
@@ -6789,18 +6801,18 @@
       "byten": [
         {
           "id": "veraukada",
-          "chans": 0.8
+          "chans": 0.85
         },
         {
           "id": "rotkryparskal",
-          "chans": 0.7
+          "chans": 0.75
         }
       ],
       "silver": [
-        6,
-        14
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "glodvask_vakt",
@@ -6831,8 +6843,8 @@
         }
       ],
       "silver": [
-        10,
-        18
+        6,
+        14
       ],
       "plundring_typ": "genomsok"
     },
@@ -6849,18 +6861,18 @@
       "byten": [
         {
           "id": "glodbockshorn",
-          "chans": 0.85
+          "chans": 0.9
         },
         {
           "id": "viltkott",
-          "chans": 0.75
+          "chans": 0.8
         }
       ],
       "silver": [
-        5,
-        12
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "fjallpanter",
@@ -6875,18 +6887,22 @@
       "byten": [
         {
           "id": "vitpanterfall",
-          "chans": 0.8
+          "chans": 0.85
+        },
+        {
+          "id": "viltkott",
+          "chans": 0.75
         },
         {
           "id": "skarnros",
-          "chans": 0.65
+          "chans": 0.55
         }
       ],
       "silver": [
-        4,
-        10
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "urvaktare_sten",
@@ -6917,10 +6933,11 @@
         }
       ],
       "silver": [
-        10,
-        20
+        8,
+        16
       ],
-      "plundring_typ": "genomsok"
+      "plundring_typ": "genomsok",
+      "skatt_etikett": "Forntida offermynt vid stenväktaren"
     },
     {
       "id": "arkivmal_svarm",
@@ -6935,18 +6952,18 @@
       "byten": [
         {
           "id": "klangkristall",
-          "chans": 0.8
+          "chans": 0.85
         },
         {
           "id": "ekofjaril",
-          "chans": 0.65
+          "chans": 0.7
         }
       ],
       "silver": [
-        6,
-        15
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "rimulv",
@@ -6961,11 +6978,11 @@
       "byten": [
         {
           "id": "rimulvsfall",
-          "chans": 0.85
+          "chans": 0.9
         },
         {
           "id": "viltkott",
-          "chans": 0.7
+          "chans": 0.8
         },
         {
           "id": "frimspack",
@@ -6973,10 +6990,10 @@
         }
       ],
       "silver": [
-        6,
-        14
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "frimbete_tjur",
@@ -6991,22 +7008,22 @@
       "byten": [
         {
           "id": "frimspack",
-          "chans": 0.9
+          "chans": 0.95
         },
         {
           "id": "renhorn",
-          "chans": 0.75
+          "chans": 0.85
         },
         {
-          "id": "rokt_vilt",
-          "chans": 0.5
+          "id": "viltkott",
+          "chans": 0.85
         }
       ],
       "silver": [
-        8,
-        16
+        0,
+        0
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa"
     },
     {
       "id": "minnesatare",
@@ -7025,22 +7042,18 @@
         },
         {
           "id": "valvmossa",
-          "chans": 0.7
-        },
-        {
-          "id": "stjarnsvamp_brygd",
-          "chans": 0.45
+          "chans": 0.75
         },
         {
           "id": "klangkristall",
-          "chans": 0.45
+          "chans": 0.5
         }
       ],
       "silver": [
-        12,
-        22
+        0,
+        0
       ],
-      "plundring_typ": "genomsok"
+      "plundring_typ": "flaa"
     },
     {
       "id": "timravar_skugga",
@@ -7071,10 +7084,11 @@
         }
       ],
       "silver": [
-        14,
-        26
+        10,
+        20
       ],
-      "plundring_typ": "genomsok"
+      "plundring_typ": "genomsok",
+      "skatt_etikett": "Ärgade silvermynt ur Timravars bältespung"
     },
     {
       "id": "raumas_boljeorm",
@@ -7105,10 +7119,11 @@
         }
       ],
       "silver": [
-        35,
-        55
+        25,
+        45
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa",
+      "skatt_etikett": "Gamla silvermynt ur vrakgömman i nästet"
     },
     {
       "id": "vedrasils_skogsgrip",
@@ -7139,10 +7154,11 @@
         }
       ],
       "silver": [
-        32,
-        50
+        20,
+        40
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa",
+      "skatt_etikett": "Silvermynt från fallna jägare i gripens bo"
     },
     {
       "id": "skardmasken",
@@ -7173,10 +7189,11 @@
         }
       ],
       "silver": [
-        40,
-        62
+        30,
+        50
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa",
+      "skatt_etikett": "Sjöns & schaktets samlade silverfynd i maskens håla"
     },
     {
       "id": "altrimils_urdrake",
@@ -7207,10 +7224,11 @@
         }
       ],
       "silver": [
-        55,
-        80
+        45,
+        70
       ],
-      "plundring_typ": "fla"
+      "plundring_typ": "flaa",
+      "skatt_etikett": "Uråldriga silvermynt i urdrakens skattgömma"
     }
   ],
   "uppdrag": [
