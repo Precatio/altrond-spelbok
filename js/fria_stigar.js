@@ -6,8 +6,8 @@
 
 const FriaStigar = (() => {
   const SAVE_KEY = 'altrond_fria_stigar_v1';
-  const DATA_URL = 'data/fria_stigar_varld.json?v=41';
-  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=41';
+  const DATA_URL = 'data/fria_stigar_varld.json?v=42';
+  const KRONIKOR_URL = 'data/fria_stigar_kronikor.json?v=42';
 
   const MAJOR_STADER = new Set(['umbryt', 'nedrynn', 'bragenor', 'taravoss', 'sundvar', 'skarntal', 'veyrdhal', 'askravel', 'eryndral', 'isvaldrim', 'altrum']);
 
@@ -117,7 +117,8 @@ const FriaStigar = (() => {
   let valtPosDrag = null;
   let valtNegDrag = null;
   let aktivTab = 'utforska';
-  let aktivStadSubtab = 'vardshus';
+  let aktivStadSubtab = 'kvarter';
+  let aktivKvarterMap = {};
   let aktivFaltbokTab = 'kronikor';
   let kartZoom = 1;
   let toastTimer = null;
@@ -843,6 +844,8 @@ const FriaStigar = (() => {
 
       const descEl = document.getElementById('ow-plats-beskrivning');
       if (descEl) descEl.innerHTML = '';
+      const cityPulseEl = document.getElementById('ow-city-pulse');
+      if (cityPulseEl) cityPulseEl.style.display = 'none';
 
       if (locCtrl) locCtrl.style.display = 'none';
       if (jPanel) {
@@ -895,6 +898,8 @@ const FriaStigar = (() => {
       const txt = arNatt ? (plats.beskrivning_natt || plats.beskrivning_dag) : plats.beskrivning_dag;
       descEl.innerHTML = txt.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
     }
+
+    renderaStadspuls(plats);
 
     // Dölj/visa Stadsfliken på rena vildmarksplatser
     const stadTab = document.getElementById('ow-tab-stad');
@@ -1372,9 +1377,11 @@ const FriaStigar = (() => {
     });
 
     const folkHar = (kronikaData.karaktarer || []).filter(npc => hamtaKaraktarPlats(npc) === plats.id);
+    const stadProf = (typeof StadslivMotor !== 'undefined') ? StadslivMotor.hamtaStadProfil(plats.id) : null;
+    const stadAntal = stadProf?.myller || 3;
     const dynFolk = (typeof SamtalsMotor !== 'undefined' && typeof SamtalsMotor.genereraStadsbesokare === 'function')
       ? (plats.typ === 'stad'
-        ? SamtalsMotor.genereraStadsbesokare(plats, state, varld, hamtaArstidNu(), 2)
+        ? SamtalsMotor.genereraStadsbesokare(plats, state, varld, hamtaArstidNu(), stadAntal)
         : (((state.dag + state.passIdx + plats.fara) % 3 === 0)
           ? SamtalsMotor.genereraStadsbesokare(plats, state, varld, hamtaArstidNu(), 1)
           : []))
@@ -1975,13 +1982,112 @@ const FriaStigar = (() => {
   }
 
   // ============================================================
-  // FLIK 2: STAD (VÄRDSHUS, MARKNAD, ANSLAGSTAVLA, EGET HEM)
+  // LEVANDE STADSPULS, KVARTER & KULTURELLA HÖGTIDER (v4.4)
+  // ============================================================
+  function renderaStadspuls(plats) {
+    const wrap = document.getElementById('ow-city-pulse');
+    if (!wrap) return;
+    if (plats.typ !== 'stad' || typeof StadslivMotor === 'undefined') {
+      wrap.style.display = 'none';
+      return;
+    }
+    const prof = StadslivMotor.hamtaStadProfil(plats.id);
+    if (!prof) {
+      wrap.style.display = 'none';
+      return;
+    }
+
+    const pulsText = StadslivMotor.hamtaDygnPuls(plats.id, state.passIdx, VADER_NAMN[state.vader]);
+    const hogtid = StadslivMotor.hamtaAktivHogtid(plats.id, state.dag);
+    const hogtidKey = `${plats.id}|d${state.dag}`;
+    const deltogHogtid = !!((state.hogtidDeltog || {})[hogtidKey]);
+
+    let html = `
+      <div class="ow-city-pulse-card">
+        <div class="ow-city-pulse-top">
+          <span class="ow-city-scale-tag">✦ ${esc(prof.storlek)}</span>
+          <span class="ow-city-culture-tag">${esc(prof.kultur)}</span>
+        </div>
+        <p class="ow-city-pulse-text">${esc(pulsText)}</p>
+        <div class="ow-city-pulse-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="ow-pulse-kvarter">✦ Vandra i stadens 4 kvarter</button>
+          <button type="button" class="btn btn-sm" id="ow-pulse-myller">Ströva i folkmyllret (1 pass)</button>
+        </div>
+      </div>
+    `;
+
+    if (hogtid) {
+      html += `
+        <div class="ow-festival-banner">
+          <div>
+            <div class="ow-chronicle-eyebrow">✦ Kulturell högtid i ${esc(plats.namn)} idag!</div>
+            <h4>${esc(hogtid.namn)}</h4>
+            <p>${esc(hogtid.beskrivning)} <em>${esc(hogtid.bonusText)}</em></p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="ow-btn-delta-hogtid" ${deltogHogtid ? 'disabled' : ''}>
+            ${deltogHogtid ? 'Redan deltagit idag ✓' : `✦ Delta i högtiden (${FARDIGHET_NAMN[hogtid.fard]?.split(' ')[0] || hogtid.fard} · sv ${hogtid.sv})`}
+          </button>
+        </div>
+      `;
+    }
+
+    wrap.innerHTML = html;
+    wrap.style.display = 'flex';
+
+    wrap.querySelector('#ow-pulse-kvarter')?.addEventListener('click', () => {
+      aktivStadSubtab = 'kvarter';
+      bytTab('stad');
+      renderaStad(plats);
+      document.getElementById('ow-pane-stad')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    wrap.querySelector('#ow-pulse-myller')?.addEventListener('click', () => {
+      framTid(1, 3);
+      const scen = StadslivMotor.genereraGatuScen(plats, state, markeMap);
+      visaInteraktivHandelse(scen);
+      renderaSidebar();
+    });
+
+    wrap.querySelector('#ow-btn-delta-hogtid')?.addEventListener('click', () => {
+      if (!hogtid || deltogHogtid) return;
+      if (!state.hogtidDeltog) state.hogtidDeltog = {};
+      state.hogtidDeltog[hogtidKey] = true;
+      framTid(1, 2);
+      const t = t6();
+      const fTot = hamtaFardighetsTotal(hogtid.fard);
+      const tot = t + fTot;
+      geXP(hogtid.xpFard || hogtid.fard, 2);
+      state.kp = Math.min(state.kpMax, state.kp + 3);
+      state.mattnad = Math.min(100, state.mattnad + 20);
+      if (tot >= hogtid.sv) {
+        const mynt = slumpInt(hogtid.silver[0], hogtid.silver[1]);
+        state.silver += mynt;
+        state.rykte[plats.id] = (state.rykte[plats.id] || 0) + 2;
+        laggLogg(`Utmärkte dig under ${hogtid.namn} i ${plats.namn} (+${mynt} silver & +2 rykte).`);
+        visaHandelseResultat(`✦ ${hogtid.namn} — Jubel i folkmassan!`,
+          `<p>Du kliver rakt in i festvimlet under <strong>${esc(hogtid.namn)}</strong> och visar upp dina färdigheter inför hundratals hurrande invånare (${t} + ${fTot} = ${tot} mot krav ${hogtid.sv}). Du belönas med <strong>${mynt} silvermynt</strong>, varm festmat (+3 KP) och ett starkt namn i ${esc(plats.namn)}!</p>`
+        );
+        visaToast(`Högtidsseger! +${mynt} Ag & +2 rykte.`, 'gold');
+      } else {
+        state.rykte[plats.id] = (state.rykte[plats.id] || 0) + 1;
+        visaHandelseResultat(`✦ ${hogtid.namn} — Fest och gemenskap`,
+          `<p>Konkurrensen bland lokalborna är knivskarp (${t} + ${fTot} = ${tot} mot krav ${hogtid.sv}), men du sveps med i musiken, bjuds på varm dryck och festmat (+3 KP) och vinner nya vänner bland åskådarna i ${esc(plats.namn)}.</p>`
+        );
+        visaToast(`Fin stund under ${hogtid.namn}! (+3 KP & +1 rykte)`, 'gold');
+      }
+      spara();
+      renderaAllt();
+    });
+  }
+
+  // ============================================================
+  // FLIK 2: STAD (KVARTER, VÄRDSHUS, MARKNAD, ANSLAGSTAVLA, EGET HEM)
   // ============================================================
   function renderaStad(plats) {
     const subtabs = document.querySelectorAll('#ow-stad-subtabs [data-subtab]');
     const hemBtn = document.getElementById('ow-btn-subtab-hem');
     if (hemBtn) hemBtn.style.display = plats.hus ? '' : 'none';
-    if (!plats.hus && aktivStadSubtab === 'hem') aktivStadSubtab = 'vardshus';
+    if (!plats.hus && aktivStadSubtab === 'hem') aktivStadSubtab = 'kvarter';
 
     subtabs.forEach(b => {
       b.classList.toggle('active', b.dataset.subtab === aktivStadSubtab);
@@ -1994,19 +2100,134 @@ const FriaStigar = (() => {
     const box = document.getElementById('ow-stad-content');
     if (!box) return;
 
+    const prof = (typeof StadslivMotor !== 'undefined') ? StadslivMotor.hamtaStadProfil(plats.id) : null;
+
+    if (aktivStadSubtab === 'kvarter' && prof) {
+      const valtId = aktivKvarterMap[plats.id] || prof.kvarter[0].id;
+      const kv = prof.kvarter.find(k => k.id === valtId) || prof.kvarter[0];
+      aktivKvarterMap[plats.id] = kv.id;
+
+      const aktKey = `${plats.id}|${kv.id}|d${state.dag}`;
+      const gjordIdag = !!((state.kvarterAktGjord || {})[aktKey]);
+
+      const kortHtml = prof.kvarter.map(k => {
+        const arAktiv = k.id === kv.id;
+        const klarMark = ((state.kvarterAktGjord || {})[`${plats.id}|${k.id}|d${state.dag}`]) ? ' <span style="color:var(--ink-gold)">✓</span>' : '';
+        return `
+          <button type="button" class="ow-district-card${arAktiv ? ' active' : ''}" data-valj-kvarter="${k.id}" aria-pressed="${arAktiv}">
+            <div class="ow-district-card-head"><span>${k.ikon}</span> <span>${esc(k.namn)}${klarMark}</span></div>
+            <small>${esc(k.underrubrik)}</small>
+          </button>
+        `;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="ow-district-grid">${kortHtml}</div>
+        <div class="ow-district-active-panel">
+          <div class="ow-chronicle-eyebrow">${kv.ikon} ${esc(plats.namn)} &bull; ${esc(prof.kultur)}</div>
+          <h3>${esc(kv.namn)}</h3>
+          <div class="para-text"><p>${esc(kv.beskrivning)}</p></div>
+          <div class="ow-district-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="ow-kv-aktivitet" ${gjordIdag ? 'disabled' : ''}>
+              ${gjordIdag ? 'Upplevt här idag ✓' : `✦ ${esc(kv.aktivitet.knapp)}`}
+            </button>
+            <button type="button" class="btn btn-sm" id="ow-kv-myller">Ströva i folkmyllret här (1 pass)</button>
+            <button type="button" class="btn btn-sm" id="ow-kv-folk">Tala med någon i vimlet</button>
+          </div>
+        </div>
+      `;
+
+      box.querySelectorAll('[data-valj-kvarter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          aktivKvarterMap[plats.id] = btn.dataset.valjKvarter;
+          renderaStad(plats);
+        });
+      });
+
+      box.querySelector('#ow-kv-aktivitet')?.addEventListener('click', () => {
+        if (gjordIdag) return;
+        if (!state.kvarterAktGjord) state.kvarterAktGjord = {};
+        state.kvarterAktGjord[aktKey] = true;
+        framTid(1, 3);
+        const a = kv.aktivitet;
+
+        if (a.typ === 'vila') {
+          state.kp = Math.min(state.kpMax, state.kp + (a.kp || 4));
+          if (a.bonusSlag) state.slagBonus = (state.slagBonus || 0) + a.bonusSlag;
+          if (a.xpFard) geXP(a.xpFard, 1);
+          visaHandelseResultat(`${kv.namn}`,
+            `<p>${esc(a.lyckad)}</p><p><em>Du återfår +${a.kp || 4} KP${a.bonusSlag ? ` och får +${a.bonusSlag} på ditt nästa prov` : ''}.</em></p>`
+          );
+          visaToast(`Återhämtning i ${kv.namn} (+${a.kp || 4} KP)!`, 'gold');
+        } else {
+          const t = t6();
+          const fTot = hamtaFardighetsTotal(a.fard);
+          const extra = state.slagBonus || 0;
+          state.slagBonus = 0;
+          const tot = t + fTot + extra;
+          geXP(a.fard, a.xp || 2);
+          if (tot >= a.sv) {
+            const mynt = a.silver ? slumpInt(a.silver[0], a.silver[1]) : 0;
+            if (mynt > 0) state.silver += mynt;
+            if (a.foremal && varld.foremal[a.foremal]) geForemal(a.foremal, 1);
+            if (a.bonusSlag) state.slagBonus = (state.slagBonus || 0) + a.bonusSlag;
+            state.rykte[plats.id] = (state.rykte[plats.id] || 0) + 1;
+            const fyndTxt = a.foremal && varld.foremal[a.foremal] ? ` + ${hamtaForemalDef(a.foremal).namn}` : '';
+            visaHandelseResultat(`✦ ${kv.namn} — Lyckat`,
+              `<p>${esc(a.lyckad)}</p><div class="ow-event-result">Slag: ${t} + ${fTot}${extra ? ` + ${extra}` : ''} = ${tot} (krav ${a.sv})${mynt ? ` · +${mynt} Ag` : ''}${esc(fyndTxt)} · +1 rykte</div>`
+            );
+            visaToast(`Framgång i ${kv.namn}!${mynt ? ` +${mynt} Ag` : ''}${fyndTxt}`, 'gold');
+          } else {
+            state.silver += 2;
+            visaHandelseResultat(`${kv.namn}`,
+              `<p>${esc(a.miss)}</p><div class="ow-event-result">Slag: ${t} + ${fTot}${extra ? ` + ${extra}` : ''} = ${tot} (krav ${a.sv}) · +2 Ag · +${a.xp || 2} XP</div>`
+            );
+          }
+        }
+        spara();
+        renderaAllt();
+      });
+
+      box.querySelector('#ow-kv-myller')?.addEventListener('click', () => {
+        framTid(1, 3);
+        const scen = StadslivMotor.genereraGatuScen(plats, state, markeMap);
+        visaInteraktivHandelse(scen);
+        renderaSidebar();
+      });
+
+      box.querySelector('#ow-kv-folk')?.addEventListener('click', () => {
+        if (typeof SamtalsMotor === 'undefined') return;
+        if (!state.stadsStrov) state.stadsStrov = {};
+        state.stadsStrov[plats.id] = (state.stadsStrov[plats.id] || 0) + 1;
+        const folk = SamtalsMotor.genereraStadsbesokare(plats, state, varld, hamtaArstidNu(), 1);
+        if (folk[0]) {
+          folk[0].intro = `I folkmyllret kring ${kv.namn} möter du ${folk[0].namn}.\n\n${folk[0].intro}`;
+          oppnaDynamiskPersonSamtal(folk[0], plats);
+        }
+      });
+      return;
+    }
+
     if (aktivStadSubtab === 'vardshus' && plats.vardshus) {
       const v = plats.vardshus;
+      const hogtidNu = (typeof StadslivMotor !== 'undefined') ? StadslivMotor.hamtaAktivHogtid(plats.id, state.dag) : null;
       const harAra = (state.kronikemarken || []).some(id => markeMap[id]?.typ === 'ara' || markeMap[id]?.typ === 'dad');
-      const matPris = harAra ? Math.max(1, Math.round(v.mat_pris * 0.8)) : v.mat_pris;
+      const rabatt = (harAra || hogtidNu) ? 0.8 : 1;
+      const matPris = Math.max(1, Math.round(v.mat_pris * rabatt));
       const senasteMarke = (state.kronikemarken || []).length > 0 ? markeMap[state.kronikemarken[state.kronikemarken.length - 1]] : null;
       const rykteRad = senasteMarke
         ? `<div class="ow-mark-reaction" style="margin:0.45rem 0 0.65rem">Vid borden tystnar sorlet ett ögonblick när värdshusvärden känner igen dig — ryktet om <strong>${esc(senasteMarke.namn)}</strong> har redan nått ${esc(plats.namn)}.${harAra ? ' Du bjuds på ett lägre pris vid grytan.' : ''}</div>`
         : '';
       const ryktenHtml = (v.rykten || []).map(r => `<li><em>”${esc(r)}”</em></li>`).join('');
+      const miljoText = prof?.vardshusKultur?.miljo || 'Härden knastrar, grytan sjuder och resande från hela Altrond byter nyheter över trätallrikarna.';
+      const rattHtml = prof?.vardshusKultur?.ratt
+        ? `<div class="ow-inn-dish"><strong>Husets skål &amp; gryta:</strong> ${esc(prof.vardshusKultur.ratt)}${hogtidNu ? ` <em>(Högtidspris idag!)</em>` : ''}</div>`
+        : '';
       box.innerHTML = `
         <div class="ow-action-card" style="margin-bottom:0.85rem">
           <h3>${esc(v.namn)}</h3>
-          <p>Härden knastrar, grytan sjuder och resande från hela Altrond byter nyheter över trätallrikarna.</p>
+          <p>${esc(miljoText)}</p>
+          ${rattHtml}
           ${rykteRad}
           <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-top:0.5rem">
             <button type="button" class="btn btn-primary btn-sm" id="ow-inn-mat">Ät varm måltid (${matPris} Ag → +5 KP, full mättnad)</button>

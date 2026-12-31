@@ -1501,6 +1501,169 @@
   line-height: 1.4;
 }
 
+/* ============================================================
+   LEVANDE STÄDER: STADSPULS, KVARTER & HÖGTIDER (v4.4)
+   ============================================================ */
+.ow-city-pulse-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0 0 1.2rem;
+}
+
+.ow-city-pulse-card {
+  border: 1px solid var(--rule-dark);
+  border-left: 4px solid var(--ink-gold);
+  background: linear-gradient(135deg, #fbf6e8, #f3e8cf);
+  padding: 0.85rem 1.05rem;
+}
+
+.ow-city-pulse-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+}
+
+.ow-city-scale-tag {
+  font-family: var(--font-title);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-red);
+}
+
+.ow-city-culture-tag {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.ow-city-pulse-text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-black);
+}
+
+.ow-city-pulse-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.65rem;
+}
+
+.ow-festival-banner {
+  border: 1px solid #b5822a;
+  border-left: 4px solid #9e2a1c;
+  background: linear-gradient(135deg, #fdf3d7, #f5e2b5);
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.ow-festival-banner h4 {
+  font-family: var(--font-title);
+  font-size: 0.98rem;
+  margin: 0.1rem 0 0.25rem;
+  color: #6b1a10;
+}
+
+.ow-festival-banner p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.45;
+  color: var(--ink-black);
+}
+
+.ow-district-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.95rem;
+}
+
+.ow-district-card {
+  text-align: left;
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-card);
+  padding: 0.72rem 0.85rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.ow-district-card:hover {
+  border-color: var(--ink-gold);
+  background: #faf3e2;
+}
+
+.ow-district-card.active {
+  border-color: var(--ink-red);
+  background: #f8eed6;
+  box-shadow: inset 3px 0 0 var(--ink-red);
+}
+
+.ow-district-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-title);
+  font-size: 0.9rem;
+  color: var(--ink-black);
+}
+
+.ow-district-card small {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.32;
+}
+
+.ow-district-active-panel {
+  border: 1px solid var(--rule-dark);
+  border-top: 3px solid var(--ink-gold);
+  background: var(--paper-card);
+  padding: 1.05rem 1.2rem;
+}
+
+.ow-district-active-panel h3 {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  margin: 0.15rem 0 0.45rem;
+  color: var(--ink-black);
+}
+
+.ow-district-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--rule-mid);
+}
+
+.ow-inn-dish {
+  margin: 0.45rem 0 0.35rem;
+  padding: 0.42rem 0.65rem;
+  background: #f7eed6;
+  border-left: 3px solid var(--ink-gold);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 680px) {
+  .ow-district-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Årstidspiller, taktiska stridsval & expeditionsbanner (v4.0) */
 .ow-season-pill {
   font-style: normal;

@@ -490,10 +490,10 @@ const SamtalsMotor = (() => {
       }
     }
 
-    // Fyll upp till `antal` (2–3) helt färska, unika personer för just denna stad, dag och skift!
+    // Fyll upp till `antal` (3–4 i storstäder, 2–3 i mindre städer) unika personer!
     const targetAntal = plats.typ === 'stad' ? Math.max(2, antal) : 1;
     let guard = 0;
-    while (resultat.length < targetAntal && guard++ < 20) {
+    while (resultat.length < targetAntal && guard++ < 32) {
       const fn = pick(rng, FORNAMN);
       const arBesokare = rng() < 0.35;
       let en = pick(rng, efternamnPool);
