@@ -2118,3 +2118,180 @@
 .ow-bg-card-body h3 {
   margin-top: 0;
 }
+
+/* ============================================================
+   SLUMPGENERATOR FÖR ROLLPERSONER I FRIA STIGAR
+   ============================================================ */
+.ow-randomizer-box {
+  border: 1px solid var(--ink-gold);
+  border-left: 4px solid var(--ink-red);
+  background: linear-gradient(135deg, #fbf4e3, #f3e8cf);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.45rem;
+}
+
+.ow-rand-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ow-rand-eyebrow {
+  font-family: var(--font-title);
+  font-size: 0.78rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-red);
+  margin-bottom: 0.25rem;
+}
+
+.ow-rand-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.42;
+  color: var(--ink-muted);
+  max-width: 52ch;
+}
+
+.ow-rand-btns {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ow-rand-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.8rem 0 0.85rem;
+}
+
+.ow-rand-chip {
+  font-family: var(--font-title);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  padding: 0.26rem 0.65rem;
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-card);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.ow-rand-chip:hover {
+  border-color: var(--ink-gold);
+  color: var(--ink-black);
+}
+
+.ow-rand-chip.active {
+  background: var(--ink-black);
+  border-color: var(--ink-black);
+  color: #f6efe0;
+}
+
+.ow-rand-preview {
+  display: flex;
+  gap: 0.95rem;
+  align-items: flex-start;
+  padding: 0.8rem 0.9rem;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-mid);
+}
+
+.ow-rand-portratt {
+  width: 78px;
+  height: 104px;
+  object-fit: cover;
+  object-position: top center;
+  flex-shrink: 0;
+}
+
+.ow-rand-preview-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.ow-rand-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.ow-rand-name-row strong {
+  font-family: var(--font-title);
+  font-size: 1.12rem;
+  color: var(--ink-black);
+}
+
+.ow-rand-sub {
+  font-size: 0.86rem;
+  color: var(--ink-gold);
+  font-style: italic;
+}
+
+.ow-rand-utseende {
+  font-size: 0.9rem;
+  line-height: 1.42;
+  color: var(--ink-muted);
+  font-style: italic;
+  margin-bottom: 0.45rem;
+}
+
+.ow-rand-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.ow-rand-pill {
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 0.14rem 0.48rem;
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-base);
+  color: var(--ink-black);
+}
+
+.ow-rand-mal {
+  font-size: 0.84rem;
+  color: var(--ink-black);
+}
+
+@keyframes owRandFlash {
+  0% { box-shadow: 0 0 0 2px var(--ink-gold); background: #fff9ea; }
+  100% { box-shadow: none; background: var(--paper-card); }
+}
+
+.ow-rand-flash {
+  animation: owRandFlash 0.55s ease-out;
+}
+
+@media (max-width: 640px) {
+  .ow-randomizer-box {
+    padding: 0.85rem 0.9rem;
+  }
+  .ow-rand-preview {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .ow-rand-name-row,
+  .ow-rand-pills {
+    justify-content: center;
+  }
+  .ow-rand-btns {
+    width: 100%;
+  }
+  .ow-rand-btns .btn {
+    flex: 1;
+    text-align: center;
+  }
+}

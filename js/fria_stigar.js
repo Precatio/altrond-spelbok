@@ -75,6 +75,170 @@ const FriaStigar = (() => {
     'Samla en förmögenhet på 300 silver genom fri handel'
   ];
 
+  // Rik slumpgenerator för rollpersoner (tusentals unika kombinationer i Altrond-kanon)
+  const SLUMP_NAMN = [
+    'Tova', 'Eirik', 'Svala', 'Bram', 'Kira', 'Halvor', 'Nira', 'Rulor',
+    'Astrid', 'Keld', 'Yrsa', 'Torsten', 'Maren', 'Alrik', 'Signe', 'Orvar',
+    'Freja', 'Vidar', 'Disa', 'Gunnar', 'Hilda', 'Leif', 'Runa', 'Soren',
+    'Vilde', 'Torkel', 'Idun', 'Hakon', 'Elin', 'Rurik', 'Alva', 'Stig',
+    'Bera', 'Kormak', 'Liv', 'Skarde', 'Miren', 'Varn', 'Eyra', 'Bolk',
+    'Sivra', 'Gerd', 'Jorik', 'Unn', 'Ulf', 'Nora', 'Tora', 'Kalar',
+    'Iselin', 'Ragna', 'Vemund', 'Ylva', 'Arvid', 'Sunniva', 'Osva', 'Haldor',
+    'Brynja', 'Torvald', 'Siri', 'Måns'
+  ];
+
+  const SLUMP_EPITET_ALLMAN = [
+    'den tystlåtna', 'Vägfararen', 'med silverblicken', 'den rastlösa',
+    'av dimmiga stigar', 'den skarpögda', 'Svartkappan', 'den oförvägna',
+    'den tålmodiga', 'Stiglös', 'av gråa gryningar', 'den lättrörliga',
+    'Vindfångaren', 'den fåordiga', 'med kalla händer', 'av gamla vägar',
+    'den bärkraftiga', 'Gränslöparen', 'den skarptungade', 'Skymningsfot'
+  ];
+
+  const SLUMP_EPITET_RIKE = {
+    umbryt:    ['från sjätte piren', 'av Umbryts gränder', 'Saltsprut', 'av Svarta stranden'],
+    nedrynn:   ['från Slussvars dammar', 'Kvarnvandraren', 'av Vatfloden', 'Pråmfot'],
+    taravoss:  ['av Sydfjordarna', 'Kustvandraren', 'Saltstänk', 'från Tarahavns kajer'],
+    skarntal:  ['av Malgurds djup', 'Sotnäve', 'Malmlyssnaren', 'av Trimfjäll'],
+    veyrdhal:  ['Skogslöparen', 'av Rieldhavrs kronor', 'Mossfot', 'Rotlyssnaren'],
+    askravel:  ['Askfot', 'av Glodvars ugnar', 'Basaltnäve', 'av Brakkos rök'],
+    bragenor:  ['av Bragi-häll', 'Kvädesvandraren', 'av Sju vägar', 'Höstskalden'],
+    isvaldrim: ['av norra vinden', 'Frostbiten', 'av Frim-halls is', 'Rimspåraren']
+  };
+
+  const SLUMP_UTS_BLICK = [
+    'Väderbitet ansikte och lugna, grå ögon',
+    'Smal och senig med skarp, vaksam blick',
+    'Bredaxlad med ett blekt ärr över vänstra ögonbrynet',
+    'Solbränd hud, djupa skrattfåror och mörkt flätat hår',
+    'Gråsprängt hår, kalkdammiga knogar och stadig blick',
+    'Ung men härdad med vindpinade kinder och raka axlar',
+    'Lång och knotig med mörka ögon under buskiga bryn',
+    'Fräkniga kinder, rufsigt rödbrunt hår och snabbt leende',
+    'Blek hy, skarpa kindben och stillsamt granskande blick',
+    'Kortklippt skägg, sotstänk vid tinningen och stadiga händer',
+    'Kraftig byggnad, tjocka flätor och ögon som sällan blinkar',
+    'Vindrufsigt ljust hår, spruckna läppar och en envis haka',
+    'Mörka ringar under ögonen, spänstig gång och svalt uttryck',
+    'Tätvuxen och jordnära med värme i blicken och ärrade fingrar',
+    'Högrest hållning, silverstrimmor vid tinningarna och lugn stämma',
+    'Skarp profil, saltblekt hår och vaksamma rörelser'
+  ];
+
+  const SLUMP_UTS_KLADSEL = [
+    'i tjärad oljerock och lappad vadmal',
+    'klädd i grov sälskinnsmantel och stickad ullhalsduk',
+    'i sotfläckat läderförkläde och mörk ylletröja',
+    'i mossgrön regnkappa med hårt lindade benlindor',
+    'i skiffergrå resedräkt och höga järnskodda stövlar',
+    'i pälsbrämad fjällrock med brett kopparspänne',
+    'i sliten blågrå sjömanströja och oljad läderväst',
+    'i rostbrun ulltunika med kraftigt verktygsbälte',
+    'i askfärgad vandrarkappa med djup huva',
+    'i vaxad regnrock över nött ringvävd krage',
+    'i mörk yllerock med mässingsknappar och läderhandskar',
+    'i lapptäckt pälskofta och breda remmar över bröstet',
+    'i enkel oblekt linneskjorta under tjock skinnväst',
+    'i lång barkfärgad skogsmantel som doftar kåda',
+    'i tjock mörkblå hamnrock med nötta ärmslut',
+    'i sliten grå vadmalskappa med utsirat benspänne'
+  ];
+
+  const SLUMP_UTS_KANNETECKEN = [
+    'med en skårad fiskekniv vid bältet',
+    'och en liten silverring vid tinningen',
+    'med svag doft av tjära, rök och vild timjan',
+    'med en nött kompass i mässing i bröstfickan',
+    'och en flätad läderrem hårt lindad kring handleden',
+    'med en liten rå bergkristall i snöre om halsen',
+    'med ständigt bläck- och kådfläckade fingrar',
+    'och en sliten vandringsstav i mörk ask',
+    'med tre skramlande benamuletter vid packningen',
+    'och en liten ihoprullad skissbok instucken i bältet',
+    'med ett trasigt kopparspänne lagat med ståltråd',
+    'och en kort hornpipa som alltid vilar i fickan',
+    'med en smal väska full av torkade rötter och snören',
+    'och en vaxförseglad lädertub slängd över ryggen',
+    'med ett gammalt mynt från Umbryt fastknutet vid kragen',
+    'och en liten glödande lykta dinglande från ränseln'
+  ];
+
+  const SLUMP_MAL = [
+    'Köpa egen segelsnipa och stuga vid havet',
+    'Fälla ett av de fyra legendariska vidundren i norr',
+    'Kartlägga alla fjorton riken och upptäcka tolv landmärken',
+    'Samla en förmögenhet på 300 silver genom fri handel',
+    'Sätta fot på alla sex mytomspunna platser i Altrond',
+    'Bygga ett eget hem i Bragenor och leva på handel och visor',
+    'Bli den främsta isjägaren på Nordanhavets packis',
+    'Samla sällsynta örter från Myrkveden och brygga egna kurer',
+    'Fiska silvergädda och fjordtorsk i varje hamnstad längs kusten',
+    'Tjäna ihop till finaste basaltstål i Glodvars glödterrasser',
+    'Vandra ensam från Umbryts pirar ända upp till Isvaldrims glaciärer',
+    'Skaffa trogna följeslagare och lösa varje sidokrönika på vägen',
+    'Överleva en hel vinter i norr utan att någonsin svälta',
+    'Finna Veloruns Dränkta Katedral och återvända levande',
+    'Göra sig ett aktat namn vid värdshusen från Taravoss till Eryndral',
+    'Smida eller köpa mästarvapen och pröva dem mot vildmarkens fasor',
+    'Driva en lönsam handelsrutt mellan Skarntals gruvor och kuststäderna',
+    'Höra Storklockan Klár-häll ringa över Eryndrals molnhav',
+    'Stå vid Vedrasils Hjärterot djupt inne i Veyrdhals urskog',
+    'Leva ett fritt, skuldfritt liv med packåsna, tält och öppen horisont',
+    'Betala av gamla skulder och köpa en egen bostad i sin hemstad',
+    'Samla pälsar och horntroféer från höglandets farligaste jaktmarker',
+    'Rida eller segla runt hela kontinenten under ett enda år',
+    'Se Orunvels Spegelsjö under norrskenet och minnas allt på kartan'
+  ];
+
+  const SLUMP_ARKETYPER = {
+    fri: {
+      namn: 'Helt fri slump',
+      bgs: null,
+      ursprung: null,
+      fokusSkills: null,
+      preferHighDanger: false
+    },
+    sjo: {
+      namn: 'Sjö & kust',
+      bgs: ['fiskare', 'skarsjoman', 'pramhandlare', 'fri_vandrare'],
+      ursprung: ['umbryt', 'taravoss', 'nedrynn'],
+      fokusSkills: ['fiske', 'handel', 'vildmark'],
+      preferHighDanger: false
+    },
+    vildmark: {
+      namn: 'Vildmark & jakt',
+      bgs: ['ortvandrare', 'kronvavare', 'isjagare', 'skarsjoman'],
+      ursprung: ['veyrdhal', 'isvaldrim', 'bragenor'],
+      fokusSkills: ['jakt', 'orter', 'vildmark'],
+      preferHighDanger: false
+    },
+    handel: {
+      namn: 'Hantverk & handel',
+      bgs: ['smedsgesall', 'pramhandlare', 'skald', 'fri_vandrare'],
+      ursprung: ['bragenor', 'nedrynn', 'skarntal', 'umbryt'],
+      fokusSkills: ['handel', 'hantverk', 'orter'],
+      preferHighDanger: false
+    },
+    hardad: {
+      namn: 'Härdad äventyrare',
+      bgs: ['klyftspejare', 'isjagare', 'smedsgesall', 'skarsjoman'],
+      ursprung: ['askravel', 'isvaldrim', 'skarntal', 'veyrdhal'],
+      fokusSkills: ['strid', 'vildmark', 'jakt'],
+      preferHighDanger: true
+    }
+  };
+
+  const DRAG_KONFLIKTER = {
+    vaderbiten: 'klen_fysik',
+    skarp_handel: 'otalig_affarer',
+    talamodig_fiskare: 'landkrabba',
+    ortkannare: 'hetsig',
+    krigsvan: 'fredlig',
+    stiglosa: 'frusen'
+  };
+
+  let valdSlumpArketyp = 'fri';
+
   const URSPRUNG = [
     { id: 'umbryt', namn: 'Umbryt', bonusText: '+1 Örtkunskap, +1 Handel', bonus: { orter: 1, handel: 1 }, kp: 0 },
     { id: 'nedrynn', namn: 'Nedrynn', bonusText: '+1 Fiske, +1 Hantverk', bonus: { fiske: 1, hantverk: 1 }, kp: 0 },
@@ -581,18 +745,188 @@ const FriaStigar = (() => {
     return { bg, urs, pos, neg, fard, kpMax, ks };
   }
 
+  function slumpUr(lista) {
+    return lista[Math.floor(Math.random() * lista.length)];
+  }
+
+  function uppdateraSkapandePreviewCard(calc) {
+    const namnEl = document.getElementById('ow-rand-namn');
+    const rollEl = document.getElementById('ow-rand-roll');
+    const utsEl = document.getElementById('ow-rand-utseende');
+    const pillsEl = document.getElementById('ow-rand-pills');
+    const malEl = document.getElementById('ow-rand-mal');
+    const portEl = document.getElementById('ow-rand-portratt');
+    if (!namnEl || !calc) return;
+
+    const namn = (document.getElementById('ow-input-namn')?.value || '').trim() || 'Tova';
+    const epitet = (document.getElementById('ow-input-epitet')?.value || '').trim();
+    const utseende = (document.getElementById('ow-input-utseende')?.value || '').trim();
+    const livsmal = (document.getElementById('ow-input-mal')?.value || '').trim();
+    const startId = document.getElementById('ow-select-startplats')?.value || calc.bg.start_plats;
+    const startPlats = hamtaPlats(startId);
+
+    namnEl.textContent = epitet ? `${namn} ${epitet}` : namn;
+    rollEl.textContent = `${calc.bg.namn} · från ${calc.urs.namn} · börjar i ${startPlats ? startPlats.namn : 'Umbryt'}`;
+
+    if (portEl && typeof TuschGalleri !== 'undefined') {
+      portEl.src = TuschGalleri.hamtaKallPortratt(calc.bg.id, true);
+      portEl.alt = `${namn} — ${calc.bg.namn}`;
+    }
+
+    if (utsEl) {
+      utsEl.textContent = utseende || 'Välj ett eget utseende eller tryck på Slumpa vandrare för inspiration.';
+    }
+
+    if (pillsEl) {
+      const toppSkills = Object.entries(calc.fard)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([fid, v]) => `${FARDIGHET_NAMN[fid].split(' ')[0]} ${v}`);
+      const pills = [
+        `KP ${calc.kpMax}`,
+        `KS ${calc.ks}`,
+        `${calc.bg.silver} Ag`,
+        ...toppSkills
+      ];
+      if (calc.pos) pills.push(`✦ ${calc.pos.namn}`);
+      if (calc.neg) pills.push(`✕ ${calc.neg.namn}`);
+      pillsEl.innerHTML = pills.map(t => `<span class="ow-rand-pill">${esc(t)}</span>`).join('');
+    }
+
+    if (malEl) {
+      malEl.innerHTML = livsmal
+        ? `<strong>Livsmål:</strong> ${esc(livsmal)}`
+        : '';
+      malEl.style.display = livsmal ? 'block' : 'none';
+    }
+  }
+
+  function slumpaVandrare(arketypId = valdSlumpArketyp) {
+    const ark = SLUMP_ARKETYPER[arketypId] || SLUMP_ARKETYPER.fri;
+    const bgs = hamtaAllaBakgrunder();
+    const bgPool = ark.bgs ? bgs.filter(b => ark.bgs.includes(b.id)) : bgs;
+    const valdBg = slumpUr(bgPool.length ? bgPool : bgs);
+    valdBgId = valdBg.id;
+
+    // Välj ursprungsrike (ibland hemrike, ibland spännande utifrån!)
+    const ursPool = ark.ursprung ? URSPRUNG.filter(u => ark.ursprung.includes(u.id)) : URSPRUNG;
+    const valdUrs = (Math.random() < 0.72 && ursPool.length) ? slumpUr(ursPool) : slumpUr(URSPRUNG);
+    valtUrsprungId = valdUrs.id;
+
+    // Välj startstad (oftast yrkets/ursprungets stad, ibland en oväntad stad i Altrond)
+    const stader = varld.platser.filter(p => p.typ === 'stad');
+    let startId = valdBg.start_plats;
+    const r = Math.random();
+    if (ark.preferHighDanger && r < 0.55) {
+      const tuffa = stader.filter(p => p.fara >= 3);
+      if (tuffa.length) startId = slumpUr(tuffa).id;
+    } else if (r < 0.55) {
+      startId = valdBg.start_plats;
+    } else if (r < 0.78 && stader.some(p => p.id === valdUrs.id)) {
+      startId = valdUrs.id;
+    } else if (stader.length) {
+      startId = slumpUr(stader).id;
+    }
+
+    // Slumpa namn, epitet, 3-delat utseende och livsmål
+    const namn = slumpUr(SLUMP_NAMN);
+    const epitetPool = [...SLUMP_EPITET_ALLMAN, ...(SLUMP_EPITET_RIKE[valdUrs.id] || [])];
+    const epitet = Math.random() < 0.85 ? slumpUr(epitetPool) : '';
+    const utseende = `${slumpUr(SLUMP_UTS_BLICK)}, ${slumpUr(SLUMP_UTS_KLADSEL)} ${slumpUr(SLUMP_UTS_KANNETECKEN)}.`;
+    const mal = slumpUr(SLUMP_MAL);
+
+    // Fördela 4 fria färdighetspoäng (blandar yrkesstyrkor, arketyp och slump)
+    const allaSkills = Object.keys(FARDIGHET_NAMN);
+    friaPoang = { fiske: 0, jakt: 0, orter: 0, hantverk: 0, handel: 0, strid: 0, vildmark: 0 };
+    const starkaBgSkills = allaSkills.filter(fid => (valdBg.fardigheter[fid] || 1) >= 2);
+    for (let i = 0; i < FRI_POANG_MAX; i++) {
+      let pool = allaSkills;
+      const roll = Math.random();
+      if (ark.fokusSkills && roll < 0.5) pool = ark.fokusSkills;
+      else if (starkaBgSkills.length && roll < 0.82) pool = starkaBgSkills;
+      const chosen = slumpUr(pool);
+      friaPoang[chosen] = (friaPoang[chosen] || 0) + 1;
+    }
+
+    // Slumpa balanserat karaktärsdragspar (~78 %) eller rent bygge (~22 %), utan motsägelser
+    if (Math.random() < 0.78) {
+      const pos = slumpUr(POS_DRAG);
+      const konflikt = DRAG_KONFLIKTER[pos.id];
+      const negPool = NEG_DRAG.filter(d => d.id !== konflikt);
+      const neg = slumpUr(negPool);
+      valtPosDrag = pos.id;
+      valtNegDrag = neg.id;
+    } else {
+      valtPosDrag = null;
+      valtNegDrag = null;
+    }
+
+    // Synka alla formulärfält & kort i gränssnittet
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    setVal('ow-input-namn', namn);
+    setVal('ow-input-epitet', epitet);
+    setVal('ow-input-utseende', utseende);
+    setVal('ow-input-mal', mal);
+    setVal('ow-select-startplats', startId);
+
+    document.querySelectorAll('#ow-origin-grid [data-orig]').forEach(c => {
+      c.classList.toggle('selected', c.dataset.orig === valtUrsprungId);
+    });
+    document.querySelectorAll('#ow-bg-grid [data-bg]').forEach(c => {
+      c.classList.toggle('selected', c.dataset.bg === valdBgId);
+    });
+    document.querySelectorAll('#ow-pos-drag-list [data-drag]').forEach(c => {
+      c.classList.toggle('selected', c.dataset.drag === valtPosDrag);
+      c.classList.toggle('pos', c.dataset.drag === valtPosDrag);
+    });
+    document.querySelectorAll('#ow-neg-drag-list [data-drag]').forEach(c => {
+      c.classList.toggle('selected', c.dataset.drag === valtNegDrag);
+      c.classList.toggle('neg', c.dataset.drag === valtNegDrag);
+    });
+
+    renderaSkapandePoangOchPreview();
+
+    const prevCard = document.getElementById('ow-rand-preview');
+    if (prevCard) {
+      prevCard.classList.remove('ow-rand-flash');
+      void prevCard.offsetWidth;
+      prevCard.classList.add('ow-rand-flash');
+    }
+    const fullNamn = epitet ? `${namn} ${epitet}` : namn;
+    visaToast(`🎲 Slumpade fram ${fullNamn} (${valdBg.namn})`, 'gold');
+  }
+
   function initStartSkarm() {
     const setupChips = (inpId, chipsId, lista) => {
       const inp = document.getElementById(inpId);
       const chips = document.getElementById(chipsId);
       if (!inp || !chips) return;
       chips.innerHTML = lista.map(t => `<button type="button" class="mini-chip">${esc(t)}</button>`).join('');
-      chips.querySelectorAll('.mini-chip').forEach(b => b.addEventListener('click', () => { inp.value = b.textContent; }));
+      chips.querySelectorAll('.mini-chip').forEach(b => b.addEventListener('click', () => {
+        inp.value = b.textContent;
+        renderaSkapandePoangOchPreview();
+      }));
+      inp.addEventListener('input', () => renderaSkapandePoangOchPreview());
     };
     setupChips('ow-input-namn', 'ow-namn-chips', NAMN_FORSLAG);
     setupChips('ow-input-epitet', 'ow-epitet-chips', EPITET_FORSLAG);
     setupChips('ow-input-utseende', 'ow-utseende-chips', UTSEENDE_FORSLAG);
     setupChips('ow-input-mal', 'ow-mal-chips', MAL_FORSLAG);
+
+    // Slumpgeneratorns knappar & arketypfilter
+    document.querySelectorAll('#ow-rand-filters [data-ark]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        valdSlumpArketyp = btn.dataset.ark || 'fri';
+        document.querySelectorAll('#ow-rand-filters [data-ark]').forEach(x => x.classList.toggle('active', x === btn));
+        slumpaVandrare(valdSlumpArketyp);
+      });
+    });
+    document.getElementById('ow-btn-slumpa-vandrare')?.addEventListener('click', () => slumpaVandrare(valdSlumpArketyp));
+    document.getElementById('ow-btn-slumpa-botten')?.addEventListener('click', () => {
+      slumpaVandrare(valdSlumpArketyp);
+      document.getElementById('ow-randomizer-box')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('ow-btn-starta-topp')?.addEventListener('click', skapaNyVandrare);
 
     // Ursprungsriken
     const origGrid = document.getElementById('ow-origin-grid');
@@ -619,6 +953,7 @@ const FriaStigar = (() => {
       startSel.innerHTML = stader.map(p =>
         `<option value="${p.id}">${esc(p.namn)} (Fara ${p.fara}/5 · ${esc(p.rike)})</option>`
       ).join('');
+      startSel.addEventListener('change', () => renderaSkapandePoangOchPreview());
     }
 
     // Bakgrunder
@@ -726,6 +1061,8 @@ const FriaStigar = (() => {
         <span><strong>Härkomst:</strong> ${esc(calc.urs.namn)}</span>
       `;
     }
+
+    uppdateraSkapandePreviewCard(calc);
   }
 
   function skapaNyVandrare() {
