@@ -7,7 +7,7 @@
       "tid": "Den tolfte morgonen i andra höstmånaden · Gryning",
       "kartpunkt": "taravoss",
       "musik": "assets/musik/Tharavos.mp3",
-      "bild": "assets/bilder/precatio5592_fantasy_medieval_city_harbour_area_medieval_sail_4523e0c9-613a-419f-8a95-4546e0456f54_3.jpg",
+      "bild": "assets/bilder/scen_nya_0677.jpg",
       "bildtext": "Tarahavns dimmiga kanaler i gryningen, med Raumas Stora Havstempel resande sig över husen medan tidvattnet står onaturligt stilla.",
       "text": "Du står ensam ytterst på **Yttre Lotsbryggan** i **Tarahavn** och ser ned i ett hav som glömt hur man andas. Som **fjordlots av Huset Tirven** har du läst Taravoss vatten i femton år — varje vändning mellan flod och ebb, varje strömvirvel kring de regnsvarta basaltklipporna. Ändå ligger kanalerna i gryningen lika orörliga som kallt, smält bly. Tidvattnet har dragit sig tillbaka fyra hela alnar under lågvatten och frusit där. Längs kajmurarna blottas långa, slemgröna bälten av havstulpaner och spruckna ekpålar som aldrig sett dagsljus i mannaminne, och lukten av torrlagd tång och vått järn ligger tung mellan gavelhusen.\n\nÖver hustaken reser sig kupolen på **Raumas Stora Havstempel** i blekt morgondis. En skugga vilar ännu över ditt namn i Fjordrådet sedan din far lät en oförtullad kogg från Varghaul slinka förbi i fjol — men just nu skär något annat rakt igenom morgonens tystnad. Genom den smala rännan där djupt vatten ännu bär glider en låg, tvåskrovig smuggelkatamaran in mot **Tredje kajen**, med sargade segel, klumpigt lappad bordläggning och en blekviolett **gränslykta** brinnande i fören.",
       "val": [
@@ -24,7 +24,7 @@
       "tid": "Den tolfte morgonen i andra höstmånaden · Gryning",
       "kartpunkt": "taravoss",
       "musik": "assets/musik/Tharavos.mp3",
-      "bild": "assets/bilder/precatio5592_fantasy_medieval_city_harbour_area_medieval_sail_4523e0c9-613a-419f-8a95-4546e0456f54_3.jpg",
+      "bild": "assets/bilder/precatio5592_A_fantasy_city_bustling_with_life_--sref_httpss._3bdbc918-4046-4da6-a2df-81f2ce06912c_3.jpg",
       "bildtext": "Tarahavns dimmiga kanaler i gryningen, med Raumas Stora Havstempel resande sig över husen medan tidvattnet står onaturligt stilla.",
       "text": "I fönstersmygen till **Huset Trossavels** smala morgonbod hänger din blanknötta **kopparvåg** alldeles orörlig. Vanligtvis får svallvågorna från de första saltpråmarna vågskålarna att klirra stilla mot varandra vid gryning, men denna morgon når inte ett enda kluckande upp genom den öppna luckan. Som **saltvägare och skrivare** har du sett sjöförsäkringar spricka och koggar gå under i höststormar, men aldrig ett tidvatten som fallit fyra alnar och stannat likt en förstenad spegel mellan Tarahavns mörka stenhus.\n\nDu drar manteln tätare kring axlarna. Sedan du i våras vägrade stämpla ett förfalskat bärgningsbrev åt **Varghaul den Trotslöse** har du lärt dig hålla blicken vaken i dimman. Och just nu drar något din blick rakt mot hamninloppet: genom kanalens enda djupa strömränna glider en låg, saltstänkt katamaran med revade, sönderslitna segel in mot **Tredje kajen**. I dess stäv brinner ingen vanlig skeppslykta, utan ett svagt, envist **violett sken** som ingen tullknekt i Tarahavn borde missa — men kajen ligger kusligt öde.",
       "val": [
@@ -41,7 +41,7 @@
       "tid": "Den tolfte morgonen i andra höstmånaden · Gryning",
       "kartpunkt": "taravoss",
       "musik": "assets/musik/Tharavos.mp3",
-      "bild": "assets/bilder/precatio5592_fantasy_medieval_city_harbour_area_medieval_sail_4523e0c9-613a-419f-8a95-4546e0456f54_3.jpg",
+      "bild": "assets/bilder/precatio5592_A_storm-swept_coastal_fantasy_scene_inhabited_by_0711447a-e10b-4653-bf82-ea7d409ec9b1_3.jpg",
       "bildtext": "Tarahavns dimmiga kanaler i gryningen, med Raumas Stora Havstempel resande sig över husen medan tidvattnet står onaturligt stilla.",
       "text": "Du stiger upp från ditt gryningspass vid **Raumas Stora Havstempel** med saltfrost i sälskinnsrockens fållar och bärgningshaken vilande tungt mot axeln. Som **saltoffrare och dykarvakt av Huset Havnimir** har du känt kalla strömmar slita i benen på tio famnars djup — och du minns alltför väl den natt i vintras när varma, blekblå virvlar bröt fram under isen i den övergivna **Mirvel-fjorden**. Att du bröt överprästinnans tystnadsbud och berättade vad du såg hänger ännu som en kall dimma över din tjänst.\n\nNu står samma ofattbara stillhet över hela **Tarahavn**. Fyra alnar under vanligt lågvatten ligger vattnet blankt, tungt och stumt, medan blå tempelpråmar vilar snett i dyn. Just när du lutar dig ut över basaltbalustraden skär en låg, hårt medfaren katamaran fram genom dimman mot **Tredje kajen**. Skrovet är skavt av klippor, men i fören glöder en **violett gränslykta** likt ett sista envist tecken ur en annan del av världen.",
       "val": [
@@ -248,7 +248,7 @@
           "goto": 14
         }
       ],
-      "bild": "assets/bilder/ereb_skymningshus.jpg",
+      "bild": "assets/bilder/scen_nya_0676.jpg",
       "bildtext": "Täta stenhus och gränder i kvällningens skugga"
     },
     {
@@ -365,7 +365,7 @@
           "goto": 15
         }
       ],
-      "bild": "assets/bilder/ereb_nattgrand_1.jpg",
+      "bild": "assets/bilder/precatio5592_A_fantasy_city_bustling_with_life_--sref_httpss._b76d34d7-ee40-4a5f-a587-439f73d5de8d_0.jpg",
       "bildtext": "Repslagargränd i morgondimman"
     },
     {
@@ -390,7 +390,7 @@
       "tid": "Den tolfte morgonen i andra höstmånaden · Förmiddag",
       "kartpunkt": "taravoss",
       "musik": "assets/musik/Tharavos.mp3",
-      "bild": "assets/bilder/precatio5592_fantasy_medieval_city_harbour_area_medieval_sail_c78834d4-741e-47a2-ad24-e5f8f0161663_2.jpg",
+      "bild": "assets/bilder/scen_nya_city_e453.jpg",
       "bildtext": "Fjordrådets kajer och skeppsvarven i Tarahavn i det stilla gryningsdiset.",
       "text": "Du står mitt på **Stora Fjordtorget**, Tarahavns mäktiga stenlagda hjärta där ett jättelikt kompassrosmönster av ljus kalksten och svart basalt breder ut sig under dina stövlar. Annars sjuder torget av fiskrop, skeppsklockor och lastkärror — men idag dämpar alla sina röster som inne i ett sjukhus, medan måsarna sitter stumma på takåsarna i väntan på ett tidvatten som aldrig vänder.\n\nInnan du söker upp **Tarekha** och den lappade katamaranen **Vindskär** vid den södra vågbrytaren för avfärden mot sydfjorden kan du besöka stadens fyra viktigaste kvarter: **Fjordrådet** där Överkonsul Tiran vakar över Kölstolen och Taravels astrolabium; **Huset Tirvens skeppsvarv** där skeppsbyggaren Orik rustar sjömän; **Raumas Stora Havstempel** där Huset Havnimir bevakar det sällsamma vattnet ur Mirvel-fjorden; samt **Huset Trossavels sjölånebank och skuggkaj**, där smugglare och låneskrivare håller nyckeln till Skärs-grynnornas sjökort.\n\nÖver fiskborden och trossbuntarna klingar Tarahavns vokalrika *Raumish*:\n\n{{sprak|Raumish|”Rau-mir haum, tha-ver sau!”|”Lugnt tidvatten i hamn, klar kurs över djupet!”}}\n\nEn gråskäggig båtbyggare pekar mot torgets äldsta stenpelare, rest till minne av *Taravel Styrmannen* som kartlade de sju fjordarna år 1 120 före Valvet och *Havnitsmötet* som gav kontinenten dess första farledsfred.",
       "val": [
@@ -926,7 +926,7 @@
           "goto": 37
         }
       ],
-      "bild": "assets/bilder/ereb_torg_vardshus.jpg",
+      "bild": "assets/bilder/scen_nya_0691.jpg",
       "bildtext": "Liv och rörelse på stengården utanför värdshuset"
     },
     {
@@ -1485,7 +1485,7 @@
           "goto": 53
         }
       ],
-      "bild": "assets/bilder/ereb_stjarntorn_1.jpg",
+      "bild": "assets/bilder/scen_nya_0686.jpg",
       "bildtext": "Umbriatornets höga stenmurar i nattdimman"
     },
     {
@@ -1753,7 +1753,7 @@
           "goto": 59
         }
       ],
-      "bild": "assets/bilder/ereb_nattgrand_2.jpg",
+      "bild": "assets/bilder/precatio5592_A_fantasy_city_bustling_with_life_--sref_httpss._b76d34d7-ee40-4a5f-a587-439f73d5de8d_2.jpg",
       "bildtext": "Valvgången ned mot Skuggkajen"
     },
     {
@@ -1901,7 +1901,7 @@
           "goto": 66
         }
       ],
-      "bild": "assets/bilder/ereb_fyrtorn_hamn.jpg",
+      "bild": "assets/bilder/precatio5592_A_fantasy_city_bustling_with_life_--sref_httpss._ca8bf3ae-e42c-4362-99b9-4f37d8cb1b2e_2.jpg",
       "bildtext": "Lyktornas sken över de mörka hamnbyggnaderna"
     },
     {
@@ -2165,7 +2165,7 @@
         }
       ],
       "musik": "assets/musik/Tharavos.mp3",
-      "bild": "assets/bilder/precatio5592_fantasy_landscape_medieval_sail_barges_sunset_me_2549ef73-29ca-418c-a68f-610fc8d0c07e_1.jpg",
+      "bild": "assets/bilder/precatio5592_A_storm-swept_coastal_fantasy_scene_inhabited_by_0711447a-e10b-4653-bf82-ea7d409ec9b1_1.jpg",
       "bildtext": "När den sjätte skälvningen slår drar sig havet tillbaka en fjärdingsväg och lämnar fartygen lutande på den blottade, rökiga havsbottnen.",
       "skalvning_nr": 6
     },
@@ -2414,7 +2414,7 @@
         }
       ],
       "musik": "assets/musik/Tharavos.mp3",
-      "bild": "assets/bilder/ereb_fyrtorn_skepp.jpg",
+      "bild": "assets/bilder/precatio5592_A_seascape_of_narrow_straits_and_channels_black__b46781f6-9c0b-45e0-8715-1c30021f6eb5_2.jpg",
       "bildtext": "Fartyg vid de branta klipporna i gryningsdiset"
     },
     {
@@ -2619,7 +2619,7 @@
         }
       ],
       "musik": "assets/musik/Tharavos.mp3",
-      "bild": "assets/bilder/ereb_dimbro_klyfta.jpg",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_dungeons_and_dragons_--sref__77c8256f-42d5-4230-ad19-607f48c3a9d0_3.jpg",
       "bildtext": "Den smala stenbron genom den djupa klyftans dimma"
     },
     {
@@ -4071,9 +4071,7 @@
           "goto": 144
         }
       ],
-      "musik": "assets/musik/Tharavos.mp3",
-      "bild": "assets/bilder/precatio5592_A_rugged_coastal_landscape_with_deep_fjords_and__4b769fad-a584-44a5-9ba5-10b1e3dd693c_3.jpg",
-      "bildtext": "Sydfjordens svarta basaltnäs försvinner i det tunga dimhavet när skutan ställer kurs mot Klockskär."
+      "musik": "assets/musik/Tharavos.mp3"
     },
     {
       "id": 142,
@@ -4428,7 +4426,7 @@
         }
       ],
       "musik": "assets/musik/Tharavos.mp3",
-      "bild": "assets/bilder/ereb_kustborg.jpg",
+      "bild": "assets/bilder/scen_nya_0821.jpg",
       "bildtext": "Ön Klockskär — dimlotsarnas fristad"
     },
     {
@@ -5431,9 +5429,7 @@
           }
         }
       ],
-      "musik": "assets/musik/Tharavos.mp3",
-      "bild": "assets/bilder/ereb_vattenfall_borg.jpg",
-      "bildtext": "Det forsande vattnet nedanför klippmurarna"
+      "musik": "assets/musik/Tharavos.mp3"
     },
     {
       "id": 188,
@@ -5516,7 +5512,7 @@
           "KP": -3
         }
       },
-      "bild": "assets/bilder/ereb_regngard.jpg",
+      "bild": "assets/bilder/ereb_kyrka_kulle.jpg",
       "bildtext": "Den regnvåta stenporten och den tysta gården"
     },
     {
@@ -5962,7 +5958,7 @@
         }
       ],
       "musik": "assets/musik/Tharavos.mp3",
-      "bild": "assets/bilder/precatio5592_A_seascape_of_narrow_straits_and_channels_black__64083764-7de0-46cb-997b-0469410441ce_0.jpg",
+      "bild": "assets/bilder/scen_nya_0823.jpg",
       "bildtext": "Sundvars svarta klippportar och tre väldiga basaltfyrar reser sig ur morgondimman över Skärs-grynnorna."
     },
     {
@@ -6474,7 +6470,7 @@
           "goto": 229
         }
       ],
-      "bild": "assets/bilder/ereb_skymningstorn.jpg",
+      "bild": "assets/bilder/precatio5592_A_seascape_of_narrow_straits_and_channels_black__64083764-7de0-46cb-997b-0469410441ce_3.jpg",
       "bildtext": "Under tvillingtornens skugga vid Fyrbåksön"
     },
     {
@@ -6499,7 +6495,7 @@
       "tid": "Den fjortonde dagen i andra höstmånaden · Skymning",
       "kartpunkt": "sundvar",
       "musik": "assets/musik/Sunnarith.mp3",
-      "bild": "assets/bilder/precatio5592_fantasy_landscape_medieval_sail_barges_large_woo_25224843-4ded-4c62-8dbb-1bfbc4863820_2.jpg",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_rich_in_culture_normandy_sty_1834e67f-28fd-4e4b-9ee5-bb51b3c32b90_3.jpg",
       "bildtext": "Fyrbåksöns tvillingtorn reser sig svarta mot aftonhimlen medan skeppen samlas framför Sundvars tullport.",
       "text": "Du står mitt på **Fyrbåksöns** breda, regnblanka tullkaj — knutpunkten som i århundraden har styrt varje köl mellan Taravoss fjordar och de södra haven. Luften är tung av tjära, våt sten, brinnande valtran och skarp sjörök, och längs stenbassängen ligger stora segelpråmar och handelskogger tätt förtöjda i väntan på att den nedfällda **Vattenporten** ska öppnas mot söder. Över hela ön vilar en spänd, laddad oro: sjömän pekar viskande upp mot det stora fyrtornet, tullvakter skyndar mellan portarna, och vattnet i bassängen ligger fortfarande skrämmande lågt sedan tidvattnet stannade.\n\nInnan du ger dig av ut genom Vattenporten mot **Veyrdhals** skogskust kan du utforska tre viktiga delar av Fyrbåksön:\n\n- **Konsulspalatset Sundvar-rind**, där Överkonsul Sundvar Sartovvarin vakar över tullsigillet och Faros-kompassen.\n- **Stora Basaltfyren**, där tvåhundra mörka stentrappsteg leder upp till mässingsspeglarna och det kalla lila skenet.\n- **Dimlotsarnas källare & Kölvarvet**, där Vatmar-ätten samlas, handel sker och tullgalejan Skärbrytaren rustas för avfärd.\n\nTullväktaren på piren synar ditt skrov och ropar skarpt på kärv kust-*Raumish*:\n\n{{sprak|Raumish|”Saur-haum kord, mir-sau vael!”|”Stormhamnens gräns — tidvattnet ser allt!”}}\n\nDärefter byter han bryskt till allmän tunga och frågar efter skeppspass och ärende på Fyrbåksön.",
       "val": [
@@ -7033,7 +7029,7 @@
           "goto": 229
         }
       ],
-      "bild": "assets/bilder/ereb_ensamt_torn.jpg",
+      "bild": "assets/bilder/scen_nya_0678.jpg",
       "bildtext": "Vid foten av Sundvars Stora Basaltfyr"
     },
     {
@@ -7510,7 +7506,7 @@
           "goto": 229
         }
       ],
-      "bild": "assets/bilder/ereb_vardshus_kvall.jpg",
+      "bild": "assets/bilder/ereb_klippstad_vatten.jpg",
       "bildtext": "Gavlar och tjärade tak i skymningsdiset"
     },
     {
@@ -8265,7 +8261,7 @@
           "goto": 288
         }
       ],
-      "bild": "assets/bilder/ereb_hamntorn_dimma.jpg",
+      "bild": "assets/bilder/precatio5592_fantasy_landscape_melancholy_medieval_large_cast_ff56a723-8732-484d-9ac8-dcce7667e327_3.jpg",
       "bildtext": "Hamntornet vid det dimmiga inloppet"
     },
     {
@@ -8541,7 +8537,7 @@
           }
         }
       ],
-      "bild": "assets/bilder/ereb_stjarntorn_2.jpg",
+      "bild": "assets/bilder/ereb_riddarborg_1.jpg",
       "bildtext": "Det gamla vakttornet mot den mörknande himlen"
     },
     {
@@ -8996,7 +8992,7 @@
           "nasta_slag_bonus": 2
         }
       },
-      "bild": "assets/bilder/ereb_spirtorn_1.jpg",
+      "bild": "assets/bilder/scen_nya_0822.jpg",
       "bildtext": "Stentornets höga tinnar över dimman"
     },
     {
@@ -9219,9 +9215,7 @@
           "notis": "Leder till kedjetornet — öppnar möjligheten till ett heroiskt slut",
           "goto": 322
         }
-      ],
-      "bild": "assets/bilder/ereb_bat_dimma.jpg",
-      "bildtext": "En tyst farkost genom den täta morgondimman"
+      ]
     },
     {
       "id": 320,
@@ -9643,7 +9637,7 @@
           "goto": 338
         }
       ],
-      "bild": "assets/bilder/precatio5592_A_vast_dark_ancient_forest_landscape_towering_pi_454242f5-147a-4a1c-8a45-519240ab49a9_0.jpg",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_marshes_many_islands_signs_o_a411e964-757a-45df-973d-47ff6e3b1c6d_3.jpg",
       "bildtext": "Veyrdhals uråldriga, mörkgröna urskog reser sig över strandens dimma där den ensamma gröna gränslyktan lyser mellan höga rötter."
     },
     {

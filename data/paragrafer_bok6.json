@@ -45,7 +45,7 @@
           "goto": 4
         }
       ],
-      "bild": "assets/bilder/ereb_dimvarg.jpg",
+      "bild": "assets/bilder/precatio5592_fantasy_landscape_wind_freedom_storm_a_group_of__0d1ae7ec-79b3-435f-90b2-0c229c93168f_1.jpg",
       "bildtext": "Vargspår och drivsnö vid björkgränsen"
     },
     {
@@ -296,7 +296,7 @@
           "goto": 12
         }
       ],
-      "bild": "assets/bilder/ereb_vattenfall_borg.jpg",
+      "bild": "assets/bilder/scen_nya_0819.jpg",
       "bildtext": "Det forsande vattnet nedanför klippmurarna"
     },
     {
@@ -779,9 +779,7 @@
           "text": "Utnyttja förvirringen i kåtan och gå direkt norrut mot vägskälet vid passet",
           "goto": 27
         }
-      ],
-      "bild": "assets/bilder/ereb_snofaste.jpg",
-      "bildtext": "Fartyg vid de branta klipporna i gryningsdiset"
+      ]
     },
     {
       "id": 26,
@@ -1214,7 +1212,7 @@
           "goto": 41
         }
       ],
-      "bild": "assets/bilder/ereb_snofaste.jpg",
+      "bild": "assets/bilder/scen_nya_0688.jpg",
       "bildtext": "Ispalatset Frim-hall i Isvaldrims glaciär"
     },
     {
@@ -1350,7 +1348,7 @@
           "goto": 38
         }
       ],
-      "bild": "assets/bilder/ereb_bergruin_valv.jpg",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_dungeons_and_dragons_--sref__d42dc58d-4868-412b-8c92-d9bbdd7ac1da_0.jpg",
       "bildtext": "Mossklädda stenvalv i bergssidan"
     },
     {
@@ -1793,7 +1791,7 @@
           }
         }
       ],
-      "bild": "assets/bilder/ereb_dimbro_klyfta.jpg",
+      "bild": "assets/bilder/scen_nya_0760.jpg",
       "bildtext": "Den skakande stenbron över glaciärklyftan"
     },
     {
@@ -2277,7 +2275,7 @@
           "goto": 77
         }
       ],
-      "bild": "assets/bilder/ereb_skymningstorn.jpg",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_heavy_snow_camera_perspectiv_baf59b1a-83ee-4cdc-b929-7b7d4a52df47_1.jpg",
       "bildtext": "Båkvakten Torvas stjärnkupol på Nordanudden"
     },
     {
@@ -2428,7 +2426,7 @@
           "goto": 82
         }
       ],
-      "bild": "assets/bilder/ereb_fyrtorn_hamn.jpg",
+      "bild": "assets/bilder/precatio5592_A_vast_windswept_tundra_landscape_with_scattered_7e730f82-cc0a-4b0e-9f4c-4acfd75f1fa0_3.jpg",
       "bildtext": "Lyktornas sken över de mörka hamnbyggnaderna"
     },
     {
@@ -3346,7 +3344,7 @@
           "goto": 117
         }
       ],
-      "bild": "assets/bilder/ereb_fjallfaste.jpg",
+      "bild": "assets/bilder/scen_nya_0772.jpg",
       "bildtext": "Infarten till det snötyngda Snöpasset"
     },
     {
@@ -3616,7 +3614,7 @@
           "goto": 128
         }
       ],
-      "bild": "assets/bilder/ereb_stjarntorn_2.jpg",
+      "bild": "assets/bilder/scen_nya_0773.jpg",
       "bildtext": "Det gamla vakttornet mot den mörknande himlen"
     },
     {
@@ -3718,7 +3716,7 @@
           "goto": 128
         }
       ],
-      "bild": "assets/bilder/ereb_vardshus_kvall.jpg",
+      "bild": "assets/bilder/precatio5592_A_harsh_frozen_northern_landscape_with_endless_s_dedc3b52-1594-4892-ac8d-7c4cc3b1c042_2.jpg",
       "bildtext": "Gavlar och tjärade tak i skymningsdiset"
     },
     {
@@ -3821,7 +3819,7 @@
           "goto": 134
         }
       ],
-      "bild": "assets/bilder/ereb_guldbro.jpg",
+      "bild": "assets/bilder/scen_nya_0774.jpg",
       "bildtext": "Stenbron som spänner över den dimmiga klyftan"
     },
     {
@@ -4301,7 +4299,7 @@
           "goto": 155
         }
       ],
-      "bild": "assets/bilder/ereb_dimbro_klyfta.jpg",
+      "bild": "assets/bilder/scen_nya_0775.jpg",
       "bildtext": "Den smala stenbron genom den djupa klyftans dimma"
     },
     {
@@ -5107,7 +5105,7 @@
           "goto": 180
         }
       ],
-      "bild": "assets/bilder/ereb_klipptrappa.jpg",
+      "bild": "assets/bilder/scen_nya_0766.jpg",
       "bildtext": "Trappstegen huggna djupt in i den grå klippan"
     },
     {
@@ -5906,7 +5904,7 @@
           "goto": 209
         }
       ],
-      "bild": "assets/bilder/ereb_bergruin_trappa.jpg",
+      "bild": "assets/bilder/scen_nya_0776.jpg",
       "bildtext": "De urgamla stentrapporna längs bergssidan"
     },
     {
@@ -5975,7 +5973,7 @@
           "goto": 213
         }
       ],
-      "bild": "assets/bilder/ereb_tvillingtorn.jpg",
+      "bild": "assets/bilder/scen_nya_0777.jpg",
       "bildtext": "Skymning över Eryndrals yttersta klocktorn"
     },
     {
@@ -6516,7 +6514,7 @@
           "goto": 230
         }
       ],
-      "bild": "assets/bilder/ereb_stenvalv.jpg",
+      "bild": "assets/bilder/scen_nya_0719.jpg",
       "bildtext": "Källbäcken och Altrums Yttre Stenring"
     },
     {
@@ -7498,7 +7496,7 @@
           "goto": 265
         }
       ],
-      "bild": "assets/bilder/ereb_stadsmur_port.jpg",
+      "bild": "assets/bilder/scen_nya_0818.jpg",
       "bildtext": "Den tunga stenporten i den gamla ringmuren"
     },
     {
@@ -7771,7 +7769,7 @@
           "goto": 275
         }
       ],
-      "bild": "assets/bilder/ereb_klippborg.jpg",
+      "bild": "assets/bilder/scen_nya_0720.jpg",
       "bildtext": "Ut ur de störtande murarna i rök och damm"
     },
     {
@@ -8316,7 +8314,7 @@
           }
         }
       ],
-      "bild": "assets/bilder/ereb_ryttare_hed.jpg",
+      "bild": "assets/bilder/scen_nya_0721.jpg",
       "bildtext": "Grå Gardets förtrupp på skymningsslätten"
     },
     {
@@ -8439,7 +8437,7 @@
           "KP": -1
         }
       },
-      "bild": "assets/bilder/ereb_regngard.jpg",
+      "bild": "assets/bilder/precatio5592_A_fantasy_landscape_dungeons_and_dragons_--sref__de548b0d-cb60-4815-b1f4-0a2575fa7ba3_2.jpg",
       "bildtext": "Den regnvåta stenporten och den tysta gården"
     },
     {
@@ -8554,7 +8552,7 @@
           "goto": 299
         }
       ],
-      "bild": "assets/bilder/ereb_skymningshus.jpg",
+      "bild": "assets/bilder/scen_nya_0718.jpg",
       "bildtext": "Täta stenhus och gränder i kvällningens skugga"
     },
     {
