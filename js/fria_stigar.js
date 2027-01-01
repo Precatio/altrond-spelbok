@@ -75,54 +75,112 @@ const FriaStigar = (() => {
     'Samla en förmögenhet på 300 silver genom fri handel'
   ];
 
-  // Rik slumpgenerator för rollpersoner (tusentals unika kombinationer i Altrond-kanon)
-  const SLUMP_NAMN = [
-    'Tova', 'Eirik', 'Svala', 'Bram', 'Kira', 'Halvor', 'Nira', 'Rulor',
-    'Astrid', 'Keld', 'Yrsa', 'Torsten', 'Maren', 'Alrik', 'Signe', 'Orvar',
-    'Freja', 'Vidar', 'Disa', 'Gunnar', 'Hilda', 'Leif', 'Runa', 'Soren',
-    'Vilde', 'Torkel', 'Idun', 'Hakon', 'Elin', 'Rurik', 'Alva', 'Stig',
-    'Bera', 'Kormak', 'Liv', 'Skarde', 'Miren', 'Varn', 'Eyra', 'Bolk',
-    'Sivra', 'Gerd', 'Jorik', 'Unn', 'Ulf', 'Nora', 'Tora', 'Kalar',
-    'Iselin', 'Ragna', 'Vemund', 'Ylva', 'Arvid', 'Sunniva', 'Osva', 'Haldor',
-    'Brynja', 'Torvald', 'Siri', 'Måns'
-  ];
-
-  const SLUMP_EPITET_ALLMAN = [
-    'den tystlåtna', 'Vägfararen', 'med silverblicken', 'den rastlösa',
-    'av dimmiga stigar', 'den skarpögda', 'Svartkappan', 'den oförvägna',
-    'den tålmodiga', 'Stiglös', 'av gråa gryningar', 'den lättrörliga',
-    'Vindfångaren', 'den fåordiga', 'med kalla händer', 'av gamla vägar',
-    'den bärkraftiga', 'Gränslöparen', 'den skarptungade', 'Skymningsfot'
-  ];
-
-  const SLUMP_EPITET_RIKE = {
-    umbryt:    ['från sjätte piren', 'av Umbryts gränder', 'Saltsprut', 'av Svarta stranden'],
-    nedrynn:   ['från Slussvars dammar', 'Kvarnvandraren', 'av Vatfloden', 'Pråmfot'],
-    taravoss:  ['av Sydfjordarna', 'Kustvandraren', 'Saltstänk', 'från Tarahavns kajer'],
-    skarntal:  ['av Malgurds djup', 'Sotnäve', 'Malmlyssnaren', 'av Trimfjäll'],
-    veyrdhal:  ['Skogslöparen', 'av Rieldhavrs kronor', 'Mossfot', 'Rotlyssnaren'],
-    askravel:  ['Askfot', 'av Glodvars ugnar', 'Basaltnäve', 'av Brakkos rök'],
-    bragenor:  ['av Bragi-häll', 'Kvädesvandraren', 'av Sju vägar', 'Höstskalden'],
-    isvaldrim: ['av norra vinden', 'Frostbiten', 'av Frim-halls is', 'Rimspåraren']
+  // Kulturellt kanoniska namn, linjemarkörer & epitet ur Altronds språkkodeks (Bilaga B)
+  // Varje rike följer sitt eget tungomål (Frimvel, Raumish, Skarric, Vedral, Askric, Norghim)
+  const KULTUR_NAMN = {
+    umbryt: {
+      sprak: 'Frimvel / kust-Altrimal',
+      man: ['Oros', 'Brode', 'Keld', 'Sorin', 'Valen', 'Toren', 'Malv', 'Sune', 'Vemur', 'Darel', 'Bram', 'Alrik'],
+      kvinna: ['Eydis', 'Elora', 'Bera', 'Svala', 'Maren', 'Unna', 'Vira', 'Tova', 'Velma', 'Sira', 'Nira', 'Lyra'],
+      linjeMan: ['från Sjätte piren', 'av Umbryts gränder', 'av Svarta stranden', 'av Stjärnarkivet'],
+      linjeKvinna: ['från Sjätte piren', 'av Umbryts gränder', 'av Svarta stranden', 'av Stjärnarkivet']
+    },
+    nedrynn: {
+      sprak: 'Raumish (flodmål)',
+      man: ['Kalarin', 'Jorik', 'Tavrin', 'Sovran', 'Varen', 'Rolan', 'Lorin', 'Damir', 'Bolk', 'Naren', 'Alden', 'Corin'],
+      kvinna: ['Miren', 'Sovra', 'Tavrina', 'Valira', 'Narella', 'Lirna', 'Elira', 'Osva', 'Kalaris', 'Veyra', 'Sariel', 'Dalia'],
+      linjeMan: ['av Vatrynn', 'från Slussvars dammar', 'vid Korgbroarna', 'av Kvarngillet'],
+      linjeKvinna: ['av Vatrynn', 'från Slussvars dammar', 'vid Korgbroarna', 'av Kvarngillet']
+    },
+    taravoss: {
+      sprak: 'Raumish (fjordhuslinje)',
+      man: ['Tiran', 'Vemor', 'Taravel', 'Bram', 'Rorik', 'Sartov', 'Raumir', 'Haldor', 'Corvel', 'Marik', 'Navir', 'Daval'],
+      kvinna: ['Tarekha', 'Tiren', 'Sovrela', 'Mirva', 'Karela', 'Vemora', 'Havnia', 'Tarina', 'Orva', 'Salina', 'Ragna', 'Lirva'],
+      linjeMan: ['av Tirven-os', 'av Trossavel-os', 'av Havnimir-os', 'av Raumdaval-os', 'av Vatmar-os'],
+      linjeKvinna: ['av Tirven-avel', 'av Trossavel-avel', 'av Havnimir-avel', 'av Raumdaval-avel', 'av Vatmar-avel']
+    },
+    skarntal: {
+      sprak: 'Skarric (klanlinje)',
+      man: ['Gundir', 'Gondryn', 'Khorik', 'Maldir', 'Skard', 'Grudrik', 'Jarnir', 'Drogir', 'Kalskir', 'Torgun', 'Brakdir', 'Vornir'],
+      kvinna: ['Ragna', 'Skarna', 'Grudra', 'Kalska', 'Jarna', 'Malda', 'Vorna', 'Torga', 'Druna', 'Khora', 'Brynka', 'Harda'],
+      linjeMan: ['Kalskarir', 'Malhallir', 'Grudvarnilë', 'Jarnkhalnilë', 'av Klan Kalskar', 'av Malgurds djup'],
+      linjeKvinna: ['Kalskarir', 'Malhallir', 'Grudvarnilë', 'Jarnkhalnilë', 'av Klan Grudvar', 'av Trimfjäll']
+    },
+    veyrdhal: {
+      sprak: 'Vedral (matrilinje)',
+      man: ['Tielvren', 'Roldan', 'Grenmel', 'Alvren', 'Lirien', 'Vaelor', 'Sielvar', 'Coriel', 'Mielan', 'Vedran', 'Faelin', 'Daelen'],
+      kvinna: ['Lervennia', 'Tamdryl', 'Vyrna', 'Syrka', 'Nora', 'Rielda', 'Sielva', 'Liriel', 'Mielia', 'Alvenna', 'Elaria', 'Veyra'],
+      linjeMan: ['Rieldasas', 'Rotvelyn', 'Sielvatyn', 'Lirielas', 'Vyrnasas', 'Dalviratyn'],
+      linjeKvinna: ['Rieldasas', 'Rotvelyn', 'Sielvatyn', 'Lirielas', 'Vyrnasas', 'Dalviratyn']
+    },
+    askravel: {
+      sprak: 'Askric (ugnslinje)',
+      man: ['Vaskvim', 'Askron', 'Brakvim', 'Glodrik', 'Zhark', 'Koldrik', 'Ravik', 'Brandur', 'Sotvik', 'Krimvar', 'Drok', 'Tarnvik'],
+      kvinna: ['Ravalkima', 'Brandkima', 'Vaskima', 'Glodkima', 'Askira', 'Zharkima', 'Krimra', 'Sotkima', 'Tarnka', 'Braka', 'Rava', 'Kolda'],
+      linjeMan: ['Brandgyrvim', 'Glodkímvim', 'Vaskgyrvim', 'Askravim', 'av Glodvars ugnar'],
+      linjeKvinna: ['Brandgyrkim', 'Glodkímkim', 'Vaskgyrkim', 'Askrakim', 'av Glodvars ugnar']
+    },
+    bragenor: {
+      sprak: 'Norghim / mellanlandsmål',
+      man: ['Bragi', 'Gorm', 'Varnok', 'Horgar', 'Gonvard', 'Orvik', 'Skaldar', 'Halvar', 'Kormak', 'Tolvir', 'Dunkar', 'Runtar'],
+      kvinna: ['Sivra', 'Tora', 'Harkavna', 'Syra', 'Orva', 'Runna', 'Gerd', 'Alva', 'Varda', 'Kvedra', 'Bragna', 'Sovra'],
+      linjeMan: ['Korhargovar', 'Skaldar', 'av Bragi-häll', 'av Sju vägar'],
+      linjeKvinna: ['Narjarovand', 'Skaldar', 'av Bragi-häll', 'av Sju vägar']
+    },
+    isvaldrim: {
+      sprak: 'Frimvel (polarlinje)',
+      man: ['Frimvel', 'Rulor', 'Isul', 'Nevkor', 'Rimvar', 'Koldur', 'Valkor', 'Svaldr', 'Frimor', 'Norkar', 'Rulvar', 'Halor'],
+      kvinna: ['Torva', 'Yrsa', 'Isulva', 'Frima', 'Rula', 'Svala', 'Rimva', 'Neva', 'Valka', 'Iselin', 'Kolda', 'Nora'],
+      linjeMan: ['Isuldrimras', 'av Rul-ätten', 'av Nev-ätten', 'av Frim-hall', 'av Nordanudden'],
+      linjeKvinna: ['Isuldrimras', 'av Rul-ätten', 'av Nev-ätten', 'av Frim-hall', 'av Nordanudden']
+    }
   };
 
-  const SLUMP_UTS_BLICK = [
+  const SLUMP_EPITET_ALLMAN = [
+    { m: 'den tystlåtne', k: 'den tystlåtna' },
+    { m: 'Vägfararen', k: 'Vägfararen' },
+    { m: 'med silverblicken', k: 'med silverblicken' },
+    { m: 'den rastlöse', k: 'den rastlösa' },
+    { m: 'av dimmiga stigar', k: 'av dimmiga stigar' },
+    { m: 'den skarpögde', k: 'den skarpögda' },
+    { m: 'Svartkappan', k: 'Svartkappan' },
+    { m: 'den oförvägne', k: 'den oförvägna' },
+    { m: 'den tålmodige', k: 'den tålmodiga' },
+    { m: 'Stiglös', k: 'Stiglös' },
+    { m: 'av gråa gryningar', k: 'av gråa gryningar' },
+    { m: 'Vindfångaren', k: 'Vindfångaren' },
+    { m: 'den fåordige', k: 'den fåordiga' },
+    { m: 'Gränslöparen', k: 'Gränslöparen' },
+    { m: 'Skymningsfot', k: 'Skymningsfot' }
+  ];
+
+  const SLUMP_UTS_BLICK_GEMENSAM = [
     'Väderbitet ansikte och lugna, grå ögon',
     'Smal och senig med skarp, vaksam blick',
-    'Bredaxlad med ett blekt ärr över vänstra ögonbrynet',
-    'Solbränd hud, djupa skrattfåror och mörkt flätat hår',
+    'Ett blekt ärr över vänstra ögonbrynet och stadiga händer',
     'Gråsprängt hår, kalkdammiga knogar och stadig blick',
     'Ung men härdad med vindpinade kinder och raka axlar',
-    'Lång och knotig med mörka ögon under buskiga bryn',
     'Fräkniga kinder, rufsigt rödbrunt hår och snabbt leende',
     'Blek hy, skarpa kindben och stillsamt granskande blick',
-    'Kortklippt skägg, sotstänk vid tinningen och stadiga händer',
-    'Kraftig byggnad, tjocka flätor och ögon som sällan blinkar',
-    'Vindrufsigt ljust hår, spruckna läppar och en envis haka',
+    'Vindrufsigt ljust hår, spruckna läppar och envis haka',
     'Mörka ringar under ögonen, spänstig gång och svalt uttryck',
-    'Tätvuxen och jordnära med värme i blicken och ärrade fingrar',
+    'Jordnära hållning med värme i blicken och ärrade fingrar',
     'Högrest hållning, silverstrimmor vid tinningarna och lugn stämma',
     'Skarp profil, saltblekt hår och vaksamma rörelser'
+  ];
+
+  const SLUMP_UTS_BLICK_MAN = [
+    'Kortklippt skägg, sotstänk vid tinningen och stadiga händer',
+    'Bredaxlad med saltstänkt skägg och vaksamma, kisande ögon',
+    'Lång och knotig med mörka ögon under buskiga bryn',
+    'Strävt stubb, bred käke och lugnt, väderbitet anlete'
+  ];
+
+  const SLUMP_UTS_BLICK_KVINNA = [
+    'Solbränd hud, djupa skrattfåror och mörkt flätat hår',
+    'Tjocka flätor samlade i nacken och ögon som sällan blinkar',
+    'Vindpinade kinder, mörkt hår uppsatt med bennål och skarp blick',
+    'Spänstig hållning, flätat askblont hår och stilla beslutsamhet'
   ];
 
   const SLUMP_UTS_KLADSEL = [
@@ -238,6 +296,7 @@ const FriaStigar = (() => {
   };
 
   let valdSlumpArketyp = 'fri';
+  let valtKon = 'kvinna';
 
   const URSPRUNG = [
     { id: 'umbryt', namn: 'Umbryt', bonusText: '+1 Örtkunskap, +1 Handel', bonus: { orter: 1, handel: 1 }, kp: 0 },
@@ -769,7 +828,7 @@ const FriaStigar = (() => {
     rollEl.textContent = `${calc.bg.namn} · från ${calc.urs.namn} · börjar i ${startPlats ? startPlats.namn : 'Umbryt'}`;
 
     if (portEl && typeof TuschGalleri !== 'undefined') {
-      portEl.src = TuschGalleri.hamtaKallPortratt(calc.bg.id, true);
+      portEl.src = TuschGalleri.hamtaKallPortratt(calc.bg.id, true, valtKon);
       portEl.alt = `${namn} — ${calc.bg.namn}`;
     }
 
@@ -801,12 +860,45 @@ const FriaStigar = (() => {
     }
   }
 
+  function uppdateraKulturNamnChips() {
+    const kData = KULTUR_NAMN[valtUrsprungId] || KULTUR_NAMN.umbryt;
+    const namnLista = (valtKon === 'man' ? kData.man : kData.kvinna).slice(0, 8);
+    const linjeLista = (valtKon === 'man' ? kData.linjeMan : kData.linjeKvinna);
+    const epLista = [...linjeLista, ...SLUMP_EPITET_ALLMAN.slice(0, 3).map(e => (valtKon === 'man' ? e.m : e.k))];
+
+    const bindChips = (inpId, chipsId, lista) => {
+      const inp = document.getElementById(inpId);
+      const chips = document.getElementById(chipsId);
+      if (!inp || !chips) return;
+      chips.innerHTML = lista.map(t => `<button type="button" class="mini-chip">${esc(t)}</button>`).join('');
+      chips.querySelectorAll('.mini-chip').forEach(b => b.addEventListener('click', () => {
+        inp.value = b.textContent;
+        renderaSkapandePoangOchPreview();
+      }));
+    };
+    bindChips('ow-input-namn', 'ow-namn-chips', namnLista);
+    bindChips('ow-input-epitet', 'ow-epitet-chips', epLista);
+  }
+
+  function uppdateraYrkesKortPortratt() {
+    if (typeof TuschGalleri === 'undefined') return;
+    document.querySelectorAll('#ow-bg-grid .ow-bg-card').forEach(card => {
+      const img = card.querySelector('.ow-bg-portratt');
+      if (img && card.dataset.bg) {
+        img.src = TuschGalleri.hamtaKallPortratt(card.dataset.bg, true, valtKon);
+      }
+    });
+  }
+
   function slumpaVandrare(arketypId = valdSlumpArketyp) {
     const ark = SLUMP_ARKETYPER[arketypId] || SLUMP_ARKETYPER.fri;
     const bgs = hamtaAllaBakgrunder();
     const bgPool = ark.bgs ? bgs.filter(b => ark.bgs.includes(b.id)) : bgs;
     const valdBg = slumpUr(bgPool.length ? bgPool : bgs);
     valdBgId = valdBg.id;
+
+    // Slumpa kön (50/50) så porträtt, kulturnamn, grammatiskt epitet och utseende alltid stämmer överens
+    valtKon = Math.random() < 0.5 ? 'kvinna' : 'man';
 
     // Välj ursprungsrike (ibland hemrike, ibland spännande utifrån!)
     const ursPool = ark.ursprung ? URSPRUNG.filter(u => ark.ursprung.includes(u.id)) : URSPRUNG;
@@ -828,11 +920,19 @@ const FriaStigar = (() => {
       startId = slumpUr(stader).id;
     }
 
-    // Slumpa namn, epitet, 3-delat utseende och livsmål
-    const namn = slumpUr(SLUMP_NAMN);
-    const epitetPool = [...SLUMP_EPITET_ALLMAN, ...(SLUMP_EPITET_RIKE[valdUrs.id] || [])];
-    const epitet = Math.random() < 0.85 ? slumpUr(epitetPool) : '';
-    const utseende = `${slumpUr(SLUMP_UTS_BLICK)}, ${slumpUr(SLUMP_UTS_KLADSEL)} ${slumpUr(SLUMP_UTS_KANNETECKEN)}.`;
+    // Slumpa äkta kulturnamn, köns- och kulturkorrekt linjemarkör/epitet, 3-delat utseende och livsmål
+    const kData = KULTUR_NAMN[valdUrs.id] || KULTUR_NAMN.umbryt;
+    const namn = slumpUr(valtKon === 'man' ? kData.man : kData.kvinna);
+    const linjer = valtKon === 'man' ? kData.linjeMan : kData.linjeKvinna;
+    const allmEp = SLUMP_EPITET_ALLMAN.map(e => (valtKon === 'man' ? e.m : e.k));
+    const epitet = Math.random() < 0.62
+      ? slumpUr(linjer)
+      : (Math.random() < 0.7 ? slumpUr(allmEp) : '');
+    const blickPool = [
+      ...SLUMP_UTS_BLICK_GEMENSAM,
+      ...(valtKon === 'man' ? SLUMP_UTS_BLICK_MAN : SLUMP_UTS_BLICK_KVINNA)
+    ];
+    const utseende = `${slumpUr(blickPool)}, ${slumpUr(SLUMP_UTS_KLADSEL)} ${slumpUr(SLUMP_UTS_KANNETECKEN)}.`;
     const mal = slumpUr(SLUMP_MAL);
 
     // Fördela 4 fria färdighetspoäng (blandar yrkesstyrkor, arketyp och slump)
@@ -861,7 +961,7 @@ const FriaStigar = (() => {
       valtNegDrag = null;
     }
 
-    // Synka alla formulärfält & kort i gränssnittet
+    // Synka alla formulärfält, könsväljare, kulturnamnschips & porträtt i gränssnittet
     const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
     setVal('ow-input-namn', namn);
     setVal('ow-input-epitet', epitet);
@@ -869,6 +969,9 @@ const FriaStigar = (() => {
     setVal('ow-input-mal', mal);
     setVal('ow-select-startplats', startId);
 
+    document.querySelectorAll('#ow-kon-toggle [data-kon]').forEach(b => {
+      b.classList.toggle('active', b.dataset.kon === valtKon);
+    });
     document.querySelectorAll('#ow-origin-grid [data-orig]').forEach(c => {
       c.classList.toggle('selected', c.dataset.orig === valtUrsprungId);
     });
@@ -884,6 +987,8 @@ const FriaStigar = (() => {
       c.classList.toggle('neg', c.dataset.drag === valtNegDrag);
     });
 
+    uppdateraKulturNamnChips();
+    uppdateraYrkesKortPortratt();
     renderaSkapandePoangOchPreview();
 
     const prevCard = document.getElementById('ow-rand-preview');
@@ -893,7 +998,7 @@ const FriaStigar = (() => {
       prevCard.classList.add('ow-rand-flash');
     }
     const fullNamn = epitet ? `${namn} ${epitet}` : namn;
-    visaToast(`🎲 Slumpade fram ${fullNamn} (${valdBg.namn})`, 'gold');
+    visaToast(`🎲 Slumpade fram ${fullNamn} (${valdBg.namn} · ${valdUrs.namn})`, 'gold');
   }
 
   function initStartSkarm() {
@@ -908,10 +1013,31 @@ const FriaStigar = (() => {
       }));
       inp.addEventListener('input', () => renderaSkapandePoangOchPreview());
     };
-    setupChips('ow-input-namn', 'ow-namn-chips', NAMN_FORSLAG);
-    setupChips('ow-input-epitet', 'ow-epitet-chips', EPITET_FORSLAG);
     setupChips('ow-input-utseende', 'ow-utseende-chips', UTSEENDE_FORSLAG);
     setupChips('ow-input-mal', 'ow-mal-chips', MAL_FORSLAG);
+    document.getElementById('ow-input-namn')?.addEventListener('input', () => renderaSkapandePoangOchPreview());
+    document.getElementById('ow-input-epitet')?.addEventListener('input', () => renderaSkapandePoangOchPreview());
+    uppdateraKulturNamnChips();
+
+    // Könsväljare (synkar porträtt + kulturnamnsförslag direkt)
+    document.querySelectorAll('#ow-kon-toggle [data-kon]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nyttKon = btn.dataset.kon === 'man' ? 'man' : 'kvinna';
+        if (nyttKon === valtKon) return;
+        valtKon = nyttKon;
+        document.querySelectorAll('#ow-kon-toggle [data-kon]').forEach(x => x.classList.toggle('active', x === btn));
+        // Byt namn om nuvarande namn är ett förifyllt namn från motsatt kön
+        const namnInp = document.getElementById('ow-input-namn');
+        const kData = KULTUR_NAMN[valtUrsprungId] || KULTUR_NAMN.umbryt;
+        const motsatt = valtKon === 'man' ? kData.kvinna : kData.man;
+        if (namnInp && (!namnInp.value.trim() || motsatt.includes(namnInp.value.trim()))) {
+          namnInp.value = (valtKon === 'man' ? kData.man : kData.kvinna)[0];
+        }
+        uppdateraKulturNamnChips();
+        uppdateraYrkesKortPortratt();
+        renderaSkapandePoangOchPreview();
+      });
+    });
 
     // Slumpgeneratorns knappar & arketypfilter
     document.querySelectorAll('#ow-rand-filters [data-ark]').forEach(btn => {
@@ -941,6 +1067,7 @@ const FriaStigar = (() => {
         c.addEventListener('click', () => {
           valtUrsprungId = c.dataset.orig;
           origGrid.querySelectorAll('.ow-origin-card').forEach(x => x.classList.toggle('selected', x === c));
+          uppdateraKulturNamnChips();
           renderaSkapandePoangOchPreview();
         });
       });
@@ -963,7 +1090,7 @@ const FriaStigar = (() => {
       valdBgId = bgs[0].id;
       if (startSel) startSel.value = bgs[0].start_plats;
       grid.innerHTML = bgs.map((bg, i) => {
-        const bgPort = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaKallPortratt(bg.id, true) : '';
+        const bgPort = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaKallPortratt(bg.id, true, valtKon) : '';
         return `
         <div class="ow-bg-card${i === 0 ? ' selected' : ''}" data-bg="${bg.id}">
           <div class="ow-bg-card-top">
@@ -1080,6 +1207,7 @@ const FriaStigar = (() => {
 
     state = {
       namn: epitet ? `${namn} ${epitet}` : namn,
+      kon: valtKon,
       utseende,
       ursprung: calc.urs.namn,
       livsmal,
@@ -4359,7 +4487,7 @@ const FriaStigar = (() => {
       : [{ id: 'fast', namn: '⚔ Slå stridsrunda', info: 'Balanserat anfall.', ksMod: 0, skadaMod: 0, skyddMod: 0 }];
 
     const fiBild = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaFiendeBild(varelse.id || varelse.namn) : '';
-    const spBild = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaKallPortratt(state.bakgrundId, true) : '';
+    const spBild = (typeof TuschGalleri !== 'undefined') ? TuschGalleri.hamtaKallPortratt(state.bakgrundId, true, state.kon || 'kvinna') : '';
 
     modal.style.display = 'flex';
     modal.innerHTML = `
@@ -4806,7 +4934,7 @@ const FriaStigar = (() => {
     const owPortWrap = document.getElementById('ow-sid-portratt-wrap');
     const owPortImg = document.getElementById('ow-sid-portratt-img');
     if (owPortWrap && owPortImg && typeof TuschGalleri !== 'undefined') {
-      owPortImg.src = TuschGalleri.hamtaKallPortratt(state.bakgrundId, true);
+      owPortImg.src = TuschGalleri.hamtaKallPortratt(state.bakgrundId, true, state.kon || 'kvinna');
       owPortImg.alt = `${state.namn} — ${state.bakgrundNamn}`;
       owPortWrap.style.display = 'flex';
     }

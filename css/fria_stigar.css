@@ -2295,3 +2295,27 @@
     text-align: center;
   }
 }
+
+/* Könsväljare för porträtt & kulturnamn */
+.ow-kon-toggle {
+  display: inline-flex;
+  border: 1px solid var(--rule-mid);
+  background: var(--paper-base);
+}
+
+.ow-kon-btn {
+  font-family: var(--font-title);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  padding: 0.28rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ow-kon-btn.active {
+  background: var(--ink-black);
+  color: #f6efe0;
+}

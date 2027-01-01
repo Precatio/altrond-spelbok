@@ -68,10 +68,12 @@ const TuschGalleri = (() => {
     fs_smedsgesall:  'assets/bilder/fs_smedsgesall.jpg',
     fs_pramhandlare: 'assets/bilder/fs_pramhandlare.jpg',
     fs_kronvavare:   'assets/bilder/fs_kronvavare.jpg',
-    fs_skald:        'assets/bilder/fs_skald.jpg',
-    fs_klyftspejare: 'assets/bilder/fs_klyftspejare.jpg',
-    fs_isjagare:     'assets/bilder/fs_isjagare.jpg',
-    fs_fri_vandrare: 'assets/bilder/fs_fri_vandrare.jpg',
+    fs_skald:               'assets/bilder/fs_skald.jpg',
+    fs_skald_kvinna:        'assets/bilder/fs_skald_kvinna.jpg',
+    fs_klyftspejare:        'assets/bilder/fs_klyftspejare.jpg',
+    fs_isjagare:            'assets/bilder/fs_isjagare.jpg',
+    fs_fri_vandrare:        'assets/bilder/fs_fri_vandrare.jpg',
+    fs_fri_vandrare_kvinna: 'assets/bilder/fs_fri_vandrare_kvinna.jpg',
     // Handmålade akvarell-karaktärer (Ereb-samlingen)
     eremit:          'assets/bilder/karaktar_eremit.jpg',
     kurir_kvinna:    'assets/bilder/karaktar_kurir_kvinna.jpg',
@@ -126,18 +128,31 @@ const TuschGalleri = (() => {
     isvandrare:   PORTRATT_BILDER.roll_isvandrare
   };
 
-  const FRIA_STIGAR_PORTRATT_MAP = {
-    // Fria stigar — 10 skräddarsydda yrkesporträtt (exakta ID:n ur fria_stigar_varld.json)
+  // Fria stigar — könsmatchade akvarellporträtt för samtliga 10 yrken (man + kvinna)
+  const FRIA_STIGAR_PORTRATT_MAN = {
     fiskare:      PORTRATT_BILDER.fs_fiskare,
     ortvandrare:  PORTRATT_BILDER.fs_ortvandrare,
-    skarsjoman:   PORTRATT_BILDER.fs_skarsjoman,
+    skarsjoman:   PORTRATT_BILDER.roll_saltoffrare,
     smedsgesall:  PORTRATT_BILDER.fs_smedsgesall,
     pramhandlare: PORTRATT_BILDER.fs_pramhandlare,
-    kronvavare:   PORTRATT_BILDER.fs_kronvavare,
+    kronvavare:   PORTRATT_BILDER.roll_kronvavare,
     skald:        PORTRATT_BILDER.fs_skald,
-    klyftspejare: PORTRATT_BILDER.fs_klyftspejare,
+    klyftspejare: PORTRATT_BILDER.roll_askspejare,
     isjagare:     PORTRATT_BILDER.fs_isjagare,
     fri_vandrare: PORTRATT_BILDER.fs_fri_vandrare
+  };
+
+  const FRIA_STIGAR_PORTRATT_KVINNA = {
+    fiskare:      PORTRATT_BILDER.roll_kajvavare,
+    ortvandrare:  PORTRATT_BILDER.roll_rotlyssnare,
+    skarsjoman:   PORTRATT_BILDER.fs_skarsjoman,
+    smedsgesall:  PORTRATT_BILDER.roll_smaltbarare,
+    pramhandlare: PORTRATT_BILDER.roll_saltvagare,
+    kronvavare:   PORTRATT_BILDER.fs_kronvavare,
+    skald:        PORTRATT_BILDER.fs_skald_kvinna,
+    klyftspejare: PORTRATT_BILDER.fs_klyftspejare,
+    isjagare:     PORTRATT_BILDER.roll_stjarnskada,
+    fri_vandrare: PORTRATT_BILDER.fs_fri_vandrare_kvinna
   };
 
   const NPC_PORTRATT_MAP = {
@@ -287,10 +302,14 @@ const TuschGalleri = (() => {
     return FIENDE_BILDER.timravar_krigare;
   }
 
-  function hamtaKallPortratt(kallId, arFriaStigar = false) {
-    if (arFriaStigar && FRIA_STIGAR_PORTRATT_MAP[kallId]) return FRIA_STIGAR_PORTRATT_MAP[kallId];
+  function hamtaKallPortratt(kallId, arFriaStigar = false, kon = 'kvinna') {
+    if (arFriaStigar) {
+      const karta = kon === 'man' ? FRIA_STIGAR_PORTRATT_MAN : FRIA_STIGAR_PORTRATT_KVINNA;
+      if (karta[kallId]) return karta[kallId];
+      return kon === 'man' ? PORTRATT_BILDER.fs_fri_vandrare : PORTRATT_BILDER.fs_fri_vandrare_kvinna;
+    }
     if (KALL_PORTRATT_MAP[kallId]) return KALL_PORTRATT_MAP[kallId];
-    if (FRIA_STIGAR_PORTRATT_MAP[kallId]) return FRIA_STIGAR_PORTRATT_MAP[kallId];
+    if (FRIA_STIGAR_PORTRATT_KVINNA[kallId]) return FRIA_STIGAR_PORTRATT_KVINNA[kallId];
     return PORTRATT_BILDER.fs_fri_vandrare;
   }
 
