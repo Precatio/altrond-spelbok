@@ -69,11 +69,11 @@ const Spelbok = (() => {
 
   const STANDARD_BARARE = {
     bok1: 'Sorin',
-    bok2: 'Marnak',
-    bok3: 'Solvik',
-    bok4: 'Halvor',
-    bok5: 'Sverre',
-    bok6: 'Einar'
+    bok2: 'Khorik Kalskarir',
+    bok3: 'Taravel av Tirven-os',
+    bok4: 'Tielvren Rieldasas',
+    bok5: 'Brandkima Brandgyrkim',
+    bok6: 'Isulva Isuldrimras'
   };
 
   function sparaBararNamn(bokId, namn) {
@@ -707,18 +707,51 @@ const Spelbok = (() => {
     if (kallRubrik) kallRubrik.textContent = arBok6 ? '2. Välj ditt kall i Isvaldrim' : arBok5 ? '2. Välj ditt kall i Askravel' : arBok4 ? '2. Välj ditt kall i Veyrdhal' : arBok3 ? '2. Välj ditt kall i Taravoss' : arBok2 ? '2. Välj ditt kall i Skarntal' : '2. Välj ditt kall i Umbryt';
     if (startBtn) startBtn.textContent = arBok6 ? '✦ Stig ut mot den isblå lyktan' : arBok5 ? '✦ Stig fram till glöden under Brakko' : arBok4 ? '✦ Stig in under urskogens kronor' : arBok3 ? '✦ Kliv ned till Tarahavns kajer' : arBok2 ? '✦ Stig ut på gränsbron' : '✦ Kliv in i natten';
 
-    // Namnförslag
-    const namnChips = document.getElementById('namn-chips');
-    const namnInput = document.getElementById('input-namn');
-    if (namnChips && namnInput) {
-      namnInput.value = bokData.namnforslag[0] || 'Sorin';
-      namnChips.innerHTML = bokData.namnforslag.map(n =>
-        `<button type="button" class="chip-btn" data-namn="${n}">${n}</button>`
-      ).join('');
-      namnChips.querySelectorAll('.chip-btn').forEach(btn => {
+    // Namnförslag (synkas automatiskt med valt kalls kultur och porträttets kön)
+    const uppdateraKallNamnforslag = (kallObj, tvingaNamn = false) => {
+      const namnChips = document.getElementById('namn-chips');
+      const namnInput = document.getElementById('input-namn');
+      const kulturHint = document.getElementById('namn-kultur-hint');
+      if (!namnChips || !namnInput) return;
+
+      const lista = (kallObj && Array.isArray(kallObj.namnforslag) && kallObj.namnforslag.length)
+        ? kallObj.namnforslag
+        : (bokData.namnforslag || ['Sorin']);
+
+      // Samla alla förifyllda namn i boken så vi bara byter automatiskt om spelaren inte skrivit ett eget namn
+      const allaStandardNamn = new Set([
+        ...(bokData.namnforslag || []),
+        ...(bokData.kall || []).flatMap(k => k.namnforslag || []),
+        'Sorin', ''
+      ]);
+      const nuvNamn = namnInput.value.trim();
+      if (tvingaNamn || allaStandardNamn.has(nuvNamn)) {
+        if (!lista.includes(nuvNamn) || tvingaNamn) {
+          namnInput.value = lista[0];
+        }
+      }
+
+      if (kulturHint) {
+        kulturHint.textContent = (kallObj && kallObj.namn_kultur)
+          ? `Namnskick: ${kallObj.namn_kultur}`
+          : '';
+      }
+
+      namnChips.innerHTML = lista.map(n =>
+        `<button type="button" class="chip-btn" data-namn="${escapeAttr(n)}">${n}</button>`
+      ).join('') + `<button type="button" class="chip-btn chip-btn-slump" id="btn-slumpa-bok-namn" title="Slumpa ett kanoniskt namn för detta kall">🎲 Slumpa</button>`;
+
+      namnChips.querySelectorAll('.chip-btn[data-namn]').forEach(btn => {
         btn.addEventListener('click', () => { namnInput.value = btn.dataset.namn; });
       });
-    }
+      document.getElementById('btn-slumpa-bok-namn')?.addEventListener('click', () => {
+        const val = lista[Math.floor(Math.random() * lista.length)];
+        namnInput.value = val;
+      });
+    };
+
+    const forstaKall = bokData.kall && bokData.kall[0];
+    uppdateraKallNamnforslag(forstaKall, true);
 
     // Utseendeförslag
     const utseendeInput = document.getElementById('input-utseende');
@@ -763,6 +796,7 @@ const Spelbok = (() => {
           document.querySelectorAll('.folk-card').forEach(k => k.classList.remove('selected'));
           kort.classList.add('selected');
           valtKallId = kall.id;
+          uppdateraKallNamnforslag(kall, false);
           uppdateraKallPreview();
         });
         grid.appendChild(kort);

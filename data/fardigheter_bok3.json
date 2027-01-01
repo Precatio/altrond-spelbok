@@ -23,12 +23,12 @@
     ]
   },
   "namnforslag": [
-    "Sorenna",
-    "Marek",
-    "Ylvira",
-    "Davan",
-    "Noria",
-    "Kalen"
+    "Taravel av Tirven-os",
+    "Tiren av Trossavel-avel",
+    "Raumir av Havnimir-os",
+    "Corvel av Tirven-os",
+    "Sovrela av Trossavel-avel",
+    "Sartov av Havnimir-os"
   ],
   "kall": [
     {
@@ -47,6 +47,16 @@
         "Änterhuggare (+1 skada)",
         "Mässingskompass",
         "Tjugo alnar tjärad kastlina"
+      ],
+      "kon": "man",
+      "namn_kultur": "Taravoss · Raumish fjordhuslinje (son: av [hus]-os · manligt porträtt)",
+      "namnforslag": [
+        "Taravel av Tirven-os",
+        "Corvel av Tirven-os",
+        "Navir av Tirven-os",
+        "Raumir",
+        "Marik",
+        "Daval"
       ]
     },
     {
@@ -65,6 +75,16 @@
         "Skrivardolk (+1 skada)",
         "Trossavels kopparvåg",
         "Vattentät vaxpåse"
+      ],
+      "kon": "kvinna",
+      "namn_kultur": "Taravoss · Raumish fjordhuslinje (dotter: av [hus]-avel · kvinnligt porträtt)",
+      "namnforslag": [
+        "Tiren av Trossavel-avel",
+        "Sovrela av Trossavel-avel",
+        "Mirva av Trossavel-avel",
+        "Karela",
+        "Tarina",
+        "Lirva"
       ]
     },
     {
@@ -83,6 +103,16 @@
         "Bärgningshake (+2 skada)",
         "Oljad sälskinnsrock (+1 skydd)",
         "Flintstål och stormlykta"
+      ],
+      "kon": "man",
+      "namn_kultur": "Taravoss · Raumish fjordhuslinje (son: av [hus]-os · manligt porträtt)",
+      "namnforslag": [
+        "Raumir av Havnimir-os",
+        "Sartov av Havnimir-os",
+        "Daval av Havnimir-os",
+        "Corvel",
+        "Navir",
+        "Marik"
       ]
     }
   ],

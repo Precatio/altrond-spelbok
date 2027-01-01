@@ -23,12 +23,12 @@
     ]
   },
   "namnforslag": [
-    "Isul",
-    "Frima",
-    "Klara",
-    "Rulor",
-    "Nevra",
-    "Skyra"
+    "Isulva Isuldrimras",
+    "Skyrgal",
+    "Rulor av Rul-ätten",
+    "Frima Isuldrimras",
+    "Eryndir",
+    "Rimvar av Rul-ätten"
   ],
   "kall": [
     {
@@ -47,6 +47,16 @@
         "Benklinga av narvalstand (+1 skada)",
         "Vit sälskinnskofta (+1 skydd)",
         "Isul-kompass i ben"
+      ],
+      "kon": "kvinna",
+      "namn_kultur": "Isvaldrim · Frimvel polarlinje (kvinnligt porträtt)",
+      "namnforslag": [
+        "Isulva Isuldrimras",
+        "Frima Isuldrimras",
+        "Rimva Isuldrimras",
+        "Neva",
+        "Valka",
+        "Rula"
       ]
     },
     {
@@ -65,6 +75,16 @@
         "Stämstav i silver (+1 skada)",
         "Verau-kåda (+5 KP)",
         "Bronskläpp med sidensnöre"
+      ],
+      "kon": "man",
+      "namn_kultur": "Eryndral · Skarric klangtradition (manligt porträtt)",
+      "namnforslag": [
+        "Skyrgal",
+        "Eryndir",
+        "Skarngal",
+        "Kaldor",
+        "Vornir",
+        "Mirtor"
       ]
     },
     {
@@ -83,6 +103,16 @@
         "Glaciärharpun (+2 skada)",
         "Fodrad björnskinnsmantel (+1 skydd)",
         "Isdubbar och sälskinnslina"
+      ],
+      "kon": "man",
+      "namn_kultur": "Isvaldrim · Frimvel polarlinje (manligt porträtt)",
+      "namnforslag": [
+        "Rulor av Rul-ätten",
+        "Rimvar av Rul-ätten",
+        "Koldur av Rul-ätten",
+        "Frimor",
+        "Valkor",
+        "Norkar"
       ]
     }
   ],

@@ -23,12 +23,12 @@
     ]
   },
   "namnforslag": [
-    "Veyra",
-    "Lorin",
-    "Rielda",
-    "Kormen",
-    "Silvia",
-    "Dervin"
+    "Tielvren Rieldasas",
+    "Sielva Rotvelyn",
+    "Vedran Dalviratyn",
+    "Alvren Sielvatyn",
+    "Rielda Rieldasas",
+    "Roldan Vyrnasas"
   ],
   "kall": [
     {
@@ -47,6 +47,16 @@
         "Grenskära (+1 skada)",
         "Tjugo alnar klätterranka",
         "Snidad lövkompass"
+      ],
+      "kon": "man",
+      "namn_kultur": "Veyrdhal · Vedral matrilinje (-as / -tyn · manligt porträtt)",
+      "namnforslag": [
+        "Tielvren Rieldasas",
+        "Alvren Sielvatyn",
+        "Lirien Lirielas",
+        "Vaelor",
+        "Mielan",
+        "Coriel"
       ]
     },
     {
@@ -65,6 +75,16 @@
         "Barkkniv (+1 skada)",
         "Verau-kåda (+5 KP)",
         "Flaska med nattkåda"
+      ],
+      "kon": "kvinna",
+      "namn_kultur": "Veyrdhal · Vedral matrilinje (-as / -tyn · kvinnligt porträtt)",
+      "namnforslag": [
+        "Sielva Rotvelyn",
+        "Rielda Rieldasas",
+        "Liriel Sielvatyn",
+        "Mielia",
+        "Alvenna",
+        "Elaria"
       ]
     },
     {
@@ -83,6 +103,16 @@
         "Jägarsvärdskniv (+2 skada)",
         "Barktätad jägarkappa (+1 skydd)",
         "Eldstål och näverrulle"
+      ],
+      "kon": "man",
+      "namn_kultur": "Veyrdhal · Vedral matrilinje (-as / -tyn · manligt porträtt)",
+      "namnforslag": [
+        "Vedran Dalviratyn",
+        "Roldan Vyrnasas",
+        "Faelin Rieldasas",
+        "Daelen",
+        "Tielvren",
+        "Vaelor"
       ]
     }
   ],

@@ -7,11 +7,11 @@
   },
   "namnforslag": [
     "Sorin",
+    "Valen",
+    "Toren",
+    "Elora",
     "Maren",
-    "Tavel",
-    "Idra",
-    "Veren",
-    "Nira"
+    "Svala"
   ],
   "kall": [
     {
@@ -30,7 +30,17 @@
       "start_vyrk": 2,
       "start_silver": 4,
       "start_proviant": 2,
-      "start_paragraf": 1
+      "start_paragraf": 1,
+      "kon": "man",
+      "namn_kultur": "Umbryt · Frimvel / kust-Altrimal (manligt porträtt)",
+      "namnforslag": [
+        "Sorin",
+        "Valen",
+        "Toren",
+        "Brode",
+        "Keld",
+        "Darel"
+      ]
     },
     {
       "id": "nattvaktare",
@@ -48,7 +58,17 @@
       "start_vyrk": 0,
       "start_silver": 6,
       "start_proviant": 2,
-      "start_paragraf": 2
+      "start_paragraf": 2,
+      "kon": "man",
+      "namn_kultur": "Umbryt · Frimvel / kust-Altrimal (manligt porträtt)",
+      "namnforslag": [
+        "Keld",
+        "Sorin",
+        "Malv",
+        "Toren",
+        "Vemur",
+        "Bram"
+      ]
     },
     {
       "id": "kajvavare",
@@ -66,7 +86,17 @@
       "start_vyrk": 0,
       "start_silver": 2,
       "start_proviant": 3,
-      "start_paragraf": 3
+      "start_paragraf": 3,
+      "kon": "kvinna",
+      "namn_kultur": "Umbryt · Frimvel / kust-Altrimal (kvinnligt porträtt)",
+      "namnforslag": [
+        "Elora",
+        "Maren",
+        "Svala",
+        "Unna",
+        "Vira",
+        "Nira"
+      ]
     }
   ],
   "fardigheter": [

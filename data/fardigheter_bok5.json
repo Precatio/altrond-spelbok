@@ -23,12 +23,12 @@
     ]
   },
   "namnforslag": [
-    "Rava",
-    "Brakor",
-    "Krimma",
-    "Tromir",
-    "Vila",
-    "Gormen"
+    "Brandkima Brandgyrkim",
+    "Gonvard Korhargovar",
+    "Vaskvim Brandgyrvim",
+    "Vaskima Brandgyrkim",
+    "Horgar Korhargovar",
+    "Brakvim Askravim"
   ],
   "kall": [
     {
@@ -47,6 +47,16 @@
         "Glödhammare (+1 skada)",
         "Basaltfodrad smedskappa (+1 skydd)",
         "Gjutform i svart basalt"
+      ],
+      "kon": "kvinna",
+      "namn_kultur": "Askravel · Askric ugnslinje (dotter: -kim · kvinnligt porträtt)",
+      "namnforslag": [
+        "Brandkima Brandgyrkim",
+        "Vaskima Brandgyrkim",
+        "Glodkima Brandgyrkim",
+        "Askira",
+        "Krimra",
+        "Rava"
       ]
     },
     {
@@ -65,6 +75,16 @@
         "Obsidianmejsel (+1 skada)",
         "Verau-kåda (+5 KP)",
         "Slipat bergkristallglas"
+      ],
+      "kon": "man",
+      "namn_kultur": "Altarg · Norghim gårdslinje (Kor- · manligt porträtt)",
+      "namnforslag": [
+        "Gonvard Korhargovar",
+        "Horgar Korhargovar",
+        "Runtar",
+        "Dunkar",
+        "Orvik",
+        "Varnok"
       ]
     },
     {
@@ -83,6 +103,16 @@
         "Basaltstålsklinga (+2 skada)",
         "Höglandsringbrynja (+1 skydd)",
         "Tjugo alnar järnlänksrep"
+      ],
+      "kon": "man",
+      "namn_kultur": "Askravel · Askric ugnslinje (son: -vim · manligt porträtt)",
+      "namnforslag": [
+        "Vaskvim Brandgyrvim",
+        "Brakvim Askravim",
+        "Glodrik Glodkímvim",
+        "Krimvar",
+        "Ravik",
+        "Tarnvik"
       ]
     }
   ],

@@ -24,12 +24,12 @@
     ]
   },
   "namnforslag": [
-    "Torvald",
-    "Brynja",
-    "Kaldor",
-    "Sigrin",
-    "Haldrik",
-    "Runa"
+    "Khorik Kalskarir",
+    "Maldir Malhallir",
+    "Skarna Grudvarnilë",
+    "Kalska Malhallir",
+    "Grudrik Kalskarir",
+    "Malda Grudvarnilë"
   ],
   "kall": [
     {
@@ -48,6 +48,16 @@
         "Gruvhacka (+1 skada)",
         "Talglampa i mässing",
         "Tjugo alnar malmrep"
+      ],
+      "kon": "man",
+      "namn_kultur": "Skarntal · Skarric klanlinje (-ir / -nilë · manligt porträtt)",
+      "namnforslag": [
+        "Khorik Kalskarir",
+        "Maldir Kalskarir",
+        "Grudrik Kalskarir",
+        "Jarnir",
+        "Skard",
+        "Torgun"
       ]
     },
     {
@@ -66,6 +76,16 @@
         "Mejseldolk (+1 skada)",
         "Silverstämgaffel",
         "Tunn silkeshandsksats"
+      ],
+      "kon": "kvinna",
+      "namn_kultur": "Skarntal · Skarric klanlinje (-ir / -nilë · kvinnligt porträtt)",
+      "namnforslag": [
+        "Skarna Grudvarnilë",
+        "Kalska Malhallir",
+        "Malda Grudvarnilë",
+        "Vorna",
+        "Druna",
+        "Khora"
       ]
     },
     {
@@ -84,6 +104,16 @@
         "Smedshammare (+2 skada)",
         "Härdat läderförkläde (+1 skydd)",
         "Eldstål och tinder"
+      ],
+      "kon": "man",
+      "namn_kultur": "Skarntal · Skarric klanlinje (-ir / -nilë · manligt porträtt)",
+      "namnforslag": [
+        "Maldir Malhallir",
+        "Drogir Malhallir",
+        "Brakdir Malhallir",
+        "Skard",
+        "Vornir",
+        "Jarnir"
       ]
     }
   ],
